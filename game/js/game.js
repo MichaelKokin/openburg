@@ -1,6 +1,6 @@
 // «На берегах не вы» — прогулка: ходьба, бары, люди, предметы, компания
 import {Boats,TROI,FON} from './boat.js';
-import {Renderer,MODES,mixEnv} from './render.js';import {buildProps} from './props.js';import {drawAtlas,FONTS,PIC,AH} from './atlas.js';import {BOOKS,NERD} from './atlas.js';
+import {Renderer,MODES,mixEnv} from './render.js';import {buildProps} from './props.js';import {drawAtlas,fonts,AH} from './atlas.js';import {BOOKS,NERD} from './atlas.js';
 import {V,LX,toW,toL,seen} from './venues.js';import {CARS,YARD,YARD2} from './street.js';import {LBOX,LCIRC} from './liteyny.js';import {SCIRC,SBOX,MESTA,skvY} from './skver.js';import {BX} from './bridge.js';import {CX,CW,SG,BAGS,CHAIRS,VL,stepY,onStair,sgW,sgL,room as crRoom,liftMap,Ground,PATHS,ROADS,NEVP,CANP,NEVR,VC} from './center_def.js';import {animate,handPt,fingerPt,gripM,headM,figure,armsPose,eyeH,GR,NB} from './folk.js';import {look,randomPerson,named,HEADS,BODIES} from './cast.js';import {rng} from './mesh.js';
 import {BARS,STAMPS,HANDS,POUR,POURSAY,COINSAY,SMELL,SOLO,HOUR} from './data.js';import {CHATS,DOORS,NOTES,REAL,pick as pickChat,VO} from './talk.js';import {Sound} from './audio.js';import {UI} from './ui.js';import {Net} from './net.js';
 import {razvod} from './razvod.js';
@@ -103,10 +103,10 @@ const load=async(u,f,on)=>{const r=await fetch(G.tel?.url(u)??u);if(!r.ok)throw 
 // геометрия считается в отдельном потоке; если его нет — здесь же
 function build(){const put=d=>{for(const k in d.V)Object.assign(V[k],d.V[k]);CARS.length=0;CARS.push(...d.CARS);LBOX.length=LCIRC.length=0;LBOX.push(...d.LBOX);LCIRC.push(...d.LCIRC);carBoxes();return d.m};if(TEL)return TEL.load('m',TEL.first[1]).then(put);const here=()=>import('./world.js').then(w=>{const m=w.buildWorld();carBoxes();return m});return new Promise(ok=>{let w;const no=()=>{w?.terminate();ok(here())};try{w=new Worker(new URL('./world_worker.js',import.meta.url),{type:'module'});w.onmessage=e=>ok(put(e.data));w.onerror=no}catch{no()}})}
 async function boot(){try{R=new Renderer(document.getElementById('c'))}catch(e){ui.fail('Браузер не дал включить 3D (WebGL 2). Попробуйте Chrome, Safari или Firefox поновее, на компьютере.');return}
- R.q=mob?{dpr:1.5,lod:5,px:1.1e6}:{dpr:1.5,lod:9,px:4.2e6};level(min(LV.length-1,TEL?max(TEL.level?TEL.q.lv:0,store.get('lvt2',TEL.q.lv)|0):store.get('lv2',0)|0));TEL?.fit(R);R.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();TEL?.lost();lost(G,ui,...LOST)});if(window.TEST_Q)Object.assign(R.q,window.TEST_Q);
+ R.q=mob?{dpr:1.5,lod:5,px:1.1e6}:{dpr:1.5,lod:9,px:4.2e6};level(min(LV.length-1,TEL?max(TEL.level?TEL.q.lv:0,store.get('lvt2',TEL.q.lv)|0):store.get('lv2',0)|0));TEL?.fit(R);R.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(TEL?.lost()===true)return;lost(G,ui,...LOST)});if(window.TEST_Q)Object.assign(R.q,window.TEST_Q);
  const got={};const prog=(k,g,w)=>{got[k]=min(1,g/w);ui.progress(.05+.3*(got.l??0)+.08*(got.p??0),'Включаем фонари')};
  try{const files=Promise.all([TEL?.first[1]==='-'?null:load('assets/light.webp','blob',g=>prog('l',g,6.7e6)).then(bmp),load('assets/light.json','json'),load('assets/folk.webp','blob',g=>prog('p',g,3.4e6)).then(bmp),load('assets/folk.json','json')]);files.catch(()=>{});
- R.compile();await tick();R.textures(TEL?.q.tex??1024);await tick();const world=await build();ui.progress(.45,'Строим улицу');await tick();R.world(world);await tick();await Promise.race([Promise.all([...FONTS.map(f=>document.fonts.load(f,'Невы Oo').catch(()=>0)),(async()=>{const q=new Image();q.src='assets/plakat.webp';await q.decode();PIC.plakat=q})().catch(()=>0)]),new Promise(r=>setTimeout(r,5000))]);R.as=TEL?.q.as??1;if(TEL)TEL.sheet();else R.atlas(drawAtlas(document.createElement('canvas'),R.as),AH*R.as);await tick();
+ R.compile();await tick();await R.textures(TEL?.q.tex??1024);await tick();const world=await build();ui.progress(.45,'Строим улицу');await tick();R.world(world);await tick();if(!TEL)await fonts();R.as=TEL?.q.as??1;if(TEL)await TEL.sheet();else R.atlas(drawAtlas(document.createElement('canvas'),R.as),AH*R.as);await tick();
  const[li,lj,pi,pj]=await files;ui.progress(.8,'Зовём людей');if(!await R.light(li,lj))console.warn('свет не совпал с геометрией');await R.people(pi,pj);R.leaves().catch(e=>console.warn('листва',e));if(TEL)await TEL.props(buildProps);else R.props(buildProps());R.fx();await tick();populate();for(const n of G.npc)if(n.name){R.face(n.tx??n.b,.1);R.face(n.tx??n.h,.1)}R.folkLoad();ui.progress(.92,'Протираем стаканы');await R.ready();G.R=R;ui.ready();G.tex=R.photos('assets/tex/',[0,9,8,1,2,14,15,3,5,6,11,16],TEL?.q.tex??1024);G.tex.then(()=>{snd.talks();setTimeout(()=>{G.texOk=1},1500)});window.READY=true;if(!window.MANUAL)requestAnimationFrame(loop)}catch(e){console.error(e);ui.fail('Улица не загрузилась: '+(e.message||e)+'. Обновите страницу.')}}
 // ── действия ──
 const say=(n,t,d=4.5)=>{n.say=t;n.sayT=G.t+d};
@@ -367,7 +367,9 @@ function govern(raw){if(raw>=400||window.TEST_Q||!G.texOk&&!mob||G.t<gv.rest)ret
   if(gv.base&&G.lv>=gv.from+2&&ms>gv.base*.93){level(gv.from);gv.base=0;gv.rest=G.t+(gv.n=(gv.n??0)*3+300);return}
   if(!gv.base){gv.base=ms;gv.from=G.lv}if(G.t-gv.up<16)gv.hold=G.t+240;if(G.lv<DNO)level(G.lv+(ms>34&&G.lv?2:1))}
  else{gv.bad=gv.base=0;if(ms<17.8&&G.lv>0&&++gv.good>=(mob?8:26)&&!(gv.hold>G.t)){gv.up=G.t;level(G.lv-1)}}}
-function loop(ts){requestAnimationFrame(loop);const dt=min(.05,(ts-last)/1000||.016);const raw=ts-last;last=ts;if(document.hidden||!G.play||TEL?.busy)return;step(dt,raw)}
+// телефон: новый кадр не ставим, пока видеокарта не разобралась с позапрошлым. Иначе очередь растёт, а с ней встаёт весь айфон
+const FQ=[],late=t=>{const g=R.gl;while(FQ.length){const[f,a]=FQ[0];if(g.clientWaitSync(f,0,0)===g.TIMEOUT_EXPIRED&&t-a<3000)break;g.deleteSync(f);FQ.shift()}return FQ.length>1};
+function loop(ts){requestAnimationFrame(loop);const off=document.hidden||!G.play||TEL?.busy;if(TEL&&!off&&late(ts))return;const dt=min(.05,(ts-last)/1000||.016);const raw=ts-last;last=ts;if(off)return;step(dt,raw);if(TEL){const g=R.gl,f=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);if(f){FQ.push([f,ts]);g.flush()}}}
 const step=G.step=(dt,raw=999)=>{const ppl=G.frame(dt);
  govern(raw);
  if(G.play){talks(dt);const T=targets();G.near=T[0]??null;ui.prompt(ui.open?null:G.near?.t)}ui.tick(ppl);

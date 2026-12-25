@@ -1,7 +1,7 @@
 // ─── Места, которые добавили люди: значки на карте, загрузка, прогулка, комнаты, люди и разговоры. ───
 // Само место — папка places/<имя>: place.json, topo.json, build.js (что стоит), play.js (кто живёт и что можно делать), art.svg.
 // Как сделать своё — AGENTS.md. Здесь только то, что оживляет такую папку в игре.
-import {Renderer,OD} from './render.js';import {A,local,F as TX} from './atlas.js';import {Nav,MX,ZN,ry,hash} from './mesto_nav.js';
+import {Renderer,OD} from './render.js';import {A,local,drawLocal} from './atlas.js';import {Nav,MX,ZN,ry,hash} from './mesto_nav.js';
 import {Mesh,M,rng,hex,mixc,lerp} from './mesh.js';import {STAMPS} from './data.js';import {ART} from './places.js';import {look,randomPerson,named,NAMED,HEADS,BODIES} from './cast.js';
 import {SK} from './folk.js';
 const {PI,sin,cos,min,max,abs,hypot,atan2,random}=Math,clamp=(x,a,b)=>min(b,max(a,x)),ang=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,rad=d=>d*PI/180;
@@ -21,8 +21,6 @@ RP.shadow=function(s){const all=s.people;if(this.mst)s.people=all.filter(p=>!p.g
 // полупрозрачные люди (P.ghost): сначала глубина, потом цвет, чтобы не просвечивали собственные рёбра
 const ppl0=RP.drawPeople;RP.drawPeople=function(n,vp,s,rf,fr){const g=this.mst?s.people.filter(p=>p.gh):[];if(!g.length)return ppl0.call(this,n,vp,s,rf,fr);const all=s.people,gl=this.gl,m=this.fM;s.people=all.filter(p=>!p.gh);ppl0.call(this,n,vp,s,rf,fr);this.fM=null;s.people=g;gl.colorMask(false,false,false,false);ppl0.call(this,n,vp,s,rf,fr);gl.colorMask(true,true,true,true);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.LEQUAL);const U=this.use(n).uGh;for(const p of g){s.people=[p];gl.uniform1f(U,p.gh);ppl0.call(this,n,vp,s,rf,fr)}gl.uniform1f(U,0);gl.depthFunc(gl.LESS);gl.disable(gl.BLEND);this.fM=m;s.people=all};
 RP.ownProps=function(m){const P=this.upload(m),pr={};for(const c of m.chunks)pr[c.name]=c;return{P,pr}};RP.dropProps=function(o){const gl=this.gl;for(const b of o.P.B)gl.deleteBuffer(b);gl.deleteVertexArray(o.P.v)};
-const FACE={'Golos Text':700,Oswald:700,'PT Mono':700};
-const text=(c,t,x,y,size,o={})=>TX(c,(o.b??FACE[o.f]??400)+' $ "'+(o.f??'Golos Text')+'",sans-serif',size,o.c??'#1b1b1b',t,x,y,o.a??'center',o.max);
 
 export function mesta(D){const {G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp}=D,LIST=[],GO={},W={};let cur=null,mob=D.mob,pics=null;
  const base=id=>'places/'+id+'/',mod=(id,f)=>import('../places/'+id+'/'+f+'.js'),err=(w,e)=>{console.error('место '+w.id+':',e)},safe=(w,f,...a)=>{try{return f(...a)}catch(e){err(w,e)}};
@@ -37,13 +35,13 @@ export function mesta(D){const {G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp}=D,L
  async function start(id){const lj=load(base(id)+'light.json','json').catch(()=>null),li=lj.then(j=>j&&load(base(id)+(j.f??'light.webp'),'blob').then(bmp)).catch(()=>null),pl=mod(id,'play').catch(e=>{console.error(e);return null});const o=await(D.tel?.()?.load('p',id)??make(id)),R=D.R(),zone=ZN(id),w={id,zone,def:o.def,rooms:o.rooms,seats:o.seats,marks:o.marks,paths:o.paths??[],water:o.water??[],nav:new Nav(o.nav),spots:[],fr:[],pins:[],on:{},T:[],npc:[],snds:[],props:[]};
   if(o.log?.length)console.info('место '+id+': '+o.log.join('; '));OD[zone]=1;await tick();R.world(o.m,zone);o.m=null;if(!await R.light(await li,await lj,zone))console.warn('место '+id+': свет не посчитан или не совпал с геометрией');
   R.rmOf??=(p,z)=>{if(!at(p[0]))return;const w=W[z.slice(2)];if(!w?.zone)return;return roomOf(w,p[0]-MX,p[2],p[1]-1.2)?.id};
-  for(const r of w.rooms)r.seeS=new Set(r.see);w.vis=new Set(w.rooms.filter(r=>r.win).flatMap(r=>r.see));w.pics=o.def.pics?(await mod(id,'pics')).default:null;for(const k in w.pics??{}){const q=w.pics[k];if(q.src&&!q.im)q.im=await load(base(id)+q.src,'blob').then(b=>createImageBitmap(b)).catch(()=>null)}
+  for(const r of w.rooms)r.seeS=new Set(r.see);w.vis=new Set(w.rooms.filter(r=>r.win).flatMap(r=>r.see));w.pics=o.def.pics?(await mod(id,'pics')).default:null;/* на телефоне картинки места уже запечены в лист */if(w.pics&&R.strip)w.strip=await R.strip(id,w.pics);for(const k in w.strip?{}:w.pics??{}){const q=w.pics[k];if(q.src&&!q.im)q.im=await load(base(id)+q.src,'blob').then(b=>createImageBitmap(b)).catch(()=>null)}
   await tick();const p=(await pl)?.default;if(p)safe(w,p,api(w));flush(w);if(o.def.voices)voice(w);W[id]=w;return w}
  const get=id=>{const w=W[id];if(w?.then)return w;if(w)return Promise.resolve(w);const p=W[id]=start(id).catch(e=>{delete W[id];throw e});p.catch(()=>{});return p};
  // память: на телефоне держим одно место, на компьютере три
  function shed(){const L=Object.values(W).filter(w=>w.zone&&w.zone!==D.R()?.wk).sort((a,b)=>(b.used??0)-(a.used??0)),R=D.R(),n=mob()||window.SHED?0:2;for(const w of L.slice(n)){if(R.wk===w.zone||!R.drop(w.zone))continue;G.npc=G.npc.filter(q=>q.zone!==w.zone);for(const q of w.pins){const i=PN.indexOf(q);if(i>=0)PN.splice(i,1)}if(w.own)R.dropProps(w.own);for(const t in w.vo)delete snd.tp[w.vo[t]];delete W[w.id]}}
  // картинки места: рисуем в свободный низ общего листа
- function draw(w){if(pics===w.id)return;pics=w.id;for(const k in A)if(k.includes(':'))delete A[k];if(!w.pics)return;const R=D.R(),s=R.as??1;for(const e of local(w.id,w.pics)){const c=document.createElement('canvas');c.width=e.w*s;c.height=e.h*s;const x=c.getContext('2d');x.scale(s,s);x.fillStyle='#fff';x.fillRect(0,0,e.w,e.h);const q=e.q;try{if(q.im)x.drawImage(q.im,0,0,e.w,e.h);else q.draw?.(x,e.w,e.h,(...a)=>text(x,...a),q.im)}catch(z){err(w,z)}const p=document.createElement('canvas');p.width=(e.w+8)*s;p.height=(e.h+8)*s;const y=p.getContext('2d');y.drawImage(c,0,0,p.width,p.height);y.drawImage(c,4*s,4*s);R.atlasPut(p,(e.x-4)*s,(e.y-4)*s)}R.atlasDone()}
+ function draw(w){if(pics===w.id)return;pics=w.id;for(const k in A)if(k.includes(':'))delete A[k];if(!w.pics)return;const R=D.R(),s=R.as??1;const L=local(w.id,w.pics);if(R.stripPut?.(w))return;drawLocal(L,s,(c,x,y)=>R.atlasPut(c,x,y),z=>err(w,z));R.atlasDone()}
  // ── где стоим ──
  function roomOf(w,x,z,y,keep){let b=null,bd=1e9;for(const r of w.rooms){if(y<r.y-.7||y>r.y+r.h-.9||!inP(r.q,x,z))continue;const d=abs(y-r.y);if(d<bd){b=r;bd=d}}if(b)return b;bd=.42;for(const r of w.rooms){if(y<r.y-.7||y>r.y+r.h-.9)continue;const d=edge(r.q,x,z)-(r===keep?.1:0);if(d<bd){bd=d;b=r}}return b}
  const NR={see:new Set(),out:true};
