@@ -78,7 +78,7 @@ if(vM==22){p.x+=sin(uT*1.3+p.x*.9+p.z)*.03*uWind;p.y+=sin(uT*1.7+p.z*1.3)*.02*uW
 ${WIREV}#endif
 if(uHg.z!=0.){float hc=cos(uHg.z),hs=sin(uHg.z);vec2 q=p.xy-uHg.xy;p.xy=uHg.xy+vec2(q.x*hc-q.y*hs,q.x*hs+q.y*hc);vN.xy=mat2(hc,hs,-hs,hc)*vN.xy;}
 vP=p;vR=p-uCam;gl_Position=uVP*vec4(vR,1.);}`;
-export const WF=(d,cheap)=>HEAD.replace('precision highp sampler2DArray;','precision highp sampler2DArray;\n'+(d?'#define DYN\n':'')+(cheap?'#define CHEAP\n':''))+ENV+`
+const WFS=(d,cheap)=>HEAD.replace('precision highp sampler2DArray;','precision highp sampler2DArray;\n'+(d?'#define DYN\n':'')+(cheap?'#define CHEAP\n':'')+(cheap>1?'#define LITE\n':''))+ENV+`
 in vec3 vP,vN,vR;in vec2 vU;in vec4 vC;centroid in vec3 vA;centroid in vec2 vS;flat in int vM;layout(location=0)out vec4 o;
 uniform sampler2DArray uTA,uTB;uniform sampler2D uAt,uRefl,uLf;uniform float uA2;uniform vec2 uRS;uniform float uPY,uRf,uClip,uGl,uBeat,uFl,uRel;uniform vec3 uDA,uDB,uDC;
 #ifdef DYN
@@ -260,6 +260,15 @@ if(M==31){float d=dist;vec2 p=vP.xz;float f1=1./(1.+d*.05),f2=1./(1.+d*.006);vec
  if(uSnow>.01){float k=fbm(p*.045)*.7+fbm(p*.31)*.3;float cr=smoothstep(.022,.0,abs(vn(p*.06)-.5))*.7+smoothstep(.02,.0,abs(vn(p*.17+9.)-.5))*.4;float op=smoothstep(.60,.64,fbm(p*.011+7.));vec3 ic=mix(vec3(.26,.33,.40),vec3(.80,.85,.92),smoothstep(.36,.56,k))*(1.-cr*.5);ic=ic*(uSkyA*1.25+uSkyH*.35)+sp*.25;c=mix(ic,c,op);}
  o=vec4(fog(c,vP),1.);return;}
 #endif
+#ifdef LITE
+// та же Нева для телефона: две волны вместо пяти, отражает одно небо
+if(M==31){vec2 p=vP.xz;float f1=1./(1.+dist*.05),f2=1./(1.+dist*.006);vec2 g=vec2(0.);for(int i=0;i<3;i++){float s=float(i)*1.4;float fr=.16*pow(2.15,s);vec2 q=p*fr*vec2(1.,.72)+vec2(cos(s*1.9+.6),sin(s*1.9+.6))*uT*(.22+.2*s);float a=vn(q);g+=vec2(vn(q+vec2(.35,0.))-a,vn(q+vec2(0.,.35))-a)*2.86*(i<1?f2:f1)*(.85-.08*s);}
+ vec3 n=normalize(vec3(-g.x*.2,1.,-g.y*.2)),R=reflect(-V,n);R.y=max(abs(R.y),.02);float F=min(.02+.98*pow(1.-max(dot(n,V),.02),5.),.86);vec3 deep=vec3(.055,.105,.115)*(uSkyA*.75+uSkyH*.12)+vec3(.004,.006,.007),sp=vec3(0.);
+ if(uSunC.r>.002){vec3 H=normalize(uSunD+V);sp=min(uSunC*D(max(dot(n,H),0.),.055)*(.02+.98*pow(1.-max(dot(V,H),0.),5.))*.3,vec3(9.));}
+ for(int i=0;i<4;i++){if(i>=uLN)break;vec3 l=uLP[i].xyz-vP;float d2=dot(l,l);vec3 H=normalize(l/sqrt(d2)+V);sp+=uLC[i]*pow(max(dot(n,H),0.),90.)*1.6/(d2+20.);}
+ vec3 c=mix(deep,sky(R,0.),F)+sp;if(uSnow>.01){float k=vn(p*.045)*.6+vn(p*.31)*.4,op=smoothstep(.60,.64,vn(p*.017+7.));vec3 ic=mix(vec3(.26,.33,.40),vec3(.80,.85,.92),smoothstep(.36,.56,k));c=mix(ic*(uSkyA*1.25+uSkyH*.35),c,op);}
+ o=vec4(fog(c,vP),1.);return;}
+#endif
 // снег и вода
 float up=clamp(Ng.y,0.,1.);float wet=0.,pud=0.;float open=smoothstep(.05,.22,sk);
 #ifndef DYN
@@ -270,7 +279,11 @@ if(uWet>.01&&up>.85&&open>.01&&vP.y<.4&&uIn<.5){float n=fbm(vP.xz*.32+3.)*.75+fb
 else if(uWet>.4&&open>.05){float wk=uWet*open;col*=mix(1.,.72,wk*.7);rough=mix(rough,M==1?max(rough*.6,.36):rough*.6,wk);if(M==1)N=normalize(mix(N,Ng,wk*.7));}
 #endif
 vec3 F0=mix(vec3(.04),col,met);vec3 diff=col*(1.-met);
+#ifdef LITE
+float md=1.;
+#else
 vec3 Ld=ldir(vP,Ng);float md=clamp((dot(N,Ld)*.7+.45)/(dot(Ng,Ld)*.7+.45),.25,1.9);
+#endif
 vec3 E=art*md;vec3 S=skyC*sk*clamp(.6+.4*N.y/(Ng.y+.001)*sign(Ng.y+.001),.6,1.1)+bounce(N,sk);
 #ifndef DYN
 // под мостом: небо отражается от воды, по своду бегут зайчики (своды помечены прозрачностью камня, у Троицкого — всё, что ниже настила и смотрит вниз)
@@ -290,8 +303,17 @@ vec3 spec=specL(vP,N,V,rough,F0,art+S*.3);if(sv>0.){vec3 H=normalize(uSunD+V);fl
 float rf=0.;if(uRf>.5&&Ng.y>.9&&abs(vP.y-uPY-(uIn>.5?0.:.07))<.121&&rough<.75){vec2 s=gl_FragCoord.xy*uRS;vec2 of=vec2(N.x,N.z)*.09;float lod=uIn>.5?rough*8.5:mix(rough*9.,.0,pud);vec3 r=textureLod(uRefl,s+of,lod).rgb;if(uIn<.5&&pud<.99){vec3 q=vec3(0);for(int i=-2;i<=2;i++)q+=textureLod(uRefl,s+of+vec2(0.,float(i)*.028*rough),lod).rgb;r=mix(q/5.,r,pud);}env=r;F=uIn>.5?vec3(.045+.55*pow(1.-nv,4.))*(1.-rough*.8):mix(vec3(.03+.55*pow(1.-nv,4.))*wet,vec3(.035+.965*pow(1.-nv,5.)),pud);}
 float ao=mix(.55+.45*hgt,1.,.4);c=c*ao+spec*(1.-.6*step(15.5,-float(M)))+env*F*(M<16||M>31?mix(.5,1.,gls):1.);
 if(coat>0.){float Fc=(cf0+(1.-cf0)*pow(1.-(M==38?max(dot(Nc,V),0.):nv),5.))*coat;vec3 Rc=reflect(-V,Nc);vec3 e=mix(envIn(Rc,amb),envOut(vP,Rc,sk),uIn>.5?iv*.5:iv);c=c*(1.-Fc)+e*Fc+specL(vP,Nc,V,.12,vec3(.04),art+S)*coat*.6;}
+#else
+#ifdef LITE
+// блеск одной выборкой: лак, стекло, мокрый асфальт, медь
+{float g=max(coat,smoothstep(.55,.12,rough));if(g>.02&&M!=22&&M!=39){vec3 R=reflect(-V,N);float iv=smoothstep(.02,.2,sk)*(uIn>.5?.5:1.);vec3 bk=(uSkyA*.16+uSkyH*.07)+art*.8,e=mix(envIn(R,(art+S*.4)*.8),mix(bk,sky(vec3(R.x,max(R.y,.03),R.z),0.),smoothstep(.02,.14+.75*(1.-smoothstep(.25,.95,sk)),R.y))*smoothstep(-.35,.15,R.y),iv);vec3 F=F0+(1.-F0)*pow(1.-max(dot(N,V),0.),5.);c+=e*F*g;}}
+#endif
 #endif
 o=vec4(fog(c,vP),leafA);}`;
+// телефон. Видеочип Apple сам не красит то, что закрыто, но только если программа ничего не вырезает.
+// Поэтому: 2 — сплошное, без вырезов; 3 — одно вырезанное (листва, решётки, вывески; список в kuski.js), 4 — всё вместе
+export const only=(f,k)=>k===2?f.replace(/discard;/g,'{}').replace(/(else if\()M==(22|39|40|41)\b/g,'$1false&&M==$2'):k===3?f.replace('if(M<16||M==32){','if(false){').replace(/(else if\()M==(20|33|35|36|42|26)\b/g,'$1false&&M==$2'):f;
+export const WF=(d,k)=>only(WFS(d,k),k);
 // карта теней от солнца
 export const SMF=HEAD+LEAF+GRATE+`in vec2 vU;in vec4 vC;flat in int vM;uniform sampler2D uLf;uniform vec2 uSea2;void main(){if(vM==23||vM==19||vM==31||vM==40)discard;if(vM==39){float c=grate(vU,int(vC.a*255.+.5)&15,length(vec2(dFdx(vU.x),dFdy(vU.x))),length(vec2(dFdx(vU.y),dFdy(vU.y))));if(c<h21(gl_FragCoord.xy*.37))discard;}if(vM==22){if(vU.x>-.5){if(vU.y>1.&&vU.x<2.)discard;vec4 t=texture(uLf,vU*vec2(.25,.5));if(t.a<.48)discard;float gr=smoothstep(.0,.03,t.g-t.r*.92);if(gr>.2&&(uSea2.x>.5||uSea2.y>.85&&h21(floor(vU*46.))<.55))discard;}else if(leafMask(vU,vC.a)<.03)discard;}}`;
 export const SMP=HEAD+`void main(){}`;

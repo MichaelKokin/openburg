@@ -98,12 +98,12 @@ function heldProp(n){if(n.two){const[a,b]=n.two;if(a)G.props.push(inHand(n,a,1,0
  const c=(G.t*.13+n.ph*.37)%1,c2=(G.t*.12+n.ph*.41)%1;const u=n.k==='drink'?(c<.12?ss(0,.06,c)*ss(.12,.08,c):0):n.k==='sitdrink'?(c2<.13?ss(0,.06,c2)*ss(.13,.08,c2):0):0;G.props.push({k,m:m4(...w,n.yaw,-u*.95),amb:n.amb,zone:n.zone})}
 // ── загрузка ──
 const ui=G.ui=new UI(G),snd=new Sound(),net=new Net(G);let R=null;
-const load=async(u,f,on)=>{const r=await fetch(u);if(!r.ok)throw new Error(u);const n=+r.headers.get('content-length')||0;if(!r.body||!on)return f==='json'?r.json():r.blob();const rd=r.body.getReader(),a=[];let g=0;for(;;){const{done,value}=await rd.read();if(done)break;a.push(value);g+=value.length;on(g,n)}const b=new Blob(a);return f==='json'?JSON.parse(await b.text()):b};
+const load=async(u,f,on)=>{const r=await fetch(G.tel?.url(u)??u);if(!r.ok)throw new Error(u);const n=+r.headers.get('content-length')||0;if(!r.body||!on)return f==='json'?r.json():r.blob();const rd=r.body.getReader(),a=[];let g=0;for(;;){const{done,value}=await rd.read();if(done)break;a.push(value);g+=value.length;on(g,n)}const b=new Blob(a);return f==='json'?JSON.parse(await b.text()):b};
 /* телефон раскрывает картинку сам и только когда пора */const bmp=b=>mob?b:createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'}),tick=()=>new Promise(r=>setTimeout(r,0));
 // геометрия считается в отдельном потоке; если его нет — здесь же
 function build(){const put=d=>{for(const k in d.V)Object.assign(V[k],d.V[k]);CARS.length=0;CARS.push(...d.CARS);LBOX.length=LCIRC.length=0;LBOX.push(...d.LBOX);LCIRC.push(...d.LCIRC);carBoxes();return d.m};if(TEL)return TEL.load('m',TEL.first[1]).then(put);const here=()=>import('./world.js').then(w=>{const m=w.buildWorld();carBoxes();return m});return new Promise(ok=>{let w;const no=()=>{w?.terminate();ok(here())};try{w=new Worker(new URL('./world_worker.js',import.meta.url),{type:'module'});w.onmessage=e=>ok(put(e.data));w.onerror=no}catch{no()}})}
 async function boot(){try{R=new Renderer(document.getElementById('c'))}catch(e){ui.fail('Браузер не дал включить 3D (WebGL 2). Попробуйте Chrome, Safari или Firefox поновее, на компьютере.');return}
- R.q=mob?{dpr:1.5,lod:5,px:1.7e6}:{dpr:1.5,lod:9,px:4.2e6};level(min(LV.length-1,TEL?max(TEL.level?TEL.q.lv:0,store.get('lvt',TEL.q.lv)|0):store.get('lv',0)|0));TEL?.fit(R);R.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();TEL?.lost();lost(G,ui,...LOST)});if(window.TEST_Q)Object.assign(R.q,window.TEST_Q);
+ R.q=mob?{dpr:1.5,lod:5,px:1.1e6}:{dpr:1.5,lod:9,px:4.2e6};level(min(LV.length-1,TEL?max(TEL.level?TEL.q.lv:0,store.get('lvt',TEL.q.lv)|0):store.get('lv',0)|0));TEL?.fit(R);R.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();TEL?.lost();lost(G,ui,...LOST)});if(window.TEST_Q)Object.assign(R.q,window.TEST_Q);
  const got={};const prog=(k,g,w)=>{got[k]=min(1,g/w);ui.progress(.05+.3*(got.l??0)+.08*(got.p??0),'Включаем фонари')};
  try{const files=Promise.all([TEL?.first[1]==='-'?null:load('assets/light.webp','blob',g=>prog('l',g,6.7e6)).then(bmp),load('assets/light.json','json'),load('assets/folk.webp','blob',g=>prog('p',g,3.4e6)).then(bmp),load('assets/folk.json','json')]);files.catch(()=>{});
  R.compile();await tick();R.textures(TEL?.q.tex??1024);await tick();const world=await build();ui.progress(.45,'Строим улицу');await tick();R.world(world);await tick();await Promise.race([Promise.all([...FONTS.map(f=>document.fonts.load(f,'Невы Oo').catch(()=>0)),(async()=>{const q=new Image();q.src='assets/plakat.webp';await q.decode();PIC.plakat=q})().catch(()=>0)]),new Promise(r=>setTimeout(r,5000))]);R.as=TEL?.q.as??1;if(TEL)TEL.sheet();else R.atlas(drawAtlas(document.createElement('canvas'),R.as),AH*R.as);await tick();
@@ -347,10 +347,10 @@ G.frame=(dt,test)=>{G.dt=dt;G.t+=dt;if(G.play&&!test)move(dt);G.props.length=0;i
  const st={t:G.t,dt,tear:G.tear??0,snap:!!G.snap,env,cam,ride:!!G.ride,inside:G.inside||!!G.mi||['ves','lift','land'].includes(G.cr),zone:G.zone,near,ms:MS.view(),room:G.mi?.id??G.room,floor:G.mi?G.mi.y:G.cr?(G.p.y>12?SG.fl:SG.vfl):G.room?V[G.zone].rooms[G.room].fl:V[G.zone]?.fl??0,venues:V,people:ppl,props:G.props,shadows:sh.slice(0,220*8),smokeC:MS.smoke(sm,ppl),smoke:sm.slice(0,5120),beat:z=>snd.beat(z),drunk:clamp((G.prom-.4)/1.1,0,1.4),fade:ui.fadeV};if(!G.dry){R.frame(st);if(G.snap)G.snap--}
  return ppl};
 // ── скорость: держим 60 кадров. Ступени качества вниз и обратно вверх, ступень помним до следующего захода ──
-const mob=matchMedia('(pointer:coarse)').matches,LV=(mob?[[1,0,1,0,0],[.8,0,1,0,0],[.68,0,1,0,0],[.6,0,0,0,0],[.5,0,0,0,0],[.42,0,0,0,0]]:[[1,4,1,1,1],[.86,4,1,1,1],[.8,2,1,1,1],[.72,2,1,0,.5],[.62,0,1,0,0],[.5,0,0,0,0],[.42,0,0,0,0]]).map(q=>({scale:q[0],msaa:q[1],refl:q[2],ao:q[3],rel:q[4]}));
+const mob=matchMedia('(pointer:coarse)').matches,LV=(mob?[[1.33,0,0,0,0],[1.15,0,0,0,0],[1,0,0,0,0],[.84,0,0,0,0],[.7,0,0,0,0],[.56,0,0,0,0]]:[[1,4,1,1,1],[.86,4,1,1,1],[.8,2,1,1,1],[.72,2,1,0,.5],[.62,0,1,0,0],[.5,0,0,0,0],[.42,0,0,0,0]]).map(q=>({scale:q[0],msaa:q[1],refl:q[2],ao:q[3],rel:q[4]}));
 const gv={ms:[],bad:0,good:0,rest:0,from:0,base:0,up:-99};
 const level=i=>{G.lv=i;Object.assign(R.q,LV[i]);R.key=null;gv.ms.length=gv.bad=gv.good=0;store.set(mob?'lvt':'lv',i)};
-function govern(raw){if(raw>=400||window.TEST_Q||!G.texOk||G.t<gv.rest)return;gv.ms.push(raw);if(gv.ms.length<48)return;const a=gv.ms.sort((x,y)=>x-y),ms=a[30];gv.ms=[];
+function govern(raw){if(raw>=400||window.TEST_Q||!G.texOk&&!mob||G.t<gv.rest)return;gv.ms.push(raw);const N=mob?30:48;if(gv.ms.length<N)return;const a=gv.ms.sort((x,y)=>x-y),ms=a[N*.625|0];gv.ms=[];
  if(ms>19.5){gv.good=0;if(++gv.bad<2&&ms<34)return;
   // две ступени вниз не помогли: значит, кадры ограничивает сам экран или процессор. Возвращаем красоту
   if(gv.base&&G.lv>=gv.from+2&&ms>gv.base*.93){level(gv.from);gv.base=0;gv.rest=G.t+(gv.n=(gv.n??0)*3+300);return}
@@ -377,7 +377,7 @@ G.razv=razvod({G,R:()=>R,ui,snd,add,say,speak,endTalk,answer,stamp,m4,toWorld,un
 // ── места, которые добавили люди: свои папки в places/, всё общее — в mesta.js ──
 const MS=G.MS=mesta({G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp,store,say,speak,endTalk,give,drop,take,pay,purse,unstick,toWorld,R:()=>R,mob:()=>mob,tel:()=>TEL,travel:(a,b)=>travel(a,b),leave(){if(G.ride){G.ride=null;riders(0)}endTalk()},after(){shed();crCheck(1)}});
 {const f=free,y=floorY,w=people,t=targets,v=travel,c=chat;free=(x,z,r=.26,py=G.p.y)=>MS.at(x)?MS.free(x,z,r,py):f(x,z,r,py);floorY=(x,z,py=G.p.y)=>MS.at(x)?MS.floor(x,z,py):y(x,z,py);people=dt=>{MS.frame(dt);const g=GR2;if(MS.here())GR2=MS.gr;try{return w(dt)}finally{GR2=g}};targets=()=>MS.targets(t());chat=(n,a)=>MS.chat(n,a)||c(n,a);travel=(id,now)=>MS.go[id]?MS.travel(id,now):v(id,now);G.travel=travel}
-const TEL=mob?tel({G,ui,snd,store,load,bmp,R:()=>R,shed:()=>shed(),center:()=>center()}):null;
+const TEL=mob?tel({G,ui,snd,store,load,bmp,R:()=>R,shed:()=>shed(),center:()=>center()}):null;G.tel=TEL;
 if(TEL)travel=G.travel=TEL.travel(travel);
 // ── Новый год: праздничный город по кнопке, всё в ny.js ──
 import {initNY} from './ny.js';import {nyKnopka} from './ny_ui.js';
