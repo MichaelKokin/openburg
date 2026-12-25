@@ -82,6 +82,7 @@ cd game && python3 -m http.server 8000     # открыть http://localhost:800
 | `game/assets/plakat.webp`, `plakat-ugol.webp` | плакат «На берегах не вы»: афиша на стенах города и он же с узкими полями в углу карты |
 | `game/assets/light*` | посчитанный свет: `light` — старые улицы, `light_c` — центр, `light_f` — Фонтанка |
 | `game/assets/t/` | те же картинки, сразу нужного телефону размера. Делает `tools/pack_tel.py`; после пересчёта света: `pack_tel.py свет` |
+| `game/assets/t/geo_*.bin` | город для телефона, построенный заранее: телефон его скачивает, а не считает. После любой правки домов и вещей: `node tools/pack_geo.mjs`, проверка свежести: `node tools/pack_geo.mjs проверка` |
 | `game/assets/berega.woff2`, `suisse-*.woff2` | шрифт под плакат и шрифт манифеста. У Suisse Int'l личная лицензия, раздавать его файлы нельзя: в открытом репозитории их нет, вместо него встанет Helvetica или Arial |
 | `game/assets/cover.jpg` | обложка страницы |
 | `tools/` | свет, музыка, голоса, лица, карта |

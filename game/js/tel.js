@@ -2,7 +2,7 @@
 // Поэтому здесь всё по одному: на видеокарте только та часть города, где вы стоите (kuski.js), прежняя выгружается
 // ДО того, как строится новая; картинки людей и неба мельче, лишние отпускаются; лендинг ничего не грузит, пока не нажали «Гулять».
 // Настольная версия этот файл не трогает: tel() вызывается только на телефоне. ───
-import {part} from './kuski.js';import {Renderer} from './render.js';import {CH} from './folk.js';import {TX,HAIR} from './cast.js';import {A,AH,drawAtlas} from './atlas.js';import {HEAD,QUAD} from './shaders.js';
+import {Renderer} from './render.js';import {CH} from './folk.js';import {TX,HAIR} from './cast.js';import {A,AH,drawAtlas} from './atlas.js';import {HEAD,QUAD} from './shaders.js';
 const FOTO=HEAD+`uniform sampler2D uS;uniform float uR;out vec4 o;void main(){vec2 p=gl_FragCoord.xy/uR;p.y=clamp(p.y,.5/uR,1.-.5/uR)/3.;o=vec4(texture(uS,p).rgb,texture(uS,p+vec2(0.,2./3.)).r);}`;
 const P=Renderer.prototype,{min,max,abs,hypot,ceil}=Math,RAW={premultiplyAlpha:'none',colorSpaceConversion:'none'};
 const frames=n=>new Promise(r=>{let i=0;const f=()=>++i>n?r():setTimeout(f,17);f()}),clear=b=>{try{b.transfer?.(0)}catch{}};
@@ -20,7 +20,7 @@ const SAY={ms:['Улица Некрасова','Идём дворами, так 
 
 export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,first:['m','s'],want:null};
  // ── защита от петли: если прошлый запуск оборвался посреди игры, следующий легче ──
- const S=store.get('tel2',{})??{};let lv=S.l|0,good=S.n|0,live=0;const save=on=>store.set('tel2',{l:lv,n:good,on:on?1:0});
+ const S=store.get('tel2',{})??{};let lv=S.l|0,good=S.n|0,live=0,step='карта';const save=on=>store.set('tel2',{l:lv,n:good,on:on?1:0,st:step}),was=S.on?S.st:'';/* на чём оборвалось: видно в ?fps */
  if(S.on){lv=min(1,lv+1);good=0;T.fell=1}else if(lv&&good>=3){lv--;good=0}save(0);
  const mark=()=>save(live&&!document.hidden);let seen=0;document.addEventListener('visibilitychange',()=>{seen=performance.now();mark();if(!document.hidden)snd.ctx?.resume?.().catch?.(()=>{})});addEventListener('pagehide',()=>save(0));
  // после звонка или блокировки экрана айфон ждёт касания, чтобы вернуть звук
@@ -29,11 +29,21 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  const q=T.q=Q[lv];T.level=lv;
 
  // ── ожидание: пока оно на экране, кадры не рисуем ──
- const w0=ui.wait.bind(ui);let ti=null,top=0,lo=0,hi=1;ui.wait=(on,a,b)=>{const k=++wn;if(!on&&T.busy&&T.on&&G.play){warm(()=>k===wn).catch(e=>console.warn('разогрев',e)).then(()=>{if(k===wn){T.busy=false;w0(0)}});return}T.busy=!!on;if(on)ti=[a??'Едем в центр',b??'Мосты сведены, пробок нет'];w0(on,...(ti??[]))};
+ const w0=ui.wait.bind(ui);let ti=null,top=0,lo=0,hi=1;ui.wait=(on,a,b)=>{const k=++wn;if(!on&&T.busy&&T.on&&G.play){warm(()=>k===wn).catch(e=>console.warn('разогрев',e)).then(()=>{if(k===wn){T.busy=false;w0(0);step='гуляем: '+G.zone;mark()}});return}const was=T.busy;T.busy=!!on;/* без своих слов прежние не стираем: иначе на мосту Белинского написано «Едем в центр» */if(on&&(a||!was))ti=[a??'Едем в центр',b??'Мосты сведены, пробок нет'];w0(on,...(ti??[]))};
  // первые кадры рисуем ещё под заставкой, на все четыре стороны: видеокарта собирает программы и забирает дома заранее, а не когда вы уже идёте
- let wn=0;const warm=async ok=>{const r=R(),p=G.p,gl=r.gl,px=new Uint8Array(4),t=performance.now(),shot=(a=0)=>{const y=p.yaw;p.yaw=y+a*1.5708;try{G.frame(.001)}finally{p.yaw=y}gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px)};await frames(2);for(const a of[1,2,3,0]){if(!ok())return;shot(a);await frames(1)}while(ok()&&performance.now()-t<3e3&&(fl||r.fh||Object.values(r.skT??{}).some(z=>!z.t))){await frames(3);shot()}G.snap=2};
+ let wn=0;
+ // видеокарта собирает программу при первом рисунке, и страница в это время стоит. Поэтому сначала пробные кадры, где рисуется ровно один ещё не виданный вид рисунка:
+ // между ними страница живёт, а процент идёт. Что уже собрано, второй раз не ждём
+ const pipe=new Set(),D4=['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'];
+ const drip=async(ok,shot)=>{const r=R(),gl=r.gl,by=new Map(Object.entries(r.progs).map(([n,q])=>[q.p,n])),S={};let nm='',re=0,left=0,more=0;const own={useProgram:p=>{nm=by.get(p)??'?'},bindFramebuffer:(t,f)=>{re=f===r.fRf?1:0},enable:c=>{S[c]=1},disable:c=>{S[c]=0},blendFunc:(a,b)=>{S.f=a+'.'+b}};
+  for(const k in own){const q=WebGL2RenderingContext.prototype[k];gl[k]=function(...a){own[k](...a);return q.apply(gl,a)}}
+  for(const k of D4){const q=WebGL2RenderingContext.prototype[k];gl[k]=function(...a){const id=/^(st|lf|sg|dy|dg|pp|sky|glow)/.test(nm)?nm+re+(S[gl.BLEND]?S.f:'')+(S[gl.SAMPLE_ALPHA_TO_COVERAGE]?'a':''):nm;if(pipe.has(id))return;if(!left){more=1;return}left=0;pipe.add(id);q.apply(gl,a)}}
+  try{for(let i=0;i<40&&ok();i++){left=1;more=0;await shot();ui.progress(.88+.1*min(1,pipe.size/24));await frames(1);if(!more)break}}finally{for(const k of[...Object.keys(own),...D4])delete gl[k];r.sk=[null,null]}};
+ const warm=async ok=>{const r=R(),p=G.p,gl=r.gl,t=performance.now(),k=r.q.scale,
+  // пробные кадры крошечные, а готовности ждём не стоя: страница живёт, процент идёт
+  shot=async(a=0,full)=>{const y=p.yaw;p.yaw=y+a*1.5708;r.q.scale=full?k:.25;try{G.frame(.001)}finally{p.yaw=y;r.q.scale=k}const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),e=performance.now()+12e3;gl.flush();while(f&&performance.now()<e){await new Promise(q=>setTimeout(q,8));const w=gl.clientWaitSync(f,0,0);if(w!==gl.TIMEOUT_EXPIRED)break}gl.deleteSync(f)};await frames(2);await drip(ok,shot);for(const a of[1,2,3,0]){if(!ok())return;await shot(a,!a)}while(ok()&&performance.now()-t<3e3&&(fl||r.fh||Object.values(r.skT??{}).some(z=>!z.t))){await frames(3);await shot(0,1)}G.snap=2};
  const go=(a,b,x=0,y=1)=>{lo=top=x;hi=y;ui.wait(1,a,b)};
- ui.progress=v=>{if(!T.busy||!ti)return;top=max(top,lo+(hi-lo)*min(1,v));const e=document.getElementById('wait')?.lastChild;if(e?.tagName==='SPAN')e.textContent=ti[1]+' · '+(top*100|0)+'%'};
+ ui.progress=v=>{if(!T.busy||!ti)return;{const q=top*10|0;top=max(top,lo+(hi-lo)*min(1,v));if((top*10|0)!==q&&live){step=ti[0]+' '+(top*100|0)+'%';mark()}}const e=document.getElementById('wait')?.lastChild;if(e?.tagName==='SPAN')e.textContent=ti[1]+' · '+(top*100|0)+'%'};
  ui.fail=t=>{live=0;save(0);lost(G,ui,'Не загрузилось',t)};
 
  // ── сборка: отдельный поток шлёт куски, каждый сразу уходит на видеокарту, и память от него свободна ──
@@ -43,11 +53,16 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
   // линия гранита: по ней решаем, близко ли вода
   if(/^берег -?\d/.test(c.name)){const f=new Float32Array(k.vb.buffer??k.vb),L=W.bk??=[];for(let i=0;i+7<f.length;i+=28)if(f[i+1]<-3.5&&f[i+8]<-3.5)L.push(f[i],f[i+2],f[i+7],f[i+9])}
   W.by=(W.by??0)+k.vb.byteLength+k.ib.byteLength;clear(k.vb);clear(k.ib);W.chunks.push(Object.assign(c,{v,gb:b,ge:e,iw:k.w,it:k.w===2?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT}));W.B.push(b,e);W.vs.push(v)}
- const build=(w,p,add)=>new Promise((ok,no)=>{let W=null,t=0,n=0;const end=(f,v)=>{clearTimeout(t);W?.terminate();W=null;f(v)},wait=()=>{clearTimeout(t);t=setTimeout(()=>end(no,new Error('сборка не отвечает')),90000)},here=()=>{clearTimeout(t);W?.terminate();W=null;if(n)return no(new Error('сборка оборвалась'));part(w,p,add).then(ok,no)};
-  try{W=new Worker(new URL('./part_worker.js',import.meta.url),{type:'module'});W.onmessage=e=>{const d=e.data;wait();if(d.k){n++;add(d.k)}else if(d.error){console.warn(d.error);here()}else end(ok,d)};W.onerror=e=>{e.preventDefault?.();here()};wait();W.postMessage({w,p})}catch{here()}});
+ T.geo=(w,p)=>new URL('../assets/t/geo_'+w+p+'.bin',import.meta.url).href;
+ const build=(w,p,add)=>new Promise((ok,no)=>{let W=null,t=0,n=0;const end=(f,v)=>{clearTimeout(t);W?.terminate();W=null;f(v)},wait=()=>{clearTimeout(t);t=setTimeout(()=>end(no,new Error('сборка не отвечает')),90000)},here=()=>{clearTimeout(t);W?.terminate();W=null;if(n||w==='veshi')return no(new Error('сборка оборвалась'));import('./kuski.js').then(k=>k.part(w,p,add)).then(ok,no)};
+  try{W=new Worker(new URL('./part_worker.js',import.meta.url),{type:'module'});W.onmessage=e=>{const d=e.data;wait();if(d.k){n++;add(d.k)}else if(d.error){console.warn(d.error);here()}else end(ok,d)};W.onerror=e=>{e.preventDefault?.();here()};wait();W.postMessage({w,p,u:w==='p'?null:T.geo(w,p)})}catch{here()}});
  T.url=u=>{const w={'assets/light.webp':'m','assets/light_c.webp':'cen'}[u];return w?'assets/t/light_'+w+(w==='m'?T.want?.[0]==='m'?T.want[1]:T.first[1]:T.want?.[1]??'a')+'.webp':u};
- T.load=async(w,p)=>{p??=T.want?.[1]??'';const W={v:null,ni:0,chunks:[],B:[],vs:[],part:p},o=await build(w,p,k=>{put(W,k);ui.progress(.1+.6*min(1,W.chunks.length/({ms:80,ml:32,mb:20,cena:263,cenb:202,fon:329}[w+p]??60)))});
+ T.load=async(w,p)=>{p??=T.want?.[1]??'';const W={v:null,ni:0,chunks:[],B:[],vs:[],part:p},o=await build(w,p,k=>{put(W,k);ui.progress(.05+.75*(k.p??min(1,W.chunks.length/90)))});
   o.m.W=W;o.m.chunks=[{v0:o.m.n0}];return o};
+
+ // машины, трамваи, посуда: тоже готовыми, одним куском
+ let pv=null;T.props=async mk=>{const r=R();let W={chunks:[],B:[],vs:[]},o=null;try{o=await(pv??=T.veshi())}catch(e){console.warn('вещи',e)}pv=null;if(!o){r.props(mk());return}put(W,o.k);const c=W.chunks[0];r.P={v:c.v,ni:c.i1,chunks:o.ch,B:W.B};r.pr={};for(const q of o.ch)r.pr[q.name]=q};
+ T.veshi=async()=>{let k=null;const o=await build('veshi','',q=>k=q);return k&&{k,ch:o.ch}};
 
  // вывески и плакаты рисуем на лист полосами: целиком холст — тридцать мегабайт
  T.sheet=()=>{const r=R(),s=q.as,h=1024,c=document.createElement('canvas');drawAtlas(c,s,0,h);P.atlas.call(r,c,AH*s);for(let y=h;y<ceil(A.$h*s);y+=h){drawAtlas(c,s,y,h);r.atlasPut(c,0,y)}r.atlasDone();c.width=c.height=0};
@@ -111,11 +126,11 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  setInterval(()=>{const r=D.R();if(!G.play||T.busy||T.mv||G.zone!=='cen'||!r?.WS?.cen)return;const p=r.WS.cen.W.part,w=p==='a'&&G.p.x>-1840?'b':p==='b'&&G.p.x<-1960?'a':null;if(!w)return;T.mv=1;(async()=>{T.want=['cen',w];go(...SAY['cen'+w]);await frames(3);free();await D.center();R().use2('cen');G.snap=2;ui.wait(0)})().catch(e=>{console.error(e);ui.fail('Связь пропала на полдороге')}).finally(()=>{T.mv=0})},1000);
 
  // ?fps в адресе — счётчик кадров в углу: по одному снимку экрана видно, чего не хватает телефону
- if(/[?&]fps\b/.test(location.search)){const e=document.createElement('pre');e.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99;margin:0;padding:4px 7px;font:11px/1.35 monospace;color:#fff;background:#000a;pointer-events:none;white-space:pre-wrap;max-width:60vw';document.body.append(e);let n=0,w=0,l=performance.now(),t=l,er='';addEventListener('error',x=>er=x.message);addEventListener('unhandledrejection',x=>er=String(x.reason?.message??x.reason));const f=()=>{const a=performance.now();w=max(w,a-l);l=a;n++;if(a-t>1000){const r=R();e.textContent=`${Math.round(n*1000/(a-t))} к/с · худший ${w|0} мс\nступень ${G.lv}/${lv} · ${r?.w??0}×${r?.h??0} · ${G.zone}\nпадений ${S.l|0}${r?.gl?.isContextLost()?' · картинка потеряна':''}\n${er}`;n=w=0;t=a}requestAnimationFrame(f)};f()}
+ if(/[?&]fps\b/.test(location.search)){const e=document.createElement('pre');e.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99;margin:0;padding:4px 7px;font:11px/1.35 monospace;color:#fff;background:#000a;pointer-events:none;white-space:pre-wrap;max-width:60vw';document.body.append(e);let n=0,w=0,l=performance.now(),t=l,er='';const mem=()=>{const r=R();let b=0;for(const k in r?.WS??{})b+=r.WS[k].W.by??0;return Math.round(b/2**20+115)};addEventListener('error',x=>er=x.message);addEventListener('unhandledrejection',x=>er=String(x.reason?.message??x.reason));const f=()=>{const a=performance.now();w=max(w,a-l);l=a;n++;if(a-t>1000){const r=R();e.textContent=`${Math.round(n*1000/(a-t))} к/с · худший ${w|0} мс\nступень ${G.lv}/${lv} · ${r?.w??0}×${r?.h??0} · ${G.zone}\n${T.fell?'в прошлый раз оборвалось: '+(was||'?')+'\n':''}память видео ~${mem()} МБ${r?.gl?.isContextLost()?' · картинка потеряна':''}\n${er}`;n=w=0;t=a}requestAnimationFrame(f)};f()}
 
  // ── вход ──
  let boot=null;const begin=n=>{T.first=n[0]==='m'?n:['m','-'];return boot().then(()=>{if(!window.READY)return false;T.on=1;return true})};
- T.run=b=>{boot=b;if(window.MANUAL===1){begin(['m','s']);return}ui.ready();if(T.fell){const s=document.getElementById('st');if(s)s.textContent='В прошлый раз телефон не осилил культурную программу. Теперь пойдём налегке.'}};
+ T.run=b=>{boot=()=>{pv=T.veshi();pv.catch(()=>{});return b()};if(window.MANUAL===1){begin(['m','s']);return}ui.ready();if(T.fell){const s=document.getElementById('st');if(s)s.textContent='В прошлый раз телефон не осилил культурную программу. Теперь пойдём налегке.'}};
  // карту города под игрой не держим: её холсты вернёт ui.city()
  const fold=()=>setTimeout(()=>{if(G.play)for(const c of document.querySelectorAll('#top canvas'))c.width=c.height=1},900);
  T.start=s=>(o,g)=>{if(T.on||!boot){live=1;mark();fold();return s(o,g)}snd.start();live=1;save(1);G.play=false;const n=need(g??'mayak'),t=SAY[n[0]==='p'?'p':n[0]+n[1]]??SAY.p;T.half=n[0]!=='m';go(t[0],t[1],0,T.half?.5:1);begin(n).then(k=>{if(!k)return;s(o,g);fold();if(!T.mv)ui.wait(0);setTimeout(()=>{if(live){good++;mark()}},60000)})};

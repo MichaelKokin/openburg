@@ -10,8 +10,14 @@ const gcd=(a,b)=>b?gcd(b,a%b):a;
 const all22=(m,a,b)=>{for(let i=a;i<b;i+=3){const k=m.nrm[m.idx[i]*4+3];if(CUT[k]&&k!==22)return false}return true};
 export function pack(m,k,B=0){const {v0,v1,i0,i1,g0,g1,...o}=k,n=v1-v0,vb=new ArrayBuffer(n*VB),D=new Uint32Array(vb),P=new Uint32Array(m.pos.buffer),N=new Uint32Array(m.nrm.buffer),U=new Uint32Array(m.uv.buffer),C=new Uint32Array(m.col.buffer);
  for(let i=0,j=0,s=v0;i<n;i++,s++){D[j++]=P[s*3];D[j++]=P[s*3+1];D[j++]=P[s*3+2];D[j++]=N[s];D[j++]=U[s*2];D[j++]=U[s*2+1];D[j++]=C[s]}
- let io=0;const a=i1-i0,g=g1-g0,I=new(n<65535?Uint16Array:Uint32Array)(a+g);let j=0;/* сначала сплошное, потом вырезное: рисуются разными программами (shaders.js) */for(const k of[0,1]){if(k)io=j;for(let i=i0;i<i1;i+=3){const v=m.idx[i];if((CUT[m.nrm[v*4+3]]|0)===k){I[j++]=v-v0;I[j++]=m.idx[i+1]-v0;I[j++]=m.idx[i+2]-v0}}}/* листву перемешиваем карточками: вдали рисуем только начало списка, и крона редеет ровно */const th=a>io&&all22(m,i0,i1);if(th){const q=(a-io)/6|0,S=I.slice(io,io+q*6);let t=1;t=Math.max(1,Math.round(q*.618));while(gcd(t,q)>1)t++;for(let i=0;i<q;i++){const s=i*t%q*6;for(let c=0;c<6;c++)I[io+i*6+c]=S[s+c]}}for(let i=0;i<g;i++)I[a+i]=m.gidx[g0+i]-v0;
- return{c:{...o,v0:B+v0,v1:B+v1,i0:0,i1:a,io,th,g0:0,g1:g},vb,ib:I.buffer,w:I.BYTES_PER_ELEMENT}}
+ let io=0;const a0=i1-i0,g=g1-g0,I=new(n<65535?Uint16Array:Uint32Array)(a0+g+6);let j=0;
+ // пустой треугольник: айфону нужно, чтобы каждый список начинался с чётного места, иначе он заводит себе вторую копию
+ const even=()=>{if(j&1){I[j]=I[j+1]=I[j+2]=0;j+=3}};
+ // сначала сплошное, потом вырезное: рисуются разными программами (shaders.js)
+ for(const k of[0,1]){if(k){let cut=false;for(let i=i0;i<i1&&!cut;i+=3)cut=!!CUT[m.nrm[m.idx[i]*4+3]];if(cut)even();io=j}for(let i=i0;i<i1;i+=3){const v=m.idx[i];if((CUT[m.nrm[v*4+3]]|0)===k){I[j++]=v-v0;I[j++]=m.idx[i+1]-v0;I[j++]=m.idx[i+2]-v0}}}
+ /* листву перемешиваем карточками: вдали рисуем только начало списка, и крона редеет ровно */const th=j>io&&all22(m,i0,i1);if(th){const q=(j-io)/6|0,S=I.slice(io,io+q*6);let t=1;t=Math.max(1,Math.round(q*.618));while(gcd(t,q)>1)t++;for(let i=0;i<q;i++){const s=i*t%q*6;for(let c=0;c<6;c++)I[io+i*6+c]=S[s+c]}}
+ if(g)even();const a=j;for(let i=0;i<g;i++)I[a+i]=m.gidx[g0+i]-v0;
+ return{c:{...o,v0:B+v0,v1:B+v1,i0:0,i1:a,io,th,g0:0,g1:g},vb,ib:I.slice(0,a+g).buffer,w:I.BYTES_PER_ELEMENT}}
 // «машины street» тянутся на всю улицу и рисовались бы всегда. Режем такие куски там, где соседние вершины ничем не связаны:
 // порядок вершин прежний, зато то, что за спиной и далеко, отсекается
 export function pieces(m,k){const {v0,v1,i0,i1,g0,g1}=k,n=v1-v0,P=m.pos;if(n<6000||k.name==='развод'||max(k.b[3]-k.b[0],k.b[5]-k.b[2])<45&&n<65000)return[k];

@@ -155,7 +155,7 @@ export function razvod(H){const{G,R:gR,ui,snd,add,say,speak,endTalk,answer,stamp
  const amb={},A=(k,x,y,z)=>amb[k]??=gR().ambient([X(x),y,z],'br',{});let buf=null,LL=null,WL=null,lbx=null,lb0=null;const LN=[];
  const box=o=>{if(lbx)lbx.b=o?[X(RZ.e)-3,-13,-12.5,X(RZ.t)+2,46,12.5]:lb0};
  function install(R){R.rz=1;const gl=R.gl,dw=R.drawWorld,sp=R.spr,hx=X(RZ.hx),hy=RZ.hy;buf=R.sprites(null,300);
-  R.drawWorld=function(name,vp,ch,s,refl,L,glass){if(!(Z.a>0)||s.zone!=='br')return dw.call(this,name,vp,ch,s,refl,L,glass);const a=[],b=[];for(const k of ch)if(k.name==='развод')b.push(k);else if(k.name!=='развод провод')a.push(k);dw.call(this,name,vp,a,s,refl,L,glass);if(b.length){const hg=a=>{for(const n of this.lite?[name,'lf']:[name])gl.uniform4f(this.use(n).uHg,hx,hy,a,0)};hg(Z.a);dw.call(this,name,vp,b,s,refl,L,glass);hg(0)}};
+  R.drawWorld=function(name,vp,ch,s,refl,L,glass){if(!(Z.a>0)||s.zone!=='br')return dw.call(this,name,vp,ch,s,refl,L,glass);const a=[],b=[];for(const k of ch)if(k.name==='развод')b.push(k);else if(k.name!=='развод провод')a.push(k);dw.call(this,name,vp,a,s,refl,L,glass);if(b.length){const hg=a=>{for(const n of this.lite?[glass?'sg':name,'lf']:[name])gl.uniform4f(this.use(n).uHg,hx,hy,a,0)};hg(Z.a);dw.call(this,name,vp,b,s,refl,L,glass);hg(0)}};
   for(const s of[-1,1])for(let i=0;i<30;i++){const x=-262+i*1.46;LN.push([X(x),lineY(x)-.12,s*10.34])}
   R.spr=function(b,mode,n,vp,v,col){sp.call(this,b,mode,n,vp,v,col);if(b===this.glow&&mode===0&&buf.n&&G.zone==='br')sp.call(this,buf,0,buf.n,vp,v,col)}
   const w=R.WS.m;lbx=w.W.chunks.find(k=>k.name==='развод');lb0=lbx?.b;LL=w.lights.filter(l=>l.on==='leaf').map(l=>({l,p:[...l.p],k:max(...l.c)}));

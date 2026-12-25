@@ -75,8 +75,10 @@ export function initNY(D){const {G,ui,snd,say,m4,store}=D,mob=D.mob();KIT.setMob
  // ── куранты: четыре четверти перебором и бой, всё своими тонами ──
  function kuranty(n=12,v=1){const B=(f,dl,g)=>{for(const[k,a,d]of[[1,1,5.2],[2.005,.55,3.4],[2.76,.42,2.6],[4.1,.22,1.6],[5.43,.16,1.1],[.5,.5,6]])snd.tone(f*k,d,{v:.05*a*g*v,a:.006,dl});snd.noise(.05,{f:2400,q:.8,v:.03*g*v,dl})};let t=0;for(const f of[494,440,392,294,392,440,494,392]){B(f,t,.55);t+=.62}t+=1.1;for(let i=0;i<n;i++)B(165,t+i*2.1,1.25);return t+n*2.1}
  // ── кадр ──
- N.frame=(dt,ppl)=>{if(!hold&&(G.ny!==N.on||G.ny&&!N.live))G.ny?start():stop();const tg=N.live&&G.mode===ZIMA?1:0;N.k+=Math.sign(tg-N.k)*min(abs(tg-N.k),dt/1.6);if(G.snap&&tg)N.k=1;N.nb=null;if(!N.live)return;N.dynL.length=0;N.dynS.length=0;const wk=R.wk;if(R.nyReady()&&!N.W[wk]&&job<1){job++;make(wk).catch(e=>console.error('праздник:',e)).finally(()=>job--)}
-  {const w=!N.W[wk]?.st&&!R.nyBad&&G.play;if(w&&!N.wt){N.wt=1;ui.wait(1,'Новый год','Развешиваем гирлянды')}else if(!w&&N.wt){N.wt=0;ui.wait(0);if(N.hi){N.hi=0;ui.toast('Новый год','31 декабря, без пяти двенадцать')}}}
+ const need=()=>{const wk=R.wk;if(R.nyReady()&&!N.W[wk]&&job<1){job++;make(wk).catch(e=>console.error('праздник:',e)).finally(()=>job--)}};
+ N.frame=(dt,ppl)=>{if(!hold&&(G.ny!==N.on||G.ny&&!N.live))G.ny?start():stop();const tg=N.live&&G.mode===ZIMA?1:0;N.k+=Math.sign(tg-N.k)*min(abs(tg-N.k),dt/1.6);if(G.snap&&tg)N.k=1;N.nb=null;if(!N.live)return;N.dynL.length=0;N.dynS.length=0;const wk=R.wk;need();
+  // на телефоне под заставкой кадры не идут, поэтому и работу, и конец ожидания проверяет таймер, а не кадр
+  {const w=()=>!!G.ny&&N.live&&!N.W[R.wk]?.st&&!R.nyBad&&G.play;if(!N.wt&&w()){N.wt=1;ui.wait(1,'Новый год','Развешиваем гирлянды');const iv=setInterval(()=>{if(w()){need();return}clearInterval(iv);N.wt=0;ui.wait(0);if(N.hi&&G.ny){N.hi=0;ui.toast('Новый год','31 декабря, без пяти двенадцать')}},80)}}
   if(mob||window.SHED)for(const k in N.W)if(k!==wk&&N.W[k].st)free(k);
   if(mob&&wk&&N.W[wk]&&N.W[wk].pn!==pt(wk))free(wk);
   if(T.length){const g=T.filter(q=>q[0]<=G.t);if(g.length){T=T.filter(q=>q[0]>G.t);for(const q of g)safe('таймер',q[1])}}
