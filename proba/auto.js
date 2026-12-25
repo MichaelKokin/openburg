@@ -1,5 +1,6 @@
 {const t0=performance.now(),T=()=>((performance.now()-t0)/1000).toFixed(2),U=new URLSearchParams(location.search),MARK=U.get('m')||'?';
 const say=window.SAY=s=>{try{navigator.sendBeacon('/log',MARK+' '+T()+' '+s)}catch{}};
+if(U.has('coarse'))Object.defineProperty(window,'devicePixelRatio',{get:()=>3,configurable:true});
 if(U.has('coarse')){const o=matchMedia.bind(window);window.matchMedia=q=>/coarse|hover: *none/.test(q)?{matches:true,addEventListener(){},addListener(){},removeEventListener(){}}:o(q)}
 if(U.has('reset'))try{localStorage.clear()}catch{}
 addEventListener('error',e=>say('ОШИБКА '+e.message+' '+(e.filename||'').split('/').pop()+':'+e.lineno));addEventListener('unhandledrejection',e=>say('ОТКАЗ '+(e.reason&&(e.reason.stack||e.reason))));for(const k of['warn','error']){const f=console[k];console[k]=(...a)=>{say(k+' '+a.map(x=>x&&x.stack||String(x)).join(' ').slice(0,500));f.apply(console,a)}}
@@ -10,10 +11,11 @@ const flush=window.FLUSH=n=>{const g=GAP.splice(0),s=SP.splice(0),c={...CN};for(
 const w=n=>new Promise(r=>setTimeout(r,n)),until=async(f,n)=>{const s=performance.now();while(performance.now()-s<n){try{if(f())return true}catch{}await w(100)}return false};
 const fps=async(n,name)=>{const F=[];let a=performance.now(),go=1;const f=t=>{F.push(t-a);a=t;if(go)requestAnimationFrame(f)};requestAnimationFrame(t=>{a=t;requestAnimationFrame(f)});await w(n);go=0;const s=F.slice(1).sort((x,y)=>x-y),q=k=>Math.round(s[Math.min(s.length-1,s.length*k|0)]);say(name+' · кадров/с '+(s.length/(n/1000)).toFixed(0)+' · p50 '+q(.5)+' p95 '+q(.95)+' макс '+q(.999)+' мс · ступень '+G.lv+' · '+G.R.w+'×'+G.R.h+' · экран '+innerWidth+'×'+innerHeight+'@'+devicePixelRatio+' · '+G.zone+' · треугольников '+(G.R.tri??'?'))};
 const key=(k,c,t)=>{for(const o of[window,document])o.dispatchEvent(new KeyboardEvent(t,{code:c,key:k,bubbles:true}))};
-addEventListener('load',async()=>{say('открыта · обрывы '+localStorage.getItem('nevy.obryv')+' · '+localStorage.getItem('nevy.tel3')+' · '+navigator.userAgent.slice(0,130));
+addEventListener('load',async()=>{say('открыта · обрывы '+localStorage.getItem('nevy.obryv')+' · '+localStorage.getItem('nevy.tel4')+' · '+navigator.userAgent.slice(0,130));
  {const g=document.createElement('canvas').getContext('webgl2');const e=g?.getExtension('WEBGL_debug_renderer_info');say('видеокарта '+(g?g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER):'НЕТ WebGL2')+' · astc '+!!g?.getExtension('WEBGL_compressed_texture_astc')+' · '+(g?g.getSupportedExtensions().join(' '):''));g?.getExtension('WEBGL_lose_context')?.loseContext()}
  if(!U.get('ids')){say('ГОТОВО '+MARK);return}
  await until(()=>document.body.classList.contains('maplive'),40000);say('карта ожила');await w(2000);flush('карта');
+ /*LADDER*/{let n=0,l0=-1;const f=()=>{n++;requestAnimationFrame(f)};f();setInterval(()=>{const G=window.G;if(G?.play&&G.R&&!document.querySelector('#wait.on'))say('ступень '+G.lv+' '+G.R.w+'×'+G.R.h+' сгл '+(G.R.fM?G.R.q.msaa:0)+' тени '+G.R.q.ao+' · '+n+' к/с');n=0},1000)}
  const go=U.get('ids').split(','),walk=+(U.get('walk')||12);
  for(let i=0;i<go.length;i++){const s=performance.now(),re=new RegExp(go[i]);say('→ '+go[i]);
   if(!i){for(let k=0;k<4;k++){const e=[...document.querySelectorAll('.mk')].filter(e=>re.test(e.textContent)).sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(!e){say('нет значка '+go[i]);break}e.click();await w(1200);if(re.test(document.getElementById('pn')?.textContent||'')&&/\bsel\b/.test(document.body.className))break}await w(1500);say('карточка: '+document.getElementById('pn')?.textContent);document.querySelector('#enter').click()}

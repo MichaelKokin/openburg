@@ -15,7 +15,5 @@ export async function open(u){const r=await net.get('assets/t/astc/'+u+'.bin');i
 export function make(gl,J,w,h,n,an=0){const T=J.d>1?gl.TEXTURE_2D_ARRAY:gl.TEXTURE_2D,f=CODE[J.b]+(J.s?0x20:0),t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(T,t);if(J.d>1)gl.texStorage3D(T,n,f,w,h,J.d);else gl.texStorage2D(T,n,f,w,h);
  gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(T,gl.TEXTURE_MAG_FILTER,gl.LINEAR);if(an){const e=gl.getExtension('EXT_texture_filter_anisotropic');if(e)gl.texParameterf(T,e.TEXTURE_MAX_ANISOTROPY_EXT,an)}return t}
 export function put(gl,J,t,v,w,h,d,y=0){const T=J.d>1?gl.TEXTURE_2D_ARRAY:gl.TEXTURE_2D,f=CODE[J.b]+(J.s?0x20:0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(T,t);if(J.d>1)gl.compressedTexSubImage3D(T,v,0,0,0,w,h,J.d,f,d);else gl.compressedTexSubImage2D(T,v,0,y,w,h,f,d)}
-// несколько слоёв одного уровня: большой слой кладём понемногу, чтобы кадр не вздрагивал
-export function slab(gl,J,t,v,l,w,h,k,d){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D_ARRAY,t);gl.compressedTexSubImage3D(gl.TEXTURE_2D_ARRAY,v,0,0,l,w,h,k,CODE[J.b]+(J.s?0x20:0),d)}
 // целиком
 export async function whole(gl,u,an=4,mx=99){const f=await open(u),J=f.J,a=J.L.length,n=Math.min(a,mx),t=make(gl,J,J.w,J.h,n,an);try{for(let i=0;i<a;i++){const d=await f.next();if(a-1-i<n)put(gl,J,t,a-1-i,J.L[i][0],J.L[i][1],d);if(d.length>1e6)await net.calm()}}catch(e){gl.deleteTexture(t);throw e}return t}
