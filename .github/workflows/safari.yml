@@ -1,0 +1,30 @@
+name: safari
+# Разовая проверка игры в Сафари айфона (симулятор). Без секретов. После проверки ветка удаляется.
+on:
+  push:
+    branches: [claude/focused-gates-i8p5wx]
+    paths: ['.github/workflows/safari.yml', 'proba/zapusk.txt']
+permissions:
+  contents: write
+jobs:
+  ios:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Проба
+        run: bash proba/proba.sh "${{ matrix.os }}"
+      - name: Снимки и журнал
+        if: always()
+        env:
+          M: ${{ matrix.os }}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/o && cp -r proba/out /tmp/o
+          for i in 1 2 3 4; do git fetch -q --depth 1 origin "$GITHUB_REF_NAME"; git reset -q --hard FETCH_HEAD; rm -rf "proba/out-$M"; cp -r /tmp/o "proba/out-$M"; git add -f "proba/out-$M"; git commit -q -m "Проба в Сафари: снимки и журнал [skip ci]"; git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done; exit 1

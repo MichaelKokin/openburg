@@ -1,0 +1,5 @@
+# что проверяем: метка | адрес
+t1 | ids=Троицкий&walk=12&reset
+z1 | ids=Зингер&walk=12
+n1 | ids=Некрасова&walk=15
+m1 | ids=Троицкий,kupol,med,nekr,stop&walk=6
