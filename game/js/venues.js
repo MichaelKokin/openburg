@@ -12,7 +12,7 @@ for(const id in V){const v=V[id];v.id=id;v.W=v.x1-v.x0;v.zone??='street';v.seats
 export const toW=(v,x,d)=>v.side==='S'?[v.x1-x,FZ+(v.dz??0)+d]:[v.x0+x,-FZ-(v.dz??0)-d];
 export const toL=(v,X,Z)=>v.side==='S'?[v.x1-X,Z-FZ-(v.dz??0)]:[X-v.x0,-FZ-(v.dz??0)-Z];
 // виден ли зал снаружи: у дворовых залов — только со двора и из арки
-export const seen=(v,x,z)=>v.see?v.see.some(a=>x>a[0]&&x<a[1]&&z>a[2]&&z<a[3]):v.side==='N'?z>-11:z<11;
+export const seen=(v,x,z)=>{if(v.see?v.see.some(a=>x>a[0]&&x<a[1]&&z>a[2]&&z<a[3]):v.side==='N'?z>-11:z<11)return true;/* на пороге: уже не на улице, ещё не внутри */const[a,d]=toL(v,x,z);return d>-.6&&d<1.2&&a>-.3&&a<v.W+.3};
 export function venueUnits(id){const v=V[id];const dh=v.door.h??2.55;return[{t:'venue',id,x0:v.x0,x1:v.x1,ops:u=>[...v.wins.map(w=>({x0:u.s0+w[0],x1:u.s0+w[1],y0:w[2],y1:w[3]})),{x0:u.s0+v.door.x-v.door.w/2,x1:u.s0+v.door.x+v.door.w/2,y0:Math.min(.14,.14),y1:.14+dh}]}]}
 export let R=rng(1),v,m;
 export const WH=[1,1,1];
