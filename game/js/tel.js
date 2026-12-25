@@ -55,7 +55,7 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  T.sheet=()=>{const r=R(),s=q.as,h=1024,c=document.createElement('canvas');drawAtlas(c,s,0,h);P.atlas.call(r,c,AH*s);for(let y=h;y<ceil(A.$h*s);y+=h){drawAtlas(c,s,y,h);r.atlasPut(c,0,y)}r.atlasDone();c.width=c.height=0};
  // ── рисовальщик под телефон ──
  let keep=null;// лампы и зонды улиц одни на все части: на них держатся огни разводки
- T.fit=r=>{const gl=r.gl;Object.assign(r.q,{sh:q.sh,hd:3.4,kb:1});r.lite=1;
+ T.fit=r=>{const gl=r.gl;Object.assign(r.q,{sh:q.sh,hd:3.4,kb:1});r.lite=1;Object.defineProperty(r.q,'ao',{get:()=>0,set(){}});/* мягких теней в углах на телефоне нет: программу для них не собираем */
   r.upload=function(m){if(m.W)return m.W;const o=P.upload.call(this,m);for(const k of['pos','nrm','uv','col','idx'])clear(m[k].buffer);return o};
   r.drop=function(k){const vs=this.WS?.[k]?.W.vs,ok=P.drop.call(this,k);if(ok&&vs)for(const v of vs)gl.deleteVertexArray(v);return ok};
   r.world=function(m,k='m'){if(k==='m'&&m.W){const o=this.WS?.m;if(o){gl.deleteBuffer(o.glow.b);gl.deleteVertexArray(o.glow.v)}if(keep){m.lights=keep.lights;m.probes=keep.probes}else keep={lights:m.lights,probes:m.probes}}return P.world.call(this,m,k)};

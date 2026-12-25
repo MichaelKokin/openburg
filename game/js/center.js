@@ -2,7 +2,7 @@
 // x на восток, z на юг, начало — Медный всадник; в мире сдвинуто на CX
 import {Mesh,M,rng,hex,mixc,lerp} from './mesh.js';import {N,E,B,G,Q,T} from './center_data.js';import RD from './rider_data.js';import {tree,bench} from './city.js';
 import {A} from './atlas.js';
-import {CX,CW,SG,sgW,sgL,inPoly} from './center_def.js';import {dome,stat} from './dome.js';import {statue} from './isaac_stat.js';
+import {CX,CW,SG,CHAIRS,sgW,sgL,inPoly} from './center_def.js';import {dome,stat} from './dome.js';import {ofis} from './zinger_ofis.js';import {statue} from './isaac_stat.js';
 const PI=Math.PI,sin=Math.sin,cos=Math.cos,hyp=Math.hypot,OX=1100;
 export const CCIRC=[],SEATS=[],ROAD=new Uint8Array(920*920);export const WALK=E.walk;
 const b64=s=>{const a=atob(s),o=new Uint8Array(a.length);for(let i=0;i<a.length;i++)o[i]=a.charCodeAt(i);return o};
@@ -150,14 +150,16 @@ function skyline(m,L){m.begin('силуэты','cen');m.push().T(CX,0,0);const G
 // ── ДОМ ЗИНГЕРА ──
 const GRN=0x8fb59c,GR3=0x739a84;
 // вырезать из уже построенного куска то, что попало внутрь: sd(x,y,z) < 0 — внутри
-function cut(m,i0,sd,s0=.45){const src=m.idx.slice(i0,m.ni);m.ni=i0;const mid=(a,b)=>{if(m.n>=m.cap)m.grow();const i=m.n++;for(let k=0;k<3;k++)m.pos[i*3+k]=(m.pos[a*3+k]+m.pos[b*3+k])/2;for(let k=0;k<4;k++){m.nrm[i*4+k]=k===3?m.nrm[a*4+3]:(m.nrm[a*4+k]+m.nrm[b*4+k])/2;m.col[i*4+k]=k===3?m.col[a*4+3]:(m.col[a*4+k]+m.col[b*4+k])/2}for(let k=0;k<2;k++)m.uv[i*2+k]=(m.uv[a*2+k]+m.uv[b*2+k])/2;return i};
- const st=[];for(let i=0;i<src.length;i+=3){st.push([src[i],src[i+1],src[i+2],0]);while(st.length){const[a,b,c,d]=st.pop(),p=m.pos,q=[0,1,2].map(k=>(p[a*3+k]+p[b*3+k]+p[c*3+k])/3);const D=v=>hyp(p[v*3]-q[0],p[v*3+1]-q[1],p[v*3+2]-q[2]),r=Math.max(D(a),D(b),D(c)),e=sd(...q);if(e>=r){m.tri(a,b,c);continue}if(e<=-r)continue;const l=(u,v)=>hyp(p[u*3]-p[v*3],p[u*3+1]-p[v*3+1],p[u*3+2]-p[v*3+2]),ab=l(a,b),bc=l(b,c),ca=l(c,a),mx=Math.max(ab,bc,ca);if(d>12||mx<s0){if(e>0)m.tri(a,b,c);continue}if(mx===ab){const w=mid(a,b);st.push([a,w,c,d+1],[w,b,c,d+1])}else if(mx===bc){const w=mid(b,c);st.push([a,b,w,d+1],[a,w,c,d+1])}else{const w=mid(c,a);st.push([a,b,w,d+1],[w,b,c,d+1])}}}}
+// n0 — первая вершина, на которую ссылаются только эти треугольники: вершины, ставшие ничьими, убираем
+function cut(m,i0,n0,sd,s0=.45){const src=m.idx.slice(i0,m.ni);m.ni=i0;const mid=(a,b)=>{if(m.n>=m.cap)m.grow();const i=m.n++;for(let k=0;k<3;k++)m.pos[i*3+k]=(m.pos[a*3+k]+m.pos[b*3+k])/2;for(let k=0;k<4;k++){m.nrm[i*4+k]=k===3?m.nrm[a*4+3]:(m.nrm[a*4+k]+m.nrm[b*4+k])/2;m.col[i*4+k]=k===3?m.col[a*4+3]:(m.col[a*4+k]+m.col[b*4+k])/2}for(let k=0;k<2;k++)m.uv[i*2+k]=(m.uv[a*2+k]+m.uv[b*2+k])/2;return i};
+ const st=[];for(let i=0;i<src.length;i+=3){st.push([src[i],src[i+1],src[i+2],0]);while(st.length){const[a,b,c,d]=st.pop(),p=m.pos,q=[0,1,2].map(k=>(p[a*3+k]+p[b*3+k]+p[c*3+k])/3);const D=v=>hyp(p[v*3]-q[0],p[v*3+1]-q[1],p[v*3+2]-q[2]),r=Math.max(D(a),D(b),D(c)),e=sd(...q);if(e>=r){m.tri(a,b,c);continue}if(e<=-r)continue;const l=(u,v)=>hyp(p[u*3]-p[v*3],p[u*3+1]-p[v*3+1],p[u*3+2]-p[v*3+2]),ab=l(a,b),bc=l(b,c),ca=l(c,a),mx=Math.max(ab,bc,ca);if(d>12||mx<s0){if(e>0)m.tri(a,b,c);continue}if(mx===ab){const w=mid(a,b);st.push([a,w,c,d+1],[w,b,c,d+1])}else if(mx===bc){const w=mid(b,c);st.push([a,b,w,d+1],[a,w,c,d+1])}else{const w=mid(c,a);st.push([a,b,w,d+1],[w,b,c,d+1])}}}
+ const R=new Int32Array(m.n-n0).fill(-1);let n=n0;for(let i=i0;i<m.ni;i++)if(m.idx[i]>=n0)R[m.idx[i]-n0]=1;for(let i=0;i<R.length;i++)if(R[i]>0){const q=n0+i;if(q!==n){for(let k=0;k<3;k++)m.pos[n*3+k]=m.pos[q*3+k];for(let k=0;k<4;k++){m.nrm[n*4+k]=m.nrm[q*4+k];m.col[n*4+k]=m.col[q*4+k]}m.uv[n*2]=m.uv[q*2];m.uv[n*2+1]=m.uv[q*2+1]}R[i]=n++}for(let i=i0;i<m.ni;i++)if(m.idx[i]>=n0)m.idx[i]=R[m.idx[i]-n0];m.n=n}
 // полукруглая тяга: лицо, испод и верх
 function archivolt(m,cy,r0,r1,z0,z1,n=20){const s=m.n;for(let i=0;i<=n;i++){const a=PI*i/n,c=cos(a),d=sin(a);m.v(c*r0,cy+d*r0,z1,0,0,1,c*r0,d*r0);m.v(c*r1,cy+d*r1,z1,0,0,1,c*r1,d*r1);m.v(c*r0,cy+d*r0,z0,-c,-d,0,0,a*r0);m.v(c*r0,cy+d*r0,z1,-c,-d,0,z1-z0,a*r0);m.v(c*r1,cy+d*r1,z0,c,d,0,0,a*r1);m.v(c*r1,cy+d*r1,z1,c,d,0,z1-z0,a*r1)}for(let i=0;i<n;i++){const o=s+i*6;m.tri(o,o+1,o+7);m.tri(o,o+7,o+6);m.tri(o+2,o+3,o+9);m.tri(o+2,o+9,o+8);m.tri(o+4,o+11,o+5);m.tri(o+4,o+10,o+11)}}
 // мансардное окно: каменный наличник, лучковый фронтон, завитки по бокам, свинцовая крышка
-function dormer(m){m.set(M.STONE,0x98928a);for(const e of[-1,1]){m.box(e>0?.46:-.84,0,-.35,e>0?.84:-.46,1.72,.12,'xXZ',3);m.box(e>0?.42:-.9,1.5,-.2,e>0?.9:-.42,1.62,.2,'xXyYZ',3);const P=[];for(let i=0;i<=9;i++){const t=i/9,g=-1.4+t*5.4,q=.27*(1-t*.72);P.push([e*(1.06+cos(g)*q),.30+sin(g)*q,-.02])}m.tube(P,.075,5)}m.box(-.46,0,-.35,.46,.28,.10,'YZ',3);
+function dormer(m,G=3){m.set(M.STONE,0x98928a);for(const e of[-1,1]){m.box(e>0?.46:-.84,0,-.35,e>0?.84:-.46,1.72,.12,'xXZ',3);m.box(e>0?.42:-.9,1.5,-.2,e>0?.9:-.42,1.62,.2,'xXyYZ',3);const P=[];for(let i=0;i<=9;i++){const t=i/9,g=-1.4+t*5.4,q=.27*(1-t*.72);P.push([e*(1.06+cos(g)*q),.30+sin(g)*q,-.02])}m.tube(P,.075,5)}m.box(-.46,0,-.35,.46,.28,.10,'YZ',3);
  const n=12,W=.98,Hh=.56,Y=1.72,pt=(i,r=1)=>[cos(i/n*PI)*W*r,Y+sin(i/n*PI)*Hh*r];m.push().T(0,Y,0).S(1,Hh/W,1);archivolt(m,0,W-.2,W+.06,-.3,.30,n);archivolt(m,0,W-.32,W-.2,-.3,.18,n);m.pop();m.set(M.STONE,0x8d877f);m.fan(Array.from({length:n+1},(_,i)=>pt(i,.72)),.08);m.set(M.GLOSS,GR3);m.sphere(0,Y+.2,.12,.14,8,.17);for(const e of[-1,1])m.sphere(e*.24,Y+.12,.12,.09,6,.08);
- m.set(M.TIN,0x565b54);for(let i=0;i<n;i++){const a=pt(i),b=pt(i+1);m.quad([a[0],a[1],-3],[b[0]-a[0],b[1]-a[1],0],[0,0,3.05],9)}for(const e of[-1,1])m.quad(e<0?[-.84,0,-3]:[.84,0,-.3],[0,0,e<0?2.7:-2.7],[0,Y,0],3);
+ m.set(M.TIN,0x565b54);for(let i=0;i<n;i++){const a=pt(i),b=pt(i+1);m.quad([a[0],a[1],-G],[b[0]-a[0],b[1]-a[1],0],[0,0,G+.05],9)}for(const e of[-1,1])m.quad(e<0?[-.84,0,-G]:[.84,0,-.3],[0,0,e<0?G-.3:.3-G],[0,Y,0],3);
  m.set(M.GLOSS,0x1b2329);m.quad([-.46,.28,-.12],[.92,0,0],[0,1.45,0],9);m.set(M.COPPER,0x7a4d22);for(const x of[-.46,-.03,.40])m.box(x,.28,-.14,x+.06,1.72,-.06,'xXZ',3);for(const y of[.28,1.16,1.66])m.box(-.46,y,-.14,.46,y+.06,-.07,'yYZ',3)}
 // аттик над угловой аркой: волнистый карниз, на нём орёл
 function attic(m,W){const X=W+1.0,cz=.30,yc=x=>24.18+.98*Math.max(0,Math.cos(Math.min(1,Math.abs(x)/1.75)*PI/2))**1.4,n=30;m.set(M.STONE,0xa39d92);const s=m.n;for(let i=0;i<=n;i++){const x=lerp(-X,X,i/n);m.v(x,AR.cy,cz,0,0,1,x,AR.cy);m.v(x,yc(x),cz,0,0,1,x,yc(x))}for(let i=0;i<n;i++){const x=lerp(-X,X,(i+.5)/n);if(Math.abs(x)<W+.9&&yc(x)<AR.cy+.4)continue;const o=s+i*2;m.tri(o,o+2,o+3);m.tri(o,o+3,o+1)}for(const e of[-1,1])m.quad(e<0?[-X,AR.cy,-1.2]:[X,AR.cy,cz],[0,0,e<0?cz+1.2:-cz-1.2],[0,yc(X)-AR.cy,0],1);
@@ -192,25 +194,26 @@ function singer(m){const r=E.hand['Дом Зингера'][0].slice(0,-1),Q0=are
    }else facade(m,a,b,{...o,bw:l/nb});
   if(street)for(let k=1;k<nb;k++){fr(k/nb,.06);goldlamp(m);m.pop();if(k%3===1){const x=lerp(a[0],b[0],k/nb),z=lerp(a[1],b[1],k/nb),nx=(b[1]-a[1])/l,nz=-(b[0]-a[0])/l;m.light(x+nx*1,4.7,z+nz*1,0xffca80,9,.25)}}}
  // тяги, карниз, балюстрада
- const i0=m.ni;const slab=(d,y,h,c)=>{const q=eave(m,P,d,y,h,c);for(let i=0;i<n0;i++){const j=(i+1)%n0,a=P[i],b=P[j],p=q[i],s=q[j],k=m.n;for(const v of[a,b,s,p])m.v(v[0],y+h,v[1],0,1,0,v[0],v[1]);m.tri(k,k+1,k+2);m.tri(k,k+2,k+3)}};slab(.2,4.05,.22,0x4d352e);slab(.5,7.62,.36,0x4a3029);slab(.28,7.98,.4,0x55392f);slab(.3,18.55,.34,0x8f8a82);
+ const i0=m.ni,nc=m.n;const slab=(d,y,h,c)=>{const q=eave(m,P,d,y,h,c);for(let i=0;i<n0;i++){const j=(i+1)%n0,a=P[i],b=P[j],p=q[i],s=q[j],k=m.n;for(const v of[a,b,s,p])m.v(v[0],y+h,v[1],0,1,0,v[0],v[1]);m.tri(k,k+1,k+2);m.tri(k,k+2,k+3)}};slab(.2,4.05,.22,0x4d352e);slab(.5,7.62,.36,0x4a3029);slab(.28,7.98,.4,0x55392f);slab(.3,18.55,.34,0x8f8a82);
  const e1=eave(m,P,.75,H,.55,0x97928a),e2=offset(P,.2);m.set(M.STONE,0x9a958c);for(let i=0;i<n0;i++){const a=e2[i],b=e2[(i+1)%n0],l=hyp(b[0]-a[0],b[1]-a[1]);if(l<.4)continue;m.push().T(a[0],H+.5,a[1]).RY(-Math.atan2(b[1]-a[1],b[0]-a[0]));m.box(0,0,-.05,l,.14,.35,'xXYzZ',4);m.box(0,.82,-.05,l,1,.35,'xXyYzZ',4);for(let x=.3;x<l;x+=.42){m.push().T(x,.14,.15).lathe([[.07,0],[.12,.2],[.06,.45],[.1,.62],[.08,.68]],6);m.pop()}for(let x=0;x<=l;x+=4.3)m.box(x-.3,0,-.1,x+.3,1.1,.4,'xXYzZ',4);m.pop()}
  // мансардная крыша: скат от карниза к плоскому верху
  const f=offset(P,-1.6),g=offset(P,-6.4);m.set(M.STONE,0x827d74);{for(let i=0;i<n0;i++){const a=e1[i],b=e1[(i+1)%n0],p=f[i],q=f[(i+1)%n0],k=m.n;for(const v of[a,b,q,p])m.v(v[0],H+.55,v[1],0,1,0,v[0],v[1]);m.tri(k,k+2,k+1);m.tri(k,k+3,k+2)}}
  m.set(M.TIN,0x4b5a53);for(let i=0;i<n0;i++){const j=(i+1)%n0,a=f[i],b=f[j],p=g[i],q=g[j],l=hyp(b[0]-a[0],b[1]-a[1]);if(l<.3)continue;const nx=(b[1]-a[1])/l,nz=-(b[0]-a[0])/l,n=Math.max(1,Math.round(l/3));const s=m.n;for(let k=0;k<=n;k++){const t=k/n;for(let w=0;w<=3;w++){const c=w/3;m.v(lerp(lerp(a[0],b[0],t),lerp(p[0],q[0],t),c),lerp(H+.55,27,c),lerp(lerp(a[1],b[1],t),lerp(p[1],q[1],t),c),nx*.62,.78,nz*.62,t*l,c*6)}}for(let k=0;k<n;k++)for(let w=0;w<3;w++){const o=s+k*4+w;m.tri(o,o+1,o+5);m.tri(o,o+5,o+4)}
   // мансардные окна
-  if(l>8)for(let k=0;k<Math.floor(l/4.3);k++){const t=(k+.5)/Math.floor(l/4.3),x=lerp(a[0],b[0],t),z=lerp(a[1],b[1],t),[su,sv]=sgL(CX+x,z);if(hyp(su-SG.dome[0],sv-SG.dome[1])<7)continue;m.push().T(x,H+.55,z).RY(Math.atan2(nx,nz));dormer(m);m.pop()}}
+  if(l>8)for(let k=0;k<Math.floor(l/4.3);k++){const t=(k+.5)/Math.floor(l/4.3),x=lerp(a[0],b[0],t),z=lerp(a[1],b[1],t),[su,sv]=sgL(CX+x,z);if(hyp(su-SG.dome[0],sv-SG.dome[1])<7)continue;m.push().T(x,H+.55,z).RY(Math.atan2(nx,nz));dormer(m,su<3&&sv<21?1.3:3);/* под настилом — короткие: за ними свод офиса */m.pop()}}
  m.set(M.TIN,0x46544e);ear(m,g,27);
- // место под купол, лифтовую и арки
+ // место под купол, круглую комнату и арки
  const box=AV.map(([a,b,t,W])=>{const l=hyp(b[0]-a[0],b[1]-a[1]);return[lerp(a[0],b[0],t)+CX,lerp(a[1],b[1],t),(b[0]-a[0])/l,(b[1]-a[1])/l,W]});
- cut(m,i0,(x,y,z)=>{const[u,v]=sgL(x,z),D=SG.dome,L=SG.land;let d=Math.max(hyp(u-D[0],v-D[1])-4.4,23.9-y);d=Math.min(d,Math.max(Math.abs(u-SG.pl)-1.32,8.2-v,v-14.95,24-y));for(const[X,Z,dx,dz,W]of box){const a=(x-X)*dx+(z-Z)*dz,o=(x-X)*dz-(z-Z)*dx;d=Math.min(d,Math.max(Math.abs(a)-W-.8,o-1.4,-1.5-o,8.4-y,y-AR.cy-W-.75))}return d});
+ cut(m,i0,nc,(x,y,z)=>{const[u,v]=sgL(x,z),D=SG.dome;let d=Math.max(hyp(u-D[0],v-D[1])-4.4,22.3-y);for(const[X,Z,dx,dz,W]of box){const a=(x-X)*dx+(z-Z)*dz,o=(x-X)*dz-(z-Z)*dx;d=Math.min(d,Math.max(Math.abs(a)-W-.8,o-1.4,-1.5-o,8.4-y,y-AR.cy-W-.75))}return d});
  // угол, ризалиты, портал
  const R=rng(1904);for(const[a,b,t,W,sg]of AV){const l=hyp(b[0]-a[0],b[1]-a[1]);m.push().T(lerp(a[0],b[0],t),0,lerp(a[1],b[1],t)).RY(Math.atan2((b[1]-a[1])/l,-(b[0]-a[0])/l));/* z наружу */avant(m,W,R,sg);if(sg)attic(m,W);m.pop()}
  for(const[a,b,t,bw]of PO){const l=hyp(b[0]-a[0],b[1]-a[1]);m.push().T(lerp(a[0],b[0],t),0,lerp(a[1],b[1],t)).RY(Math.atan2((b[1]-a[1])/l,-(b[0]-a[0])/l));portal(m,bw/2);m.pop()}
  // стеклянный фонарь атриума по коньку
  m.pop();m.push();frame(m);m.set(M.METAL,0x3a4541);for(let u=26;u<46;u+=1.6){m.tube([[u,27,-6],[u,29.4,-9.5]],.05,4);m.tube([[u,29.4,-9.5],[u,27,-13]],.05,4)}m.box(26,29.3,-9.6,46,29.5,-9.4,'xXyYzZ',4);m.set(M.GLOSS,0x26343a);m.quad([26,27.05,-6],[20,0,0],[0,2.35,-3.5],3);m.quad([46,27.05,-13],[-20,0,0],[0,2.35,3.5],3);m.set(M.TIN,0x3a4541);for(const[u,n]of[[26,-1],[46,1]]){const s=m.n;for(const[z,y]of[[-13,26.9],[-6,26.9],[-9.5,29.4]])m.v(u,y,z,n,0,0,z,y);n>0?m.tri(s,s+2,s+1):m.tri(s,s+1,s+2)}
  // трубы
- m.set(M.TIN,0x39443f);for(const[u,v]of[[10.6,17.4],[24.6,16.4],[48,8]]){m.box(u-.9,26.6,-v-.7,u+.9,29.4,-v+.7,'xXzZ',2);m.box(u-1,29.4,-v-.8,u+1,29.55,-v+.8,'xXyYzZ',2);m.quad([u-1,29.55,-v+.8],[1,.7,0],[0,0,-1.6],2);m.quad([u,30.25,-v+.8],[1,-.7,0],[0,0,-1.6],2);for(const e of[1,-1])m.fan([[u-1,29.55],[u+1,29.55],[u,30.25]],-v+e*.8,e)}m.pop();m.end();
- terrace(m);dome(m,frame,landing);vestibule(m);nevsky(m)}
+ const tub=(u,v,a,b,y0,y1)=>{const p=.1;m.box(u-a,y0,-v-b,u+a,y1,-v+b,'xXzZ',1);m.box(u-a-p,y1,-v-b-p,u+a+p,y1+.15,-v+b+p,'xXyYzZ',2);const y=y1+.15,h=(a+p)*.7;m.quad([u-a-p,y,-v+b+p],[a+p,h,0],[0,0,-2*(b+p)],2);m.quad([u,y+h,-v+b+p],[a+p,-h,0],[0,0,-2*(b+p)],2);for(const e of[1,-1])m.fan([[u-a-p,y],[u+a+p,y],[u,y+h]],-v+e*(b+p),e)};
+ m.set(M.TIN,0x39443f);tub(8.15,9.7,.6,.55,26.98,28.1);/* эта — вплотную к куполу, как на снимках с крыши */tub(24.6,16.4,.9,.7,26.98,29.4);tub(48,8,.9,.7,26.98,29.4);m.pop();m.end();
+ terrace(m);dome(m,frame);ofis(m,frame,lift);vestibule(m);nevsky(m)}
 // Невский у дома Зингера: разметка, переход, троллейбусные провода
 function nevsky(m){m.begin('Невский','cen');m.push();frame(m);const y=-.122,q=(u0,u1,v0,v1)=>m.quad([u0,y,-v0],[u1-u0,0,0],[0,0,-(v1-v0)],4);m.set(M.SMOOTH,0xb9b6ac);for(const u of[-21.75,-21.45])for(const[a,b]of[[-90,-1],[6.4,150]])q(u-.06,u+.06,a,b);for(const u of[-11.7,-15,-18.3,-25,-28.3,-31.6])for(const[a,b]of[[-90,-3],[8,150]])for(let v=a;v<b;v+=7)q(u-.05,u+.05,v,v+2.4);for(let u=-34.4;u<-8.8;u+=1)q(u,u+.5,1,5);for(const[u0,u1,v]of[[-21.3,-8.6,7.4],[-34.6,-21.9,-1.8]])q(u0,u1,v,v+.4);
  m.set(M.METAL,0x15171a);for(const u of[-13,-13.6,-29.8,-30.4])m.tube([[u,6.1,90],[u,6.02,30],[u,6.1,-30],[u,6.0,-90],[u,6.1,-150]],.016,3);for(const v of[-34,-4,28,60,92,124]){m.tube([[-37,8.2,-v],[-29,6.5,-v],[-21.6,6.35,-v],[-14,6.5,-v],[-.4,9,-v]],.011,3)}m.pop();m.end()}
@@ -221,27 +224,26 @@ function portal(m,B){const c=0x5a3a32,W=1.5,y1=2.8,H=4.3;m.set(M.STONE,c);const 
 // система дома Зингера: x=u, z=−v (правая тройка), y вверх
 function frame(m){m.T(CX+SG.o[0],0,SG.o[1]);const u=SG.u,v=SG.v;m.mul([u[0],0,-v[0],0,1,0,u[1],0,-v[1]]);return m}
 function rail(m,a,b,y0,y1=y0,h=1.05){const L=hyp(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/1.5)),at=t=>[lerp(a[0],b[0],t),lerp(y0,y1,t),lerp(a[1],b[1],t)];m.set(M.METAL,0x121415);for(const k of[h,h*.68,h*.36])m.tube([at(0),at(1)].map(p=>[p[0],p[1]+k,p[2]]),k===h?.024:.014,6);for(let i=0;i<=n;i++){const p=at(i/n);m.tube([p,[p[0],p[1]+h,p[2]]],.02,6)}}
-function terrace(m){const[u0,u1,v0,v1]=SG.ter,y=SG.tfl;m.begin('терраса','cen');m.push();frame(m);m.set(M.TIN,0x5c3b30,.3);m.quad([u0,y,-v0],[u1-u0,0,0],[0,0,-(v1-v0)],.8);m.set(M.METAL,0x2a2d2c);m.box(u0,y-.22,-v1,u1,y-.005,-v0,'xXyzZ',2);for(let u=u0+.5;u<u1;u+=3.4)for(const v of[v0+.4,v1-.4])m.box(u-.06,24,-v-.06,u+.06,y-.2,-v+.06,'xXzZ',4);
- // мостки от двери купола
- const D=SG.dome,a=D[0]+SG.R*.95,w0=SG.pt-.75,w1=SG.pt+.75;m.set(M.METAL,0x35393a);const n=5;for(let i=0;i<n;i++){const q0=lerp(a,u0,i/n),q1=lerp(a,u0,(i+1)/n),h=lerp(SG.fl,y,(i+1)/n);m.box(q0,h-.05,-w1,q1+.02,h,-w0,'xXyYzZ',.8)}m.box(a,24.4,-w0-.06,a+.1,26.1,-w0+.0,'xXzZ',4);
- rail(m,[a+.35,-w0],[u0,-w0],SG.fl+.1,y);rail(m,[a+.35,-w1],[u0,-w1],SG.fl+.1,y);rail(m,[u0,-w0],[u0,-v0],y);rail(m,[u0,-v0],[u1,-v0],y);rail(m,[u1,-v0],[u1,-v1],y);rail(m,[u1,-v1],[u0,-v1],y);rail(m,[u0,-v1],[u0,-w1],y);
- // плед и два стула, чтобы посидеть
- m.set(M.LEATHER,0x3a4f5c);for(const[u,v,g]of[[20.8,5.8,.5],[19.4,6.4,.9]]){m.push().T(u,y,-v).RY(g+1.2);m.set(M.METAL,0x202325);for(const x of[-.24,.24]){m.tube([[x,0,.24],[x,.44,.22],[x,.44,-.2],[x,.86,-.3]],.014,6);m.tube([[x,0,-.26],[x,.44,-.2]],.014,6)}m.set(M.WOOD,0x8a5a34);for(let i=0;i<4;i++)m.box(-.26,.44,-.18+i*.11,.26,.462,-.09+i*.11,'xXyYzZ',1);for(let i=0;i<3;i++)m.box(-.26,.56+i*.1,-.27-i*.02,.26,.63+i*.1,-.25-i*.02,'xXyYzZ',1);m.pop()}
+// крыша за дверью купола: настил на скате к Невскому, прямо напротив Казанский; пять ступеней — на плоский верх, оттуда виден и Спас.
+// Настил и перила простые: на снимках с крыши их нет в кадре [?]
+// фартук вокруг купола: крыша подходит к нему выше пола, без него под лист видно насквозь
+const roofY=(u,v)=>Math.min(27.03,24.72+(u-2.5)*.68,24.72+(v-3)*.68,u<4.92&&v>8?SG.tfl-.03:99);
+function apron(m){const n=72,D=SG.dome,L=[];for(let i=0;i<=n;i++){const a=i/n*2*PI,c=Math.cos(a),d=Math.sin(a),q=r=>[D[0]+c*r,-(D[1]-d*r)],P=[4.4,4.41,4.75,5.05].map(r=>{const[x,z]=q(r);return[x,roofY(x,-z),z]});P[0][1]=SG.fl-.12;L.push(P[1][1]>SG.fl-.08?[P,c,d]:null)}
+ m.set(M.TIN,0x5e7d6c,.15);for(let i=0;i<n;i++)if(L[i]&&L[i+1]){const s=m.n;for(const[P,c,d]of[L[i],L[i+1]]){m.v(...P[0],-c,0,-d,0,0);m.v(...P[1],-c,0,-d,0,1);for(const k of[1,2,3])m.v(P[k][0],P[k][1]+.02,P[k][2],0,1,0,P[k][0],P[k][2])}const o=s+5;m.tri(s,o,o+1);m.tri(s,o+1,s+1);for(const k of[2,3]){m.tri(s+k,o+k,o+k+1);m.tri(s+k,o+k+1,s+k+1)}}}
+function terrace(m){const[u0,u1,v0,v1]=SG.ter,y=SG.tfl,[a0,a1,b0,b1]=SG.up,Y=SG.ufl,[s0,s1]=SG.us,x=SG.ex;m.begin('терраса','cen');m.push();frame(m);apron(m);
+ m.set(M.TIN,0x4a504e,.3);const pol=(u,U,v,V,h)=>m.quad([u,h,-v],[U-u,0,0],[0,0,-(V-v)],.8);pol(u0,u1,v0,v1,y);pol(x-1.05,x+.95,8.75,v0,y-.02);pol(a0,a1,b0,b1,Y);m.set(M.METAL,0x2a2d2c);m.box(u0,y-.16,-v1,u1,y-.005,-v0,'xzZ',2);m.box(a0,Y-.12,-b1,a1,Y-.005,-b0,'xXzZ',2);for(let v=v0+.4;v<v1;v+=2.4)m.box(u0+.1,23.9,-v-.05,u0+.2,y-.1,-v+.05,'xXzZ',4);
+ const n=5;for(let i=0;i<n;i++){const q0=lerp(u1,a0,i/n),q1=lerp(u1,a0,(i+1)/n),h=lerp(y,Y,(i+1)/n);m.box(q0,h-.05,-s1,q1+.02,h,-s0,'xXyYzZ',.8)}
+ const R=(p,q,h0,h1)=>rail(m,p,q,h0,h1);R([u0,-v0],[u0,-v1],y);R([u0,-v1],[u1,-v1],y);R([u1,-v1],[u1,-s1],y);R([u1,-s0],[u1,-v0],y);R([u0,-v0],[x-.8,-v0],y);R([u1,-s0],[a0,-s0],y,Y);R([u1,-s1],[a0,-s1],y,Y);R([a0,-s0],[a0,-b0],Y);R([a0,-b0],[a1,-b0],Y);R([a1,-b0],[a1,-b1],Y);R([a1,-b1],[a0,-b1],Y);R([a0,-b1],[a0,-s1],Y);
+ // два стула лицом к Казанскому, чтобы посидеть
+ for(const[u,v,g]of CHAIRS){m.push().T(u,y,-v).RY(g);m.set(M.METAL,0x202325);for(const x of[-.24,.24]){m.tube([[x,0,.24],[x,.44,.22],[x,.44,-.2],[x,.86,-.3]],.014,6);m.tube([[x,0,-.26],[x,.44,-.2]],.014,6)}m.set(M.WOOD,0x8a5a34);for(let i=0;i<4;i++)m.box(-.26,.44,-.18+i*.11,.26,.462,-.09+i*.11,'xXyYzZ',1);for(let i=0;i<3;i++)m.box(-.26,.56+i*.1,-.27-i*.02,.26,.63+i*.1,-.25-i*.02,'xXyYzZ',1);m.pop()}
  // фонарики на перилах
- for(const[u,v]of[[u0,v1],[u1,v1],[u1,v0],[u0,v0]]){m.set(M.EMIT,0xffcf90,.8);m.sphere(u,y+1.2,-v,.07,8);m.light(u,y+1.25,-v,0xffb468,2.2,.1)}
- m.probe(...[(u0+u1)/2,y+1.3,-(v0+v1)/2]);for(let u=u0+1.5;u<u1;u+=3)for(let v=v0+1.5;v<v1;v+=3)m.probe(u,y+1.3,-v);m.pop();m.end()}
-// коробка на крыше, куда приходит лифт
+ for(const[u,v,h]of[[u0,v1,y],[u0,v0,y],[a0,b1,Y],[a1,b1,Y],[a1,b0,Y]]){m.set(M.EMIT,0xffcf90,.8);m.sphere(u,h+1.12,-v,.06,8);m.light(u,h+1.2,-v,0xffb468,2.2,.1)}
+ for(let v=v0+1;v<v1;v+=3)m.probe((u0+u1)/2,y+1.3,-v);for(let u=a0+1.5;u<a1;u+=4)for(let v=b0+1.5;v<b1;v+=4)m.probe(u,Y+1.3,-v);m.pop();m.end()}
+// стенки коробки изнутри
 const inBox=(m,x0,y0,z0,x1,y1,z1,t)=>{const X=x1-x0,Y=y1-y0,Z=z1-z0;return{Z:()=>m.quad([x0,y0,z0],[X,0,0],[0,Y,0],t),z:()=>m.quad([x1,y0,z1],[-X,0,0],[0,Y,0],t),X:()=>m.quad([x0,y0,z1],[0,0,-Z],[0,Y,0],t),x:()=>m.quad([x1,y0,z0],[0,0,Z],[0,Y,0],t),y:()=>m.quad([x0,y0,z1],[X,0,0],[0,0,-Z],t),Y:()=>m.quad([x0,y1,z0],[X,0,0],[0,0,Z],t)}};
 export const LIFTD={};// двери лифта рисует игра
-function landing(m){const Y=SG.fl,[u0,u1,v0,v1]=SG.land;m.begin('лифтовая','cen');m.push();frame(m);
- m.set(M.TIN,0x5d5750);m.box(u0-.15,23,-v1-2.4,u1+.15,Y+2.75,-v0,'xXYz',2);m.box(u0-.3,Y+2.75,-v1-2.55,u1+.3,Y+2.9,-v0+.15,'xXyYzZ',2);
- // проём к куполу
- m.set(M.PLASTER,0xc9c4b6);const q=inBox(m,u0,Y,-v1,u1,Y+2.6,-v0,1);q.X();q.x();q.Y();m.set(M.TERRAZZO,0xa9a296);m.quad([u0,Y+.004,-v0+.6],[u1-u0,0,0],[0,0,-(v1-v0)-.6],1);m.set(M.TIN,0x5d5750);m.quad([u0-.15,Y+2.35,-v0+.01],[u1-u0+.3,0,0],[0,.4,0],1);
- for(const s of[0,1]){const a=s?u1:u0-.15;m.quad([a,Y-.2,-v0+.01],[.15,0,0],[0,2.7,0],1)}
- lift(m,u0,u1,Y,-v1,2.6,'К');
- m.set(M.EMIT,0xffe2b4,.8);m.box((u0+u1)/2-.3,Y+2.56,-10.6,(u0+u1)/2+.3,Y+2.595,-10.3,'xXyzZ',1);m.light((u0+u1)/2,Y+2.45,-10.4,0xffd0a0,5.5,.12);m.probe((u0+u1)/2,Y+1.3,-10.4);m.probe((u0+u1)/2,Y+1.3,-v1-1);m.pop();m.end()}
 // стена с порталом и кабиной позади: x0..x1 — стена, z — её плоскость, кабина уходит в −z
-function lift(m,x0,x1,y,z,h,lb){const cx=(x0+x1)/2,w=.55,H=2.15,D=1.75,cw=.85;m.set(M.PLASTER,lb==='К'?0xc9c4b6:0xd8cdb4);m.quad([x0,y,z],[cx-w-.18-x0,0,0],[0,h,0],.8);m.quad([cx+w+.18,y,z],[x1-cx-w-.18,0,0],[0,h,0],.8);m.quad([cx-w-.18,y+H+.18,z],[2*w+.36,0,0],[0,h-H-.18,0],.8);
+function lift(m,x0,x1,y,z,h,lb){const cx=(x0+x1)/2,w=.55,H=2.15,D=1.75,cw=.85;m.set(M.PLASTER,lb==='К'?0xdcd5c6:0xd8cdb4);m.quad([x0,y,z],[cx-w-.18-x0,0,0],[0,h,0],.8);m.quad([cx+w+.18,y,z],[x1-cx-w-.18,0,0],[0,h,0],.8);m.quad([cx-w-.18,y+H+.18,z],[2*w+.36,0,0],[0,h-H-.18,0],.8);
  m.set(M.COPPER,0xb98a4a);for(const s of[-1,1])m.box(Math.min(cx+s*w,cx+s*(w+.18)),y,z-.28,Math.max(cx+s*w,cx+s*(w+.18)),y+H,z+.05,'xXZ',1);m.box(cx-w-.18,y+H,z-.28,cx+w+.18,y+H+.18,z+.05,'xXyYZ',1);
  // циферблат этажей: полукруг со стрелкой (стрелка — у игры)
  m.push().T(cx,y+H+.24,z+.03);m.set(M.COPPER,0xb98a4a);m.fan(Array.from({length:17},(_,i)=>[cos(i/16*PI)*.34,sin(i/16*PI)*.34]),.02);m.set(M.SMOOTH,0xe9e1cc);m.fan(Array.from({length:17},(_,i)=>[cos(i/16*PI)*.29,.015+sin(i/16*PI)*.27]),.028);m.set(M.SMOOTH,0x2a2118);for(let i=0;i<=6;i++){const a=PI*(1-i/6)*.86+.07*PI;m.push().T(cos(a)*.235,.02+sin(a)*.225,.031);m.quad([-.008,-.02,0],[.016,0,0],[0,.04,0],1);m.pop()}m.pop();
