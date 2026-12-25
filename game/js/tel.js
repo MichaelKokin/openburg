@@ -12,22 +12,20 @@ export async function small(b,w,h){let i;try{i=await createImageBitmap(b,{...RAW
 export function lost(G,ui,a,b){G.play=false;document.exitPointerLock?.();if(document.querySelector('#wait button'))return;ui.wait(1,a,b);const w=document.getElementById('wait');const k=document.createElement('button');k.className='go2';k.type='button';k.textContent='Загрузить заново';k.style.marginTop='1rem';k.onclick=()=>location.reload();w.append(k)}
 export const LOST=['Картинка пропала','Видеокарте не хватило памяти. Загрузим заново, все на своих местах'];
 
-// ступени облегчения. Ноль — обычный телефон; дальше — если в прошлый раз вкладка упала
-const Q=[{tex:512,as:.5,sh:[1536,1024,1024],lo:512,hd:2,mid:3,sky:2048,leaf:1024,lv:2,ppl:26},
- {tex:256,as:.375,sh:[1024,1024,512],lo:512,hd:1,mid:1,sky:1024,leaf:1024,lv:4,ppl:18},
- {tex:256,as:.25,sh:[768,512,512],lo:256,hd:0,mid:1,sky:1024,leaf:512,lv:5,ppl:12}];
+// ноль — обычный телефон; единица — если в прошлый раз вкладка упала: меньше людей держим в запасе. Картинка в обоих случаях одна и та же
+const Q0={tex:512,as:.5,sh:[1536,1024,1024],lo:512,hd:2,mid:3,sky:2048,leaf:1024,lv:2,ppl:26},Q=[Q0,{...Q0,mid:1,ppl:16}];
 // куда ведёт каждое место: мир и его часть
 const TO={troi:['m','b'],troin:['m','b'],stop:['m','l'],podp:['m','l'],med:['cen','a'],neva:['cen','a'],isa:['cen','a'],zin:['cen','b'],kupol:['cen','b'],nekz:['m','s'],bel:['fon',''],nab:['fon',''],belo:['fon','']};
 const SAY={ms:['Улица Некрасова','Идём дворами, так быстрее'],ml:['Литейный проспект','Ждём зелёного, он тут длинный'],mb:['Троицкий мост','Мост сведён, я проверил'],cena:['Сенатская площадь','Медный всадник никуда не ускакал'],cenb:['Дом Зингера','На Невском пробка, но мы пешком'],fon:['Мост Белинского','Сворачиваем к Фонтанке'],p:['Едем','Собираем дома по карте']};
 
 export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,first:['m','s'],want:null};
  // ── защита от петли: если прошлый запуск оборвался посреди игры, следующий легче ──
- const S=store.get('tel',{})??{};let lv=S.l|0,good=S.n|0,live=0;const save=on=>store.set('tel',{l:lv,n:good,on:on?1:0});
- if(S.on){lv=min(2,lv+1);good=0;T.fell=1}else if(lv&&good>=3){lv--;good=0}save(0);
+ const S=store.get('tel2',{})??{};let lv=S.l|0,good=S.n|0,live=0;const save=on=>store.set('tel2',{l:lv,n:good,on:on?1:0});
+ if(S.on){lv=min(1,lv+1);good=0;T.fell=1}else if(lv&&good>=3){lv--;good=0}save(0);
  const mark=()=>save(live&&!document.hidden);let seen=0;document.addEventListener('visibilitychange',()=>{seen=performance.now();mark();if(!document.hidden)snd.ctx?.resume?.().catch?.(()=>{})});addEventListener('pagehide',()=>save(0));
  // после звонка или блокировки экрана айфон ждёт касания, чтобы вернуть звук
  document.addEventListener('touchend',()=>{const c=snd.ctx;if(c&&c.state!=='running')c.resume?.().catch?.(()=>{})},{passive:true});
- T.lost=()=>{if(!document.hidden&&performance.now()-seen>3000&&live){lv=min(2,lv+1);good=0}live=0;save(0)};
+ T.lost=()=>{if(!document.hidden&&performance.now()-seen>3000&&live){lv=min(1,lv+1);good=0}live=0;save(0)};
  const q=T.q=Q[lv];T.level=lv;
 
  // ── ожидание: пока оно на экране, кадры не рисуем ──

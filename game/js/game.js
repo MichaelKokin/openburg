@@ -103,7 +103,7 @@ const load=async(u,f,on)=>{const r=await fetch(G.tel?.url(u)??u);if(!r.ok)throw 
 // геометрия считается в отдельном потоке; если его нет — здесь же
 function build(){const put=d=>{for(const k in d.V)Object.assign(V[k],d.V[k]);CARS.length=0;CARS.push(...d.CARS);LBOX.length=LCIRC.length=0;LBOX.push(...d.LBOX);LCIRC.push(...d.LCIRC);carBoxes();return d.m};if(TEL)return TEL.load('m',TEL.first[1]).then(put);const here=()=>import('./world.js').then(w=>{const m=w.buildWorld();carBoxes();return m});return new Promise(ok=>{let w;const no=()=>{w?.terminate();ok(here())};try{w=new Worker(new URL('./world_worker.js',import.meta.url),{type:'module'});w.onmessage=e=>ok(put(e.data));w.onerror=no}catch{no()}})}
 async function boot(){try{R=new Renderer(document.getElementById('c'))}catch(e){ui.fail('Браузер не дал включить 3D (WebGL 2). Попробуйте Chrome, Safari или Firefox поновее, на компьютере.');return}
- R.q=mob?{dpr:1.5,lod:5,px:1.1e6}:{dpr:1.5,lod:9,px:4.2e6};level(min(LV.length-1,TEL?max(TEL.level?TEL.q.lv:0,store.get('lvt',TEL.q.lv)|0):store.get('lv',0)|0));TEL?.fit(R);R.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();TEL?.lost();lost(G,ui,...LOST)});if(window.TEST_Q)Object.assign(R.q,window.TEST_Q);
+ R.q=mob?{dpr:1.5,lod:5,px:1.1e6}:{dpr:1.5,lod:9,px:4.2e6};level(min(LV.length-1,TEL?max(TEL.level?TEL.q.lv:0,store.get('lvt2',TEL.q.lv)|0):store.get('lv2',0)|0));TEL?.fit(R);R.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();TEL?.lost();lost(G,ui,...LOST)});if(window.TEST_Q)Object.assign(R.q,window.TEST_Q);
  const got={};const prog=(k,g,w)=>{got[k]=min(1,g/w);ui.progress(.05+.3*(got.l??0)+.08*(got.p??0),'Включаем фонари')};
  try{const files=Promise.all([TEL?.first[1]==='-'?null:load('assets/light.webp','blob',g=>prog('l',g,6.7e6)).then(bmp),load('assets/light.json','json'),load('assets/folk.webp','blob',g=>prog('p',g,3.4e6)).then(bmp),load('assets/folk.json','json')]);files.catch(()=>{});
  R.compile();await tick();R.textures(TEL?.q.tex??1024);await tick();const world=await build();ui.progress(.45,'Строим улицу');await tick();R.world(world);await tick();await Promise.race([Promise.all([...FONTS.map(f=>document.fonts.load(f,'Невы Oo').catch(()=>0)),(async()=>{const q=new Image();q.src='assets/plakat.webp';await q.decode();PIC.plakat=q})().catch(()=>0)]),new Promise(r=>setTimeout(r,5000))]);R.as=TEL?.q.as??1;if(TEL)TEL.sheet();else R.atlas(drawAtlas(document.createElement('canvas'),R.as),AH*R.as);await tick();
@@ -358,18 +358,17 @@ G.frame=(dt,test)=>{G.dt=dt;G.t+=dt;G.props.length=0;/* в вагоне снач
 // ── скорость: держим 60 кадров. Ступени качества вниз и обратно вверх, ступень помним до следующего захода ──
 const mob=matchMedia('(pointer:coarse)').matches,LV=(mob?[[1.33,0,0,0,0],[1.15,0,0,0,0],[1,0,0,0,0],[.84,0,0,0,0],[.7,0,0,0,0],[.56,0,0,0,0]]:[[1,4,1,1,1],[.86,4,1,1,1],[.8,2,1,1,1],[.72,2,1,0,.5],[.62,0,1,0,0],[.5,0,0,0,0],[.42,0,0,0,0]]).map(q=>({scale:q[0],msaa:q[1],refl:q[2],ao:q[3],rel:q[4]}));
 const gv={ms:[],bad:0,good:0,rest:0,from:0,base:0,up:-99};
-const level=i=>{G.lv=i;Object.assign(R.q,LV[i]);R.key=null;gv.ms.length=gv.bad=gv.good=0;store.set(mob?'lvt':'lv',i)};
-// очень тяжёлые кадры (от 0,4 с). Один такой — загрузка или возврат на вкладку, его пропускаем. Набралось четыре — видеокарта не тянет: ступень вниз. Кадр полегче не обнуляет счёт, а убавляет на один
-const HEAVY=400,ROW=()=>G.texOk||mob?4:8/* пока грузятся фактуры, верим только долгой серии */,zanovo=()=>{gv.row=0;gv.skip=3};document.addEventListener('visibilitychange',zanovo);
-function heavy(raw){const z=G.zone+(G.mi?.id??'')+(G.cr??'');if(z!==gv.z){gv.z=z;zanovo()}if(gv.skip>0){gv.skip--;return}if(raw<HEAVY){gv.row=Math.max(0,(gv.row??0)-1);return}if((gv.row=(gv.row??0)+1)<ROW())return;zanovo();if(G.lv<LV.length-1){gv.base=0;level(G.lv+1);gv.hold=G.t+240}}
-function govern(raw){if(!raw||window.TEST_Q)return;heavy(raw);if(raw>=HEAVY||!G.texOk&&!mob||G.t<gv.rest)return;gv.ms.push(raw);const N=mob?30:48;if(gv.ms.length<N)return;const a=gv.ms.sort((x,y)=>x-y),ms=a[N*.625|0];gv.ms=[];
+// ниже этой ступени не опускаемся никогда: лучше реже кадр, чем мыло вместо города
+const DNO=mob?2:1;
+const level=i=>{i=min(i,DNO);G.lv=i;Object.assign(R.q,LV[i]);R.key=null;gv.ms.length=gv.bad=gv.good=0;store.set(mob?'lvt2':'lv2',i)};
+function govern(raw){if(raw>=400||window.TEST_Q||!G.texOk&&!mob||G.t<gv.rest)return;gv.ms.push(raw);const N=mob?30:48;if(gv.ms.length<N)return;const a=gv.ms.sort((x,y)=>x-y),ms=a[N*.625|0];gv.ms=[];
  if(ms>19.5){gv.good=0;if(++gv.bad<2&&ms<34)return;
   // две ступени вниз не помогли: значит, кадры ограничивает сам экран или процессор. Возвращаем красоту
   if(gv.base&&G.lv>=gv.from+2&&ms>gv.base*.93){level(gv.from);gv.base=0;gv.rest=G.t+(gv.n=(gv.n??0)*3+300);return}
-  if(!gv.base){gv.base=ms;gv.from=G.lv}if(G.t-gv.up<16)gv.hold=G.t+240;if(G.lv<LV.length-1)level(min(LV.length-1,G.lv+(ms>34&&G.lv?2:1)))}
+  if(!gv.base){gv.base=ms;gv.from=G.lv}if(G.t-gv.up<16)gv.hold=G.t+240;if(G.lv<DNO)level(G.lv+(ms>34&&G.lv?2:1))}
  else{gv.bad=gv.base=0;if(ms<17.8&&G.lv>0&&++gv.good>=(mob?8:26)&&!(gv.hold>G.t)){gv.up=G.t;level(G.lv-1)}}}
 function loop(ts){requestAnimationFrame(loop);const dt=min(.05,(ts-last)/1000||.016);const raw=ts-last;last=ts;if(document.hidden||!G.play||TEL?.busy)return;step(dt,raw)}
-const step=G.step=(dt,raw=0)=>{const ppl=G.frame(dt);
+const step=G.step=(dt,raw=999)=>{const ppl=G.frame(dt);
  govern(raw);
  if(G.play){talks(dt);const T=targets();G.near=T[0]??null;ui.prompt(ui.open?null:G.near?.t)}ui.tick(ppl);
  bubT+=dt;if(bubT>.1){bubT=0;const g=G.gtr,dg=hypot(g.x-G.p.x,g.z-G.p.z);const out=G.npc.reduce((a,n)=>a+(n.role==='smoke'&&hypot(n.x-G.p.x,n.z-G.p.z)<9?1:0),0);if(G.zone==='br'&&G.mode===3&&G.play&&!G.gunned&&(G.gn=(G.gn??50)-.1)<0){G.gunned=1;snd.gun();G.boom=G.t;ui.toast('Полдень','Пушка Петропавловской крепости. Вздрогнули все, даже чайки');for(const t of[500,900,1500,2200])setTimeout(()=>snd.gull(),t)}snd.mix({dt:.1,ride:!!G.ride,x:G.p.x,z:G.p.z,yaw:G.p.yaw,zone:G.zone,high:G.p.y>12,inside:G.inside,room:!!G.mi,sea:!!MS.view()?.wy,env:MODES[G.mode],crowd:min(1,out/4),gtr:!G.inside&&G.zone==='street'&&dg<30?[.55/(1+(dg/3.5)**1.6),sin(atan2(g.x-G.p.x,-(g.z-G.p.z))-G.p.yaw)*.8]:null});net.send()}
