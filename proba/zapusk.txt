@@ -1,5 +1,6 @@
-# что проверяем: метка | адрес
-t1 | ids=Троицкий&walk=12&reset
-z1 | ids=Зингер&walk=12
-n1 | ids=Некрасова&walk=15
-m1 | ids=Троицкий,kupol,med,nekr,stop&walk=6
+# что проверяем: метка | адрес (метки на m — Сафари самого Мака в телефонном режиме)
+mt | ids=Троицкий&walk=8&reset
+mz | ids=Зингер&walk=8
+t1 | ids=Троицкий&walk=8&reset
+z1 | ids=Зингер&walk=8
+n1 | ids=Некрасова&walk=8
