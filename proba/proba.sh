@@ -15,7 +15,7 @@ echo - > /tmp/m; ( while :; do echo "== $(date +%s) $(cat /tmp/m)"; ps -axo pid=
 shot(){ ( if [ $2 = ios ]; then T 25 xcrun simctl io $ID screenshot --type=jpeg /tmp/$1.jpg; else T 12 screencapture -x -t jpg /tmp/$1.jpg; fi; [ -s /tmp/$1.jpg ] && T 10 sips -Z 900 -s formatOptions 55 /tmp/$1.jpg --out $O/$1.jpg ) >/dev/null 2>&1 & }
 run(){ # метка, адрес, предел секунд, ios|mac
   rm -f /tmp/tik; local M=$1 S=$(date +%s) was=0 k; local U="http://localhost:8000/$([ $4 = mac ] && echo okno)?m=$1&fps&$(enc "$2")"; echo "$M" > /tmp/m
-  if [ $4 = ios ]; then T 20 xcrun simctl terminate $ID com.apple.mobilesafari 2>/dev/null; sleep 2; T 60 xcrun simctl openurl $ID "$U"; else T 5 pkill -x Safari; sleep 2; T 20 open -a Safari "$U&coarse"; fi
+  if [ $4 = ios ]; then T 20 xcrun simctl terminate $ID com.apple.mobilesafari 2>/dev/null; sleep 2; T 60 xcrun simctl openurl $ID "$U"; elif [ "${M#mk}" != "$M" ]; then T 5 pkill -x Safari; sleep 2; T 20 open -a Safari "http://localhost:8000/?m=$1&fps&$(enc "$2")"; else T 5 pkill -x Safari; sleep 2; T 20 open -a Safari "$U&coarse"; fi
   while [ $(( $(date +%s) - S )) -lt $3 ]; do k=$(grep -c "$M .*ВОШЛИ" $L); [ "$k" != "$was" ] && { was=$k; echo "$M вошли-$k" > /tmp/m; shot $M-$k $4; }; grep -q "ГОТОВО $M" $L && break; sleep 1; done
   rm -f /tmp/tik; echo "$M конец" > /tmp/m; shot $M-konec $4; sleep 3
   # по полочкам: самый тяжёлый процесс страницы и видеопроцесс

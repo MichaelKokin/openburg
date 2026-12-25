@@ -3,7 +3,7 @@
 // Как сделать своё — AGENTS.md. Здесь только то, что оживляет такую папку в игре.
 import {Renderer,OD} from './render.js';import {A,local,drawLocal} from './atlas.js';import {Nav,MX,ZN,ry,hash} from './mesto_nav.js';
 import {Mesh,M,rng,hex,mixc,lerp} from './mesh.js';import {STAMPS} from './data.js';import {ART} from './places.js';import {look,randomPerson,named,NAMED,HEADS,BODIES} from './cast.js';
-import {SK} from './folk.js';
+import {SK} from './folk.js';import {bitmap} from './bayty.js';
 const {PI,sin,cos,min,max,abs,hypot,atan2,random}=Math,clamp=(x,a,b)=>min(b,max(a,x)),ang=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,rad=d=>d*PI/180;
 const inP=(q,x,z)=>{let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const a=q[i],b=q[j];if(a[1]>z!==b[1]>z&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}return c},edge=(q,x,z)=>{let d=1e9;for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1),0,1);d=min(d,hypot(x-a[0]-dx*t,z-a[1]-dz*t))}return d};
 // ── картинка: дымка до горизонта, зеркало в полу, луже или воде, комнаты видны через проёмы ──
@@ -37,7 +37,7 @@ export function mesta(D){const {G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp}=D,L
  async function start(id){const lj=load(base(id)+'light.json','json').catch(()=>null),li=lj.then(j=>j&&load(base(id)+(j.f??'light.webp'),'blob').then(bmp)).catch(()=>null),pl=mod(id,'play').catch(e=>{console.error(e);return null});const o=await(D.tel?.()?.load('p',id)??make(id)),R=D.R(),zone=ZN(id),w={id,zone,def:o.def,rooms:o.rooms,seats:o.seats,marks:o.marks,paths:o.paths??[],water:o.water??[],nav:new Nav(o.nav),spots:[],fr:[],pins:[],on:{},T:[],npc:[],snds:[],props:[]};
   if(o.log?.length)console.info('место '+id+': '+o.log.join('; '));OD[zone]=1;await tick();R.world(o.m,zone);o.m=null;if(!await R.light(await li,await lj,zone))console.warn('место '+id+': свет не посчитан или не совпал с геометрией');
   R.rmOf??=(p,z)=>{if(!at(p[0]))return;const w=W[z.slice(2)];if(!w?.zone)return;return roomOf(w,p[0]-MX,p[2],p[1]-1.2)?.id};
-  for(const r of w.rooms)r.seeS=new Set(r.see);w.vis=new Set(w.rooms.filter(r=>r.win).flatMap(r=>r.see));w.pics=o.def.pics?(await mod(id,'pics')).default:null;/* на телефоне картинки места уже запечены в лист */if(w.pics&&R.strip)w.strip=await R.strip(id,w.pics);for(const k in w.strip?{}:w.pics??{}){const q=w.pics[k];if(q.src&&!q.im)q.im=await load(base(id)+q.src,'blob').then(b=>createImageBitmap(b)).catch(()=>null)}
+  for(const r of w.rooms)r.seeS=new Set(r.see);w.vis=new Set(w.rooms.filter(r=>r.win).flatMap(r=>r.see));w.pics=o.def.pics?(await mod(id,'pics')).default:null;/* на телефоне картинки места уже запечены в лист */if(w.pics&&R.strip)w.strip=await R.strip(id,w.pics);for(const k in w.strip?{}:w.pics??{}){const q=w.pics[k];if(q.src&&!q.im)q.im=await load(base(id)+q.src,'blob').then(b=>bitmap(b)).catch(()=>null)}
   await tick();const p=(await pl)?.default;if(p)safe(w,p,api(w));flush(w);if(o.def.voices)voice(w);W[id]=w;return w}
  const get=id=>{const w=W[id];if(w?.then)return w;if(w)return Promise.resolve(w);const p=W[id]=start(id).catch(e=>{delete W[id];throw e});p.catch(()=>{});return p};
  // память: на телефоне держим одно место, на компьютере три
