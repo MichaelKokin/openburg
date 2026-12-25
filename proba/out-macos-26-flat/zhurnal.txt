@@ -1,0 +1,63 @@
+1798235612.2 === СТРАНИЦА ОТКРЫТА, раз 1 · /?m=mt&fps&ids=%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B8%D0%B9&walk=8&reset&coarse
+1798235621.2 mt 6.56 открыта · обрывы null · {"l":0,"n":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798235621.9 mt 6.64 видеокарта Apple GPU · astc true · EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge EXT_texture_norm16 KHR_parallel_shader_compile NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear WEBGL_blend_func_extended WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_pvrtc WEBKIT_WEBGL_compressed_texture_pvrtc WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_provoking_vertex WEBGL_render_shared_exponent WEBGL_stencil_texturing
+1798235623.2 mt 8.31 карта ожила
+1798235638.9 mt 24.21 карта · паузы: [[2,163],[5.1,1674],[7.4,872],[8.5,15673]] сумма 18382 мс · видеокарта: [] · вызовы {} · буферов 0.0 МБ
+1798235639.0 mt 24.21 → Троицкий
+1798235641.5 mt 26.95 карточка: Троицкий мост
+1798235642.3 mt 27.77   Троицкий мост / Мост сведён, я проверил
+1798235643.4 mt 28.60   Троицкий мост / Мост сведён, я проверил · 56%
+1798235643.4 mt 28.20   Троицкий мост / Мост сведён, я проверил · 19%
+1798235658.7 mt 43.93 КАРТИНКА ПОТЕРЯНА
+1798235658.7 mt 43.97   Картинка пропала / Видеокарте не хватило памяти. Загрузим заново, все на своих местах / Загрузить заново
+1798235687.4 === СТРАНИЦА ОТКРЫТА, раз 2 · /?m=mz&fps&ids=%D0%97%D0%B8%D0%BD%D0%B3%D0%B5%D1%80&walk=8&coarse
+1798235698.3 mz 9.50 открыта · обрывы null · {"l":1,"n":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798235701.0 mz 9.53 видеокарта Apple GPU · astc true · EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge EXT_texture_norm16 KHR_parallel_shader_compile NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear WEBGL_blend_func_extended WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_pvrtc WEBKIT_WEBGL_compressed_texture_pvrtc WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_provoking_vertex WEBGL_render_shared_exponent WEBGL_stencil_texturing
+1798235701.5 mz 11.16 карта ожила
+1798235706.3 mz 16.69   Дом Зингера / На Невском пробка, но мы пешком
+1798235706.6 mz 15.89 карточка: Купол Зингера
+1798235708.0 mz 13.16 карта · паузы: [[2,159],[8.1,1457],[9.6,1587],[11.1,286],[11.7,173]] сумма 3662 мс · видеокарта: [] · вызовы {} · буферов 0.0 МБ
+1798235708.7 mz 13.16 → Зингер
+1798235716.3 mz 22.36   Дом Зингера / На Невском пробка, но мы пешком · 22%
+1798235716.4 mz 19.11   Дом Зингера / На Невском пробка, но мы пешком · 6%
+1798235720.1 mz 29.62   Дом Зингера / На Невском пробка, но мы пешком · 40%
+1798235720.3 mz 30.02   Дом Зингера / На Невском пробка, но мы пешком · 46%
+1798235721.5 mz 33.74   Дом Зингера / На Невском пробка, но мы пешком
+1798235722.9 mz 34.14   Дом Зингера / На Невском пробка, но мы пешком · 63%
+1798235723.1 mz 35.35   Дом Зингера / На Невском пробка, но мы пешком · 69%
+1798235724.0 mz 35.75   Дом Зингера / На Невском пробка, но мы пешком · 70%
+1798235725.2 mz 36.96   Дом Зингера / На Невском пробка, но мы пешком · 79%
+1798235725.5 mz 37.38   Дом Зингера / На Невском пробка, но мы пешком · 80%
+1798235725.9 mz 36.56   Дом Зингера / На Невском пробка, но мы пешком · 71%
+1798235726.0 mz 37.78   Дом Зингера / На Невском пробка, но мы пешком · 81%
+1798235726.8 mz 38.82   Дом Зингера / На Невском пробка, но мы пешком · 90%
+1798235728.2 mz 40.15   Дом Зингера / На Невском пробка, но мы пешком · 94%
+1798235729.3 mz 41.51   Дом Зингера / На Невском пробка, но мы пешком · 95%
+1798235731.3 mz 43.52   Дом Зингера / На Невском пробка, но мы пешком · 97%
+1798235734.3 mz 45.55   Дом ЗингераНа Невском пробка, но мы пешком · 97%
+1798235734.9 mz 45.69 вход Зингер · паузы: [[15.9,409],[16.8,177],[22.4,162],[28.6,1040],[38.6,253],[39.3,381],[41.2,291]] сумма 2713 мс · видеокарта: [[28.8,"texImage2D",684],[41.2,"fenceSync",279],[39.4,"getProgramParameter",264],[22.4,"fenceSync",132],[40,"fenceSync",118],[40.5,"fenceSync",106],[43,"fenceSync",77],[39.1,"fenceSync",67],[34,"fenceSync",46],[22.3,"fenceSync",40],[43.2,"fenceSync",36],[43.4,"fenceSync",36],[16.9,"getProgramParameter",35],[38.4,"fenceSync",30]] · вызовы {"compileShader":32,"linkProgram":16,"getProgramParameter":1878,"texStorage3D":2,"compressedTexSubImage3D":18,"fenceSync":69,"clientWaitSync":298,"bufferData":836,"texStorage2D":61,"compressedTexSubImage2D":159,"texImage2D":6,"bindFramebuffer":409,"readPixels":6,"texSubImage2D":53,"getActiveUniform":398,"getUniformLocation":398,"useProgram":527,"drawElements":1630,"generateMipmap":25,"bufferSubData":24,"drawArrays":81,"drawArraysInstanced":18} · буферов 67.3 МБ
+1798235735.5 mz 45.69 ВОШЛИ в Зингер за 32.5 с · 
+1798235737.8 mz 49.70 Зингер стоим · кадров/с 45 · p50 17 p95 50 макс 258 мс · ступень 2 · 1024×622 · экран 1024×622@1 · cen · треугольников 799943
+1798235737.8 mz 49.70 стоим · паузы: [] сумма 0 мс · видеокарта: [[48.3,"fenceSync",77],[46.4,"fenceSync",76],[46.5,"fenceSync",64],[45.7,"fenceSync",46],[47.9,"fenceSync",31]] · вызовы {"clientWaitSync":274,"texSubImage2D":182,"bindFramebuffer":2730,"useProgram":4004,"drawElements":59201,"drawArrays":2730,"drawArraysInstanced":546,"generateMipmap":182,"bufferSubData":182,"fenceSync":182,"texStorage2D":8,"compressedTexSubImage2D":77,"bufferData":10} · буферов 67.5 МБ
+1798235745.5 mz 57.72 Зингер идём · кадров/с 24 · p50 33 p95 64 макс 852 мс · ступень 2 · 1024×622 · экран 1024×622@1 · cen · треугольников 774170
+1798235745.5 mz 57.72 идём · паузы: [[50.9,473],[51.4,842],[52.2,1238],[53.5,708],[54.2,979],[55.1,980],[56.1,998]] сумма 6218 мс · видеокарта: [[52.7,"fenceSync",799],[51.4,"fenceSync",709],[54.9,"fenceSync",60],[55,"fenceSync",60],[54.7,"fenceSync",58],[55,"fenceSync",53],[54,"fenceSync",46],[54.9,"fenceSync",45],[53.8,"fenceSync",44],[54.8,"fenceSync",43],[53.7,"fenceSync",40],[54.1,"fenceSync",39],[55.2,"fenceSync",39],[52.6,"fenceSync",33],[54.1,"fenceSync",32],[54,"fenceSync",31]] · вызовы {"clientWaitSync":275,"texSubImage2D":193,"bindFramebuffer":2895,"useProgram":4246,"drawElements":61464,"drawArrays":2895,"drawArraysInstanced":579,"generateMipmap":193,"bufferSubData":193,"fenceSync":193,"bufferData":4,"texStorage3D":1,"compressedTexSubImage3D":20} · буферов 68.1 МБ
+1798235747.9 mz 60.14 ГОТОВО mz
+1798235775.0 === СТРАНИЦА ОТКРЫТА, раз 3 · /?m=mn&fps&ids=%D0%9D%D0%B5%D0%BA%D1%80%D0%B0%D1%81%D0%BE%D0%B2%D0%B0&walk=8&coarse
+1798235776.6 mn 1.36 открыта · обрывы [["гуляем: cen, 22 с",1798235776049]] · {"l":1,"n":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798235776.6 mn 1.42 видеокарта Apple GPU · astc true · EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge EXT_texture_norm16 KHR_parallel_shader_compile NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear WEBGL_blend_func_extended WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_pvrtc WEBKIT_WEBGL_compressed_texture_pvrtc WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_provoking_vertex WEBGL_render_shared_exponent WEBGL_stencil_texturing
+1798235777.6 mn 2.11 карта ожила
+1798235779.3 mn 4.12 → Некрасова
+1798235779.3 mn 4.12 карта · паузы: [[0.7,848],[1.5,612],[2.1,181]] сумма 1641 мс · видеокарта: [] · вызовы {} · буферов 0.0 МБ
+1798235783.2 mn 8.04 карточка: Улица Некрасова
+1798235783.7 mn 8.58   Улица Некрасова / Идём дворами, так быстрее
+1798235784.3 mn 8.99   Улица Некрасова / Идём дворами, так быстрее · 25%
+1798235784.6 mn 9.40   Улица Некрасова / Идём дворами, так быстрее · 80%
+1798235785.0 mn 9.80   Улица Некрасова / Идём дворами, так быстрее · 92%
+1798235788.6 mn 13.43   Улица Некрасова / Идём дворами, так быстрее · 95%
+1798235788.9 mn 13.78 ВОШЛИ в Некрасова за 9.7 с · 
+1798235788.9 mn 13.78 вход Некрасова · паузы: [] сумма 0 мс · видеокарта: [] · вызовы {"compileShader":32,"linkProgram":16,"getProgramParameter":151,"texStorage3D":4,"compressedTexSubImage3D":38,"fenceSync":52,"clientWaitSync":284,"bufferData":403,"texStorage2D":97,"compressedTexSubImage2D":503,"texSubImage2D":34,"texImage2D":6,"bindFramebuffer":424,"readPixels":6,"getActiveUniform":398,"getUniformLocation":398,"useProgram":475,"drawElements":1465,"generateMipmap":26,"bufferSubData":25,"drawArrays":111,"drawArraysInstanced":24} · буферов 68.6 МБ
+1798235792.9 mn 17.79 стоим · паузы: [] сумма 0 мс · видеокарта: [[14.3,"fenceSync",69],[14.6,"fenceSync",40],[14.3,"fenceSync",37],[14.2,"fenceSync",32],[14.4,"fenceSync",29],[14.2,"fenceSync",28],[15.4,"fenceSync",28],[17.7,"fenceSync",28]] · вызовы {"clientWaitSync":407,"texSubImage2D":218,"bindFramebuffer":3270,"useProgram":4142,"drawElements":59694,"drawArrays":3270,"drawArraysInstanced":654,"generateMipmap":218,"bufferSubData":218,"fenceSync":218,"bufferData":2} · буферов 68.6 МБ
+1798235792.9 mn 17.79 Некрасова стоим · кадров/с 55 · p50 17 p95 28 макс 73 мс · ступень 2 · 1024×622 · экран 1024×622@1 · street · треугольников 1297358
+1798235801.4 mn 25.79 идём · паузы: [] сумма 0 мс · видеокарта: [[23,"fenceSync",44],[23.5,"fenceSync",41],[23.7,"fenceSync",36],[23,"fenceSync",35],[20.7,"fenceSync",34],[25.1,"fenceSync",34],[23.6,"fenceSync",33],[21.5,"fenceSync",31],[23.2,"fenceSync",31],[20.6,"fenceSync",29],[23.1,"fenceSync",29],[23.5,"fenceSync",29],[23.6,"fenceSync",29],[25.2,"fenceSync",29],[19,"fenceSync",28],[19,"fenceSync",27]] · вызовы {"clientWaitSync":796,"texSubImage2D":410,"bindFramebuffer":6150,"useProgram":7790,"drawElements":117219,"drawArrays":6150,"drawArraysInstanced":1230,"generateMipmap":410,"bufferSubData":410,"fenceSync":410,"texStorage2D":5,"compressedTexSubImage2D":48,"bufferData":6,"texStorage3D":1,"compressedTexSubImage3D":26} · буферов 68.7 МБ
+1798235801.9 mn 25.79 Некрасова идём · кадров/с 52 · p50 17 p95 33 макс 50 мс · ступень 2 · 1024×622 · экран 1024×622@1 · street · треугольников 1252276
+1798235802.5 mn 27.30 ГОТОВО mn
