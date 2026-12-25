@@ -38,7 +38,10 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  document.addEventListener('touchstart',e=>{const t=performance.now();if(e.touches.length>1)duo=t;if(!G.play||t-duo>400)return;for(const c of e.changedTouches){const b=c.target.closest?.('button,#scrim');if(b)press.set(c.identifier,[b,c.clientX,c.clientY])}},{passive:true});
  document.addEventListener('touchend',e=>{if(e.touches.length)duo=performance.now();for(const c of e.changedTouches){const q=press.get(c.identifier);press.delete(c.identifier);if(!q||!q[0].isConnected||Math.hypot(c.clientX-q[1],c.clientY-q[2])>16)continue;if(e.cancelable)e.preventDefault();q[0].click()}},{passive:false});
  document.addEventListener('touchcancel',drop,{passive:true});
- /* посреди загрузки один раз начинаем заново сами и везём туда же; повторится — покажем кнопку */T.lost=()=>{sled('картинка потеряна');if(bye)return true;const e=store.get('eshe',null);if(T.busy&&T.to&&!document.hidden&&!(e&&Date.now()-e[1]<18e4)){store.set('eshe',[T.to,Date.now()]);live=0;save(0);bye=1;location.reload();return true}if(!document.hidden&&performance.now()-seen>3000&&live){lv=min(1,lv+1);good=0}live=0;save(0)};
+ // картинку отобрали (видеопамять кончилась или долго были в другом окне): один раз за три минуты начинаем заново сами и везём туда же. Повторится — покажем кнопку
+ const anew=()=>{const e=store.get('eshe',null);if(!T.to||e&&Date.now()-e[1]<18e4)return false;store.set('eshe',[T.to,Date.now()]);live=0;save(0);bye=1;location.reload();return true};
+ T.lost=()=>{sled('картинка потеряна');if(bye)return true;if(!document.hidden&&performance.now()-seen>3000&&live){lv=min(1,lv+1);good=0}if(document.hidden)T.gone=1;else if(anew())return true;live=0;save(0)};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T.gone){T.gone=0;anew()}});
  const q=T.q=Q[lv];T.level=lv;
 
  // ── ожидание: пока оно на экране, кадры не рисуем ──
