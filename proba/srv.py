@@ -8,8 +8,9 @@ class S(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
     def do_POST(s):
         b=s.rfile.read(int(s.headers.get('content-length',0)))
+        if s.path=='/tik':open('/tmp/tik','w').close();s.send_response(204);s.send_header('content-length','0');s.end_headers();return
         if s.path.startswith('/kadr/'):
-            n=''.join(c for c in s.path[6:] if c.isalnum() or c in'-_')[:60];open(os.path.join(os.path.dirname(LOG),n+'.jpg'),'wb').write(b);s.send_response(204);s.send_header('content-length','0');s.end_headers();return
+            n=''.join(c for c in s.path[6:] if c.isalnum() or c in'-_')[:60];open(os.path.join(os.path.dirname(LOG),n+'.bmp'),'wb').write(b);s.send_response(204);s.send_header('content-length','0');s.end_headers();return
         b=b.decode('utf8','replace');log(b[:9000]);s.send_response(204);s.send_header('content-length','0');s.end_headers()
     def do_GET(s):
         p=s.path.split('?')[0]
