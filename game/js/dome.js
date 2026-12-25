@@ -8,9 +8,7 @@ let SB=null;const bytes=()=>{if(SB)return SB;const a=atob(SD),o=new Uint8Array(a
 export function stat(m,k,o={}){const[off,n,ni]=SM[k],u=bytes(),d=new DataView(u.buffer),i8=new Int8Array(u.buffer),s=m.n,X=o.mir?-1:1,B=o.bend,c0=hex(o.c0??GRD),c1=hex(o.c1??GRN),up=o.up??.35;m.set(o.mat??M.TIN,c1,o.a??.15);
  for(let i=0;i<n;i++){const q=off+i*6,w=off+n*6+i*3;let x=d.getInt16(q,1)/4000*X,y=d.getInt16(q+2,1)/4000,z=d.getInt16(q+4,1)/4000,a=i8[w]/127*X,b=i8[w+1]/127,c=i8[w+2]/127;const ao=u[off+n*9+i]/255;const t=Math.min(1,Math.max(0,(ao*1.25-.2)*(1-up+up*(b*.5+.5)*1.5)));m.c=mixc(c0,c1,t);const uu=x+z*.7;if(B){const g=x/B,cg=cos(g),sg=sin(g),r=B+z;const a2=a*cg+c*sg,c2=-a*sg+c*cg;x=sg*r;z=cg*r-B;a=a2;c=c2}m.v(x,y,z,a,b,c,uu,y)}
  const io=off+((n*10+1)&~1);for(let i=0;i<ni;i+=3){const a=s+d.getUint16(io+i*2,1),b=s+d.getUint16(io+i*2+2,1),c=s+d.getUint16(io+i*2+4,1);X>0?m.tri(a,b,c):m.tri(a,c,b)}}
-// профиль: радиус стекла на высоте y
-const DP=[[4.12,0],[4.13,1.6],[4.0,3.2],[3.65,4.9],[3.12,6.5],[2.5,7.8],[2.18,8.4]],DS=DP.map((p,i)=>{const a=DP[Math.max(0,i-1)],b=DP[Math.min(6,i+1)];return i?(b[0]-a[0])/(b[1]-a[1]):0});
-export const dr=y=>{let i=0;while(i<5&&y>DP[i+1][1])i++;const[a,ya]=DP[i],[b,yb]=DP[i+1],h=yb-ya,t=Math.max(-.2,(y-ya)/h),t2=t*t,t3=t2*t;return(2*t3-3*t2+1)*a+(t3-2*t2+t)*h*DS[i]+(-2*t3+3*t2)*b+(t3-t2)*h*DS[i+1]};
+import {dr} from './center_def.js';export {dr};
 const ds=y=>(dr(y+.05)-dr(y-.05))/.1;
 const PW=.42,SC=.53;/* полуширина ребра в метрах; где в окне стоят колонки */const HW=y=>PI/6-Math.asin(PW/dr(y));
 const top=t=>{const q=abs(t);return q<=SC?6.72+.78*sqrt(Math.max(0,1-(q/SC)**2)):lerp(6.62,6.02,((q-SC)/(1-SC))**1.2)};

@@ -47,3 +47,7 @@ export const NEVP=[[-4.2,54],[-4.2,-3]],CANP=[[-3.4,-3],[74,-3]];
 export const NEVR=[[-21.6,-165],[-21.6,235]];
 // у Исаакия своя карта высот и ступени портика
 import {porch,inWin} from './isaac_def.js';const floor0=Ground.prototype.floor;Ground.prototype.floor=function(x,z,y){const a=x-CX,H=this.o.walk.H;return H&&inWin(a,z)?porch(a,z)??H[Math.min(699,Math.floor((a-50)*2))*700+Math.min(699,Math.floor((z-150)*2))]/100:floor0.call(this,x,z,y)};
+// (здесь, а не в dome.js: иначе карта тянет за собой мегабайт скульптур)
+// профиль: радиус стекла на высоте y
+const DP=[[4.12,0],[4.13,1.6],[4.0,3.2],[3.65,4.9],[3.12,6.5],[2.5,7.8],[2.18,8.4]],DS=DP.map((p,i)=>{const a=DP[Math.max(0,i-1)],b=DP[Math.min(6,i+1)];return i?(b[0]-a[0])/(b[1]-a[1]):0});
+export const dr=y=>{let i=0;while(i<5&&y>DP[i+1][1])i++;const[a,ya]=DP[i],[b,yb]=DP[i+1],h=yb-ya,t=Math.max(-.2,(y-ya)/h),t2=t*t,t3=t2*t;return(2*t3-3*t2+1)*a+(t3-2*t2+t)*h*DS[i]+(-2*t3+3*t2)*b+(t3-t2)*h*DS[i+1]};

@@ -359,14 +359,17 @@ G.frame=(dt,test)=>{G.dt=dt;G.t+=dt;G.props.length=0;/* в вагоне снач
 const mob=matchMedia('(pointer:coarse)').matches,LV=(mob?[[1.33,0,0,0,0],[1.15,0,0,0,0],[1,0,0,0,0],[.84,0,0,0,0],[.7,0,0,0,0],[.56,0,0,0,0]]:[[1,4,1,1,1],[.86,4,1,1,1],[.8,2,1,1,1],[.72,2,1,0,.5],[.62,0,1,0,0],[.5,0,0,0,0],[.42,0,0,0,0]]).map(q=>({scale:q[0],msaa:q[1],refl:q[2],ao:q[3],rel:q[4]}));
 const gv={ms:[],bad:0,good:0,rest:0,from:0,base:0,up:-99};
 const level=i=>{G.lv=i;Object.assign(R.q,LV[i]);R.key=null;gv.ms.length=gv.bad=gv.good=0;store.set(mob?'lvt':'lv',i)};
-function govern(raw){if(raw>=400||window.TEST_Q||!G.texOk&&!mob||G.t<gv.rest)return;gv.ms.push(raw);const N=mob?30:48;if(gv.ms.length<N)return;const a=gv.ms.sort((x,y)=>x-y),ms=a[N*.625|0];gv.ms=[];
+// очень тяжёлые кадры (от 0,4 с). Один такой — загрузка или возврат на вкладку, его пропускаем. Набралось четыре — видеокарта не тянет: ступень вниз. Кадр полегче не обнуляет счёт, а убавляет на один
+const HEAVY=400,ROW=()=>G.texOk||mob?4:8/* пока грузятся фактуры, верим только долгой серии */,zanovo=()=>{gv.row=0;gv.skip=3};document.addEventListener('visibilitychange',zanovo);
+function heavy(raw){const z=G.zone+(G.mi?.id??'')+(G.cr??'');if(z!==gv.z){gv.z=z;zanovo()}if(gv.skip>0){gv.skip--;return}if(raw<HEAVY){gv.row=Math.max(0,(gv.row??0)-1);return}if((gv.row=(gv.row??0)+1)<ROW())return;zanovo();if(G.lv<LV.length-1){gv.base=0;level(G.lv+1);gv.hold=G.t+240}}
+function govern(raw){if(!raw||window.TEST_Q)return;heavy(raw);if(raw>=HEAVY||!G.texOk&&!mob||G.t<gv.rest)return;gv.ms.push(raw);const N=mob?30:48;if(gv.ms.length<N)return;const a=gv.ms.sort((x,y)=>x-y),ms=a[N*.625|0];gv.ms=[];
  if(ms>19.5){gv.good=0;if(++gv.bad<2&&ms<34)return;
   // две ступени вниз не помогли: значит, кадры ограничивает сам экран или процессор. Возвращаем красоту
   if(gv.base&&G.lv>=gv.from+2&&ms>gv.base*.93){level(gv.from);gv.base=0;gv.rest=G.t+(gv.n=(gv.n??0)*3+300);return}
   if(!gv.base){gv.base=ms;gv.from=G.lv}if(G.t-gv.up<16)gv.hold=G.t+240;if(G.lv<LV.length-1)level(min(LV.length-1,G.lv+(ms>34&&G.lv?2:1)))}
  else{gv.bad=gv.base=0;if(ms<17.8&&G.lv>0&&++gv.good>=(mob?8:26)&&!(gv.hold>G.t)){gv.up=G.t;level(G.lv-1)}}}
 function loop(ts){requestAnimationFrame(loop);const dt=min(.05,(ts-last)/1000||.016);const raw=ts-last;last=ts;if(document.hidden||!G.play||TEL?.busy)return;step(dt,raw)}
-const step=G.step=(dt,raw=999)=>{const ppl=G.frame(dt);
+const step=G.step=(dt,raw=0)=>{const ppl=G.frame(dt);
  govern(raw);
  if(G.play){talks(dt);const T=targets();G.near=T[0]??null;ui.prompt(ui.open?null:G.near?.t)}ui.tick(ppl);
  bubT+=dt;if(bubT>.1){bubT=0;const g=G.gtr,dg=hypot(g.x-G.p.x,g.z-G.p.z);const out=G.npc.reduce((a,n)=>a+(n.role==='smoke'&&hypot(n.x-G.p.x,n.z-G.p.z)<9?1:0),0);if(G.zone==='br'&&G.mode===3&&G.play&&!G.gunned&&(G.gn=(G.gn??50)-.1)<0){G.gunned=1;snd.gun();G.boom=G.t;ui.toast('Полдень','Пушка Петропавловской крепости. Вздрогнули все, даже чайки');for(const t of[500,900,1500,2200])setTimeout(()=>snd.gull(),t)}snd.mix({dt:.1,ride:!!G.ride,x:G.p.x,z:G.p.z,yaw:G.p.yaw,zone:G.zone,high:G.p.y>12,inside:G.inside,room:!!G.mi,sea:!!MS.view()?.wy,env:MODES[G.mode],crowd:min(1,out/4),gtr:!G.inside&&G.zone==='street'&&dg<30?[.55/(1+(dg/3.5)**1.6),sin(atan2(g.x-G.p.x,-(g.z-G.p.z))-G.p.yaw)*.8]:null});net.send()}

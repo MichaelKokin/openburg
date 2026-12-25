@@ -2,7 +2,7 @@
 // Опоры: карточки мест Google, зимние снимки. Дом Зингера — холодная бахрома по карнизу, клинья света между окнами, сетка на углу;
 // Исаакиевская — высокая ель с холодным светом и снежинкой; у Казанского — ель и гирлянды на деревьях.
 import {CX,CW,SG,sgW} from './center_def.js';import {BX,WY} from './bridge.js';import {BANK,bank,lineY,PIERS,MALY,KAND} from './razvod_geo.js';import {LX} from './venues.js';import {FX,FW,WEST,EAST,BR,brW,arch} from './fontanka_def.js';
-import {E as IS} from './isaac_data.js';import {RND,ci,ic} from './isaac_def.js';import {dr} from './dome.js';import {handPt as HP} from './folk.js';
+import {E as IS} from './isaac_data.js';import {RND,ci,ic} from './isaac_def.js';import {dr} from './center_def.js';import {handPt as HP} from './folk.js';
 import * as Q from './ny_kit.js';import {Salut,podsvetka,tochki} from './ny_salut.js';
 const fw=(s,t)=>{const q=brW(s,t);return[FX+q[0],q[1]]};
 const {PI,sin,cos,min,max,abs,hypot,atan2,sqrt,random,round,floor}=Math,TP=PI*2,{M,N:MT,rng,lerp,shum,along,RITM,lampa,oreol,svet,nit}=Q;
