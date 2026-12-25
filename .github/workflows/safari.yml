@@ -25,7 +25,7 @@ jobs:
       - name: Снимки и журнал
         if: always()
         env:
-          M: ${{ matrix.os }}-krasa
+          M: ${{ matrix.os }}-kadr
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf /tmp/o && cp -r proba/out /tmp/o

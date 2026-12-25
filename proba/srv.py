@@ -7,9 +7,14 @@ class S(http.server.SimpleHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def log_message(s,*a):pass
     def do_POST(s):
-        b=s.rfile.read(int(s.headers.get('content-length',0))).decode('utf8','replace');log(b[:9000]);s.send_response(204);s.send_header('content-length','0');s.end_headers()
+        b=s.rfile.read(int(s.headers.get('content-length',0)))
+        if s.path.startswith('/kadr/'):
+            n=''.join(c for c in s.path[6:] if c.isalnum() or c in'-_')[:60];open(os.path.join(os.path.dirname(LOG),n+'.jpg'),'wb').write(b);s.send_response(204);s.send_header('content-length','0');s.end_headers();return
+        b=b.decode('utf8','replace');log(b[:9000]);s.send_response(204);s.send_header('content-length','0');s.end_headers()
     def do_GET(s):
         p=s.path.split('?')[0]
+        if p=='/okno':  # игра в окошке размером с экран айфона: столько же точек, сколько рисует он
+            t=('<!DOCTYPE html><meta charset=utf-8><title>okno</title><body style="margin:0;background:#555"><iframe allow="autoplay" style="border:0;width:402px;height:714px" src="/?%s"></iframe>'%s.path.partition('?')[2].replace('"','')).encode();s.send_response(200);s.send_header('content-type','text/html;charset=utf-8');s.send_header('content-length',str(len(t)));s.end_headers();s.wfile.write(t);return
         if p in('/','/index.html'):
             N[0]+=1;log('=== СТРАНИЦА ОТКРЫТА, раз %d · %s'%(N[0],s.path));t=open(ROOT+'/index.html',encoding='utf8').read().replace('<head>','<head><script>'+open(H+'/auto.js',encoding='utf8').read()+'</script>',1).encode();s.send_response(200);s.send_header('content-type','text/html;charset=utf-8');s.send_header('content-length',str(len(t)));s.send_header('cache-control','no-store');s.end_headers();s.wfile.write(t);return
         return super().do_GET()
