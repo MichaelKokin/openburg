@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>На берегах не вы — прогулка по Петербургу в браузере</title>
+<meta name="description" content="Прогулка по Петербургу в браузере для тех, кто по нему скучает. Бары Некрасова, стихи у Маяковского, Троицкий мост, купол Зингера. Бесплатно, ставить ничего не надо. Openburg — a walk through St Petersburg.">
+<link rel="canonical" href="https://michaelkokin.com/openburg/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="michaelkokin.com">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://michaelkokin.com/openburg/">
+<meta property="og:title" content="На берегах не вы">
+<meta property="og:description" content="Прогулка по Петербургу в браузере для тех, кто по нему скучает. Бары Некрасова, стихи у Маяковского, Троицкий мост, купол Зингера. Бесплатно, ставить ничего не надо.">
+<meta property="og:image" content="https://michaelkokin.com/openburg/assets/cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Карта ночного Петербурга и плакат с красными буквами: «На берегах не вы»">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"], "name": "На берегах не вы", "alternateName": "Openburg", "url": "https://michaelkokin.com/openburg/", "image": "https://michaelkokin.com/openburg/assets/cover.jpg", "description": "Прогулка по Петербургу в браузере для тех, кто по нему скучает. Бары Некрасова, стихи у Маяковского, Троицкий мост, купол Зингера. Бесплатно, ставить ничего не надо.", "disambiguatingDescription": "Openburg — a walk through St Petersburg. A free first-person walking simulator that runs in the browser: bars, bookshops, museums, bridges and people, rebuilt from photographs and memories.", "inLanguage": "ru", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}, "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "WebGL 2", "gamePlatform": "Web browser", "playMode": ["SinglePlayer", "MultiPlayer"], "genre": ["Симулятор ходьбы", "Walking simulator"], "author": {"@type": "Person", "name": "Миша Кокин", "alternateName": "Michael Kokin", "url": "https://michaelkokin.com/"}, "contentLocation": {"@type": "City", "name": "Санкт-Петербург", "alternateName": "Saint Petersburg", "sameAs": "https://www.wikidata.org/wiki/Q656"}}
+</script>
+<link rel="artifact-thumbnail" href="assets/cover.jpg">
+<meta name="claude:search" content="Прогулка по Петербургу в браузере для тех, кто по нему скучает. На карте города места, куда можно зайти: барная улица Некрасова 2018–2019 годов, стихи под памятником Маяковскому, два книжных, парадная с витражом, винный бар во дворе, мост Белинского, Медный всадник, купол Зингера, Троицкий мост, улица Репина, музеи «Полторы комнаты» и ОБЭРИУ. Внутри 3D от первого лица: выбрать, что в руке, заказать у бармена, послушать диджея, выпить кофе у окна, сесть на поребрик, позвать друзей. Под картой манифест и книга жалоб и пожеланий, куда можно написать, чего не хватает. Walking simulator, St Petersburg map, bar crawl, guest book.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&family=Golos+Text:wght@400;600;700&family=Marck+Script&family=Neucha&family=Oranienbaum&family=Oswald:wght@400;700&family=PT+Mono&family=PT+Serif:ital@0;1&family=Pacifico&family=Rubik+Mono+One&family=Russo+One&family=Yeseva+One&display=swap">
+<link rel="preload" href="assets/berega.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/ny.css">
+</head>
+<body>
+<canvas id="c" aria-label="Трёхмерный Петербург"></canvas>
+<div id="pins" aria-hidden="true"></div>
+<div id="bubs" aria-hidden="true"></div>
+
+<main id="start"><div id="roll">
+ <div id="top">
+  <div id="sloi" aria-hidden="true"><canvas id="map"></canvas></div><canvas id="glint" aria-hidden="true"></canvas>
+  <header id="head">
+    <h1><button id="poster" type="button" aria-label="На берегах не вы. Читать манифест"><img src="assets/plakat-ugol.webp" width="594" height="832" alt=""></button></h1>
+  </header>
+  <div id="marks"></div>
+  <section id="book" aria-label="Книга жалоб и пожеланий">
+    <button id="bkb" type="button"><b>Книга жалоб и пожеланий</b><i id="bkw" hidden></i></button>
+    <div id="bkl"></div>
+    <form class="say" id="bks"></form>
+  </section>
+  <div id="zoom"><button id="zi" type="button" aria-label="Ближе">+</button><button id="zo" type="button" aria-label="Дальше">−</button></div>
+  <form id="go" hidden>
+    <button class="x" id="cx" type="button">К карте</button>
+    <div id="art"></div>
+    <h2 id="pn"></h2>
+    <p id="pd"></p>
+    <div id="pgo"></div>
+    <div id="who">
+      <label for="nm">Как вас зовут</label>
+      <input id="nm" maxlength="18" autocomplete="off" placeholder="Имя увидят те, кто гуляет рядом">
+      <div id="looks" role="group" aria-label="Одежда"></div><div id="cols" role="group" aria-label="Цвет"></div>
+      <div id="hsel" role="group" aria-label="Что в руке"></div><p id="hnm"></p>
+      <button id="enter" disabled>Строим улицу…</button>
+      <div class="load"><i id="bar"></i></div>
+    </div>
+    <p id="st" role="status"></p>
+  </form>
+ </div>
+ <div id="pages">
+  <article id="man" aria-labelledby="manh">
+    <h2 id="manh">Манифест</h2>
+    <div class="txt">
+      <p>«На берегах не&nbsp;вы»&nbsp;— так бы&nbsp;мог называться сборник эмигрантской поэзии о&nbsp;Петербурге, в&nbsp;котором нас больше нет и&nbsp;по&nbsp;которому мы, не&nbsp;могущие туда вернуться, очень скучаем. Игра мне показалась лучше сборника. По&nbsp;воспоминаниям, фотографиям мы&nbsp;с&nbsp;Claude Opus&nbsp;5.6 восстановили любимый город!</p>
+      <p>Что&nbsp;в&nbsp;нем можно делать? Гулять, бегать, выпивать, встречать знакомых, сидеть на&nbsp;поребриках, читать и&nbsp;слушать стихи и&nbsp;много чего еще.</p>
+      <p>И&nbsp;ГЛАВНОЕ&nbsp;— это опенсорс-Петербург. И&nbsp;краудсорс (я&nbsp;надеюсь), поэтому кто&nbsp;угодно может его дополнять. Цель&nbsp;— собрать наш город. Туманный, ностальгически прекрасный, описанный лучшими словами и&nbsp;обхоженный лучшими людьми (то&nbsp;есть вами).</p>
+      <p>Каждый из&nbsp;вас может описать любимое место, сгенерировать его и&nbsp;добавить с&nbsp;помощью агента в&nbsp;<a data-gh>специальный репозиторий на&nbsp;гитхабе</a>. Пулл&#8209;реквесты рассматриваются до&nbsp;3&nbsp;дней. А&nbsp;потом добавляются. Скажем, любите вы&nbsp;улицу Репина (как&nbsp;люблю ее я)&nbsp;— добавьте ее, пожалуйста. Как&nbsp;помните. Добавьте туда пасхалки/воспоминания&nbsp;— как&nbsp;вы&nbsp;там встретили пьяного Васю Васина и&nbsp;долго и&nbsp;без цели болтали.</p>
+      <p>Бренды тоже могут участвовать. Проект некоммерческий. Важно&nbsp;— соблюдение топографической точности.</p>
+      <p>Построим любимый Петербург! И&nbsp;погуляем по&nbsp;берегам Невы вместе. Погнали!</p>
+    </div>
+  </article>
+  <section id="kn" aria-labelledby="knh">
+    <div class="mh"><h2 id="knh">Книга жалоб и&nbsp;пожеланий</h2><p>Чего здесь не&nbsp;хватает? Двор, бар, человек, кот. Жалобы тоже принимаются.</p><p>Можно и&nbsp;самому: добавьте место <a data-gh="CONTRIBUTING.md">пулл&#8209;реквестом на&nbsp;гитхабе</a>. Мы&nbsp;с&nbsp;агентом рассмотрим и&nbsp;добавим, если&nbsp;всё ок.</p></div>
+    <div class="kn-r"><form class="say" id="kns"></form><div class="kn-d"></div><div class="kn-l"></div></div>
+  </section>
+  <footer><button id="up" type="button">К карте</button><p id="cred"><a lang="ru" href="https://michaelkokin.com/" target="_blank" rel="noopener">Сделал Миша Кокин</a><a lang="en" href="https://michaelkokin.com/?lang=en" target="_blank" rel="noopener">Made by Michael Kokin</a><a data-gh hidden>GitHub</a></p></footer>
+ </div>
+</div></main>
+
+<div id="hud">
+  <nav>
+    <button id="bcity">Город</button><button id="bmap"><kbd>M</kbd>Места</button><button id="bw"><kbd>N</kbd><span id="bwt">Время</span></button><button id="bsay"><kbd>T</kbd>Сказать</button><button id="bs">Звук</button>
+    <claude-people></claude-people><claude-share></claude-share>
+  </nav>
+  <div id="left"><div id="prom" hidden><b id="pv"></b><span id="ph"></span></div><div id="coin" hidden></div><div id="onl" hidden></div></div>
+  <div id="hour" hidden></div>
+<div id="toast" role="status"></div>
+  <button id="pr" hidden><kbd>E</kbd><span id="prt"></span></button>
+  <div id="dlg" hidden><p id="dl" role="status"></p><div id="reps" role="group" aria-label="Что ответить"></div></div>
+  <div id="hand"><div id="hcur"><span id="hn"></span><span id="hl"></span><button id="sip"><kbd>F</kbd><span id="sipt">Глоток</span></button></div><div id="belt" role="group" aria-label="Что в руке"></div></div>
+  <div id="verse" role="status" hidden><p id="vl"></p><small id="va"></small></div>
+  <p id="tip" hidden></p>
+  <div id="dot"></div>
+</div>
+<div id="joy" hidden><i id="knob"></i></div>
+<div id="read" role="dialog" aria-label="Книга" hidden></div>
+<div id="scrim" hidden></div>
+<section id="panel" role="dialog" aria-modal="true" hidden></section>
+<noscript>Для прогулки нужен JavaScript.</noscript>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

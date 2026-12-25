@@ -1,0 +1,61 @@
+{
+ "base": "Native Russian speaker from Saint Petersburg, flawless Russian pronunciation, no accent. ",
+ "people": {
+  "m0": [
+   "Слушай, я вчера три часа шёл домой. Не потому что далеко. Просто красиво было, и телефон сел. Ну и дождь, конечно.",
+   "Male, 25 years old, light friendly tenor, quick ironic conversational delivery, dry deadpan humour, slight smile, talking to a stranger on the street."
+  ],
+  "m1": [
+   "Я тут стою уже минут сорок. Жду, когда станет понятно, зачем. Пока не стало. Но вид хороший.",
+   "Male, 38 years old, low warm baritone, tired and calm, slow deadpan humour, natural everyday conversation, slightly hoarse smoker voice."
+  ],
+  "m2": [
+   "Знаете, раньше тут была рюмочная. Потом кофейня. Потом опять рюмочная, но с кофе. Город всё помнит, а мы нет.",
+   "Male, 45 years old, resonant expressive baritone, well-read Petersburg intellectual, playful and theatrical, telling a small funny story."
+  ],
+  "f0": [
+   "Ой, я вообще на минуту вышла. Это было в пятницу. Сейчас что, вторник? Ну вот, а вы говорите, планы.",
+   "Female, 24 years old, bright lively mezzo voice, fast, witty, laughing slightly, natural casual chat with a stranger."
+  ],
+  "f1": [
+   "Я не грустная. Это лицо такое, петербургское. Внутри у меня карнавал. Маленький, в плаще, но карнавал.",
+   "Female, 32 years old, low velvety slightly husky voice, dry ironic deadpan, unhurried, confident, intimate evening conversation."
+  ],
+  "f2": [
+   "Знаете, я люблю, когда туман. Дома становятся тише. И люди тоже. Все идут и как будто что-то вспоминают.",
+   "Female, 40 years old, soft clear thoughtful voice, gentle and warm, a museum guide or teacher, slow pace, kind smile."
+  ],
+  "d0": [
+   "Кто там ходит? Я спрашиваю, кто ходит. Тут люди живут с сорок восьмого года, между прочим.",
+   "Male, 70 years old, creaky grumpy old man, voice muffled as if speaking from behind an apartment door, comic, suspicious."
+  ],
+  "d1": [
+   "Хозяина нет. Хозяин ушёл за рыбой. Что передать? Нет, передавать не буду. Я занят, я лежу.",
+   "A smug talking cat, male, purring lazy nasal voice, comic, slow, haughty, very polite."
+  ],
+  "d2": [
+   "Так. Опоздал. Садись. Доставай двойной листок. И не надо делать такое лицо, я тебя с первого класса знаю.",
+   "Female, 68 years old, strict retired school teacher, firm clear voice, secretly kind, precise diction."
+  ],
+  "d3": [
+   "Не надо стучать. Я всё слышу. Я сорок лет в этой комнате, и я всё слышу, даже когда ничего не происходит.",
+   "Female, 60 years old, tired sarcastic neighbour in a communal flat, low voice, sighing, deadpan."
+  ],
+  "vs":["О. Здорово. Вася. Васин. Это и имя, и фамилия, удобно. А ты куда шёл-то? Хороший вопрос. Я его себе с обеда задаю.", "Male, 48 years old, tipsy and very kind, slow slightly slurred speech with wandering pauses, warm hoarse smoker voice, smiling, talking to a passer-by like to an old friend at night."],
+  "sm":["Здравствуйте. Тапки в корзине, надевайте прямо на ботинки. Правые кончились в марте. Левых ещё тридцать восемь.", "Female, 63 years old, museum attendant, soft dry quiet voice, completely serious while saying absurd things, unhurried, a little tired, kind underneath."],
+  "sp":["Читаю вслух, как читают детям: негромко, с паузами и совершенно серьёзно. Смешно пусть будет тем, кто слушает.", "Male, 50 years old, invented narrator, calm clear light baritone, reads playful children's verse aloud to a small room, deadpan, unhurried, precise diction, small pauses at line ends."]
+ },
+ "poets": {
+  "m": "Male actor, 35 years old, warm velvety baritone, reads Pushkin aloud lightly and elegantly, smiling, with clear rhythm of the verse and short pauses at line ends, intimate, close microphone.",
+  "m2": "Male, 28 years old, very deep powerful bass, a futurist poet declaiming on a city square: passionate, defiant, big contrasts from whisper to thunder, long dramatic pauses between phrases, strong rhythm.",
+  "f": "Female actress, 35 years old, low quiet chesty voice, reads a dark fatalistic poem at night almost in a whisper, cold, slow, hypnotic, long pauses after each line.",
+  "f2": "Female actress, 45 years old, rich noble contralto, reads solemn Pushkin verse with awe and tenderness for the city, steady majestic rhythm, slow, building up to the end."
+ },
+ "take": {
+  "onegin": "p_onegin_37",
+  "mogli": "p_mogli_51",
+  "blok": "p_blok_11",
+  "petra": "p_petra_11",
+  "poslushayte": "p_poslushayte_23"
+ }
+}

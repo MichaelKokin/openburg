@@ -1,0 +1,41 @@
+name: Место
+description: Расскажите о любимом месте в Петербурге. Может, его построит кто-то другой
+title: "Место: "
+labels: ["место"]
+body:
+  - type: input
+    id: gde
+    attributes:
+      label: Что это и где
+      description: Название и адрес. Или координаты с карты
+      placeholder: Двор на Моховой, 28
+    validations:
+      required: true
+  - type: input
+    id: kogda
+    attributes:
+      label: Какие годы
+      placeholder: "2014–2016"
+  - type: textarea
+    id: pamyat
+    attributes:
+      label: Как вы его помните
+      description: Чем пахло, что было слышно, кто там сидел, о чём болтали. Знакомых зовите именем, без фамилий
+    validations:
+      required: true
+  - type: textarea
+    id: delo
+    attributes:
+      label: Что там можно сделать
+      placeholder: Погладить кота, попросить огня, посидеть на трансформаторной будке
+  - type: textarea
+    id: foto
+    attributes:
+      label: Ссылки на фотографии
+      description: Чем больше, тем точнее. Чужие снимки в игру не попадут, по ним только сверяются
+  - type: checkboxes
+    id: kto
+    attributes:
+      label: Кто построит
+      options:
+        - label: Построю сам или с агентом

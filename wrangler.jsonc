@@ -1,0 +1,18 @@
+// Сервер игры на Cloudflare Workers. Как выложить свою копию — worker/README.md
+{
+  "name": "openburg",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  // Сама игра. Совпавший файл отдаётся сразу, без кода и бесплатно
+  "assets": { "directory": "game", "binding": "ASSETS" },
+  // Комната для прогулок и книга жалоб. Обе живут на бесплатном тарифе
+  "durable_objects": {
+    "bindings": [
+      { "name": "KOMNATA", "class_name": "Komnata" },
+      { "name": "KNIGA", "class_name": "Kniga" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Komnata", "Kniga"] }],
+  // Журналов не ведём: в них попали бы адреса гостей
+  "observability": { "enabled": false }
+}

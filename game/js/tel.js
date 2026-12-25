@@ -1,0 +1,113 @@
+// ─── Телефон. Айфон молча закрывает вкладку, которая просит слишком много памяти, и открывает её заново.
+// Поэтому здесь всё по одному: на видеокарте только та часть города, где вы стоите (kuski.js), прежняя выгружается
+// ДО того, как строится новая; картинки людей и неба мельче, лишние отпускаются; лендинг ничего не грузит, пока не нажали «Гулять».
+// Настольная версия этот файл не трогает: tel() вызывается только на телефоне. ───
+import {part} from './kuski.js';import {Renderer} from './render.js';import {CH} from './folk.js';import {TX,HAIR} from './cast.js';import {A,AH,drawAtlas} from './atlas.js';
+const P=Renderer.prototype,{min,max,abs,hypot,ceil}=Math,RAW={premultiplyAlpha:'none',colorSpaceConversion:'none'};
+const frames=n=>new Promise(r=>{let i=0;const f=()=>++i>n?r():setTimeout(f,17);f()}),clear=b=>{try{b.transfer?.(0)}catch{}};
+// уменьшенная картинка: сразу при раскрытии, а где браузер так не умеет — через холст
+export async function small(b,w,h){let i;try{i=await createImageBitmap(b,{...RAW,resizeWidth:w,resizeHeight:h,resizeQuality:'high'})}catch{i=await createImageBitmap(b)}if(i.width===w)return i;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,w,h);i.close?.();return c}
+// ── экран «дальше никак»: вместо чёрного прямоугольника — слова и кнопка ──
+export function lost(G,ui,a,b){G.play=false;document.exitPointerLock?.();if(document.querySelector('#wait button'))return;ui.wait(1,a,b);const w=document.getElementById('wait');const k=document.createElement('button');k.className='go2';k.type='button';k.textContent='Загрузить заново';k.style.marginTop='1rem';k.onclick=()=>location.reload();w.append(k)}
+export const LOST=['Картинка пропала','Видеокарте не хватило памяти. Загрузим заново, все на своих местах'];
+
+// ступени облегчения. Ноль — обычный телефон; дальше — если в прошлый раз вкладка упала
+const Q=[{tex:512,as:.5,sh:[1536,1024,1024],lo:512,hd:2,mid:3,sky:2048,leaf:1024,lv:2,ppl:26},
+ {tex:256,as:.375,sh:[1024,1024,512],lo:512,hd:1,mid:1,sky:1024,leaf:1024,lv:4,ppl:18},
+ {tex:256,as:.25,sh:[768,512,512],lo:256,hd:0,mid:1,sky:1024,leaf:512,lv:5,ppl:12}];
+// куда ведёт каждое место: мир и его часть
+const TO={troi:['m','b'],troin:['m','b'],stop:['m','l'],podp:['m','l'],med:['cen','a'],neva:['cen','a'],isa:['cen','a'],zin:['cen','b'],kupol:['cen','b'],nekz:['m','s'],bel:['fon',''],nab:['fon',''],belo:['fon','']};
+const SAY={ms:['Улица Некрасова','Идём дворами, так быстрее'],ml:['Литейный проспект','Ждём зелёного, он тут длинный'],mb:['Троицкий мост','Мост сведён, я проверил'],cena:['Сенатская площадь','Медный всадник никуда не ускакал'],cenb:['Дом Зингера','На Невском пробка, но мы пешком'],fon:['Мост Белинского','Сворачиваем к Фонтанке'],p:['Едем','Собираем дома по карте']};
+
+export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,first:['m','s'],want:null};
+ // ── защита от петли: если прошлый запуск оборвался посреди игры, следующий легче ──
+ const S=store.get('tel',{})??{};let lv=S.l|0,good=S.n|0,live=0;const save=on=>store.set('tel',{l:lv,n:good,on:on?1:0});
+ if(S.on){lv=min(2,lv+1);good=0;T.fell=1}else if(lv&&good>=3){lv--;good=0}save(0);
+ const mark=()=>save(live&&!document.hidden);let seen=0;document.addEventListener('visibilitychange',()=>{seen=performance.now();mark();if(!document.hidden)snd.ctx?.resume?.().catch?.(()=>{})});addEventListener('pagehide',()=>save(0));
+ // после звонка или блокировки экрана айфон ждёт касания, чтобы вернуть звук
+ document.addEventListener('touchend',()=>{const c=snd.ctx;if(c&&c.state!=='running')c.resume?.().catch?.(()=>{})},{passive:true});
+ T.lost=()=>{if(!document.hidden&&performance.now()-seen>3000&&live){lv=min(2,lv+1);good=0}live=0;save(0)};
+ const q=T.q=Q[lv];T.level=lv;
+
+ // ── ожидание: пока оно на экране, кадры не рисуем ──
+ const w0=ui.wait.bind(ui);let ti=null,top=0,lo=0,hi=1;ui.wait=(on,a,b)=>{T.busy=!!on;if(on)ti=[a??'Едем в центр',b??'Мосты сведены, пробок нет'];w0(on,...(ti??[]))};
+ const go=(a,b,x=0,y=1)=>{lo=top=x;hi=y;ui.wait(1,a,b)};
+ ui.progress=v=>{if(!T.busy||!ti)return;top=max(top,lo+(hi-lo)*min(1,v));const e=document.getElementById('wait')?.lastChild;if(e?.tagName==='SPAN')e.textContent=ti[1]+' · '+(top*100|0)+'%'};
+ ui.fail=t=>{live=0;save(0);lost(G,ui,'Не загрузилось',t)};
+
+ // ── сборка: отдельный поток шлёт куски, каждый сразу уходит на видеокарту, и память от него свободна ──
+ function put(W,k){const gl=R().gl,c=k.c,v=gl.createVertexArray(),b=gl.createBuffer(),e=gl.createBuffer(),A=(i,n,t,z,o)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,t,z,28,o)};gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,k.vb,gl.STATIC_DRAW);A(0,3,gl.FLOAT,false,0);A(1,4,gl.BYTE,true,12);A(2,2,gl.FLOAT,false,16);A(3,4,gl.UNSIGNED_BYTE,true,24);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,k.ib,gl.STATIC_DRAW);gl.bindVertexArray(null);
+  // разводное крыло качается, поэтому коробка у него сразу на оба положения
+  if(c.name==='развод'){const z=c.b;c.b=[z[0]-6,min(z[1],-13),z[2]-1,z[3]+6,max(z[4],46),z[5]+1]}
+  // линия гранита: по ней решаем, близко ли вода
+  if(/^берег -?\d/.test(c.name)){const f=new Float32Array(k.vb.buffer??k.vb),L=W.bk??=[];for(let i=0;i+7<f.length;i+=28)if(f[i+1]<-3.5&&f[i+8]<-3.5)L.push(f[i],f[i+2],f[i+7],f[i+9])}
+  W.by=(W.by??0)+k.vb.byteLength+k.ib.byteLength;clear(k.vb);clear(k.ib);W.chunks.push(Object.assign(c,{v,gb:b,ge:e,iw:k.w,it:k.w===2?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT}));W.B.push(b,e);W.vs.push(v)}
+ const build=(w,p,add)=>new Promise((ok,no)=>{let W=null,t=0,n=0;const end=(f,v)=>{clearTimeout(t);W?.terminate();W=null;f(v)},wait=()=>{clearTimeout(t);t=setTimeout(()=>end(no,new Error('сборка не отвечает')),90000)},here=()=>{clearTimeout(t);W?.terminate();W=null;if(n)return no(new Error('сборка оборвалась'));part(w,p,add).then(ok,no)};
+  try{W=new Worker(new URL('./part_worker.js',import.meta.url),{type:'module'});W.onmessage=e=>{const d=e.data;wait();if(d.k){n++;add(d.k)}else if(d.error){console.warn(d.error);here()}else end(ok,d)};W.onerror=e=>{e.preventDefault?.();here()};wait();W.postMessage({w,p})}catch{here()}});
+ T.load=async(w,p)=>{p??=T.want?.[1]??'';const W={v:null,ni:0,chunks:[],B:[],vs:[],part:p},o=await build(w,p,k=>{put(W,k);ui.progress(.1+.6*min(1,W.chunks.length/({ms:80,ml:32,mb:20,cena:263,cenb:202,fon:329}[w+p]??60)))});
+  o.m.W=W;o.m.chunks=[{v0:o.m.n0}];return o};
+
+ // вывески и плакаты рисуем на лист полосами: целиком холст — тридцать мегабайт
+ T.sheet=()=>{const r=R(),s=q.as,h=1024,c=document.createElement('canvas');drawAtlas(c,s,0,h);P.atlas.call(r,c,AH*s);for(let y=h;y<ceil(A.$h*s);y+=h){drawAtlas(c,s,y,h);r.atlasPut(c,0,y)}r.atlasDone();c.width=c.height=0};
+ // ── рисовальщик под телефон ──
+ let keep=null;// лампы и зонды улиц одни на все части: на них держатся огни разводки
+ T.fit=r=>{const gl=r.gl;Object.assign(r.q,{sh:q.sh,hd:3.4,kb:1});
+  r.upload=function(m){if(m.W)return m.W;const o=P.upload.call(this,m);for(const k of['pos','nrm','uv','col','idx'])clear(m[k].buffer);return o};
+  r.drop=function(k){const vs=this.WS?.[k]?.W.vs,ok=P.drop.call(this,k);if(ok&&vs)for(const v of vs)gl.deleteVertexArray(v);return ok};
+  r.world=function(m,k='m'){if(k==='m'&&m.W){const o=this.WS?.m;if(o){gl.deleteBuffer(o.glow.b);gl.deleteVertexArray(o.glow.v)}if(keep){m.lights=keep.lights;m.probes=keep.probes}else keep={lights:m.lights,probes:m.probes}}return P.world.call(this,m,k)};
+  // свет: из большого снимка берём только строки тех вершин, что загружены
+  r.light=async function(img,meta,k='m'){const w=this.WS[k],C=w?.W.chunks;if(!meta||!w||meta.n!==w.n&&meta.n0!==w.n0)return false;Object.assign(w,{pd:meta.p});if(k==='m')keep.meta=meta;if(this.wk===k)this.pd=w.pd;if(!img)return!C.length;img=await createImageBitmap(img,RAW);
+   const L=[];for(const c of[...C].sort((a,b)=>a.v0-b.v0)){const a=c.v0>>11,b=(c.v1-1>>11)+1,l=L[L.length-1];if(l&&a<=l[1]+8)l[1]=max(l[1],b);else L.push([a,b])}let H=0;for(const l of L){l[2]=H;H+=l[1]-l[0]}if(!H){img.close?.();return true}
+   const t=gl.createTexture(),bind=()=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t)};bind();gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGB8,2048,H*2);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+   for(const[a,b,o]of L)for(const s of[0,1])for(let y=a;y<b;y+=512){const n=min(512,b-y),i=await createImageBitmap(img,0,y+s*meta.h,2048,n,RAW);bind();gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texSubImage2D(gl.TEXTURE_2D,0,0,o+y-a+s*H,2048,n,gl.RGB,gl.UNSIGNED_BYTE,i);i.close?.()}
+   img.close?.();for(const c of C){const l=L.find(l=>c.v0>>11>=l[0]&&c.v0>>11<l[1]);c.lb=c.v0+(l[2]-l[0])*2048}
+   Object.assign(w,{lm:t,lh:H});if(this.wk===k)Object.assign(this,{lm:t,lh:H});return true};
+  // выкройки людей спрятаны в точках картинки: читаем полосами, чтобы не держать три копии разом
+  r.people=async function(img,J){const i=await createImageBitmap(img,RAW),W=i.width,H=i.height,b=new Uint8Array(W*H*3),h=256,px=new Uint8Array(W*h*4);let j=0;for(let y=0;y<H;y+=h){const n=min(h,H-y),s=await createImageBitmap(i,0,y,W,n,RAW),t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,s);const f=this.fbo(t);gl.readPixels(0,0,W,n,gl.RGBA,gl.UNSIGNED_BYTE,px);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(f);gl.deleteTexture(t);s.close?.();for(let k=0,e=W*n*4;k<e;k+=4){b[j++]=px[k];b[j++]=px[k+1];b[j++]=px[k+2]}}i.close?.();return P.people.call(this,{px:b},J)};
+  // мелочь вдали: машина за полтораста метров — десяток точек, а треугольников в ней восемь тысяч
+  r.pick=function(vp,s,refl){const c=this.cp,far=refl&&!this.sea?45:1e9,m=refl?.06:.03;if(refl&&s.zone==='cen'&&this.py<-3&&away(c))return[];return P.pick.call(this,vp,s,refl).filter(k=>{if(refl&&s.inside&&k.zone!==s.zone)return false;const b=k.b,d=hypot(max(b[0]-c[0],0,c[0]-b[3]),max(b[2]-c[2],0,c[2]-b[5]));return d<(refl?12:30)||d<far&&(k.sz??=hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2]))/d>m})};
+  // в центре отражает только вода; дальше тридцати метров от гранита она отражает одно небо, город второй раз не рисуем
+  let wt=-9,wd=0;const away=c=>{const t=performance.now()/1000;if(abs(t-wt)<.2)return wd;wt=t;const L=r.W?.bk??[];let d=1e9;for(let i=0;i<L.length;i+=4){const x=L[i],z=L[i+1],u=L[i+2]-x,v=L[i+3]-z,k=max(0,min(1,((c[0]-x)*u+(c[2]-z)*v)/(u*u+v*v||1)));d=min(d,hypot(x+u*k-c[0],z+v*k-c[2]))}return wd=d>30};
+  // фактуры стен ждут, пока город построится: вместе они не помещаются
+  r.gap=async()=>{do await frames(3);while(T.busy)};
+  // размер экрана на айфоне дёргается, пока прячется адресная строка: ждём, когда успокоится
+  let ok='',nx='',nt=0;r.resize=function(){const k=this.cv.clientWidth+'x'+this.cv.clientHeight,t=performance.now();if(this.T&&k!==ok){if(k!==nx){nx=k;nt=t}if(t-nt<300)return}ok=nx=k;P.resize.call(this)};
+  r.leaves=async function(){const r=await fetch('assets/leaf.webp'),i=await small(await r.blob(),q.leaf,q.leaf>>1),t=this.up(i,1);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LEVEL,6);this.tLf=t;this.sk=[null,null]};
+  // небо: держим только то, что видно
+  r.skyTex=function(i){const Z=this.skT??={},z=Z[i]??={t:null,w:0};z.u=this.t;if(!z.w){z.w=1;fetch('assets/sky/'+i+'.webp').then(r=>{if(!r.ok)throw new Error(i);return r.blob()}).then(b=>small(b,q.sky,Math.round(q.sky*.2578125))).then(b=>{const t=this.up(b,0);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);z.t=t;z.s=2;for(const k in Z)if(Z[k]!==z&&Z[k].t&&this.t-Z[k].u>1){gl.deleteTexture(Z[k].t);delete Z[k]}}).catch(e=>{z.w=0;console.warn('небо',e)})}return z.t??this.t1s};
+  r.folkLoad=folk};
+ // ── звук: одна дорожка и 32 килогерца вместо 23 мегабайт на запись; что не слышно восемь секунд, то отпускаем ──
+ snd.dec=async a=>{const c=snd.ctx,C=window.OfflineAudioContext||window.webkitOfflineAudioContext;let b;try{b=await new C(1,1,32000).decodeAudioData(a.slice(0))}catch{b=await c.decodeAudioData(a)}if(b.numberOfChannels<2)return b;const m=c.createBuffer(1,b.length,b.sampleRate),o=m.getChannelData(0),x=b.getChannelData(0),y=b.getChannelData(1);for(let i=0;i<o.length;i++)o[i]=(x[i]+y[i])*.5;return m};
+ snd.low=(k,s,g,t)=>{if(g>=.012){s.z=0;return false}s.z||=t;if(t-s.z<8)return false;try{s.n.stop();s.n.disconnect();s.p.disconnect()}catch{}delete snd.src[k];return true};
+ // ── люди: вдали 512 точек, рядом — полная картинка, но только у знакомых лиц и двух-трёх ближайших ──
+ let fl=0,vip=null;const kill=(gl,f,...k)=>{for(const n of k)if(f[n]&&(n!=='c'||f.c!==f.lo)){gl.deleteTexture(f[n]);f[n]=null}};
+ function folk(){const gl=this.gl,F=Object.values(this.ft),t=performance.now()/1000;vip??=new Set(G.npc.filter(n=>n.name).map(n=>n.tx??n.h));for(const f of F)if(f.d<1e9){f.see=t;f.dn=f.d}else if(t-(f.see??0)>.4)f.dn=1e9;
+  const need=F.filter(f=>f.s===0&&!f.w&&f.d<1e9).sort((a,b)=>a.d-b.d);
+  while(fl<3&&need.length){const f=need.shift();f.w=1;fl++;(async()=>{const h=await Promise.all([this.fget(f.id,'c').then(b=>small(b,q.lo,q.lo>>1)),HAIR[f.id]||CH[TX[f.id]??f.id].op?this.fget(f.id,'h').then(b=>small(b,256,256)):null,f.hm??(HAIR[f.id]?this.hairOf(f.id):null)]);f.lo=f.c=this.up(h[0],1);if(h[1])f.h=this.up(h[1],1);f.hm=h[2];f.see=performance.now()/1000;f.s=1;f.w=0})().catch(e=>{f.er=(f.er??0)+1;f.w=f.er>3?1:0;console.warn(e)}).finally(()=>fl--)}
+  // крупные: ближайшим; ушёл — отпускаем
+  const big=(v)=>F.filter(f=>f.hd&&vip.has(f.id)===v),hot=F.filter(f=>f.s>0&&f.d<3.4&&!f.hd&&!f.hw).sort((a,b)=>a.d-b.d);
+  for(const f of F)if(f.hd&&t-(f.u2??0)>4){kill(gl,f,'c','n');f.c=f.lo;f.n=null;f.hd=0}for(const f of F)if(f.hd&&f.dn<4.5)f.u2=t;
+  const f=hot.find(f=>big(vip.has(f.id)).length<(vip.has(f.id)?q.hd:q.mid));if(f&&!this.fh){const v=vip.has(f.id),W=v?2048:1024;f.hw=1;this.fh=1;(async()=>{const a=await this.fget(f.id,'c'),b=await this.fget(f.id,'n'),i=await(v?createImageBitmap(a,RAW):small(a,W,W>>1)),j=await small(b,v?1024:512,v?512:256);if(!(f.s>0)){i.close?.();j.close?.();return}f.c=this.up(i,1);f.n=this.up(j,0);f.hd=1;f.u2=performance.now()/1000})().catch(e=>console.warn(e)).finally(()=>{f.hw=0;this.fh=0})}
+  // кого давно не видно — забываем, если картинок накопилось много
+  const on=F.filter(f=>f.s>0);if(on.length>q.ppl)for(const f of on.sort((a,b)=>(a.see??0)-(b.see??0)).slice(0,on.length-q.ppl))if(t-(f.see??0)>6&&!f.hw){f.s=0;f.hd=0;kill(gl,f,'c','n','lo','h');f.c=null}
+  for(const f of F)f.d=1e9}
+
+ // ── переезды ──
+ const need=id=>TO[id]??(G.MS?.go[id]?['p',G.MS.go[id].id]:['m',G.VEN?.[id]?.zone==='lit'?'l':'s']),have=(n,r=R())=>n[0]==='p'?!!r.WS?.['p:'+n[1]]:r.WS?.[n[0]]?.W.part===n[1];
+ // всё тяжёлое — долой; от улиц остаются только размеры залов, лампы и пустой список кусков
+ function free(){const r=R(),gl=r.gl;for(const k in G.NY?.W??{})G.NY.drop(k);r.wk=null;r.own=null;D.shed();const m=r.WS?.m;if(m){for(const b of m.W.B)gl.deleteBuffer(b);for(const v of m.W.vs)gl.deleteVertexArray(v);if(m.lm)gl.deleteTexture(m.lm);m.lm=null;Object.assign(m.W,{chunks:[],B:[],vs:[],part:'-'})}r.lm=null;gl.flush()}
+ async function street(p){const li=D.load('assets/light.webp','blob').then(D.bmp).catch(()=>null),o=await T.load('m',p),r=R();r.world(o.m,'m');if(!await r.light(await li,keep.meta,'m'))console.warn('свет не совпал с геометрией')}
+ const swap=async(n,f)=>{const[a,b]=SAY[n[0]==='p'?'p':n[0]+n[1]]??SAY.p;ui.close?.();go(a,b,T.half?.5:0);T.half=0;T.want=n;await frames(3);try{free();await frames(2);if(n[0]==='m')await street(n[1]);f();if(n[0]==='m')ui.wait(0)}catch(e){console.error(e);ui.fail('Не хватило памяти или интернета. Попробуйте ещё раз')}};
+ T.travel=v=>(id,now)=>{const n=need(id);if(have(n)){v(id,now);return}if(T.mv)return;T.mv=1;swap(n,()=>v(id,1)).finally(()=>{T.mv=0})};
+ // трамвай с Литейного на мост и обратно
+ T.over=(z,f)=>{const n=['m',z==='br'?'b':'l'];if(have(n))ui.fade(f);else swap(n,f)};
+ // от Сенатской до Зингера можно дойти пешком: на полпути меняем одну половину центра на другую
+ setInterval(()=>{const r=D.R();if(!G.play||T.busy||T.mv||G.zone!=='cen'||!r?.WS?.cen)return;const p=r.WS.cen.W.part,w=p==='a'&&G.p.x>-1840?'b':p==='b'&&G.p.x<-1960?'a':null;if(!w)return;T.mv=1;(async()=>{T.want=['cen',w];go(...SAY['cen'+w]);await frames(3);free();await D.center();R().use2('cen');G.snap=2;ui.wait(0)})().catch(e=>{console.error(e);ui.fail('Связь пропала на полдороге')}).finally(()=>{T.mv=0})},1000);
+
+ // ── вход ──
+ let boot=null;const begin=n=>{T.first=n[0]==='m'?n:['m','-'];return boot().then(()=>{if(!window.READY)return false;T.on=1;return true})};
+ T.run=b=>{boot=b;if(window.MANUAL===1){begin(['m','s']);return}ui.ready();if(T.fell){const s=document.getElementById('st');if(s)s.textContent='В прошлый раз телефон не осилил культурную программу. Теперь пойдём налегке.'}};
+ // карту города под игрой не держим: её холсты вернёт ui.city()
+ const fold=()=>setTimeout(()=>{if(G.play)for(const c of document.querySelectorAll('#top canvas'))c.width=c.height=1},900);
+ T.start=s=>(o,g)=>{if(T.on||!boot){live=1;mark();fold();return s(o,g)}snd.start();live=1;save(1);G.play=false;const n=need(g??'mayak'),t=SAY[n[0]==='p'?'p':n[0]+n[1]]??SAY.p;T.half=n[0]!=='m';go(t[0],t[1],0,T.half?.5:1);begin(n).then(k=>{if(!k)return;s(o,g);fold();if(!T.mv)ui.wait(0);setTimeout(()=>{if(live){good++;mark()}},60000)})};
+ return T}

@@ -1,0 +1,105 @@
+// ─── Праздничный город: заготовки украшений. ───
+// Всё строится обычным Mesh (mesh.js) и рисуется материалами N ниже: их знает только праздничный шейдер (ny_gl.js),
+// в обычном городе этого кода нет. m — Mesh, у которого есть m.bulbs (ореолы лампочек) и m.nl (тёплый свет вокруг).
+import {M,rng,hex,mixc,lerp} from './mesh.js';
+const {PI,sin,cos,max,min,abs,hypot,round,floor,ceil,sqrt,atan2}=Math;
+// материалы: хвоя, снег, мишура, лампочка, лёд, ёлочный шар, след на снегу
+export const N={NEEDLE:90,SNOW:91,TINSEL:92,BULB:94,ICE:95,BALL:96,STEP:97};
+// как горит лампочка: целая часть фазы — рисунок, дробная — место в волне
+export const RITM={rovno:0,volna:1,sami:2,cherez:3,svecha:4,iskra:5,kapel:6};
+export const TEPLO=[0xffc070],RAZNO=[0xff4a2a,0xffb23a,0x3fd06a,0x3a7bff,0xff5fa0],SINE=[0x9fc8ff,0xdfeaff],SOVOK=[0xff5136,0xffc23c,0x46c46a,0x4a86ff];
+const lin=c=>(typeof c==='number'?hex(c):c).map(v=>Math.pow(v,2.2)),TP=PI*2;
+const S={mob:false};export const setMob=v=>{S.mob=v};
+export const mob=()=>S.mob;
+// ── свет ──
+// тёплый свет вокруг: сила i (1 — небольшая гирлянда, 4 — ёлка), R — докуда достаёт, ph — если должен дышать вместе с лампочками
+export function svet(m,x,y,z,c,i=1,R=6,ph=0){m.nl.push({p:m.P(x,y,z),c:lin(c).map(v=>v*i),R,ph,zone:m.cur?.zone??m.zone,room:m.cur?.room});return m}
+// только ореол, без самой лампочки
+export function oreol(m,x,y,z,r,c,k=1,ph=0){const p=m.P(x,y,z),q=lin(c),a=max(...q)||1;m.bulbs.push([p[0],p[1],p[2],r,q[0]/a*k,q[1]/a*k,q[2]/a*k,ph,m.cur?.zone??m.zone,m.cur?.room]);return m}
+// лампочка: r — радиус, c — цвет, ph — RITM.x + доля волны, g — радиус ореола (0 — без него), i — яркость самой колбы
+export function lampa(m,x,y,z,{c=TEPLO[0],r=.014,ph=0,g=r*9,i=5,k=1}={}){m.set(N.BULB,c);const s=m.n,V=[[r,0,0],[-r,0,0],[0,r*1.25,0],[0,-r*1.25,0],[0,0,r],[0,0,-r]];for(const v of V)m.v(x+v[0],y+v[1],z+v[2],v[0],v[1],v[2],ph,i);for(const[a,b,c]of[[0,2,4],[4,2,1],[1,2,5],[5,2,0],[4,3,0],[1,3,4],[5,3,1],[0,3,5]])m.tri(s+a,s+b,s+c);if(g)oreol(m,x,y,z,g,c,k,ph);return m}
+// ── провод ──
+// провисшая нить между опорными точками: [[x,y,z],…]
+export function nit(P,sag,n=0){const o=[];for(let j=0;j<P.length-1;j++){const a=P[j],b=P[j+1],L=hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),s=typeof sag==='number'?sag:L*.05,k=n||max(3,min(14,ceil(L/.7)));for(let i=j?1:0;i<=k;i++){const t=i/k;o.push([lerp(a[0],b[0],t),lerp(a[1],b[1],t)-s*4*t*(1-t),lerp(a[2],b[2],t)])}}return o}
+const along=P=>{const l=[0];for(let i=1;i<P.length;i++)l.push(l[i-1]+hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]));return{L:l.at(-1),at(s){let i=1;while(i<l.length-1&&s>l[i])i++;const t=min(1,max(0,(s-l[i-1])/(l[i]-l[i-1]||1))),a=P[i-1],b=P[i];return[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}}};
+/** Гирлянда: провод с лампочками.
+ *  P — точки опоры; sag — провис в метрах (сам ~5 % пролёта); step — через сколько метров лампочка; c — цвета по очереди;
+ *  r — радиус колбы; g — ореол; b — рисунок мигания RITM; wl — длина волны в метрах; drop — на сколько лампочка ниже провода;
+ *  l — сила тёплого света вокруг (0 — нет), le — через сколько метров его источники; wire — цвет провода (0 — без провода). */
+export function garland(m,P,o={}){const mb=S.mob?1.7:1,{step=.24,c=TEPLO,r=.014,b=RITM.volna,wl=5,drop=.035,l=.5,le=5,wire=0x14171b,i=5,k=1}=o,g=o.g??r*10,Q=nit(P,o.sag),A=along(Q);
+ if(wire){m.set(M.WIRE,wire,(o.wr??.005)/.05);m.tube(Q,.008,3)}
+ const n=max(1,round(A.L/(step*mb))),ph0=o.ph??0;for(let j=0;j<=n;j++){const s=A.L*j/n,p=A.at(s);lampa(m,p[0],p[1]-drop,p[2],{c:c[j%c.length],r,g:g*(S.mob?1.15:1),i,k,ph:b+((s/wl+ph0)%1)*.999})}
+ if(l){const q=c.map(lin).reduce((a,v)=>a.map((x,i)=>x+v[i]/c.length),[0,0,0]).map(v=>Math.pow(v,1/2.2)),e=max(1,round(A.L/le));for(let j=0;j<e;j++){const p=A.at(A.L*(j+.5)/e);svet(m,p[0],p[1]-.1,p[2],q,l,o.R??6,b===RITM.rovno?0:.5)}}return A}
+// бахрома: короткие нити вниз с карниза («тающие сосульки»)
+export function bahroma(m,a,b,o={}){const{c=TEPLO,len=.55,gap=.16,step=.11,r=.009,l=.4,le=4,b:rt=RITM.sami}=o,mb=S.mob?1.8:1,L=hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),n=max(1,round(L/(gap*mb))),R=rng(o.seed??7);m.set(M.WIRE,o.wire??0xd8dce0,.004/.05);m.tube([a,b],.006,3);for(let j=0;j<=n;j++){const t=j/n,p=[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)],h=len*(.45+.55*[1,.4,.75,.3,.9,.55][j%6]),k=max(1,round(h/(step*mb)));m.set(M.WIRE,o.wire??0xd8dce0,.003/.05);m.tube([p,[p[0],p[1]-h,p[2]]],.004,3);for(let i=1;i<=k;i++)lampa(m,p[0],p[1]-h*i/k,p[2],{c:c[(i+j)%c.length],r,g:o.g??r*8,i:o.i??4,ph:rt===RITM.kapel?6+((i/k*.5+R())%1)*.99:rt+R()*.99})}
+ if(l){const e=max(1,round(L/le));for(let j=0;j<e;j++){const t=(j+.5)/e;svet(m,lerp(a[0],b[0],t),lerp(a[1],b[1],t)-len*.5,lerp(a[2],b[2],t),c[0],l,o.R??5)}}}
+// ── хвоя ──
+// еловая лапа карточками (sn:0 — без снега): o — откуда, d — куда растёт (длина = размер), up — где у лапы верх, w — ширина в долях длины; n3 — середина дерева для мягкого света
+const kr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nm=v=>{const l=hypot(...v)||1;return v.map(x=>x/l)};
+export function lapa(m,o,d,{w=.8,c=0x2f4a2a,up=[0,1,0],droop=.18,iz=.024,mid,roll=0,seg=3,sn=1}={}){const L=hypot(...d),t=nm(d);let s=nm(kr(t,up));const u=kr(s,t);if(roll){const a=cos(roll),b=sin(roll);s=s.map((v,i)=>v*a+u[i]*b)}m.set(N.NEEDLE,c,min(1,max(.02,(iz/L-.01)/.2)));const b0=m.n;for(let j=0;j<=seg;j++){const f=j/seg,dy=-droop*L*f*f;for(const q of[-.5,0,.5]){const p=[0,1,2].map(i=>o[i]+d[i]*f+s[i]*q*w*L+(i===1?dy-abs(q)*.10*L:0));const n=mid?[p[0]-mid[0],(p[1]-mid[1])*.55+.55*L+.25,p[2]-mid[2]]:[u[0]+s[0]*q,u[1]+.3,u[2]+s[2]*q];m.v(...p,...n,q*w,sn?f:f+4)}}for(let j=0;j<seg;j++)for(let i=0;i<2;i++){const k=b0+j*3+i;m.tri(k,k+1,k+4);m.tri(k,k+4,k+3);m.tri(k,k+4,k+1);m.tri(k,k+3,k+4)}return m}
+// шар: колпачок, петелька, сам шар; r — радиус; t: 0 зеркальный, 1 матовый, 2 с полосой
+export function shar(m,x,y,z,r,c,t=0){m.push().T(x,y-r,z);if(t===1){m.set(M.SMOOTH,c);m.sphere(0,0,0,r,S.mob?7:10)}else{m.set(N.BALL,c,t===2?.5:1);m.sphere(0,0,0,r,S.mob?8:12)}m.set(M.GOLD,0xd9b25a);m.cyl(0,r*.94,0,r*.22,r*.22,6);m.pop();return m}
+// игрушка-сосулька, витая
+export function vitushka(m,x,y,z,h,c){const P=[];for(let i=0;i<=8;i++){const t=i/8;P.push([x+cos(t*14)*h*.06*(1-t),y-h*t,z+sin(t*14)*h*.06*(1-t)])}m.set(N.BALL,c,1);m.tube(P,t=>h*.055*(1-t*.8),5)}
+// звезда на макушку; f — светится сама
+export function zvezda(m,x,y,z,r,{c=0xd02a1c,f=1,ph=0,l=0,ry=0,n=5}={}){m.push().T(x,y,z).RY(ry);const d=r*.24;for(const s of[1,-1]){const b=m.n;m.set(f?N.BULB:M.GLOSS,c);const pt=[];for(let i=0;i<n*2;i++){const a=PI/2+i*PI/n,q=i%2?r*.42:r;pt.push([cos(a)*q,sin(a)*q,0])}for(let i=0;i<n*2;i++){const a=pt[i],e=pt[(i+1)%(n*2)],nn=nm(kr([a[0],a[1],-d*s],[e[0]-a[0],e[1]-a[1],0])).map(v=>v*s);const k=m.n;m.v(0,0,d*s,...nn,ph,1.3);m.v(...a,...nn,ph,1.3);m.v(...e,...nn,ph,1.3);s>0?m.tri(k,k+1,k+2):m.tri(k,k+2,k+1)}}
+ m.set(M.GOLD,0xd9b25a);const R=[];for(let i=0;i<n*2;i++){const a=PI/2+i*PI/n,q=(i%2?r*.42:r)*1.02;R.push([cos(a)*q,sin(a)*q,0])}m.tube(R,r*.035,4,true);m.pop();if(f)oreol(m,x,y,z,r*2.6,c,.8,ph);if(l)svet(m,x,y,z,c,l,r*20,ph);return m}
+/** Ёлка: ствол, лапы ярусами, гирлянда по спирали, игрушки, звезда. y — пол, h — высота.
+ *  toys — 0…1 сколько шаров, tc — их цвета, lights — 0…1 сколько лампочек, c — цвета гирлянды, b — рисунок мигания, star — цвет звезды (0 — без),
+ *  l — свет вокруг (сам ~h), pot — подставка: 'krest' | 'vedro' | 0, mish — мишура, gus — густота, tilt — наклон, ry — куда смотрит звезда, sn:0 — без снега (дома). */
+export function elka(m,x,y,z,h,o={}){const{toys=1,lights=1,star=0xd8301c,seed=3,c=TEPLO,tc=[0xc4261c,0xd9a62e,0x2a5fb0,0xd7dbe0,0x2f8a4a],b=RITM.sami,pot='krest',gus=1,wd=.33,cc=0x324a30,tilt=0,sn=1}=o,R=rng(seed),mb=S.mob?.62:1,big=h>3.4,a0=R()*TP;m.push().T(x,y,z);if(tilt)m.RZ(tilt);m.push().RY(a0);
+ const y0=h*(o.y0??.10),rad=t=>h*wd*Math.pow(1-t,.90)*(1-.06*sin(t*11+seed))+h*.010;
+ m.set(M.WOOD,0x4a3626);m.tube([[0,0,0],[R()*.01*h,h*.5,0],[0,h*.97,0]],t=>h*.017*(1-t*.86)+.004,6);
+ if(pot==='krest'){m.set(M.WOOD,0x6b5138);const w=h*.13;m.box(-w,0,-w*.12,w,h*.028,w*.12,'xXyYzZ',1);m.box(-w*.12,0,-w,w*.12,h*.028,w,'xXyYzZ',1)}else if(pot==='vedro'){m.set(M.TIN,0x9aa2a6);m.lathe([[h*.045,0],[h*.06,h*.10],[h*.063,h*.10],[h*.055,h*.095],[0,h*.092]],12)}
+ // нутро: тёмная хвоя, чтобы дерево не просвечивало насквозь
+ m.set(M.SMOOTH,hex(cc).map(v=>v*.34));m.lathe([[rad(0)*.30,y0+h*.05],[rad(.3)*.44,y0+(h-y0)*.3],[rad(.65)*.40,y0+(h-y0)*.65],[0,h*.94]],8);
+ // веточка длиной ls; ветка — конец и две боковых, у больших ёлок ещё пара ближе к стволу
+ const ls=min(.80,max(.15,.10+h*.085))/(S.mob?.82:1),iz=o.iz??min(.030,.010+h*.0036),T=max(8,round((h-y0)/(ls*.36)*gus*(S.mob?.8:1))),E=[];
+ for(let j=0;j<T;j++){const t=j/T,yy=y0+(h-y0)*t*.965,r=rad(t),n=max(4,round(TP*r/(ls*.52)*gus*mb)),el=lerp(-.20,.55,t*t);for(let i=0;i<n;i++){const a=TP*(i+R()*.6)/n+j*2.4,q=r*(.84+R()*.28),e=el+(R()-.5)*.22,g=.72+R()*.5,k=hex(cc).map((v,u)=>v*g*(u===0?.85+R()*.35:u===2?.85+R()*.3:1)),L=min(ls*(.85+R()*.35),q*.95),mid=[0,yy-r*.30,0];
+   const lap=(da,qq,l,ex,ro)=>{const A=a+da,d=[cos(A)*cos(e+ex)*l,sin(e+ex)*l,sin(A)*cos(e+ex)*l],s=[cos(a)*(qq-l*.9),yy+(qq-l)*sin(el)*.6-.05*qq,sin(a)*(qq-l*.9)];lapa(m,s,d,{c:k,iz,mid,w:.72,droop:.10+R()*.16,roll:ro,sn})};
+   lap(0,q,L,0,(R()-.5)*.7);lap(.55+R()*.3,q*.90,L*.82,-.10,.5);if(!S.mob)lap(-.55-R()*.3,q*.90,L*.82,-.10,-.5);if(q>ls*1.25){lap(.25,q*.66,L,.10,.3);if(!S.mob&&q>ls*2)lap(-.3,q*.45,L,.15,-.3)}E.push([a,yy+q*sin(el)*.6-.05*q-L*.10,q,t,L])}}
+ for(let i=0;i<7;i++)lapa(m,[0,h*(.88+i*.008),0],[cos(i*1.9)*h*.035,h*.085,sin(i*1.9)*h*.035],{w:.8,c:cc,droop:0,iz,mid:[0,h*.8,0],sn});
+ // шары висят на концах лап
+ if(toys){const cn=round((big?h*13:34)*toys*mb),pr=cn/E.length,rr=o.tr??min(.10,.020+h*.0085);for(const[a,yy,q,t]of E){if(R()>pr*(1.25-t*.5))continue;const f=.90+R()*.10,r=rr*(.7+R()*.5)*(1-t*.3),px=cos(a)*q*f,pz=sin(a)*q*f,u=tc[R()*tc.length|0],w=R();if(w<.84)shar(m,px,yy,pz,r,u,w<.52?0:w<.66?1:2);else vitushka(m,px,yy+r*.4,pz,r*3.6,u)}}
+ if(o.mish){const P=[],w=o.mish===true||o.mish===1?4.5:o.mish;for(let i=0;i<=70;i++){const t=.04+i/70*.88,a=i/70*TP*w;P.push([cos(a)*rad(t)*.97,y0+(h-y0)*t-rad(t)*.10+.02*sin(i*1.3)*h*.2,sin(a)*rad(t)*.97])}mishura(m,P,min(.06,.018+h*.004),o.mc??0xc9ccd2)}
+ // лампочки по спирали
+ if(lights){const turns=o.turns??(big?h*.95+2.5:6),n=round((big?h*52:80+h*30)*lights*(S.mob?.42:1)),r=o.r??min(.024,.006+h*.0022);let a=0;for(let i=0;i<n;i++){const u=i/n,t=1-sqrt(1-u*.985);a=TP*turns*t+u*3;const q=rad(t)*(.97+.12*sin(i*2.7)),yy=y0+(h-y0)*t*.965-q*(.10+.05*sin(i*1.9));lampa(m,cos(a)*q,yy,sin(a)*q,{c:c[i%c.length],r,g:o.g??r*(big?9:7),i:o.i??5,ph:b+((b===1?t*2.2:R())%1)*.99})}}
+ {const l=o.l??(lights?min(5,.35+h*.55):0),q=c.map(lin).reduce((a,v)=>a.map((x,i)=>x+v[i]/c.length),[0,0,0]).map(v=>Math.pow(v,1/2.2));if(l){const n=big?3:2;for(let i=0;i<n;i++){const a=i*TP/n-a0+PI/2;svet(m,cos(a)*rad(.2)*1.2,y0+h*(big?.22:.3),sin(a)*rad(.2)*1.2,q,l/n,max(3,h*1.7),0)}if(big)svet(m,0,h*.62,rad(.6)*1.2,q,l*.4,h*1.5,0)}}
+ m.pop();if(star)zvezda(m,0,h*1.0+(o.sr??h*.04+.03)*.75,0,o.sr??h*.04+.03,{c:star,f:o.sf??1,l:0,ry:o.ry??0});
+ m.pop();return m}
+// венок на дверь: x,y,z — середина, r — радиус, смотрит по +z
+export function wreath(m,x,y,z,r,o={}){const R=rng(o.seed??5),n=S.mob?30:64,sn=o.sn??0;m.push().T(x,y,z).RY(o.ry??0);for(let i=0;i<n;i++){const a=TP*i/n+R()*.2,f=[-.9,.1,1][i%3],p=[cos(a)*r*(.80+f*.04),sin(a)*r*(.80+f*.04),.01+R()*.03],t=[-sin(a)+cos(a)*(f*.8+(R()-.5)*.5),cos(a)+sin(a)*(f*.8+(R()-.5)*.5),.15+R()*.5],l=r*(.42+R()*.12);lapa(m,p,nm(t).map(v=>v*l),{sn,w:.8,c:hex(0x2f4a2a).map(v=>v*(.8+R()*.5)),up:[0,0,1],droop:0,iz:.013,mid:[0,0,-r],seg:2})}
+ if(o.toys!==0)for(let i=0;i<7;i++){const a=TP*i/7+.3;m.set(N.BALL,(o.tc??[0xc4261c,0xd9a62e])[i%2],1);m.sphere(cos(a)*r*.84,sin(a)*r*.84,.06,r*.085,8)}
+ if(o.lights)for(let i=0;i<round(18*o.lights);i++){const a=TP*i/round(18*o.lights);lampa(m,cos(a)*r*(.78+.12*(i%3)),sin(a)*r*(.78+.12*(i%3)),.07,{c:(o.c??TEPLO)[i%(o.c??TEPLO).length],r:.006,g:.05,ph:2+R()*.99})}
+ // бант
+ if(o.bow!==0){m.set(M.LEATHER,o.bow??0xb01f1a);for(const s of[-1,1]){m.push().T(0,-r*.82,.09).RZ(s*.35);m.sphere(s*r*.17,0,0,r*.17,8,r*.08);m.pop();m.tube([[0,-r*.82,.09],[s*r*.12,-r*1.05,.08],[s*r*.17,-r*1.3,.05]],r*.035,4)}m.sphere(0,-r*.82,.10,r*.07,7)}m.pop();return m}
+// еловая гирлянда по точкам (перила, косяки, полки)
+export function hvoya(m,P,{r=.09,sag=0,toys=1,lights=1,c=TEPLO,tc=[0xc4261c,0xd9a62e],seed=9,l=.3,sn=0}={}){const Q=nit(P,sag),A=along(Q),R=rng(seed),n=max(3,round(A.L/(S.mob?.05:.021)*(.09/r)));for(let i=0;i<n;i++){const s=A.L*(i+R()*.6)/n,p=A.at(s),e=A.at(min(A.L,s+.05)),t=nm([e[0]-p[0],e[1]-p[1],e[2]-p[2]].map((v,k)=>v+(k===1?1e-4:0))),a=R()*TP,q=nm(kr(t,abs(t[1])<.9?[0,1,0]:[1,0,0])),w=kr(t,q),d=nm(t.map((v,k)=>v*.75+(q[k]*cos(a)+w[k]*sin(a))*.8)).map(v=>v*r*(1.4+R()*.6));lapa(m,p,d,{sn,w:.8,c:hex(0x2f4a2a).map(v=>v*(.75+R()*.5)),droop:.08,iz:.014,mid:[p[0],p[1]-.05,p[2]],seg:2});if(toys&&i%27===4)shar(m,p[0]+q[0]*r*.6,p[1]-r*.3,p[2]+q[2]*r*.6,r*.33,tc[R()*tc.length|0]);if(lights&&i%(S.mob?6:8)===0)lampa(m,p[0]+q[0]*r*cos(a),p[1]+r*.5*sin(a),p[2]+q[2]*r*cos(a),{c:c[i%c.length],r:.007,g:.055,ph:2+R()*.99})}if(l&&lights)for(let i=0;i<max(1,round(A.L/3));i++){const p=A.at(A.L*(i+.5)/max(1,round(A.L/3)));svet(m,...p,c[0],l,3.5)}return m}
+// мишура: пушистая блестящая змейка по точкам
+export function mishura(m,P,r=.035,c=0xc9ccd2,o={}){const Q=o.sag?nit(P,o.sag):P;m.set(N.TINSEL,c);let L=0;for(let k=0;k<3;k++){const s=m.n;L=0;for(let i=0;i<Q.length;i++){const a=Q[max(0,i-1)],b=Q[min(Q.length-1,i+1)],t=nm([b[0]-a[0],b[1]-a[1],b[2]-a[2]]),u=nm(kr(t,abs(t[1])<.9?[0,1,0]:[1,0,0])),w=kr(t,u),g=k*PI/3+L*3,d=u.map((v,e)=>v*cos(g)+w[e]*sin(g)),n=kr(t,d);if(i)L+=hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1],Q[i][2]-Q[i-1][2]);for(const e of[-1,1])m.v(Q[i][0]+d[0]*r*e,Q[i][1]+d[1]*r*e,Q[i][2]+d[2]*r*e,...n,e,L)}for(let i=0;i<Q.length-1;i++){const q=s+i*2;m.tri(q,q+1,q+3);m.tri(q,q+3,q+2);m.tri(q,q+3,q+1);m.tri(q,q+2,q+3)}}return m}
+// ── снег и лёд ──
+const pole=(m,nx,nz,f)=>{const s=m.n,H=[];for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++)H.push(f(i/nx,j/nz));for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const g=(a,b)=>H[min(nz,max(0,b))*(nx+1)+min(nx,max(0,a))],p=g(i,j),a=g(i-1,j),b=g(i+1,j),c=g(i,j-1),d=g(i,j+1),n=kr([d[0]-c[0],d[1]-c[1],d[2]-c[2]],[b[0]-a[0],b[1]-a[1],b[2]-a[2]]);m.v(...p,...(n[1]>0||hypot(...n)>0?n:[0,1,0]),p[0],p[2])}for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const k=s+j*(nx+1)+i;m.tri(k,k+nx+1,k+nx+2);m.tri(k,k+nx+2,k+1)}};
+const shum=(R=>{const T=Array.from({length:289},()=>R());return(x,y)=>{const a=floor(x),b=floor(y),u=x-a,v=y-b,s=u*u*(3-2*u),t=v*v*(3-2*v),q=(i,j)=>T[((j%17+17)%17)*17+((i%17+17)%17)];return lerp(lerp(q(a,b),q(a+1,b),s),lerp(q(a,b+1),q(a+1,b+1),s),t)}})(rng(41));
+// мягкий сугроб: овал w×d, высота h; ry — поворот
+export function sugrob(m,x,y,z,w,d,h,{seed=1,ry=0,c=0xe9eef6}={}){const n=S.mob?7:max(8,min(20,round(max(w,d)*7)));m.push().T(x,y,z).RY(ry);m.set(N.SNOW,c);pole(m,n,n,(a,b)=>{let u=a*2-1,v=b*2-1;const k=max(abs(u),abs(v)),l=hypot(u,v)||1;u*=k/l;v*=k/l;const r=k,q=max(0,1-r*r),e=h*Math.pow(q,1.25)*(.72+.56*shum(u*2+seed*3.1,v*2+seed*1.7))+(shum(u*6+seed,v*6)-.5)*h*.10*q;return[u*w/2*(1+.12*(shum(atan2(v,u)*1.3+seed,3)-.5)),e-.015*(1-q),v*d/2]});m.pop();return m}
+// вал снега вдоль линии (отвал у поребрика): P — [[x,y,z],…], w — ширина, h — высота
+export function val(m,P,w=.7,h=.28,{seed=1,c=0xefece8,gap}={}){const A=along(P),n=max(2,round(A.L/(S.mob?.5:.26)));m.set(N.SNOW,c);pole(m,n,S.mob?4:7,(a,b)=>{const s=a*A.L,p=A.at(s),e=A.at(min(A.L,s+.05)),e0=A.at(max(0,s-.05)),t=nm([e[0]-e0[0],0,e[2]-e0[2]]),v=b*2-1,end=min(1,min(s,A.L-s)/.45),k=.55+.9*shum(s*.55+seed*7,seed),q=max(0,1-v*v),H=h*k*Math.pow(q,.9)*sqrt(end)*(.8+.45*shum(s*2.3+seed,v*2+5)),W=w*(.75+.4*shum(s*.8+seed*3,9))*(.35+.65*sqrt(end))/2;return[p[0]-t[2]*v*W,p[1]+H-.015*(1-q),p[2]+t[0]*v*W]});return m}
+// снежная шапка на плоском верху: прямоугольник x0…x1, z0…z1 на высоте y, толщина h; края круглые и чуть свисают
+export function shapka(m,x0,y,z0,x1,z1,h=.07,{seed=1,ov=.015,c=0xeef2f8}={}){const X=x1-x0,Z=z1-z0,q=S.mob?.4:.2,nx=max(4,min(40,round(X/q)+2)),nz=max(4,min(24,round(Z/q)+2)),e=min(h*1.6,min(X,Z)*.45);m.set(N.SNOW,c);pole(m,nx,nz,(a,b)=>{const st=t=>{const k=t<.5?t*2:2-t*2;return[k,t]};const f=(t,n,L)=>{/* у краёв узлы чаще */const i=round(t*n);if(i===0)return-ov;if(i===n)return L+ov;if(i===1)return e*.18;if(i===n-1)return L-e*.18;return lerp(e*.8,L-e*.8,(i-2)/max(1,n-4))};const u=f(a,nx,X),v=f(b,nz,Z),dd=min(u,X-u,v,Z-v),k=dd<0?-.16:sqrt(max(0,1-(1-min(1,dd/e))**2));return[x0+u,y+h*k*(.82+.36*shum((x0+u)*1.7+seed,(z0+v)*1.7+seed)),z0+v]});return m}
+// след вдавленный: тёмный мягкий овал на снегу
+export function sledy(m,P,y,{step=.62,w=.17,seed=1,c=0x9aa6bb}={}){const A=along(P.map(p=>[p[0],y,p[1]])),n=floor(A.L/step),R=rng(seed);m.set(N.STEP,c,.6);for(let i=0;i<n;i++){const s=(i+.5)*step,p=A.at(s),e=A.at(min(A.L,s+.1)),a=atan2(e[0]-p[0],e[2]-p[2])+(R()-.5)*.25,q=(i%2?1:-1)*w/2+(R()-.5)*.03;m.push().T(p[0],y+.006,p[2]).RY(a).T(q,0,0);m.quad([-.052,0,.145],[.104,0,0],[0,0,-.29],9,[0,0]);const k=m.n-4;[[0,0],[1,0],[0,1],[1,1]].forEach((u,j)=>{m.uv[(k+j)*2]=u[0];m.uv[(k+j)*2+1]=u[1]});m.pop()}return m}
+export function sosulka(m,x,y,z,L,r=L*.09,seed=1){const R=rng(seed*97+5),k=[];for(let i=0;i<=6;i++){const t=i/6;k.push([max(.0006,r*Math.pow(1-t,.8)*(1+.22*sin(t*17+seed))),-L*t])}m.push().T(x,y,z).RY(R()*6);m.set(N.ICE,0xcfe2ee);k.reverse();m.lathe(k,S.mob?5:7);m.pop();return m}
+// ряд сосулек вдоль кромки
+export function sosulki(m,a,b,{n,L=.3,seed=1,gap=.12}={}){const R=rng(seed*31+7),D=hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),k=n??max(1,round(D/gap*(S.mob?.5:1)));for(let i=0;i<k;i++){const t=(i+R()*.8)/k,l=L*(.25+.95*R()*R())*(.6+.8*shum(t*D*.9+seed,2));if(l>.03)sosulka(m,lerp(a[0],b[0],t),lerp(a[1],b[1],t)+.01,lerp(a[2],b[2],t),l,.006+l*.055,seed+i)}return m}
+// снеговик ростом h, лицом по +z (ry — поворот); hat: 'vedro' | 'ushanka' | 'kolpak'
+export function snegovik(m,x,y,z,h=1.4,o={}){const{ry=0,hat='vedro',sh=0xb5261f,seed=2}=o,R=rng(seed);m.push().T(x,y,z).RY(ry).S(h/1.4);const kom=(cy,r)=>{m.set(N.SNOW,0xeaeff6);const s=m.n,p=[];for(let i=0;i<=9;i++){const a=-PI/2+PI*i/9;p.push([max(0,cos(a)*r),sin(a)*r*.93])}m.push().T(0,cy,0);m.lathe(p,14);m.pop();for(let i=s;i<m.n;i++){const k=1+(shum(m.pos[i*3]*5+seed,m.pos[i*3+1]*5+m.pos[i*3+2]*4)-.5)*.07;m.pos[i*3]=x+(m.pos[i*3]-x)*k;m.pos[i*3+2]=z+(m.pos[i*3+2]-z)*k}};
+ kom(.36,.40);kom(.86,.28);kom(1.21,.185);m.set(M.SMOOTH,0xd8691e);m.push().T(0,1.215,.17).RX(PI/2+.06);m.lathe([[.026,0],[.019,.09],[.004,.19],[0,.20]],8);m.pop();m.set(M.SMOOTH,0x15130f);for(const s of[-1,1])m.sphere(s*.062,1.272,.158,.017,6);for(let i=0;i<6;i++){const a=(i-2.5)*.23;m.sphere(sin(a)*.10,1.14-cos(a)*.026+.02,.158-abs(a)*.02,.010,5)}for(let i=0;i<3;i++)m.sphere(.01*(i-1),.98-i*.13,.255+.016*i,.021,6);
+ m.set(M.WOOD,0x4a3626);for(const s of[-1,1]){m.tube([[s*.24,.93,0],[s*.47,1.05+R()*.08,.05],[s*.62,1.2+R()*.12,.08]],.013,5);for(const k of[-.05,.05])m.tube([[s*.56,1.14,.07],[s*(.66+k*.3),1.27+k,.09]],.007,4)}
+ if(sh){m.set(M.LEATHER,sh);const P=[];for(let i=0;i<=16;i++){const a=i/16*TP;P.push([cos(a)*.185,1.045+.012*sin(a*2),sin(a)*.185])}m.tube(P,.042,7);m.tube([[.10,1.05,.17],[.13,.9,.27],[.12,.74,.31]],.032,6);m.tube([[.07,1.05,.18],[.05,.93,.28],[.03,.82,.30]],.032,6)}
+ if(hat==='vedro'){m.set(M.TIN,0x8e979c);m.push().T(0,1.335,0).RZ(.12);m.lathe([[.165,0],[.17,.012],[.125,.21],[0,.212]],14);m.pop()}else if(hat==='ushanka'){m.set(M.LEATHER,0x4a3526);m.push().T(0,1.31,0);m.sphere(0,.03,0,.19,12,.13);for(const s of[-1,1])m.sphere(s*.18,-.06,0,.06,8,.12);m.set(M.LEATHER,0x6b5140);m.rbox(-.12,.0,.13,.12,.11,.20,.03,1);m.pop()}else if(hat==='kolpak'){m.set(M.LEATHER,0xb3201c);m.tube([[0,1.33,0],[.02,1.47,0],[.08,1.57,-.02],[.17,1.55,-.03]],t=>.17*(1-t)+.012,10);m.set(N.SNOW,0xf4f6fa);m.tube(Array.from({length:13},(_,i)=>[cos(i*TP/12)*.165,1.335,sin(i*TP/12)*.165]),.032,6);m.sphere(.18,1.54,-.03,.04,7)}m.pop();return m}
+// светящаяся снежинка (консоль): лучи из лампочек, смотрит в обе стороны по z
+export function snezhinka(m,x,y,z,r,{c=SINE,ph=0,n=6,ry=0,l=.7,step=.07,rm=.011}={}){m.push().T(x,y,z).RY(ry);const st=step*(S.mob?1.7:1);let j=0;const luch=(a,b)=>{const L=hypot(b[0]-a[0],b[1]-a[1]),k=max(1,round(L/st));m.set(M.METAL,0x8c9296);m.tube([[a[0],a[1],0],[b[0],b[1],0]],.006,4);for(let i=0;i<=k;i++){const t=i/k,X=lerp(a[0],b[0],t),Y=lerp(a[1],b[1],t);lampa(m,X,Y,0,{c:c[j++%c.length],r:rm,g:rm*7,i:5,ph:1+((hypot(X,Y)/r*.6+ph)%1)*.99})}};
+ for(let i=0;i<n;i++){const a=TP*i/n+PI/2,d=[cos(a),sin(a)];luch([d[0]*r*.1,d[1]*r*.1],[d[0]*r,d[1]*r]);for(const[f,g]of[[.52,.30],[.76,.20]])for(const s of[-1,1]){const b=a+s*.95;luch([d[0]*r*f,d[1]*r*f],[d[0]*r*f+cos(b)*r*g,d[1]*r*f+sin(b)*r*g])}}m.pop();if(l)svet(m,x,y,z,c[0],l,6);return m}
+// плавная дорожка по точкам [x,z] — для следов
+export const lerpPath=P=>P;
+export {M,rng,hex,mixc,lerp,lin,along,shum,nm};
