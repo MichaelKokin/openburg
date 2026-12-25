@@ -65,22 +65,24 @@ cd game && python3 -m http.server 8000     # открыть http://localhost:800
 | `game/js/liteyny.js`, `bridge.js`, `fonari.js` | Литейный, Троицкий мост, его фонари |
 | `game/js/razvod.js`, `razvod_geo.js` | разводка Троицкого моста: крыло, табло, дежурные, сухогруз |
 | `game/js/boat.js`, `boat_mesh.js` | прыжок с моста на кораблик, палуба, экскурсовод |
-| `game/js/center*.js`, `dome.js`, `zinger_ofis.js`, `rider_data.js`, `singer_data.js` | центр: Медный всадник, Нева, Невский, Дом Зингера |
+| `game/js/center*.js`, `dome.js`, `kazan.js`, `zinger_ofis.js`, `rider_data.js`, `singer_data.js` | центр: Медный всадник, Нева, Невский, Казанский собор, Дом Зингера |
 | `game/js/isaac*.js` | сквер у Исаакия и собор |
 | `game/js/fontanka*.js` | мост Белинского, Фонтанка, цирк: отдельный мир |
 | `game/js/eggs.js`, `nevaeggs.js` | пасхалки: бомбила, мыльница, варежка, зонт на двоих; чайка, пушка, Пётр с Екатериной, свадьба |
 | `game/js/cast.js`, `folk.js`, `sculpt.js`, `game/assets/folk/` | люди: лица, лепка головы, волосы, одежда, движения |
+| `game/js/ruka.js` | своя рука в кадре: как она держит стакан, книгу, камеру, зонт |
 | `game/js/bust.js` | бюст Некрасова на полке «Хроник» |
 | `game/js/talk.js` | разговоры прохожих |
 | `game/js/reader.js`, `game/assets/books/` | чтение книг |
 | `game/js/game.js`, `ui.js`, `net.js` | ходьба, люди, предметы, кнопки, компания |
 | `game/js/ny*.js`, `game/css/ny.css` | Новый год: всё, что появляется по кнопке. Как добавить своё, написано в начале `ny.js` |
 | `game/js/tel.js`, `kuski.js`, `part_worker.js` | телефон: город грузится по частям, картинки легче |
+| `game/js/bayty.js` | свет и выкройки людей приезжают байтами, а не картинками. Не возвращайте туда `createImageBitmap`: Сафари на нём виснет и отдаёт пустоту, город выходит чёрным |
 | `game/js/render.js`, `shaders*.js`, `atlas.js` | картинка, материалы, вывески |
 | `game/assets/plakat.webp`, `plakat-ugol.webp` | плакат «На берегах не вы»: афиша на стенах города и он же с узкими полями в углу карты |
 | `game/assets/light*` | посчитанный свет: `light` — старые улицы, `light_c` — центр, `light_f` — Фонтанка |
-| `game/assets/t/` | те же картинки, сразу нужного телефону размера. Делает `tools/pack_tel.py`; после пересчёта света: `pack_tel.py свет` |
-| `game/assets/t/geo_*.bin` | город для телефона, построенный заранее: телефон его скачивает, а не считает. После любой правки домов и вещей: `node tools/pack_geo.mjs`, проверка свежести: `node tools/pack_geo.mjs проверка` |
+| `game/assets/t/` | те же картинки, сразу нужного телефону размера, и свет байтами (`svet_*.bin`, `lyudi.bin`). Делает `tools/pack_tel.py`; после пересчёта света: `pack_tel.py свет`, проверка свежести: `pack_tel.py проверка` |
+| `game/assets/t/geo_*.bin` | город для телефона, построенный заранее: телефон его скачивает, а не считает. После любой правки домов и вещей: `node tools/pack_geo.mjs`, одного места из `places/`: `node tools/pack_geo.mjs имя`, проверка свежести: `node tools/pack_geo.mjs проверка` |
 | `game/assets/t/astc/` | вывески, стены, лица и картинки мест в сжатом виде, который видеокарта телефона читает как есть: места впятеро меньше, поэтому айфон не закрывает вкладку. После правки вывесок, фактур, лиц или картинок места: `node tools/pack_astc.mjs`, проверить свежесть: `node tools/pack_astc.mjs проверка` |
 | `game/assets/berega.woff2`, `suisse-*.woff2` | шрифт под плакат и шрифт манифеста. У Suisse Int'l личная лицензия, раздавать его файлы нельзя: в открытом репозитории их нет, вместо него встанет Helvetica или Arial |
 | `game/assets/cover.jpg` | обложка страницы |

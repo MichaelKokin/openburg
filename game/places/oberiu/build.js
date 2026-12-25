@@ -516,8 +516,13 @@ export default function build(K){
   m.set(M.PLASTER,yel);const nz=36;for(let i=0;i<n;i++){const p=pts[i],q=pts[i+1],s=m.n;for(let k=0;k<=nz;k++){const z=lerp(Z0_,Z1+.03,k/nz);for(const e of[p,q]){const l=hypot(e[2],e[3]);m.set(M.PLASTER,pt(z,3+e[0]));m.v(e[0],e[1],z,e[2]/l,e[3]/l,0,z,e[0])}}for(let k=0;k<nz;k++){const v=s+k*2;m.tri(v,v+1,v+3);m.tri(v,v+3,v+2)}}
   // щёки арки: улица и двор
   for(const[z,f]of[[0,1],[16.33,-1]]){for(let i=0;i<n;i++){const p=pts[i],q=pts[i+1],s=m.n;tr(m,f>0?CW.rust:0xe0cb98);const V=[[p[0],p[1]],[p[0],2.97],[q[0],2.97],[q[0],q[1]]];for(const e of V)m.v(e[0],e[1],z-f*.004,0,0,-f,e[0],e[1]);f>0?(m.tri(s,s+1,s+2),m.tri(s,s+2,s+3)):(m.tri(s,s+2,s+1),m.tri(s,s+3,s+2))}
-   // замковые камни рамы
-   if(f>0){tr(m,CW.lep);for(let i=0;i<n;i++){const a=PI*(i+.5)/n,r1=1.08,r2=1.36,d=.09;m.push().T(cx-cos(a)*w*1.02,sp+sin(a)*rs*1.03,-.03).RZ(PI/2-a);m.box(-.17,0,-.06,.17,.42,.0,'xXyYz',9);m.pop()}}}
+   // клинчатые камни рамы: одиннадцать, равные по дуге; швы идут по нормали к ней, зазор везде 14 мм.
+   // За швами тёмная полоса, как глубокий раствор. Вершин 240, как было, и готовый свет подходит
+   if(f>0){tr(m,CW.lep);const E=[[0,0]];for(let i=1;i<=400;i++){const a=PI*i/400,b=PI*(i-1)/400;E.push([E[i-1][0]+hypot((cos(a)-cos(b))*w,(sin(a)-sin(b))*rs),a])}
+    const shov=(k,e)=>{const l=E[400][0]*k/11,q=E.find(q=>q[0]>=l-1e-9)[1],h=hypot(cos(q)/w,sin(q)/rs),X=-cos(q)/w/h,Y=sin(q)/rs/h;return r=>[cx-cos(q)*w+X*r+Y*e,sp+sin(q)*rs+Y*r-X*e]},z1=-.03;
+    const r0=0,r1=.44,z0=-.09;for(let i=0;i<11;i++){const L=shov(i,.007),R=shov(i+1,-.007),a=L(r0),b=R(r0),c=R(r1),d=L(r1);
+     for(const[p,q,g,h]of[[[...b,z0],[...a,z0],[...c,z0],[...d,z0]],[[...b,z1],[...b,z0],[...c,z1],[...c,z0]],[[...a,z0],[...a,z1],[...d,z0],[...d,z1]],[[...d,z1],[...c,z1],[...d,z0],[...c,z0]],[[...a,z0],[...b,z0],[...a,z1],[...b,z1]]]){/* бока шва темнее лица */tr(m,p[2]===z1&&q[2]===z0||p[2]===z0&&q[2]===z1?0x5d543f:CW.lep);const u=q.map((e,j)=>e-p[j]),v=g.map((e,j)=>e-p[j]),s=m.n,lu=hypot(...u),lv=hypot(...v);for(const[e,x,y]of[[p,0,0],[q,lu,0],[g,0,lv],[h,lu,lv]])m.v(...e,u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0],x+i*.37,y);m.tri(s,s+1,s+3);m.tri(s,s+3,s+2)}}
+    tr(m,0x2e271d);const s=m.n;for(let k=0;k<10;k++)for(const r of[.03,.40]){const p=shov(k*11/9,k?k<9?0:-.02:.02)(r);m.v(p[0],p[1],-.045,0,0,-1,k*.4,r)}for(let k=0;k<9;k++){const a=s+k*2;m.tri(a,a+1,a+3);m.tri(a,a+3,a+2)}}}
   // створки: чёрная решётка, распахнуты внутрь
   for(const s of[-1,1]){m.push().T(s<0?x0+.06:x1-.06,0,.45).RY(s<0?-PI/2+.06:-PI/2-.06);m.set(M.METAL,0x131415);const W=1.33,H=2.05;for(const[a,b,c,d]of[[0,.08,W,.14],[0,1.0,W,1.06],[0,H-.06,W,H],[0,.08,.05,H],[W-.05,.08,W,H]])m.box(a,b,-.02,c,d,.02,'xXyYzZ',9);for(let x=.13;x<W-.05;x+=.12)m.tube([[x,.1,0],[x,H+.12*sin(x/W*PI),0]],.009,5);m.pop()}
   // лампа под сводом
