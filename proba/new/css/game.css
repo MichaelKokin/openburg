@@ -22,6 +22,8 @@ h1,h2{font-family:Oranienbaum,Georgia,serif;font-weight:400;margin:0;line-height
 .mk:hover,.mk:focus-visible{z-index:9999!important}.mk:hover span,.mk:focus-visible span{opacity:1}.mk:hover>svg,.mk.on>svg,.mk:hover>img,.mk.on>img{translate:0 -5px}.mk:focus-visible{outline:none}.mk:focus-visible>svg,.mk:focus-visible>img{outline:3px solid #ffd36b;outline-offset:4px;border-radius:6px}
 /* первый экран — карта, она стоит на месте; под ней листы, которые наезжают сверху. Berega — буквы с плаката, Suisse — всё, что читают */
 @font-face{font-family:Berega;src:url(../assets/berega.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Suisse;font-weight:400;src:url(../assets/suisse-r.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Suisse;font-weight:500;src:url(../assets/suisse-m.woff2) format("woff2");font-display:swap}
 #start{--sl:clamp(16px,3vw,44px);--pw:clamp(156px,min(16vw,27vh),244px);--sm:clamp(10px,1.9vw,30px);--peek:clamp(104px,15.2vh,156px);--red:#b83b17}
 #roll{position:relative}#top{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}#top>canvas{position:absolute}#top>canvas,.mk{touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}@media(pointer:coarse){.mk{will-change:transform}}
 /* плакатик: висит на верхнем крае карты, как ярлык на обложке книги */
