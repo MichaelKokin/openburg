@@ -1,0 +1,60 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-25 21:01:25.877 Df MobileSafari[9729:8745] [com.apple.mobilesafari:PageLoading] 0x104dc24e0: reset WebContent crash count
+2026-12-25 21:01:29.887 E  MobileSafari[9729:8745] [com.apple.WebKit:Process] 0x1110f40c0 - [PID=9760] WebProcessProxy::didBecomeUnresponsive:
+2026-12-25 21:01:29.887 E  MobileSafari[9729:8745] [com.apple.WebKit:Process] 0x1053e1c18 - [pageProxyID=29, webPageID=30, PID=9760] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-25 21:01:31.501 E  MobileSafari[9729:8745] [com.apple.UIKit:KeyboardUI] KeyboardBringupLatency took 3.734067 which exceeded the threshold of 0.300000. Attempting to save tailspin using DiagnosticPipeline.
+2026-12-25 21:01:31.735 E  MobileSafari[9729:8801] [com.apple.TextInputUI:CandidateGeneration] Result accumulator timeout: 0.250000, exceeded.
+2026-12-25 21:01:53.963 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]: Memory usage info dump at MainFrameLoadCompleted:
+2026-12-25 21:01:53.963 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]:   page_count: 1
+2026-12-25 21:01:53.963 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]:   backforward_cache_page_count: 0
+2026-12-25 21:01:53.963 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]:   document_count: 1
+2026-12-25 21:01:53.963 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]:   javascript_gc_heap_capacity_mb: 0
+2026-12-25 21:01:53.964 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]:   javascript_gc_heap_extra_memory_size_mb: 0
+2026-12-25 21:01:53.964 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]:   internal_mb: 13
+2026-12-25 21:01:53.964 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]:   compressed_mb: 4
+2026-12-25 21:01:53.964 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]:   phys_footprint_mb: 20
+2026-12-25 21:01:53.964 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]:   resident_size_mb: 118
+2026-12-25 21:01:53.964 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]:   virtual_size_mb: 418733
+2026-12-25 21:01:54.347 Df MobileSafari[9729:8745] [com.apple.WebKit:PerformanceLogging] 0x1050d4a08 - WebProcessPool::prewarmProcess: Prewarming a WebProcess for performance
+2026-12-25 21:02:22.703 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]: PerformanceMonitor::measurePostLoadMemoryUsage: Process was using 76274432 bytes of memory after the page load.
+2026-12-25 21:02:32.703 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[9760]: PerformanceMonitor::measurePostLoadCPUUsage: Process was using 9.6% CPU after the page load.
+2026-12-25 21:16:54.527 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]: Memory usage info dump at MainFrameLoadCompleted:
+2026-12-25 21:16:54.527 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   page_count: 1
+2026-12-25 21:16:54.528 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   backforward_cache_page_count: 0
+2026-12-25 21:16:54.528 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   document_count: 1
+2026-12-25 21:16:54.528 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   javascript_gc_heap_capacity_mb: 0
+2026-12-25 21:16:54.528 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   javascript_gc_heap_extra_memory_size_mb: 0
+2026-12-25 21:16:54.528 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   internal_mb: 14
+2026-12-25 21:16:54.528 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   compressed_mb: 5
+2026-12-25 21:16:54.528 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   phys_footprint_mb: 21
+2026-12-25 21:16:54.529 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   resident_size_mb: 117
+2026-12-25 21:16:54.529 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   virtual_size_mb: 418645
+2026-12-25 21:16:54.698 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]: Memory usage info dump at MainFrameLoadStarted:
+2026-12-25 21:16:54.698 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   page_count: 1
+2026-12-25 21:16:54.698 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   backforward_cache_page_count: 0
+2026-12-25 21:16:54.700 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   document_count: 1
+2026-12-25 21:16:54.700 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   javascript_gc_heap_capacity_mb: 0
+2026-12-25 21:16:54.700 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   javascript_gc_heap_extra_memory_size_mb: 0
+2026-12-25 21:16:54.700 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   internal_mb: 12
+2026-12-25 21:16:54.700 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   compressed_mb: 0
+2026-12-25 21:16:54.700 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   phys_footprint_mb: 14
+2026-12-25 21:16:54.700 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   resident_size_mb: 106
+2026-12-25 21:16:54.700 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   virtual_size_mb: 418650
+2026-12-25 21:16:55.199 E  MobileSafari[9729:8745] [com.apple.UIKit:KeyboardUI] KeyboardBringupLatency took 0.569440 which exceeded the threshold of 0.300000. Attempting to save tailspin using DiagnosticPipeline.
+2026-12-25 21:16:55.442 E  MobileSafari[9729:d60e] [com.apple.TextInputUI:CandidateGeneration] Result accumulator timeout: 0.250000, exceeded.
+2026-12-25 21:16:55.716 Df MobileSafari[9729:899c] [com.apple.TipKit:TipKit • Core] Tip(id: WBSOnboardingIdentifierWBSOnboardingIdentifier(_rawValue: TipForMoreButton)) invalidated with reason: displayCountExceeded
+2026-12-25 21:16:55.728 Df MobileSafari[9729:8745] [com.apple.TipKit:TipKit • Core] Tip(id: WBSOnboardingIdentifierWBSOnboardingIdentifier(_rawValue: TipForMoreButton)) status did change to: invalidated(invalidationReason: displayCountExceeded)
+2026-12-25 21:16:58.783 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]: Memory usage info dump at MainFrameLoadCompleted:
+2026-12-25 21:16:58.784 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   page_count: 1
+2026-12-25 21:16:58.784 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   backforward_cache_page_count: 0
+2026-12-25 21:16:58.784 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   document_count: 1
+2026-12-25 21:16:58.784 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   javascript_gc_heap_capacity_mb: 0
+2026-12-25 21:16:58.784 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   javascript_gc_heap_extra_memory_size_mb: 0
+2026-12-25 21:16:58.784 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   internal_mb: 18
+2026-12-25 21:16:58.784 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   compressed_mb: 2
+2026-12-25 21:16:58.784 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   phys_footprint_mb: 21
+2026-12-25 21:16:58.784 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   resident_size_mb: 142
+2026-12-25 21:16:58.785 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]:   virtual_size_mb: 418672
+2026-12-25 21:16:58.884 Df MobileSafari[9729:8745] [com.apple.WebKit:PerformanceLogging] 0x1050d4a08 - WebProcessPool::prewarmProcess: Prewarming a WebProcess for performance
+2026-12-25 21:17:08.941 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]: PerformanceMonitor::measurePostLoadMemoryUsage: Process was using 73800192 bytes of memory after the page load.
+2026-12-25 21:17:19.456 Df MobileSafari[9729:8860] [com.apple.WebKit:PerformanceLogging] WebContent[10527]: PerformanceMonitor::measurePostLoadCPUUsage: Process was using 14.2% CPU after the page load.
