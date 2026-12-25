@@ -1,0 +1,15 @@
+1798231054 t1 SimMetalHost 1452 сейчас 207 MB пик 526 MB cpu   0.4
+1798231055 t1 SimMetalHost 1453 сейчас 52 MB пик 145 MB cpu   0.0
+1798231057 t1 SimMetalHost 1454 сейчас 13 MB пик 37 MB cpu   0.0
+1798231068 t1 SimMetalHost 1452 сейчас 206 MB пик 526 MB cpu   0.1
+1798231069 t1 SimMetalHost 1453 сейчас 50 MB пик 145 MB cpu   0.0
+1798231069 t1 SimMetalHost 1454 сейчас 13 MB пик 37 MB cpu   0.0
+1798231070 t1 WebKit.WebContent 4889 сейчас 15 MB пик 20 MB cpu   0.0
+1798231070 t1 WebKit.GPU 4891 сейчас 11 MB пик 14 MB cpu   0.0
+1798231248 mt SimMetalHost 1452 сейчас 532 MB пик 593 MB cpu   0.0
+1798231248 mt SimMetalHost 1453 сейчас 77 MB пик 145 MB cpu   0.0
+1798231248 mt SimMetalHost 1454 сейчас 29 MB пик 37 MB cpu   0.0
+1798231248 mt WebKit.WebContent 4889 сейчас 135 MB пик 175 MB cpu   0.0
+1798231249 mt WebKit.GPU 4891 сейчас 117 MB пик 123 MB cpu   0.0
+1798231249 mt WebKit.WebContent 5199 сейчас 19 MB пик 20 MB cpu   0.0
+1798231249 mt WebKit.framework 7356 сейчас 123 MB пик 139 MB cpu  16.3
