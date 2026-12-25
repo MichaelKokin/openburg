@@ -83,6 +83,10 @@ in vec3 vP,vN,vR;in vec2 vU;in vec4 vC;centroid in vec3 vA;centroid in vec2 vS;f
 uniform sampler2DArray uTA,uTB;uniform sampler2D uAt,uRefl,uLf;uniform float uA2;uniform vec2 uRS;uniform float uPY,uRf,uClip,uGl,uBeat,uFl,uRel;uniform vec3 uDA,uDB,uDC;
 #ifdef DYN
 uniform vec4 uAmb[6];uniform float uEm;
+uniform vec4 uSal;// салон, в котором едет игрок: середина (x, z) и половины длины и ширины. Внутри него улица не отражается: сверху крыша
+#define SALON (abs(vP.x-uSal.x)<uSal.z&&abs(vP.z-uSal.y)<uSal.w&&vP.y>.2&&vP.y<3.12?0.:1.)
+#else
+#define SALON 1.
 #endif
 const float SC[17]=float[17](.4,.62,.96,.96,1.25,.7,1.1,.55,.42,.62,.8,2.6,1.,1.,.4,.7,.66);
 // глубина рельефа в метрах: камень, кирпич, плитка, доски, асфальт, тротуар, крыша, бетон
@@ -299,14 +303,14 @@ float sv=0.;if(uSunC.r>.002&&(dot(Ng,uSunD)>0.||trans.y>0.))sv=sunV(vP,Ng)*smoot
 em*=mix(max(smoothstep(0.,.35,uArt),.1),1.,uIn);em+=emD;
 vec3 c=diff*(E+S+uSunC*max(dot(N,uSunD),0.)*sv)+em;if(trans.x+trans.y>0.)c+=trans*((art+skyC*sk)*.24+uSunC*sv*(.16+.30*max(-dot(N,uSunD),0.)+.75*pow(max(dot(-V,uSunD),0.),4.)));
 #ifndef CHEAP
-vec3 spec=specL(vP,N,V,rough,F0,art+S*.3);if(sv>0.){vec3 H=normalize(uSunD+V);float a=max(rough*rough,.02);float nh=max(dot(N,H),0.),nl=max(dot(N,uSunD),0.);spec+=min(uSunC*(F0+(1.-F0)*pow(1.-max(dot(V,H),0.),5.))*D(nh,a)*nl*.25/(max(nl,dot(N,V))*.8+.2),vec3(12.))*sv;}float nv=max(dot(N,V),.0);vec3 F=F0+(max(vec3(1.-rough),F0)-F0)*pow(1.-nv,5.);if(M==22)F=vec3(.012);vec3 R=reflect(-V,N);float iv=smoothstep(.02,.2,sk);vec3 amb=art+S*.4;vec3 envI=envIn(R,amb*.8),envO=envOut(vP,R,sk)*clamp(sk*3.+.1,0.,1.);vec3 env=mix(envI,envO,uIn>.5?iv*.5:iv);float gls=1.-rough;env=mix(amb*.7,env,gls*gls);
+vec3 spec=specL(vP,N,V,rough,F0,art+S*.3);if(sv>0.){vec3 H=normalize(uSunD+V);float a=max(rough*rough,.02);float nh=max(dot(N,H),0.),nl=max(dot(N,uSunD),0.);spec+=min(uSunC*(F0+(1.-F0)*pow(1.-max(dot(V,H),0.),5.))*D(nh,a)*nl*.25/(max(nl,dot(N,V))*.8+.2),vec3(12.))*sv;}float nv=max(dot(N,V),.0);vec3 F=F0+(max(vec3(1.-rough),F0)-F0)*pow(1.-nv,5.);if(M==22)F=vec3(.012);vec3 R=reflect(-V,N);float iv=smoothstep(.02,.2,sk)*SALON;vec3 amb=art+S*.4;vec3 envI=envIn(R,amb*.8),envO=envOut(vP,R,sk)*clamp(sk*3.+.1,0.,1.);vec3 env=mix(envI,envO,uIn>.5?iv*.5:iv);float gls=1.-rough;env=mix(amb*.7,env,gls*gls);
 float rf=0.;if(uRf>.5&&Ng.y>.9&&abs(vP.y-uPY-(uIn>.5?0.:.07))<.121&&rough<.75){vec2 s=gl_FragCoord.xy*uRS;vec2 of=vec2(N.x,N.z)*.09;float lod=uIn>.5?rough*8.5:mix(rough*9.,.0,pud);vec3 r=textureLod(uRefl,s+of,lod).rgb;if(uIn<.5&&pud<.99){vec3 q=vec3(0);for(int i=-2;i<=2;i++)q+=textureLod(uRefl,s+of+vec2(0.,float(i)*.028*rough),lod).rgb;r=mix(q/5.,r,pud);}env=r;F=uIn>.5?vec3(.045+.55*pow(1.-nv,4.))*(1.-rough*.8):mix(vec3(.03+.55*pow(1.-nv,4.))*wet,vec3(.035+.965*pow(1.-nv,5.)),pud);}
 float ao=mix(.55+.45*hgt,1.,.4);c=c*ao+spec*(1.-.6*step(15.5,-float(M)))+env*F*(M<16||M>31?mix(.5,1.,gls):1.);
 if(coat>0.){float Fc=(cf0+(1.-cf0)*pow(1.-(M==38?max(dot(Nc,V),0.):nv),5.))*coat;vec3 Rc=reflect(-V,Nc);vec3 e=mix(envIn(Rc,amb),envOut(vP,Rc,sk),uIn>.5?iv*.5:iv);c=c*(1.-Fc)+e*Fc+specL(vP,Nc,V,.12,vec3(.04),art+S)*coat*.6;}
 #else
 #ifdef LITE
 // блеск одной выборкой: лак, стекло, мокрый асфальт, медь
-{float g=max(coat,smoothstep(.55,.12,rough));if(g>.02&&M!=22&&M!=39){vec3 R=reflect(-V,N);float iv=smoothstep(.02,.2,sk)*(uIn>.5?.5:1.);vec3 bk=(uSkyA*.16+uSkyH*.07)+art*.8,e=mix(envIn(R,(art+S*.4)*.8),mix(bk,sky(vec3(R.x,max(R.y,.03),R.z),0.),smoothstep(.02,.14+.75*(1.-smoothstep(.25,.95,sk)),R.y))*smoothstep(-.35,.15,R.y),iv);vec3 F=F0+(1.-F0)*pow(1.-max(dot(N,V),0.),5.);c+=e*F*g;}}
+{float g=max(coat,smoothstep(.55,.12,rough));if(g>.02&&M!=22&&M!=39){vec3 R=reflect(-V,N);float iv=smoothstep(.02,.2,sk)*(uIn>.5?.5:1.)*SALON;vec3 bk=(uSkyA*.16+uSkyH*.07)+art*.8,e=mix(envIn(R,(art+S*.4)*.8),mix(bk,sky(vec3(R.x,max(R.y,.03),R.z),0.),smoothstep(.02,.14+.75*(1.-smoothstep(.25,.95,sk)),R.y))*smoothstep(-.35,.15,R.y),iv);vec3 F=F0+(1.-F0)*pow(1.-max(dot(N,V),0.),5.);c+=e*F*g;}}
 #endif
 #endif
 o=vec4(fog(c,vP),leafA);}`;
@@ -321,9 +325,9 @@ export const SKYF=HEAD+ENV+`in vec2 vU;out vec4 o;uniform mat4 uIVP;void main(){
 export const SKYV=`#version 300 es
 out vec2 vU;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);vU=p;gl_Position=vec4(p*2.-1.,1.,1.);}`;
 // ── свечение ламп, дождь, снег, тени под ногами, дым ──
-export const GLOWV=HEAD+`layout(location=0)in vec4 aA;layout(location=1)in vec4 aB;uniform mat4 uVP;uniform vec3 uCam,uRt,uUp;uniform float uT;uniform int uMode;uniform vec2 uVel;out vec2 vU;out vec4 vC;
+export const GLOWV=HEAD+`layout(location=0)in vec4 aA;layout(location=1)in vec4 aB;uniform mat4 uVP;uniform vec3 uCam,uRt,uUp;uniform float uT;uniform int uMode;uniform vec2 uVel;uniform vec4 uSal;out vec2 vU;out vec4 vC;
 void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vU=q;vC=aB;vec3 p=aA.xyz;if(uMode==0){float d=distance(p,uCam);p+=normalize(uCam-p)*min(.35,d*.3);p+=(uRt*q.x+uUp*q.y)*aA.w;}
-else if(uMode==1||uMode==2){vec3 b=vec3(26.,13.,26.);float sp=uMode==1?11.:1.25;vec3 w=aA.xyz*b;w.y-=uT*sp*(.8+.4*aA.w);w.xz+=uMode==2?vec2(sin(uT*.9+aA.w*40.),cos(uT*.7+aA.w*31.))*.35+uT*.25:vec2(uT*.7,0.);p=uCam+mod(w-uCam+b*.5,b)-b*.5;vec3 r=normalize(cross(p-uCam,vec3(0,1,0))+1e-4);if(uMode==1)p+=r*q.x*.0045+vec3(.03,.42,0.)*q.y*.5;else p+=(uRt*q.x+uUp*q.y)*(.012+.014*aA.w);vC.a=smoothstep(.4,1.6,distance(p,uCam));}
+else if(uMode==1||uMode==2){vec3 b=vec3(26.,13.,26.);float sp=uMode==1?11.:1.25;vec3 w=aA.xyz*b;w.y-=uT*sp*(.8+.4*aA.w);w.xz+=uMode==2?vec2(sin(uT*.9+aA.w*40.),cos(uT*.7+aA.w*31.))*.35+uT*.25:vec2(uT*.7,0.);p=uCam+mod(w-uCam+b*.5,b)-b*.5;vec3 r=normalize(cross(p-uCam,vec3(0,1,0))+1e-4);if(uMode==1)p+=r*q.x*.0045+vec3(.03,.42,0.)*q.y*.5;else p+=(uRt*q.x+uUp*q.y)*(.012+.014*aA.w);vC.a=smoothstep(.4,1.6,distance(p,uCam));if(abs(p.x-uSal.x)<uSal.z&&abs(p.z-uSal.y)<uSal.w&&p.y<3.12)vC.a=0.;/* в вагоне сухо */}
 else if(uMode==3){p+=vec3(q.x,0.,q.y)*aA.w;}else{p+=(uRt*q.x+uUp*q.y)*aA.w;}
 gl_Position=uVP*vec4(p-uCam,1.);}`;
 export const GLOWF=HEAD+`in vec2 vU;in vec4 vC;out vec4 o;uniform int uMode;uniform vec3 uCol;uniform float uT;void main(){float r=length(vU);if(uMode==0){float g=exp(-r*r*7.)-.0009;float c=exp(-r*r*90.);o=vec4(uCol*vC.rgb*max(g*.20*vC.a+c*.6,0.),0.);}else if(uMode==1){o=vec4(uCol*max(0.,1.-abs(vU.x))*max(0.,1.-vU.y*vU.y)*vC.a,0.);}else if(uMode==2){float a=smoothstep(1.,.3,r)*vC.a;o=vec4(uCol*a,a*.8);}else if(uMode==3){float a=vC.a*exp(-r*r*3.2)*smoothstep(1.,.7,r);o=vec4(vC.rgb*a,a);}else{float n=fbm(vU*1.6+vC.a*20.+vec2(0.,-uT*.25));float a=smoothstep(1.,.1,r)*smoothstep(.3,.8,n)*vC.b;o=vec4(uCol*a,a*.6);}}`;
