@@ -37,23 +37,29 @@ def pyramid(img, s, n):
     return out
 
 
-def press(x, b, s, q):
+def press(x, b, s, q, wa=1.):
     h, w = x.shape[:2]
-    c = a.ASTCContext(a.ASTCConfig(a.ASTCProfile.LDR_SRGB if s else a.ASTCProfile.LDR, b, b, 1, q), threads=1)
+    g = a.ASTCConfig(a.ASTCProfile.LDR_SRGB if s else a.ASTCProfile.LDR, b, b, 1, q)
+    if wa != 1:  # сколько внимания четвёртому каналу
+        g.cw_a_weight = wa
+    c = a.ASTCContext(g, threads=1)
     return c.compress(a.ASTCImage(a.ASTCType.U8, w, h, 1, np.ascontiguousarray(x).tobytes()), a.ASTCSwizzle())
 
 
-def save(name, layers, b, s, n=None, q=80, top=None, **k):
+def save(name, layers, b, s, n=None, q=80, cut=0, wa=1., **k):
     h, w = layers[0].shape[:2]
     n = n or int(np.log2(max(w, h))) + 1
     P = [pyramid(x, s, n) for x in layers]
     L, B = [], []
     for v in range(n - 1, -1, -1):
-        d = b''.join(press(p[v], b, s, q) for p in P)
+        d = b''.join(press(p[v], b, s, q, wa) for p in P)
         L.append([P[0][v].shape[1], P[0][v].shape[0], len(d)])
         B.append(d)
-    if top:  # самый подробный уровень отдельным файлом: он докачивается, когда уже гуляют
-        open(O + top + '.bin', 'wb').write(gzip.compress(B.pop(), 9, mtime=0))
+    if cut:  # самые подробные уровни отдельными файлами: они докачиваются следом
+        for i, d in enumerate(B[-cut:]):
+            open(f'{O}{name}{i + 1}.bin', 'wb').write(gzip.compress(d, 9, mtime=0))
+        del B[-cut:]
+        k['c'] = cut
     j = json.dumps({'w': w, 'h': h, 'b': b, 's': int(s), 'd': len(layers), 'L': L, **k}, ensure_ascii=False, separators=(',', ':')).encode()
     z = gzip.compress(struct.pack('<I', len(j)) + j + b''.join(B), 9, mtime=0)
     open(O + name + '.bin', 'wb').write(z)
@@ -78,10 +84,14 @@ for k in want:
     elif k.startswith('m_'):
         jobs.append(lambda k=k, m=m: save(k, [raw(k, m['w'], m['h'])], 8, True, 7, r=m['r'], y=m['y']))
     elif k == 'steny':
-        def g(c, b):
+        def g(c):
             L = [np.fromfile(f'{D}/steny_{c}{l}', np.uint8).reshape(1024, 1024, 4) for l in range(17)]
-            return save('steny_' + c, [(half(x.astype(np.float32)) + .5).astype(np.uint8) for x in L], b, False, top='steny_' + c + '1')
-        jobs += [lambda: g('a', 4), lambda: g('b', 5)]
+            if c == 'a':  # цвет — во все 1024 точки, как на компьютере; в четвёртом канале высота, ей хватит грубой
+                return save('steny_a', L, 6, False, q=90, cut=2, wa=.35)
+            for x in L:  # четвёртый канал рельефа игра не читает, а места он просит больше самого рельефа
+                x[..., 3] = 255
+            return save('steny_b', [(half(x.astype(np.float32)) + .5).astype(np.uint8) for x in L], 4, False, q=95, cut=1)
+        jobs += [lambda: g('a'), lambda: g('b')]
     elif k == 'lyudi':
         os.makedirs(O + 'folk', exist_ok=True)
 

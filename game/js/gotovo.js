@@ -13,7 +13,7 @@ export function open1(c,b){const N=c.v1-c.v0,ni=c.i1-c.i0+c.g1-c.g0,vb=new Array
  const{w:_,m:_m,k:_k,o:_o,q:_q,...d}=c;return{c:d,vb,ib:I.buffer,w}}
 export const size1=c=>(c.v1-c.v0)*c.k.reduce((a,b)=>a+b,0)+(c.i1-c.i0+c.g1-c.g0)*c.w;
 // читает файл по мере скачивания и отдаёт куски по одному: в памяти только тот, что распаковывается
-export async function gotovo(url,out){if(typeof DecompressionStream==='undefined')return null;const r=await fetch(url);if(!r.ok||!r.body)return null;
+export async function gotovo(url,out,got=fetch){if(typeof DecompressionStream==='undefined')return null;const r=await got(url);if(!r.ok||!r.body)return null;
  const rd=r.body.pipeThrough(new DecompressionStream('gzip')).getReader();let q=[],n=0;
  const take=async k=>{while(n<k){const{done,value}=await rd.read();if(done)throw new Error('файл оборвался');q.push(value);n+=value.length}const o=new Uint8Array(k);let j=0;while(j<k){const v=q[0],m=Math.min(v.length,k-j);o.set(m<v.length?v.subarray(0,m):v,j);j+=m;if(m<v.length)q[0]=v.subarray(m);else q.shift()}n-=k;return o};
  const L=new DataView((await take(4)).buffer).getUint32(0,true),J=JSON.parse(new TextDecoder().decode(await take(L))),all=J.C.length,TA={Uint8Array,Int8Array,Uint16Array,Int16Array,Uint32Array,Int32Array,Float32Array};

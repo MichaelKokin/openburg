@@ -1,8 +1,8 @@
 // ─── Телефон. Айфон молча закрывает вкладку, которая просит слишком много памяти, и открывает её заново.
 // Поэтому здесь всё по одному: на видеокарте только та часть города, где вы стоите (kuski.js), прежняя выгружается
-// ДО того, как строится новая; картинки людей и неба мельче, лишние отпускаются; лендинг ничего не грузит, пока не нажали «Гулять».
+// ДО того, как строится новая; картинки людей и неба мельче, лишние отпускаются; лендинг ничего не грузит, пока не открыли карточку места.
 // Настольная версия этот файл не трогает: tel() вызывается только на телефоне. ───
-import {Renderer} from './render.js';import {CH} from './folk.js';import {TX,HAIR} from './cast.js';import {A,AH,drawAtlas,local,fonts} from './atlas.js';import * as Z from './astc.js';import {HEAD,QUAD} from './shaders.js';
+import {Renderer} from './render.js';import {CH} from './folk.js';import {TX,HAIR} from './cast.js';import {A,AH,drawAtlas,local,fonts} from './atlas.js';import * as Z from './astc.js';import {feed,take} from './zaran.js';import {HEAD,QUAD} from './shaders.js';
 const FOTO=HEAD+`uniform sampler2D uS;uniform float uR;out vec4 o;void main(){vec2 p=gl_FragCoord.xy/uR;p.y=clamp(p.y,.5/uR,1.-.5/uR)/3.;o=vec4(texture(uS,p).rgb,texture(uS,p+vec2(0.,2./3.)).r);}`;
 const P=Renderer.prototype,{min,max,abs,hypot,ceil}=Math,RAW={premultiplyAlpha:'none',colorSpaceConversion:'none'};
 const frames=n=>new Promise(r=>{let i=0;const f=()=>++i>n?r():setTimeout(f,17);f()}),clear=b=>{try{b.transfer?.(0)}catch{}};
@@ -47,7 +47,7 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
   try{for(let i=0;i<40&&ok();i++){left=1;more=0;await shot();ui.progress(.88+.1*min(1,pipe.size/24));await frames(1);if(!more)break}}finally{for(const k of[...Object.keys(own),...D4])delete gl[k];r.sk=[null,null]}};
  const warm=async ok=>{const r=R(),p=G.p,gl=r.gl,t=performance.now(),k=r.q.scale,
   // пробные кадры крошечные, а готовности ждём не стоя: страница живёт, процент идёт
-  shot=async(a=0,full)=>{const y=p.yaw;p.yaw=y+a*1.5708;r.q.scale=full?k:.25;try{G.frame(.001)}finally{p.yaw=y;r.q.scale=k}const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),e=performance.now()+12e3;gl.flush();while(f&&performance.now()<e){await new Promise(q=>setTimeout(q,8));const w=gl.clientWaitSync(f,0,0);if(w!==gl.TIMEOUT_EXPIRED)break}gl.deleteSync(f)};await frames(2);await drip(ok,shot);for(const a of[1,2,3,0]){if(!ok())return;await shot(a,!a)}while(ok()&&performance.now()-t<3e3&&(fl||r.fh||Object.values(r.skT??{}).some(z=>!z.t))){await frames(3);await shot(0,1)}G.snap=2};
+  shot=async(a=0,full)=>{const y=p.yaw;p.yaw=y+a*1.5708;r.q.scale=full?k:.25;try{G.frame(.001)}finally{p.yaw=y;r.q.scale=k}const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),e=performance.now()+12e3;gl.flush();while(f&&performance.now()<e){await new Promise(q=>setTimeout(q,8));const w=gl.clientWaitSync(f,0,0);if(w!==gl.TIMEOUT_EXPIRED)break}gl.deleteSync(f)};await frames(2);await drip(ok,shot);for(const a of[1,2,3,0]){if(!ok())return;await shot(a,!a)}while(ok()&&performance.now()-t<3e3&&(fl||r.fh||Object.values(r.skT??{}).some(z=>!z.t))){await frames(3);await shot(0,1)}if(T.soon&&!T.fine){T.fine=1;await Promise.race([T.soon,new Promise(s=>setTimeout(s,1500))])}G.snap=2};
  const go=(a,b,x=0,y=1)=>{lo=top=x;hi=y;ui.wait(1,a,b)};
  ui.progress=v=>{if(!T.busy||!ti)return;{const q=top*10|0;top=max(top,lo+(hi-lo)*min(1,v));if((top*10|0)!==q&&live){step=ti[0]+' '+(top*100|0)+'%';mark()}}const e=document.getElementById('wait')?.lastChild;if(e?.tagName==='SPAN')e.textContent=ti[1]+' · '+(top*100|0)+'%'};
  ui.fail=t=>{live=0;save(0);lost(G,ui,'Не загрузилось',t)};
@@ -60,8 +60,19 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
   if(/^берег -?\d/.test(c.name)){const f=new Float32Array(k.vb.buffer??k.vb),L=W.bk??=[];for(let i=0;i+7<f.length;i+=28)if(f[i+1]<-3.5&&f[i+8]<-3.5)L.push(f[i],f[i+2],f[i+7],f[i+9])}
   W.by=(W.by??0)+k.vb.byteLength+k.ib.byteLength;clear(k.vb);clear(k.ib);W.chunks.push(Object.assign(c,{v,gb:b,ge:e,iw:k.w,it:k.w===2?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT}));W.B.push(b,e);W.vs.push(v)}
  T.geo=(w,p)=>new URL('../assets/t/geo_'+w+p+'.bin',import.meta.url).href;
+ // ── заранее ── открыли карточку места — его файлы уже едут, и «Гулять» почти не ждёт. Видеокарту и карту города это не трогает
+ const held=new Map(),box=new Map();T.get=u=>{const f=box.get(u);box.delete(u);return f?take(f,u):fetch(u)};Z.net.get=T.get;
+ const hold=(w,p)=>{const k=w+p;if(!held.has(k))try{const W=new Worker(new URL('./part_worker.js',import.meta.url),{type:'module'});W.all=new Promise(s=>{W.got=s});W.onmessage=e=>{if(e.data.got)W.got()};W.onerror=e=>{e.preventDefault?.();held.delete(k);W.got()};W.postMessage({w,p,u:T.geo(w,p),hold:1});held.set(k,W)}catch{}};
+ const early=n=>{const[w,p]=n??[],K=new Set(),L=[];if(n){if(w!=='p')K.add(w+p);if(!T.on){K.add('veshi');if(w!=='m')K.add('m-');L.push('assets/folk.webp','assets/folk.json','assets/light.json');if(T.can!==false)for(const u of['list','steny_a','steny_b','leaf'])L.push('assets/t/astc/'+u+'.bin')}
+   if(w==='m')L.push('assets/t/light_m'+p+'.webp');if(w==='cen')L.push('assets/t/light_cen'+p+'.webp','assets/light_c.json');if(w==='fon')L.push('assets/light_f.webp','assets/light_f.json');if(w==='p'&&T.can!==false)L.push('assets/t/astc/m_'+p+'.bin')}
+  // передумали: дома прошлого места не нужны, а общее пусть доедет
+  for(const[k,W]of held)if(!K.has(k)&&!(!T.on&&/^(veshi|m-)$/.test(k))){W.terminate();held.delete(k)}for(const[u,f]of box)if(!L.includes(u)&&/light_|\/m_/.test(u)){f.stop();box.delete(u)}
+  for(const k of K)k==='veshi'?hold(k,''):hold(k==='m-'?'m':w,k==='m-'?'-':p);for(const u of L)if(!box.has(u))box.set(u,feed(u));
+  // стены поподробнее — следом, когда приедет всё нужное для входа
+  if(n&&!T.on&&T.can!==false){const all=Promise.race([Promise.allSettled([...[...K].map(k=>held.get(k)?.all),...L.map(u=>box.get(u)?.all)]),new Promise(s=>setTimeout(s,4e4))]);let q=all;for(const k of['steny_a1','steny_b1']){const u='assets/t/astc/'+k+'.bin',o=box.get(u);if(!o?.on){o?.stop();box.set(u,feed(u,q))}q=box.get(u).all}}};
+ let pk=0;T.peek=id=>{clearTimeout(pk);if(!boot||T.busy||navigator.connection?.saveData)return;const n=id&&need(id);if(n&&T.on&&have(n))return;pk=setTimeout(()=>{if(!T.busy)early(n)},n?400:15e3)};
  const build=(w,p,add)=>new Promise((ok,no)=>{let W=null,t=0,n=0;const end=(f,v)=>{clearTimeout(t);W?.terminate();W=null;f(v)},wait=()=>{clearTimeout(t);t=setTimeout(()=>end(no,new Error('сборка не отвечает')),90000)},here=()=>{clearTimeout(t);W?.terminate();W=null;if(n||w==='veshi')return no(new Error('сборка оборвалась'));import('./kuski.js').then(k=>k.part(w,p,add)).then(ok,no)};
-  try{W=new Worker(new URL('./part_worker.js',import.meta.url),{type:'module'});W.onmessage=e=>{const d=e.data;wait();if(d.k){n++;add(d.k)}else if(d.error){console.warn(d.error);here()}else end(ok,d)};W.onerror=e=>{e.preventDefault?.();here()};wait();W.postMessage({w,p,u:w==='p'?null:T.geo(w,p)})}catch{here()}});
+  const own=held.get(w+p);held.delete(w+p);try{W=own??new Worker(new URL('./part_worker.js',import.meta.url),{type:'module'});W.onmessage=e=>{const d=e.data;if(d.got){own?.got?.();return}wait();if(d.k){n++;add(d.k)}else if(d.error){console.warn(d.error);here()}else end(ok,d)};W.onerror=e=>{e.preventDefault?.();here()};wait();W.postMessage(own?{go:1}:{w,p,u:w==='p'?null:T.geo(w,p)})}catch{here()}});
  T.url=u=>{const w={'assets/light.webp':'m','assets/light_c.webp':'cen'}[u];return w?'assets/t/light_'+w+(w==='m'?T.want?.[0]==='m'?T.want[1]:T.first[1]:T.want?.[1]??'a')+'.webp':u};
  T.load=async(w,p)=>{p??=T.want?.[1]??'';const W={v:null,ni:0,chunks:[],B:[],vs:[],part:p},o=await build(w,p,k=>{put(W,k);ui.progress(.05+.75*(k.p??min(1,W.chunks.length/90)))});
   o.m.W=W;o.m.chunks=[{v0:o.m.n0}];return o};
@@ -88,9 +99,11 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
   r.stripPut=w=>{const s=w.strip;w.strip=null;if(!T.zip||!s)return false;const n=s.L.length;s.L.forEach((d,i)=>Z.put(gl,s.J,r.tAt,n-1-i,s.J.L[i][0],s.J.L[i][1],d,s.J.y>>n-1-i));return true};
   // стены: сперва все уровни, кроме самого подробного, — сразу настоящие; полный кладём, когда уже гуляем
   const wl=['steny_a','steny_b'].map(u=>Z.open(u));wl.forEach(q=>q.catch(()=>{}));W=null;
-  r.textures=async function(R){try{const F=await Promise.all(wl);W=[];for(const f of F){const J=f.J,n=J.L.length,D=[];for(let i=0;i<n-1;i++)D.push(await f.next());const t=Z.make(gl,J,J.w>>1,J.h>>1,n-1,8);D.forEach((d,i)=>Z.put(gl,J,t,n-2-i,J.L[i][0],J.L[i][1],d));W.push({f,D,n,t})}}catch(e){console.warn(e.message);W=null;P.textures.call(this,R);return}
+  r.textures=async function(R){try{const F=await Promise.all(wl);W=[];for(const f of F){const J=f.J,n=J.L.length,c=J.c??1,D=[];for(let i=0;i<n-c;i++)D.push(await f.next());const t=Z.make(gl,J,J.w>>c,J.h>>c,n-c,8);D.forEach((d,i)=>Z.put(gl,J,t,n-c-1-i,J.L[i][0],J.L[i][1],d));W.push({J,D,n,c,t})}}catch(e){console.warn(e.message);W=null;P.textures.call(this,R);return}
    this.empty=gl.createVertexArray();[this.tA,this.tB]=W.map(w=>w.t)};
-  T.walls=async()=>{for(const[k,w,u]of[['tA',W[0],'steny_a1'],['tB',W[1],'steny_b1']]){await r.gap();let d=null;for(let i=0;!d;i++)try{d=await Z.bytes(u)}catch(e){if(i>3)throw e;await new Promise(s=>setTimeout(s,4000<<i))}const J=w.f.J;await r.gap();const t=Z.make(gl,J,J.w,J.h,w.n,8);[...w.D,d].forEach((d,i)=>Z.put(gl,J,t,w.n-1-i,J.L[i][0],J.L[i][1],d));gl.deleteTexture(r[k]);r[k]=t;r.sk=[null,null];w.D=null;await frames(3)}return 12}}
+  // подробные слои приезжают по одному: цвет и рельеф в 512 точек, потом цвет во все 1024. Первые два стараемся положить ещё под заставкой, а на прогулке кладём понемногу, между кадрами
+  const grow=async(k,w,d)=>{const J=w.J,m=w.D.push(d),v=w.n-m,t=Z.make(gl,J,J.w>>v,J.h>>v,m,8);for(let i=0;i<m;i++){const[x,y,b]=J.L[i],e=b/J.d,h=T.busy||b<4e5?J.d:3;for(let l=0;l<J.d;l+=h){const c=min(h,J.d-l);Z.slab(gl,J,t,m-1-i,l,x,y,c,w.D[i].subarray(l*e,(l+c)*e));r.sk=[null,null];if(h<J.d)await frames(1)}}gl.deleteTexture(r[k]);r[k]=t;r.sk=[null,null]};
+  T.walls=async()=>{let hi;T.soon=new Promise(s=>{hi=s});try{for(const[i,k,q,u]of[[0,'tA',0,'steny_a1'],[1,'tB',1,'steny_b1'],[2,'tA',0,'steny_a2']]){if(i>1){hi();await r.gap()}let d=null;for(let j=0;!d;j++)try{d=await Z.bytes(u)}catch(e){if(j>3)throw e;await new Promise(s=>setTimeout(s,4000<<j))}await grow(k,W[q],d)}}finally{hi();for(const w of W)w.D=null}return 12}}
   Object.defineProperty(r.q,'ao',{get:()=>0,set(){}});/* мягких теней в углах на телефоне нет: программу для них не собираем */
   r.upload=function(m){if(m.W)return m.W;const o=P.upload.call(this,m);for(const k of['pos','nrm','uv','col','idx'])clear(m[k].buffer);return o};
   r.drop=function(k){const vs=this.WS?.[k]?.W.vs,ok=P.drop.call(this,k);if(ok&&vs)for(const v of vs)gl.deleteVertexArray(v);return ok};
@@ -141,7 +154,7 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  // всё тяжёлое — долой; от улиц остаются только размеры залов, лампы и пустой список кусков
  function free(){const r=R(),gl=r.gl;for(const k in G.NY?.W??{})G.NY.drop(k);r.wk=null;r.own=null;D.shed();const m=r.WS?.m;if(m){for(const b of m.W.B)gl.deleteBuffer(b);for(const v of m.W.vs)gl.deleteVertexArray(v);if(m.lm)gl.deleteTexture(m.lm);m.lm=null;Object.assign(m.W,{chunks:[],B:[],vs:[],part:'-'})}r.lm=null;gl.flush()}
  async function street(p){const li=D.load('assets/light.webp','blob').then(D.bmp).catch(()=>null),o=await T.load('m',p),r=R();r.world(o.m,'m');if(!await r.light(await li,keep.meta,'m'))console.warn('свет не совпал с геометрией')}
- const swap=async(n,f)=>{const[a,b]=SAY[n[0]==='p'?'p':n[0]+n[1]]??SAY.p;ui.close?.();go(a,b,T.half?.5:0);T.half=0;T.want=n;await frames(3);try{free();await frames(2);if(n[0]==='m')await street(n[1]);f();if(n[0]==='m')ui.wait(0)}catch(e){console.error(e);ui.fail('Не хватило памяти или интернета. Попробуйте ещё раз')}};
+ const swap=async(n,f)=>{const[a,b]=SAY[n[0]==='p'?'p':n[0]+n[1]]??SAY.p;ui.close?.();go(a,b,T.half?.5:0);T.half=0;T.want=n;early(n);await frames(3);try{free();await frames(2);if(n[0]==='m')await street(n[1]);f();if(n[0]==='m')ui.wait(0)}catch(e){console.error(e);ui.fail('Не хватило памяти или интернета. Попробуйте ещё раз')}};
  T.travel=v=>(id,now)=>{const n=need(id);if(have(n)){v(id,now);return}if(T.mv)return;T.mv=1;swap(n,()=>v(id,1)).finally(()=>{T.mv=0})};
  // трамвай с Литейного на мост и обратно
  T.over=(z,f)=>{const n=['m',z==='br'?'b':'l'];if(have(n))ui.fade(f);else swap(n,f)};
@@ -161,5 +174,5 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  addEventListener('pagehide',()=>{const r=R();if(!r?.gl)return;bye=1;live=0;save(0);r.gl.getExtension('WEBGL_lose_context')?.loseContext();r.cv.width=r.cv.height=1;off()});const back=()=>{if(bye&&!document.hidden)location.reload()};addEventListener('pageshow',e=>{if(e.persisted)back()});document.addEventListener('visibilitychange',back);
  // раз в пять секунд помечаем, где гуляем: если вкладка упадёт, в ?fps будет видно место и минуту
  let sec=0;setInterval(()=>{if(live&&G.play&&!T.busy&&!document.hidden){sec+=5;step='гуляем: '+G.zone+', '+sec+' с';mark()}},5000);
- T.start=s=>(o,g)=>{if(T.on||!boot){live=1;mark();fold();return s(o,g)}snd.start();live=1;save(1);G.play=false;const n=need(g??'mayak'),t=SAY[n[0]==='p'?'p':n[0]+n[1]]??SAY.p;T.half=n[0]!=='m';go(t[0],t[1],0,T.half?.5:1);shut().then(()=>begin(n)).then(k=>{if(!k)return;s(o,g);fold();if(!T.mv)ui.wait(0);setTimeout(()=>{if(live){good++;mark()}},60000)})};
+ T.start=s=>(o,g)=>{if(T.on||!boot){live=1;mark();fold();return s(o,g)}snd.start();live=1;save(1);G.play=false;const n=need(g??'mayak'),t=SAY[n[0]==='p'?'p':n[0]+n[1]]??SAY.p;T.half=n[0]!=='m';go(t[0],t[1],0,T.half?.5:1);early(n);shut().then(()=>begin(n)).then(k=>{if(!k)return;s(o,g);fold();if(!T.mv)ui.wait(0);setTimeout(()=>{if(live){good++;mark()}},60000)})};
  return T}
