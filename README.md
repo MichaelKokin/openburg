@@ -1,5 +1,7 @@
 # На берегах не вы
 
+**Гулять: [michaelkokin.com/openburg](https://michaelkokin.com/openburg/)**
+
 ![На берегах не вы](game/assets/plakat.webp)
 
 ## Манифест
