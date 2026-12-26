@@ -1,0 +1,9 @@
+# во что обходится новогодний шейдер стен: та же программа без одной части
+ms1 | ids=Некрасова&walk=2&reset&ng&razb=8&shv&lim=320
+ms2 | ids=Парадная&walk=2&reset&ng&razb=8&shv&lim=320
+ms3 | ids=Некрасова&walk=2&reset&razb=8&shv&lim=320
+# деление новогоднего мира: как сейчас и до него (v=12)
+mn1 | ids=Некрасова&walk=14&reset&ng
+mn2 | ids=Некрасова&walk=14&reset&ng&v=12
+mp1 | ids=Парадная&walk=6&chit=5&reset&ng&zaly
+mp2 | ids=Парадная&walk=6&chit=5&reset&ng&zaly&v=12

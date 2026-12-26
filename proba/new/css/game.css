@@ -219,3 +219,12 @@ nav kbd,#sip kbd{min-width:22px;padding:4px 0;margin-right:7px;font-size:13px;di
  #reps{gap:5px}
  #reps button{font-size:15px;min-height:44px;padding:6px 12px}
 }
+/* показания слева уступают титру и часам, текст реплики не ловит палец, пока его не надо прокручивать */
+@media(pointer:coarse){
+ #dlg.fit{pointer-events:none;touch-action:none}
+ #hour{top:calc(var(--nb,52px) + 12px)}
+ #hud:has(#toast.on)>#left{visibility:hidden}
+ #hud:has(#hour:not([hidden]))>#left{top:calc(var(--nb,52px) + 64px)}
+ #hud:has(#hour:not([hidden]))>#toast{top:max(17%,calc(var(--nb,52px) + 66px))}
+}
+@media(pointer:coarse) and (max-height:480px){#hud:has(#verse:not([hidden]))>#left{visibility:hidden}}

@@ -157,13 +157,14 @@ G.seen=store.get('seen',{});G.hail=9;
 const fem=n=>!!HEADS[n.h]?.f;
 // виден ли человек на экране (по голове): на телефоне стоя обзор узкий, и сосед сбоку в кадр не попадает
 const onS=n=>{const P=R?.VP;if(!P||!n)return false;const y=n.y+(n.h2||n.sit?1.35:1.6)*(n.sc??1),w=P[3]*n.x+P[7]*y+P[11]*n.z+P[15];if(w<.2)return false;const a=(P[0]*n.x+P[4]*y+P[8]*n.z+P[12])/w,b=(P[1]*n.x+P[5]*y+P[9]*n.z+P[13])/w;return abs(a)<.86&&b<.9&&b>-.5};
-function speak(n,clip,text){const v=snd.speak?.(clip,n),d=v?.d??max(1.9,text.length*.068);if(n){say(n,text,d+1.6);n.spT=G.t+d;n.fc=G.t+d+5}return d}
+G.vid=onS;let sob=null,sobT=-9;// с кем говорим: его ответ должен быть на экране, даже если он стоит сбоку
+function speak(n,clip,text){const v=snd.speak?.(clip,n),d=v?.d??max(1.9,text.length*.068);if(n){say(n,text,d+1.6);n.spT=G.t+d;n.fc=G.t+d+5;if(G.tk?.n===n||sob===n&&G.t-sobT<2)ui.said(n,text)}return d}
 function where(n){const z=n.zone,v=V[z];if(v)return BARS[z].shop?['shop']:[z,'bar'];const o=z==='br'?'br':z;if(n.trm)return[n.cond?'cond':'tram'];const r=n.stop?'stop':n.role==='smoke'?'smoke':n.role==='curb'?'curb':n.role==='read'&&z==='street'?'read':o;return[r,o,'out']}
 function chat(n,auto){if(G.tk&&G.tk.n===n&&G.tk.st<2)return;endTalk();if(n.vip||n.role==='dj'){real(n);return}const i=pickChat(n,{g:fem(n)?'f':'m',w:where(n),m:G.mode,seen:G.seen,v:n.vo});if(i===null)return;n.vo??=VO[i];G.seen[i]=(G.seen[i]??0)+1;store.set('seen',G.seen);const q=CHATS[i];if(n.walk)n.stay=1;const d=speak(n,'c'+i,q.s);if(!onS(n))ui.line(n.cond?'Кондуктор':'Рядом',q.s);G.tk={n,st:0,till:G.t+d+(auto?9:22),a:q.a.map((r,j)=>[r[0],()=>answer('c'+i+'abc'[j+1],r[1])])};ui.replies(G.tk.a.map(r=>r[0]))}
 function answer(clip,text){const k=G.tk;if(!k)return;k.st=1;k.at=G.t+.75;k.clip=clip;k.text=text;ui.replies(null)}
 G.reply=i=>{const k=G.tk;if(!k||k.st||!k.a[i])return;ui.mine(k.a[i][0]);k.a[i][1]()};
-function endTalk(){const k=G.tk;if(!k)return;G.tk=null;ui.replies(null);if(k.n){k.n.stay=0;k.n.fc=min(k.n.fc??0,G.t+1.4)}}
-function talks(dt){hours(dt);if(G.hr&&!G.tk)return;const k=G.tk,p=G.p;if(k){const n=k.n;if(n)n.fc=max(n.fc??0,G.t+1);const far=n?hypot(n.x-p.x,n.z-p.z)>4.6||n.zone!==G.zone:hypot(k.x-p.x,k.z-p.z)>3;if(far||!G.play)endTalk();else if(k.st===0&&G.t>k.till)endTalk();else if(k.st===1&&G.t>k.at){k.st=2;const d=speak(n,k.clip,k.text);if(!n||!onS(n))ui.line(n?n.cond?'Кондуктор':'Рядом':k.title,k.text);k.till=G.t+d+1.3}else if(k.st===2&&G.t>k.till)endTalk();return}
+function endTalk(){const k=G.tk;if(!k)return;G.tk=null;ui.replies(null);if(k.n){sob=k.n;sobT=G.t;k.n.stay=0;k.n.fc=min(k.n.fc??0,G.t+1.4)}}
+function talks(dt){hours(dt);if(G.hr&&!G.tk)return;const k=G.tk,p=G.p;if(k){const n=k.n;if(n)n.fc=max(n.fc??0,G.t+1);const far=n?hypot(n.x-p.x,n.z-p.z)>4.6||n.zone!==G.zone:hypot(k.x-p.x,k.z-p.z)>3;if(far||!G.play)endTalk();else if(k.st===0&&G.t>k.till)endTalk();else if(k.st===1&&G.t>k.at){k.st=2;const d=speak(n,k.clip,k.text);if(!n)ui.line(k.title,k.text);k.till=G.t+d+1.3}else if(k.st===2&&G.t>k.till)endTalk();return}
  // кто-нибудь заговорит с вами сам
  if(ui.open||G.fly||G.sit&&G.t<G.sit.t0)return;
  // к Солодникову достаточно подойти

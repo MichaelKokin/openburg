@@ -30,7 +30,9 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  /* Сафари после вылета сам открывает страницу заново, поэтому обрывы храним отдельно: последние три */const FELL=store.get('obryv',[])??[];if(S.on){lv=1;good=seconds=0;T.fell=1;FELL.unshift([was,Date.now()]);FELL.length=min(3,FELL.length);store.set('obryv',FELL)}else if(lv&&good>=3){lv=good=seconds=0}save(0);
  // чёрный ящик: последние шаги с временем. Упадёт вкладка — в ?fps видно, на чём именно
  const LAST=S.on?store.get('sled',[])??[]:null,SL=[],t00=performance.now(),sled=T.sled=s=>{SL.push(((performance.now()-t00)/1e3).toFixed(1)+' '+s);if(SL.length>30)SL.shift();store.set('sled',SL)};if(LAST)store.set('sled0',LAST);
- /* звук и самые подробные стены для входа не нужны. Если страница закрылась сразу после такого шага, в следующий раз без него */const bad=store.get('bez2',[])??[],bez=T.bez=k=>bad.includes(k);{const e=LAST?.map(x=>x.split(' ')).filter((x,i,a)=>/^(звук|steny_a2|чётко)$/.test(x[1])&&a[a.length-1][0]-x[0]<=1.6).pop()?.[1];if(e&&!bez(e)){bad.push(e);store.set('bez2',bad)}
+ /* звук и самые подробные стены для входа не нужны. Если страница закрылась сразу после такого шага, в следующий раз без него */const bad=store.get('bez2',[])??[],bez=T.bez=k=>bad.includes(k);{const e=LAST?.map(x=>x.split(' ')).filter((x,i,a)=>/^(звук|steny_a2|чётко)$/.test(x[1])&&a[a.length-1][0]-x[0]<=1.6).pop()?.[1];if(e&&e!=='звук'&&!bez(e)){bad.push(e);store.set('bez2',bad)}
+  // Страницу часто просто закрывают рядом с шагом «звук». Один обрыв не в счёт, два подряд — музыка только с кнопки. Запрет, поставленный раньше за один обрыв, снимаем
+  let z=store.get('zvk',0)|0;if(bez('звук')){if(z<2){bad.splice(bad.indexOf('звук'),1);store.set('bez2',bad)}}else{z=e==='звук'?z+1:0;store.set('zvk',z);if(z>1){bad.push(e);store.set('bez2',bad)}}
   // Один обрыв при включении сглаживания может быть случайным. Два — оставляем без MSAA.
   if(S.on&&(e==='чётко'||/чётко/.test(S.st))){const k=(store.get('chet',0)|0)+1;store.set('chet',k);if(k>1&&!bez('чётко')){bad.push('чётко');store.set('bez2',bad)}}}
  const noAA=(store.get('chet',0)|0)>=2;
@@ -195,6 +197,15 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
   }
   clearInterval(t);setTimeout(()=>{zv=0},500)
  },250);return s};
+ // Айфон в беззвучном режиме глушит игру, и узнать об этом нельзя. Человек сам включил звук кнопкой — играем как плеер: слышно и в беззвучном, но чужая музыка встанет. Поэтому только по кнопке; последний выбор помним
+ const ses=t=>{try{navigator.audioSession.type=t}catch{}},gr=()=>store.get('gromko',0),m1=snd.mute,s1=snd.start.bind(snd),r1=snd.resume.bind(snd);
+ snd.mute=m=>{if(m&&navigator.audioSession&&!gr())ui.toast('Звук выключен','Нажмите ещё раз: заиграет и в беззвучном режиме');if(!m)store.set('zvk',0);store.set('gromko',m?0:1);ses(m?'auto':'playback');m1(m)};
+ snd.start=()=>{if(gr())ses('playback');s1()};
+ // плеер играет и под заблокированным экраном, а прогулке там звучать незачем
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&navigator.audioSession?.type==='playback')snd.ctx?.suspend().catch(()=>{})});
+ // бывает, звук числится включённым, а часы его стоят: по касанию выключаем и включаем заново
+ let stoit=0,chas;setInterval(()=>{const c=snd.ctx,t=c?.currentTime;stoit=!document.hidden&&c?.state==='running'&&t===chas?stoit+1:0;chas=t},1000);
+ snd.resume=()=>{const c=snd.ctx;if(!snd.vol||stoit<2)return r1();stoit=0;c.suspend().then(()=>{if(snd.vol)return c.resume()}).catch(()=>snd.changed?.())};
  // ── люди: вдали 512 точек, рядом — полная картинка, но только у знакомых лиц и двух-трёх ближайших ──
  let fl=0,vip=null;const kill=(gl,f,...k)=>{for(const n of k)if(f[n]&&(n!=='c'||f.c!==f.lo)){gl.deleteTexture(f[n]);f[n]=null}};
  function folk(){const zip=T.can,gl=this.gl,F=Object.values(this.ft),t=performance.now()/1000;vip??=new Set(G.npc.filter(n=>n.name).map(n=>n.tx??n.h));for(const f of F)if(f.d<1e9){f.see=t;f.dn=f.d}else if(t-(f.see??0)>.4)f.dn=1e9;

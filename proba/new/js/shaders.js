@@ -365,8 +365,8 @@ c=fog(c,vP);if(bad(c))c=fog(lin(vC.rgb)*art,vP);o=vec4(c,leafA);}`;
 // Поэтому у каждой группы рисунка своя программа, и в ней только её материалы: короткая собирается в разы быстрее.
 // 1 — черновая для отражений; 2 — сплошное, без вырезов; 3 — вырезанное (листва, решётки, вывески; список в kuski.js), 4 — всё вместе; 5 — одни стёкла; 7 — вещи.
 // Новый материал впишите сюда: tools/pack_geo.mjs проверяет, что в сборках нет чужих
-export const MATS={3:[22,39,40,41],5:[23],7:[1,5,6,8,11,13,14,16,17,18,19,21,24,27,28,29,30,42,43]};
-export const only=(f,k)=>{if(k===1||k===2){f=f.replace(/\bM==(22|23|39|40|41)\b/g,'false');return k===2?f.replace(/discard;/g,'{}'):f}const L=MATS[k];if(!L)return f;f=f.replace(/\bM==(\d+)\b/g,(m,n)=>+n>89||L.includes(+n)?m:'false');if(!L.some(n=>n<16))f=f.replace(/\bM<16\b/g,'false');return k===5?f.replace('int M=vM;','const int M=23;'):f};
+export const MATS={3:[22,39,40,41,90,92,97],5:[23],7:[1,5,6,8,11,13,14,16,17,18,19,21,24,27,28,29,30,42,43]};
+export const only=(f,k)=>{if(k===1||k===2){f=f.replace(/\bM==(22|23|39|40|41|90|92|97)\b/g,'false');return k===2?f.replace(/discard;/g,'{}'):f}const L=MATS[k];if(!L)return f;f=f.replace(/\bM==(\d+)\b/g,(m,n)=>k===7&&+n>89||L.includes(+n)?m:'false');if(!L.some(n=>n<16))f=f.replace(/\bM<16\b/g,'false');return k===5?f.replace('int M=vM;','const int M=23;'):f};
 export const WF=(d,k)=>only(WFS(d,k),k===1?0:k);
 // карта теней от солнца
 export const SMF=HEAD+LEAF+CVET+GRATE+`in vec2 vU;in vec4 vC;in float vMf;uniform sampler2D uLf;uniform vec2 uSea2;void main(){int vM=int(vMf+.5);if(vM==23||vM==19||vM==31||vM==40)discard;if(vM==39){float c=grate(vU,int(vC.a*255.+.5)&15,length(vec2(dFdx(vU.x),dFdy(vU.x))),length(vec2(dFdx(vU.y),dFdy(vU.y))));if(c<h21(gl_FragCoord.xy*.37))discard;}if(vM==22){if(vU.y>6.){vec2 d,id;if(uSea2.x>.5||uSea2.y>.85||vC.a>.5&&cvet(vU-vec2(0.,8.),1.,d,id)<0.)discard;}else if(vU.x>-.5){if(vU.y>1.&&vU.x<2.)discard;vec4 t=texture(uLf,vU*vec2(.25,.5));if(t.a<.48)discard;float gr=smoothstep(.0,.03,t.g-t.r*.92);if(gr>.2&&(uSea2.x>.5||uSea2.y>.85&&h21(floor(vU*46.))<.55))discard;}else if(leafMask(vU,vC.a)<.03)discard;}}`;
