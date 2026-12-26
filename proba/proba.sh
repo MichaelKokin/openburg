@@ -22,6 +22,6 @@ run(){ # метка, адрес, предел секунд, ios|mac
   rm -f /tmp/tik; echo "$M конец" > /tmp/m; shot $M-konec $4; sleep 3
   # по полочкам: самый тяжёлый процесс страницы и видеопроцесс
   for p in $(grep -E "WebContent|WebKit.GPU" /tmp/pids | awk '{print $1}'); do n=$(grep "^$p " /tmp/pids | awk '{print $2}'); { echo "##### $M $n $p"; T 25 sudo footprint -p $p 2>&1 | head -60; } >> $O/podrobno.txt; done; }
-while IFS='|' read -r M U <&3; do M=$(echo $M); U=$(echo $U); case "$M" in ''|\#*) continue;; esac; case "$M" in m*) run $M "$U" 150 mac;; *) run $M "$U" 200 ios;; esac; done 3< zapusk.txt
+while IFS='|' read -r M U <&3; do M=$(echo $M); U=$(echo $U); case "$M" in ''|\#*) continue;; esac; N=150; case "$U" in *kart=*) N=215;; esac; case "$M" in m*) run $M "$U" $N mac;; *) run $M "$U" 215 ios;; esac; done 3< zapusk.txt
 grep -qE '^i' zapusk.txt && T 60 xcrun simctl spawn $ID log show --last 20m --style compact --predicate '(process CONTAINS "WebKit" OR process CONTAINS "Safari") AND (category == "PerformanceLogging" OR category == "MemoryPressure" OR eventMessage CONTAINS[c] "crash" OR eventMessage CONTAINS[c] "exceed" OR eventMessage CONTAINS[c] "context lost" OR eventMessage CONTAINS[c] "unresponsive")' 2>/dev/null | grep -v BackgroundTask | tail -300 | cut -c1-260 > $O/sistema.txt
 kill $TP $SRV $ST $CAF; for f in $O/*.bmp; do [ -s "$f" ] && T 20 sips -s format jpeg -s formatOptions 82 "$f" --out "${f%.bmp}.jpg" >/dev/null 2>&1; rm -f "$f"; done; true
