@@ -35,6 +35,12 @@ export class Sloi{
  now(v){const b=this.A[0];b.reset(v.s,this.ver);b.i=b.j=0;[b.i,b.j]=b.org(v,this.b);for(const q of this.todo(b,b.see(v,this.W,this.H)))if(q[3])this.tile(b,q[0],q[1]);this.top=b;this.lay(v)}
  // кадр: v — откуда смотрим, goal — куда летим, hot — палец ещё на карте
  frame(v,goal,hot,hs){const{W,H,A,ver}=this,to=goal??v,near=(b,s)=>b.ver===ver&&b.s&&abs(b.s/s-1)<2e-4,k=this.top.s/v.s;if(!W)return;if(!A[0].s&&!A[1].s&&!this.U.done.size)this.now(v);
+  // При щипке не чередуем два готовых слоя. Когда верхний уже покрывает
+  // экран, оставляем более чёткий до отпускания, в том числе у границы near.
+  if(hot&&!goal&&this.top.ver===ver&&k>=.6&&k<=1.7&&this.top.all(this.top.see(v,W,H))){
+   const other=A.find(b=>b!==this.top);
+   if(k>=1||other.s<=this.top.s){this.lay(v);return}
+  }
   let b=A.find(b=>near(b,to.s));
   if(!b){const o=A.find(b=>b!==this.top);/* недоделанный слой почти того же размера доводим, чтобы щипок не начинал всё сначала */if(hot&&!goal&&o.ver===ver&&o.s&&o.s/v.s>.6&&o.s/v.s<1.6)b=o;else if(goal||!hot||k<.6||k>1.7){b=this.top.s?o:this.top;b.reset(to.s,ver);[b.i,b.j]=b.org(to,this.b)}}
   if(b){const at=near(b,to.s)?to:v,r=b.see(at,W,H);if(!b.holds(r)&&r[2]-r[0]<b.nx&&r[3]-r[1]<b.ny){const[i,j]=b.org(at,this.b);if(i!==b.i||j!==b.j)b.move(i,j)}

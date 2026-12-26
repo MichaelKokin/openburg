@@ -73,7 +73,8 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
   // пробные кадры крошечные, а готовности ждём не стоя: страница живёт, процент идёт
   draw=(a=0,full)=>{const y=p.yaw;p.yaw=y+a*1.5708;r.q.scale=full?k:.25;try{G.frame(.001)}finally{p.yaw=y;r.q.scale=k}},rest=()=>calm(12e3),shot=(a,full)=>{draw(a,full);return rest()},
   // сглаживание и тени в углах включаются уже на прогулке (game.js, level), а рисунки у них свои. Собираем и их здесь, даже после обрыва: через три минуты прогулки сглаживание вернётся. На ходу они собирались все в одном кадре, и картинка замирала на две-три секунды
-  all=(a,f)=>{const m=r.q.msaa;return drip.all(r,ok,noAA?[m]:[m,m>1?0:4],()=>draw(a),rest,()=>ui.progress(.88+.1*min(1,drip.pipe.size/28)),f)};
+  // Чередуем порядок, чтобы следующий ракурс начинался с уже выделенным буфером.
+  all=(a,f)=>{const m=r.q.msaa,x=m>1?0:4;return drip.all(r,ok,noAA?[m]:a%2?[x,m]:[m,x],()=>draw(a),rest,()=>ui.progress(.88+.1*min(1,drip.pipe.size/28)),f)};
   await frames(2);for(const a of[0,1,2,3]){if(!ok())return;await all(a,a?0:1)}// последний полный кадр покажем сразу. Если стены ещё едут, ждём их вместе с последним боковым видом
   let walls;for(const a of[1,2,3,0]){if(!ok())return;if(a===3&&T.soon&&!T.fine)walls=Promise.race([T.soon,new Promise(s=>setTimeout(s,1500))]);if(!a&&walls){await walls;if(!ok())return;T.fine=1}sled('кадр '+(a||'полный'));await shot(a,!a)}
   while(ok()&&performance.now()-t<3e3&&(fl||r.fh||Object.values(r.skT??{}).some(z=>!z.t))){await frames(3);await shot(0,1)}

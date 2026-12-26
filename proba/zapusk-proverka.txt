@@ -2,3 +2,6 @@
 mk0 | ids=Троицкий&brod=20&reset&vse&lim=150
 mkv | ids=Некрасова,Медный&brod=20&krug&tepl&vse&lim=220
 ma0 | ids=Троицкий,Некрасова&krug&brod=20&reset&vse&lim=170
+# исправленное по списку приёмщика: рука в «Хрониках», меч Суворова
+mr | ids=Некрасова,hroniki,redrum&brod=6&zaly&reset&lim=200
+ms | ids=Троицкий&brod=3&reset&poz=3648.1,9.6,-.71,-.2;3646.1,6.6,-.88,.3&lim=130

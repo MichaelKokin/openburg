@@ -1,8 +1,8 @@
 # симулятор айфона: он рисует медленнее Мака, поэтому предел больше
-ia | ids=Троицкий,Некрасова,Стихи,Фаренгейт,Подписные,Парадная,Вино&krug&brod=6&reset&lim=660
-ib | ids=Медный,Сквер,Купол,Белинского,ОБЭРИУ,Полторы,Репина&krug&brod=6&reset&lim=660
-iv | ids=Некрасова,hroniki,redrum,well,kerb,shav,nekz,stop,zin,neva,nab,troin&brod=6&reset&lim=660
+ia | ids=Троицкий,Некрасова,Стихи,Фаренгейт,Подписные,Парадная,Вино&krug&brod=6&zaly&reset&lim=800
+ib | ids=Медный,Сквер,Купол,Белинского,ОБЭРИУ,Полторы,Репина&krug&brod=6&zaly&reset&lim=800
+iv | ids=Некрасова,hroniki,redrum,well,kerb,shav,nekz,stop,zin,neva,nab,troin&brod=6&zaly&reset&lim=800
 # то же в новогоднем городе
-ina | ids=Троицкий,Некрасова,Стихи,Фаренгейт,Подписные,Парадная,Вино&krug&brod=6&reset&ng&lim=660
-inb | ids=Медный,Сквер,Купол,Белинского,ОБЭРИУ,Полторы,Репина&krug&brod=6&reset&ng&lim=660
-inv | ids=Некрасова,hroniki,redrum,well,kerb,shav,nekz,stop,zin,neva,nab,troin&brod=6&reset&ng&lim=660
+ina | ids=Троицкий,Некрасова,Стихи,Фаренгейт,Подписные,Парадная,Вино&krug&brod=6&zaly&reset&ng&lim=800
+inb | ids=Медный,Сквер,Купол,Белинского,ОБЭРИУ,Полторы,Репина&krug&brod=6&zaly&reset&ng&lim=800
+inv | ids=Некрасова,hroniki,redrum,well,kerb,shav,nekz,stop,zin,neva,nab,troin&brod=6&zaly&reset&ng&lim=800

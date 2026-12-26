@@ -138,6 +138,9 @@ function mars(){const L=Lep(),pe=[.17,1.5,.27],ch=[.07,2.03,.22];
  L.ell([.02,2.3,.22],[.21,.09,.36],.06);
  // щит: выпуклый овал, смотрит на северо-запад
  L.ell([.24,1.84,-.44],[.10,.54,.40],.02,-.60);return L.f}
+// предплечье тоньше шага сетки и рвётся у самой кисти: дотягиваем до неё те же вершины. Число и порядок прежние, запечённый свет подходит
+function kist(g){const a=[.62,2.05,.50],d=[.50,-.06,-.20],l=d[0]*d[0]+d[1]*d[1]+d[2]*d[2],V=[];let mx=0;for(let i=0;i<g.n;i++){const p=[g.P[i*3],g.P[i*3+1],g.P[i*3+2]],t=((p[0]-a[0])*d[0]+(p[1]-a[1])*d[1]+(p[2]-a[2])*d[2])/l,r=p.map((v,k)=>v-a[k]-d[k]*t);if(t>0&&p[0]<1.02&&hyp(...r)<.2){V.push([i,t,r]);mx=max(mx,t)}}
+ for(const[i,t,r]of V){const u=t*1.04/mx,q=(.09-.032*u)/(.09-.032*t);for(let k=0;k<3;k++)g.P[i*3+k]=a[k]+d[k]*u+r[k]*q}}
 const stupen=(m,r,y0,y1,c,q,f)=>{m.set(M.STONE,C(c,.42));bx(m,-r+.012,r-.012,y0,y1-.004,-r+.012,r-.012,'xXzZY',3);const e=[-r,-r*q,r*q,r],l=.0035;for(let i=0;i<3;i++)for(let j=0;j<3;j++){if(i===1&&j===1&&!f)continue;m.set(M.STONE,C(c,.94+.12*((i*2+j*5+(r*10|0))%4)/3));bx(m,e[i]+l,e[i+1]-l,y0,y1,e[j]+l,e[j+1]-l,(i===0?'x':'')+(i===2?'X':'')+(j===0?'z':'')+(j===2?'Z':'')+'Y',1.2)}};// ступень из плит со швами
 function suvorov(m,R){const X=-361.9;m.push().T(X,.2,0);
  // плиты вровень с землёй и две ступени светлого гранита
@@ -148,7 +151,7 @@ function suvorov(m,R){const X=-361.9;m.push().T(X,.2,0);
  m.set(M.STONE,g2);m.lathe([[.84,3.42],[.86,3.52],[.95,3.62],[1.05,3.70]],20);m.lathe([[1.05,3.70],[1.09,3.73],[1.09,3.86],[1.05,3.90]],20);m.lathe([[1.05,3.90],[.94,3.98],[.80,4.02]],20);
  const BZ=[.044,.058,.049];m.set(M.METAL,BZ,.70);m.lathe([[.84,3.99],[.84,4.05],[.80,4.08],[.80,4.27],[.77,4.31],[0,4.33]],18);
  // фигура
- ST??=(()=>{const f=mars(),A=[],q=[polygonize(f,[-.75,-.04,-1.0,1.36,2.40,.92],.117,2.3),polygonize(f,[-.5,2.345,-.4,.42,3.2,.8],.062,2.2)],g={n:q[0].n+q[1].n,P:[...q[0].P,...q[1].P],N:[...q[0].N,...q[1].N],I:[...q[0].I,...Array.from(q[1].I,v=>v+q[0].n)]};for(let i=0;i<g.n;i++){const p=[0,1,2].map(k=>g.P[i*3+k]),n=[0,1,2].map(k=>g.N[i*3+k]);let o=0;for(const r of[.06,.15,.34])o+=cl(f(p[0]+n[0]*r,p[1]+n[1]*r,p[2]+n[2]*r)/r,0,1)/3;A.push(o)}g.A=A;return g})();
+ ST??=(()=>{const f=mars(),A=[],q=[polygonize(f,[-.75,-.04,-1.0,1.36,2.40,.92],.117,2.3),polygonize(f,[-.5,2.345,-.4,.42,3.2,.8],.062,2.2)];kist(q[0]);const g={n:q[0].n+q[1].n,P:[...q[0].P,...q[1].P],N:[...q[0].N,...q[1].N],I:[...q[0].I,...Array.from(q[1].I,v=>v+q[0].n)]};for(let i=0;i<g.n;i++){const p=[0,1,2].map(k=>g.P[i*3+k]),n=[0,1,2].map(k=>g.N[i*3+k]);let o=0;for(const r of[.06,.15,.34])o+=cl(f(p[0]+n[0]*r,p[1]+n[1]*r,p[2]+n[2]*r)/r,0,1)/3;A.push(o)}g.A=A;return g})();
  m.push().T(0,4.32,0);{const s=m.n,G=ST;for(let i=0;i<G.n;i++){const k=i*3,o=G.A[i],t=cl(o*1.35-.30+.18*max(0,G.N[k+1]),0,1);m.set(M.METAL,BZ.map(v=>v*(.55+.75*t)),.622+.10*t);m.v(G.P[k],G.P[k+1],G.P[k+2],G.N[k],G.N[k+1],G.N[k+2],G.P[k]+G.P[k+2],G.P[k+1])}for(let i=0;i<G.I.length;i+=3)m.tri(s+G.I[i],s+G.I[i+1],s+G.I[i+2]);
   // щит: кант и герб
   m.push().T(.24,1.84,-.44).RY(.60+PI/2);m.set(M.METAL,BZ,.66);for(const e of[1,-1]){const s=m.n;m.v(0,0,.045+e*.02,0,0,e,0,0);for(let i=0;i<16;i++){const a=i/16*2*PI,c=cos(a),d=sin(a);m.v(c*.405,d*.545,.02,c*.4,d*.4,e*.82,c,d)}for(let i=0;i<16;i++){const a=s+1+i,b=s+1+(i+1)%16;e>0?m.tri(s,a,b):m.tri(s,b,a)}}m.set(M.METAL,BZ,.74);m.tube(Array.from({length:16},(_,i)=>[cos(i/16*2*PI)*.405,sin(i/16*2*PI)*.545,.02]),.034,3,true);m.sphere(0,.02,.09,.13,8,.17);for(const e of[-1,1])m.tube([[e*.08,.0,.1],[e*.2,.1,.085],[e*.24,.24,.05]],.035,4);m.pop();

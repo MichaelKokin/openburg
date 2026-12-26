@@ -17,7 +17,11 @@ export class CityMap{
  // место из папки places/: значок появляется, когда пришёл список
  add(p){this.mark(p);if(this.J&&!this.wl)this.wl=setTimeout(()=>{this.wl=0;this.lit();this.hk='';this.fc=null;this.fit(1);this.dirty=1})}
  when(f){if(this.J)f();else(this.wt??=[]).push(f)}
- async load(){const J=await(await fetch('assets/city.json')).json();this.J=J;const P=(L,z)=>{const p=new Path2D();for(const r of L){let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];i?p.lineTo(x,y):p.moveTo(x,y)}if(z)p.closePath()}return p};this.water=P(J.water.flat(),1);this.park=P(J.park.flat(),1);this.rd={};for(const k in J.road)this.rd[k]=P(J.road[k]);
+ async load(){const J=await(await fetch('assets/city.json')).json();
+  // Если список мест уже в пути, расставляем их до первого расчёта масштаба.
+  // Не задерживаем карту из-за медленного или недоступного списка.
+  if(this.placesReady)await Promise.race([this.placesReady,new Promise(done=>setTimeout(done,80))]);
+  this.J=J;const P=(L,z)=>{const p=new Path2D();for(const r of L){let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];i?p.lineTo(x,y):p.moveTo(x,y)}if(z)p.closePath()}return p};this.water=P(J.water.flat(),1);this.park=P(J.park.flat(),1);this.rd={};for(const k in J.road)this.rd[k]=P(J.road[k]);
   // то же кусками: у каждой линии рамка, плитка берёт только своё
   const Q=L=>L.map(r=>{const q=new Float32Array(r.length);let x=0,y=0,a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<r.length;i+=2){q[i]=x+=r[i];q[i+1]=y+=r[i+1];a=min(a,x);b=min(b,y);c=max(c,x);d=max(d,y)}return{q,a,b,c,d}});this.cut={water:Q(J.water.flat()),park:Q(J.park.flat())};for(const k in J.road)this.cut[k]=Q(J.road[k]);
   for(const m of this.M)m.q=this.ll(...m.p.ll);this.box=[0,0,J.w,J.h];this.lab=LAB.map(l=>[l[0],...this.ll(l[1],l[2]),l[3],l[4],l[5]]);this.sp=SP.map(l=>[...this.ll(l[0],l[1]),l[2]]);this.bt=BOAT.map(l=>this.ll(...l));

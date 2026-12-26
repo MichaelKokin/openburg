@@ -1,11 +1,11 @@
 # компьютер: первая страница на холодной видеокарте, потом все места
-mk0 | ids=Троицкий&brod=6&reset&vse&lim=150
-mka | ids=Троицкий,Некрасова,Стихи,Фаренгейт,Подписные,Парадная,Вино&krug&brod=6&reset&lim=420
-mkb | ids=Медный,Сквер,Купол,Белинского,ОБЭРИУ,Полторы,Репина&krug&brod=6&reset&lim=420
-mkv | ids=Некрасова,hroniki,redrum,well,kerb,shav,nekz,stop,zin,neva,nab,troin&brod=6&reset&lim=420
+mk0 | ids=Троицкий&brod=6&zaly&reset&vse&lim=150
+mka | ids=Троицкий,Некрасова,Стихи,Фаренгейт,Подписные,Парадная,Вино&krug&brod=6&zaly&reset&lim=520
+mkb | ids=Медный,Сквер,Купол,Белинского,ОБЭРИУ,Полторы,Репина&krug&brod=6&zaly&reset&lim=520
+mkv | ids=Некрасова,hroniki,redrum,well,kerb,shav,nekz,stop,zin,neva,nab,troin&brod=6&zaly&reset&lim=520
 # то же в новогоднем городе
-mkna | ids=Троицкий,Некрасова,Стихи,Фаренгейт,Подписные,Парадная,Вино&krug&brod=6&reset&ng&lim=420
-mknb | ids=Медный,Сквер,Купол,Белинского,ОБЭРИУ,Полторы,Репина&krug&brod=6&reset&ng&lim=420
-mknv | ids=Некрасова,hroniki,redrum,well,kerb,shav,nekz,stop,zin,neva,nab,troin&brod=6&reset&ng&lim=420
+mkna | ids=Троицкий,Некрасова,Стихи,Фаренгейт,Подписные,Парадная,Вино&krug&brod=6&zaly&reset&ng&lim=520
+mknb | ids=Медный,Сквер,Купол,Белинского,ОБЭРИУ,Полторы,Репина&krug&brod=6&zaly&reset&ng&lim=520
+mknv | ids=Некрасова,hroniki,redrum,well,kerb,shav,nekz,stop,zin,neva,nab,troin&brod=6&zaly&reset&ng&lim=520
 # трамвай: снаружи, с сиденья, двадцать секунд езды
 mkvag | ids=Подписные&walk=4&reset&vag&lim=170
