@@ -1,0 +1,632 @@
+Analysis of sampling com.apple.WebKit.WebContent (pid 1999) every 2 milliseconds
+Process:         com.apple.WebKit.WebContent [1999]
+Path:            /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+Load Address:    0x102c6c000
+Identifier:      com.apple.WebKit.WebContent
+Version:         20625 (20625.2.8.18.4)
+Build Info:      WebKit-7625002008018004~4
+Code Type:       ARM64E
+Platform:        macOS
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-12-26 08:07:02.316 +0000
+Launch Time:     2026-12-26 08:06:31.019 +0000
+OS Version:      macOS 15.8.3 (24H241)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         1.1G
+Physical footprint (peak):  1.2G
+Idle exit:                  clean
+----
+
+Call graph:
+    372 Thread_9604   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 372 start  (in dyld) + 6076  [0x1840d6b98]
+    +   372 WebKit::XPCServiceMain(int, char const**)  (in WebKit) + 44  [0x1081631ec]
+    +     372 xpc_main  (in libxpc.dylib) + 64  [0x184188568]
+    +       372 _xpc_main  (in libxpc.dylib) + 40  [0x184198fc8]
+    +         372 _xpc_objc_main  (in libxpc.dylib) + 700  [0x1841889c8]
+    +           372 -[NSRunLoop(NSRunLoop) run]  (in Foundation) + 64  [0x185ba983c]
+    +             372 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 212  [0x185b31c98]
+    +               371 CFRunLoopRunSpecific  (in CoreFoundation) + 572  [0x184561368]
+    +               ! 356 __CFRunLoopRun  (in CoreFoundation) + 1208  [0x184561ea8]
+    +               ! : 356 __CFRunLoopServiceMachPort  (in CoreFoundation) + 160  [0x18456358c]
+    +               ! :   356 mach_msg  (in libsystem_kernel.dylib) + 24  [0x184435fa8]
+    +               ! :     356 mach_msg_overwrite  (in libsystem_kernel.dylib) + 484  [0x18443e764]
+    +               ! :       356 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x184448338]
+    +               ! :         356 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x184435c34]
+    +               ! 9 __CFRunLoopRun  (in CoreFoundation) + 1848  [0x184562128]
+    +               ! : 9 __CFRunLoopDoTimers  (in CoreFoundation) + 332  [0x18457bd1c]
+    +               ! :   8 __CFRunLoopDoTimer  (in CoreFoundation) + 980  [0x18457c1e0]
+    +               ! :   | 8 __CFRUNLOOP_IS_CALLING_OUT_TO_A_TIMER_CALLBACK_FUNCTION__  (in CoreFoundation) + 32  [0x18457c520]
+    +               ! :   |   8 WebCore::timerFired(__CFRunLoopTimer*, void*)  (in WebCore) + 76  [0x10aac86a8]
+    +               ! :   |     4 WTF::Detail::CallableWrapper<WebCore::ThreadTimers::setSharedTimer(WebCore::SharedTimer*)::$_0, void>::call()  (in WebCore) + 628  [0x10aac897c]
+    +               ! :   |     + 4 WebCore::EventLoopTimer::fired()  (in WebCore) + 96  [0x10af6083c]
+    +               ! :   |     +   4 WTF::Detail::CallableWrapper<WebCore::DOMTimer::DOMTimer(WebCore::ScriptExecutionContext&, WTF::Function<void (WebCore::ScriptExecutionContext&)>&&, WTF::Seconds, WebCore::DOMTimer::Type)::$_1, void>::call()  (in WebCore) + 52  [0x10d947ddc]
+    +               ! :   |     +     4 WebCore::DOMTimer::fired()  (in WebCore) + 1564  [0x10af603fc]
+    +               ! :   |     +       2 WebCore::ScheduledAction::execute(WebCore::Document&)  (in WebCore) + 68  [0x10af609bc]
+    +               ! :   |     +       ! 1 WebCore::toJSDOMWindow(WebCore::LocalFrame&, WebCore::DOMWrapperWorld&)  (in WebCore) + 20  [0x10d209f9c]
+    +               ! :   |     +       ! : 1 WebCore::ScriptController::jsWindowProxy(WebCore::DOMWrapperWorld&)  (in WebCore) + 0  [0x10ab84e68]
+    +               ! :   |     +       ! 1 WebCore::toJSDOMWindow(WebCore::LocalFrame&, WebCore::DOMWrapperWorld&)  (in WebCore) + 100  [0x10d209fec]
+    +               ! :   |     +       1 WebCore::ScheduledAction::execute(WebCore::Document&)  (in WebCore) + 168  [0x10af60a20]
+    +               ! :   |     +       ! 1 WebCore::ScriptController::canExecuteScripts(WebCore::ReasonForCallingCanExecuteScripts, WebCore::DOMWrapperWorld*)  (in WebCore) + 48  [0x10ab85108]
+    +               ! :   |     +       !   1 _tlv_get_addr  (in libdyld.dylib) + 20  [0x18448110c]
+    +               ! :   |     +       1 WebCore::ScheduledAction::execute(WebCore::Document&)  (in WebCore) + 208  [0x10af60a48]
+    +               ! :   |     +         1 WebCore::ScheduledAction::executeFunctionInContext(JSC::JSGlobalObject*, JSC::JSValue, WebCore::ScriptExecutionContext&)  (in WebCore) + 388  [0x10af60d0c]
+    +               ! :   |     +           1 JSC::profiledCall(JSC::JSGlobalObject*, JSC::ProfilingReason, JSC::JSValue, JSC::CallData const&, JSC::JSValue, JSC::ArgList const&, WTF::NakedPtr<JSC::Exception>&)  (in JavaScriptCore) + 528  [0x110322cd0]
+    +               ! :   |     +             1 ???  (in <unknown binary>)  [0x12b0084e8]
+    +               ! :   |     +               1 ???  (in <unknown binary>)  [0x12b008068]
+    +               ! :   |     +                 1 ???  (in <unknown binary>)  [0x12b008068]
+    +               ! :   |     +                   1 ???  (in <unknown binary>)  [0x12b018044]
+    +               ! :   |     +                     1 WebCore::jsNavigatorPrototypeFunction_sendBeacon(JSC::JSGlobalObject*, JSC::CallFrame*)  (in WebCore) + 468  [0x10c03fd1c]
+    +               ! :   |     +                       1 WebCore::NavigatorBeacon::sendBeacon(WebCore::Document&, WTF::String const&, std::optional<mpark::variant<WTF::Ref<WebCore::Blob, WTF::RawPtrTraits<WebCore::Blob>, WTF::DefaultRefDerefTraits<WebCore::Blob>>, WTF::Ref<JSC::ArrayBufferView, WTF::RawPtrTraits<JSC::ArrayBufferView>, WTF::DefaultRefDerefTraits<JSC::ArrayBufferView>>, WTF::Ref<JSC::ArrayBuffer, WTF::RawPtrTraits<JSC::ArrayBuffer>, WTF::DefaultRefDerefTraits<JSC::ArrayBuffer>>, WTF::Ref<WebCore::DOMFormData, WTF::RawPtrTraits<WebCore::DOMFormData>, WTF::DefaultRefDerefTraits<WebCore::DOMFormData>>, WTF::Ref<WebCore::URLSearchParams, WTF::RawPtrTraits<WebCore::URLSearchParams>, WTF::DefaultRefDerefTraits<WebCore::URLSearchParams>>, WTF::Ref<WebCore::ReadableStream, WTF::RawPtrTraits<WebCore::ReadableStream>, WTF::DefaultRefDerefTraits<WebCore::ReadableStream>>, WTF::String>>&&)  (in WebCore) + 1908  [0x10c9ed5c4]
+    +               ! :   |     +                         1 WebCore::CachedResourceLoader::requestBeaconResource(WebCore::CachedResourceRequest&&)  (in WebCore) + 72  [0x10d90d36c]
+    +               ! :   |     +                           1 WebCore::CachedResourceLoader::requestResource(WebCore::CachedResource::Type, WebCore::CachedResourceRequest&&, WebCore::CachedResourceLoader::ForPreload, WebCore::ImageLoading)  (in WebCore) + 7044  [0x10adbdb28]
+    +               ! :   |     +                             1 WebCore::UserContentProvider::processContentRuleListsForLoad(WebCore::Page&, WTF::URL const&, WTF::OptionSet<WebCore::ContentExtensions::ResourceType, (WTF::ConcurrencyTag)0>, WebCore::DocumentLoader&, WTF::URL const&) const  (in WebCore) + 480  [0x10adacb04]
+    +               ! :   |     +                               1 pas_thread_local_cache_flush_deallocation_log  (in JavaScriptCore) + 824  [0x1102f8794]
+    +               ! :   |     2 WTF::Detail::CallableWrapper<WebCore::ThreadTimers::setSharedTimer(WebCore::SharedTimer*)::$_0, void>::call()  (in WebCore) + 556  [0x10aac8934]
+    +               ! :   |     + 2 WebCore::ThreadTimers::updateSharedTimer()  (in WebCore) + 120  [0x10aac8d8c]
+    +               ! :   |     +   1 CFRunLoopTimerSetNextFireDate  (in CoreFoundation) + 328  [0x1845a0d4c]
+    +               ! :   |     +   ! 1 CFBasicHashGetElements  (in CoreFoundation) + 132  [0x1845546d0]
+    +               ! :   |     +   !   1 CFBasicHashGetBucket  (in CoreFoundation) + 8  [0x18452a6f0]
+    +               ! :   |     +   1 CFRunLoopTimerSetNextFireDate  (in CoreFoundation) + 352  [0x1845a0d64]
+    +               ! :   |     +     1 CFRetain  (in CoreFoundation) + 64  [0x1844eac84]
+    +               ! :   |     +       1 CF_IS_OBJC  (in CoreFoundation) + 84  [0x184636e34]
+    +               ! :   |     1 WTF::Detail::CallableWrapper<WebCore::ThreadTimers::setSharedTimer(WebCore::SharedTimer*)::$_0, void>::call()  (in WebCore) + 368  [0x10aac8878]
+    +               ! :   |     + 1 WebCore::ScriptExecutionContext::alignedFireTime(bool, WTF::MonotonicTime) const  (in WebCore) + 136  [0x10af81920]
+    +               ! :   |     +   1 fmod  (in libsystem_m.dylib) + 296  [0x1926416e8]
+    +               ! :   |     1 WTF::Detail::CallableWrapper<WebCore::ThreadTimers::setSharedTimer(WebCore::SharedTimer*)::$_0, void>::call()  (in WebCore) + 1020  [0x10aac8b04]
+    +               ! :   |       1 WebCore::ThreadTimers::updateSharedTimer()  (in WebCore) + 260  [0x10aac8e18]
+    +               ! :   |         1 CFRelease  (in CoreFoundation) + 124  [0x1844f1134]
+    +               ! :   1 __CFRunLoopDoTimer  (in CoreFoundation) + 320  [0x18457bf4c]
+    +               ! :     1 __CFArmNextTimerInMode  (in CoreFoundation) + 112  [0x18452af40]
+    +               ! 4 __CFRunLoopRun  (in CoreFoundation) + 840  [0x184561d38]
+    +               ! : 4 __CFRunLoopDoSources0  (in CoreFoundation) + 232  [0x1845630e4]
+    +               ! :   4 __CFRunLoopDoSource0  (in CoreFoundation) + 172  [0x184563378]
+    +               ! :     4 __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__  (in CoreFoundation) + 28  [0x1845633e4]
+    +               ! :       4 WTF::RunLoop::performWork(void*)  (in JavaScriptCore) + 36  [0x1102f6030]
+    +               ! :         3 WTF::RunLoop::performWork()  (in JavaScriptCore) + 480  [0x1102f6230]
+    +               ! :         | 2 WTF::Detail::CallableWrapper<IPC::Connection::enqueueIncomingMessage(WTF::UniqueRef<IPC::Decoder>)::$_1, void>::call()  (in WebKit) + 148  [0x109337688]
+    +               ! :         | + 2 IPC::Connection::dispatchMessage(WTF::UniqueRef<IPC::Decoder>)  (in WebKit) + 524  [0x109333914]
+    +               ! :         | +   2 WebKit::WebProcess::didReceiveMessage(IPC::Connection&, IPC::Decoder&)  (in WebKit) + 18368  [0x10816b034]
+    +               ! :         | +     2 WebCore::DisplayRefreshMonitorManager::displayDidRefresh(unsigned int, WebCore::DisplayUpdate const&)  (in WebCore) + 128  [0x10db0a028]
+    +               ! :         | +       2 WebCore::DisplayRefreshMonitor::displayLinkFired(WebCore::DisplayUpdate const&)  (in WebCore) + 300  [0x10db09048]
+    +               ! :         | +         1 WebCore::DisplayRefreshMonitor::displayDidRefresh(WebCore::DisplayUpdate const&)  (in WebCore) + 236  [0x10db09170]
+    +               ! :         | +         ! 1 WTF::fastZeroedMalloc(unsigned long)  (in JavaScriptCore) + 612  [0x1102f676c]
+    +               ! :         | +         !   1 __bzero  (in libsystem_platform.dylib) + 0  [0x1844b0f90]
+    +               ! :         | +         1 WebCore::DisplayRefreshMonitor::displayDidRefresh(WebCore::DisplayUpdate const&)  (in WebCore) + 824  [0x10db093bc]
+    +               ! :         | +           1 WebCore::RenderingUpdateScheduler::displayRefreshFired()  (in WebCore) + 148  [0x10d9a4978]
+    +               ! :         | +             1 WebKit::WebChromeClient::shouldTriggerRenderingUpdate(unsigned int) const  (in WebKit) + 0  [0x10914dc8c]
+    +               ! :         | 1 WTF::Detail::CallableWrapper<IPC::Connection::enqueueIncomingMessage(WTF::UniqueRef<IPC::Decoder>)::$_1, void>::call()  (in WebKit) + 164  [0x109337698]
+    +               ! :         |   1 IPC::Decoder::~Decoder()  (in WebKit) + 172  [0x1081b3f64]
+    +               ! :         |     1 mach_port_deallocate  (in libsystem_kernel.dylib) + 28  [0x184436f50]
+    +               ! :         |       1 _kernelrpc_mach_port_deallocate_trap  (in libsystem_kernel.dylib) + 8  [0x184435ae4]
+    +               ! :         1 WTF::RunLoop::performWork()  (in JavaScriptCore) + 672  [0x1102f62f0]
+    +               ! :           1 pas_thread_local_cache_flush_deallocation_log  (in JavaScriptCore) + 4048  [0x1102f942c]
+    +               ! 1 __CFRunLoopRun  (in CoreFoundation) + 1612  [0x18456203c]
+    +               ! : 1 __CFRunLoopDoObservers  (in CoreFoundation) + 284  [0x184562594]
+    +               ! :   1 -[__NSArrayM objectAtIndex:]  (in CoreFoundation) + 0  [0x184505b2c]
+    +               ! 1 __CFRunLoopRun  (in CoreFoundation) + 2552  [0x1845623e8]
+    +               !   1 __CFRunLoopModeIsEmpty  (in CoreFoundation) + 300  [0x1845619d4]
+    +               !     1 CFSetContainsValue  (in CoreFoundation) + 68  [0x18452609c]
+    +               !       1 CFBasicHashGetCountOfKey  (in CoreFoundation) + 184  [0x184509c10]
+    +               !         1 ___CFBasicHashFindBucket_Linear  (in CoreFoundation) + 108  [0x18469b4c0]
+    +               !           1 __CFStringHash  (in CoreFoundation) + 0  [0x1844eeab4]
+    +               1 CFRunLoopRunSpecific  (in CoreFoundation) + 648  [0x1845613b4]
+    +                 1 __CFRunLoopDoObservers  (in CoreFoundation) + 536  [0x184562690]
+    +                   1 __CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__  (in CoreFoundation) + 36  [0x1845627a8]
+    +                     1 WebKit::TiledCoreAnimationDrawingArea::updateRendering(WebKit::TiledCoreAnimationDrawingArea::UpdateRenderingType)  (in WebKit) + 128  [0x108c897cc]
+    +                       1 WebKit::WebPage::updateRendering()  (in WebKit) + 44  [0x1091d0a20]
+    +                         1 WebCore::Page::updateRendering()  (in WebCore) + 4492  [0x10aae1148]
+    +                           1 WebCore::Page::forEachRenderableDocument(WTF::Function<void (WebCore::Document&)> const&) const  (in WebCore) + 368  [0x10aae6d5c]
+    +                             1 WebCore::Document::prepareCanvasesForDisplayOrFlushIfNeeded()  (in WebCore) + 1072  [0x10aae9394]
+    +                               1 WebCore::HTMLCanvasElement::prepareForDisplay()  (in WebCore) + 84  [0x10bf5b420]
+    +                                 1 WebCore::WebGLRenderingContextBase::prepareForDisplay()  (in WebCore) + 116  [0x10d751900]
+    +                                   1 WebKit::(anonymous namespace)::RemoteGraphicsContextGLProxyCocoa::prepareForDisplay()  (in WebKit) + 368  [0x108be2b50]
+    +                                     1 IPC::Connection::sendSyncMessage(WTF::ObjectIdentifierGeneric<IPC::SyncRequestIDType, WTF::ObjectIdentifierThreadSafeAccessTraits<unsigned long long>, unsigned long long>, WTF::UniqueRef<IPC::Encoder>&&, IPC::Timeout, WTF::OptionSet<IPC::SendSyncOption, (WTF::ConcurrencyTag)0>)  (in WebKit) + 612  [0x109330f44]
+    +                                       1 IPC::Connection::waitForSyncReply(WTF::ObjectIdentifierGeneric<IPC::SyncRequestIDType, WTF::ObjectIdentifierThreadSafeAccessTraits<unsigned long long>, unsigned long long>, IPC::MessageName, IPC::Timeout, WTF::OptionSet<IPC::SendSyncOption, (WTF::ConcurrencyTag)0>)  (in WebKit) + 312  [0x109332330]
+    +                                         1 WTF::BinarySemaphore::waitUntil(WTF::TimeWithDynamicClockType const&)  (in JavaScriptCore) + 76  [0x1103dc184]
+    +                                           1 WTF::Condition::waitUntilUnchecked<WTF::Lock>(WTF::Lock&, WTF::TimeWithDynamicClockType const&)  (in JavaScriptCore) + 192  [0x1103d2954]
+    +                                             1 WTF::ParkingLot::parkConditionallyImpl(void const*, WTF::ScopedLambda<bool ()> const&, WTF::ScopedLambda<void ()> const&, WTF::TimeWithDynamicClockType const&)  (in JavaScriptCore) + 6020  [0x1102fe2d0]
+    +                                               1 WTF::ThreadCondition::timedWait(WTF::Mutex&, WTF::WallTime)  (in JavaScriptCore) + 200  [0x110388474]
+    +                                                 1 _pthread_cond_wait  (in libsystem_pthread.dylib) + 984  [0x18447809c]
+    +                                                   1 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1844393cc]
+    372 Thread_9740: JavaScriptCore libpas scavenger
+    + 372 thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+    +   372 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+    +     371 scavenger_thread_main  (in JavaScriptCore) + 1284  [0x1102f41dc]
+    +     ! 371 _pthread_cond_wait  (in libsystem_pthread.dylib) + 984  [0x18447809c]
+    +     !   371 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1844393cc]
+    +     1 scavenger_thread_main  (in JavaScriptCore) + 572  [0x1102f3f14]
+    +       1 pas_thread_local_cache_for_all  (in JavaScriptCore) + 356  [0x1102ff77c]
+    +         1 flush_deallocation_log_for_scavenger  (in JavaScriptCore) + 2864  [0x1102e62f8]
+    372 Thread_10124: WebCore: Scrolling
+    + 372 thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+    +   372 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+    +     372 WTF::wtfThreadEntryPoint(void*)  (in JavaScriptCore) + 16  [0x1103e8d8c]
+    +       372 WTF::Thread::entryPoint(WTF::Thread::NewThreadContext*)  (in JavaScriptCore) + 384  [0x1103e8ce4]
+    +         372 WTF::Detail::CallableWrapper<WTF::RunLoop::create(WTF::ASCIILiteral, WTF::ThreadType, WTF::ThreadQOS)::$_0, void>::call()  (in JavaScriptCore) + 160  [0x110e200ac]
+    +           372 CFRunLoopRun  (in CoreFoundation) + 64  [0x1845dae24]
+    +             372 CFRunLoopRunSpecific  (in CoreFoundation) + 572  [0x184561368]
+    +               372 __CFRunLoopRun  (in CoreFoundation) + 1208  [0x184561ea8]
+    +                 372 __CFRunLoopServiceMachPort  (in CoreFoundation) + 160  [0x18456358c]
+    +                   372 mach_msg  (in libsystem_kernel.dylib) + 24  [0x184435fa8]
+    +                     372 mach_msg_overwrite  (in libsystem_kernel.dylib) + 484  [0x18443e764]
+    +                       372 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x184448338]
+    +                         372 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x184435c34]
+    372 Thread_10292: Heap Helper Thread
+    + 372 thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+    +   372 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+    +     372 WTF::wtfThreadEntryPoint(void*)  (in JavaScriptCore) + 16  [0x1103e8d8c]
+    +       372 WTF::Thread::entryPoint(WTF::Thread::NewThreadContext*)  (in JavaScriptCore) + 384  [0x1103e8ce4]
+    +         372 WTF::Detail::CallableWrapper<WTF::AutomaticThread::start(WTF::AbstractLocker const&)::$_0, void>::call()  (in JavaScriptCore) + 412  [0x11032ea88]
+    +           372 WTF::ParkingLot::parkConditionallyImpl(void const*, WTF::ScopedLambda<bool ()> const&, WTF::ScopedLambda<void ()> const&, WTF::TimeWithDynamicClockType const&)  (in JavaScriptCore) + 6020  [0x1102fe2d0]
+    +             372 WTF::ThreadCondition::timedWait(WTF::Mutex&, WTF::WallTime)  (in JavaScriptCore) + 200  [0x110388474]
+    +               372 _pthread_cond_wait  (in libsystem_pthread.dylib) + 984  [0x18447809c]
+    +                 372 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1844393cc]
+    372 Thread_10293: Heap Helper Thread
+    + 372 thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+    +   372 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+    +     372 WTF::wtfThreadEntryPoint(void*)  (in JavaScriptCore) + 16  [0x1103e8d8c]
+    +       372 WTF::Thread::entryPoint(WTF::Thread::NewThreadContext*)  (in JavaScriptCore) + 384  [0x1103e8ce4]
+    +         372 WTF::Detail::CallableWrapper<WTF::AutomaticThread::start(WTF::AbstractLocker const&)::$_0, void>::call()  (in JavaScriptCore) + 412  [0x11032ea88]
+    +           372 WTF::ParkingLot::parkConditionallyImpl(void const*, WTF::ScopedLambda<bool ()> const&, WTF::ScopedLambda<void ()> const&, WTF::TimeWithDynamicClockType const&)  (in JavaScriptCore) + 6020  [0x1102fe2d0]
+    +             372 WTF::ThreadCondition::timedWait(WTF::Mutex&, WTF::WallTime)  (in JavaScriptCore) + 200  [0x110388474]
+    +               372 _pthread_cond_wait  (in libsystem_pthread.dylib) + 984  [0x18447809c]
+    +                 372 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1844393cc]
+    372 Thread_13684: JIT Worklist Helper Thread
+    + 372 thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+    +   372 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+    +     372 WTF::wtfThreadEntryPoint(void*)  (in JavaScriptCore) + 16  [0x1103e8d8c]
+    +       372 WTF::Thread::entryPoint(WTF::Thread::NewThreadContext*)  (in JavaScriptCore) + 384  [0x1103e8ce4]
+    +         372 WTF::Detail::CallableWrapper<WTF::AutomaticThread::start(WTF::AbstractLocker const&)::$_0, void>::call()  (in JavaScriptCore) + 412  [0x11032ea88]
+    +           372 WTF::ParkingLot::parkConditionallyImpl(void const*, WTF::ScopedLambda<bool ()> const&, WTF::ScopedLambda<void ()> const&, WTF::TimeWithDynamicClockType const&)  (in JavaScriptCore) + 6020  [0x1102fe2d0]
+    +             372 WTF::ThreadCondition::timedWait(WTF::Mutex&, WTF::WallTime)  (in JavaScriptCore) + 200  [0x110388474]
+    +               372 _pthread_cond_wait  (in libsystem_pthread.dylib) + 984  [0x18447809c]
+    +                 372 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1844393cc]
+    372 Thread_13784: JIT Worklist Helper Thread
+    + 372 thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+    +   372 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+    +     372 WTF::wtfThreadEntryPoint(void*)  (in JavaScriptCore) + 16  [0x1103e8d8c]
+    +       372 WTF::Thread::entryPoint(WTF::Thread::NewThreadContext*)  (in JavaScriptCore) + 384  [0x1103e8ce4]
+    +         372 WTF::Detail::CallableWrapper<WTF::AutomaticThread::start(WTF::AbstractLocker const&)::$_0, void>::call()  (in JavaScriptCore) + 412  [0x11032ea88]
+    +           372 WTF::ParkingLot::parkConditionallyImpl(void const*, WTF::ScopedLambda<bool ()> const&, WTF::ScopedLambda<void ()> const&, WTF::TimeWithDynamicClockType const&)  (in JavaScriptCore) + 6020  [0x1102fe2d0]
+    +             372 WTF::ThreadCondition::timedWait(WTF::Mutex&, WTF::WallTime)  (in JavaScriptCore) + 200  [0x110388474]
+    +               372 _pthread_cond_wait  (in libsystem_pthread.dylib) + 984  [0x18447809c]
+    +                 372 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1844393cc]
+    372 Thread_13785: JIT Worklist Helper Thread
+    + 372 thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+    +   372 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+    +     372 WTF::wtfThreadEntryPoint(void*)  (in JavaScriptCore) + 16  [0x1103e8d8c]
+    +       372 WTF::Thread::entryPoint(WTF::Thread::NewThreadContext*)  (in JavaScriptCore) + 384  [0x1103e8ce4]
+    +         372 WTF::Detail::CallableWrapper<WTF::AutomaticThread::start(WTF::AbstractLocker const&)::$_0, void>::call()  (in JavaScriptCore) + 412  [0x11032ea88]
+    +           372 WTF::ParkingLot::parkConditionallyImpl(void const*, WTF::ScopedLambda<bool ()> const&, WTF::ScopedLambda<void ()> const&, WTF::TimeWithDynamicClockType const&)  (in JavaScriptCore) + 6020  [0x1102fe2d0]
+    +             372 WTF::ThreadCondition::timedWait(WTF::Mutex&, WTF::WallTime)  (in JavaScriptCore) + 200  [0x110388474]
+    +               372 _pthread_cond_wait  (in libsystem_pthread.dylib) + 984  [0x18447809c]
+    +                 372 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1844393cc]
+    372 Thread_14892: RemoteAudioDestinationProxy render thread
+    + 372 thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+    +   372 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+    +     372 WTF::wtfThreadEntryPoint(void*)  (in JavaScriptCore) + 16  [0x1103e8d8c]
+    +       372 WTF::Thread::entryPoint(WTF::Thread::NewThreadContext*)  (in JavaScriptCore) + 384  [0x1103e8ce4]
+    +         367 WTF::Detail::CallableWrapper<WebKit::RemoteAudioDestinationProxy::startRenderingThread()::$_0, void>::call()  (in WebKit) + 48  [0x109068ca8]
+    +         ! 367 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x184435bb0]
+    +         5 WTF::Detail::CallableWrapper<WebKit::RemoteAudioDestinationProxy::startRenderingThread()::$_0, void>::call()  (in WebKit) + 292  [0x109068d9c]
+    +           5 WebCore::AudioDestinationResampler::render(double, WTF::MonotonicTime, unsigned long)  (in WebCore) + 236  [0x10da74054]
+    +             5 WebCore::AudioDestinationResampler::renderOnRenderingThreadIfPlaying(unsigned long)  (in WebCore) + 176  [0x10da7413c]
+    +               5 WebCore::SharedAudioDestinationAdapter::render(WebCore::AudioBus&, unsigned long, WebCore::AudioIOPosition const&)  (in WebCore) + 308  [0x10da93bf4]
+    +                 5 WebCore::SharedAudioDestination::sharedRender(WebCore::AudioBus&, unsigned long, WebCore::AudioIOPosition const&)  (in WebCore) + 428  [0x10da93f50]
+    +                   4 WebCore::DefaultAudioDestinationNode::render(WebCore::AudioBus&, unsigned long, WebCore::AudioIOPosition const&)  (in WebCore) + 36  [0x10d097494]
+    +                   : 4 WebCore::AudioDestinationNode::renderQuantum(WebCore::AudioBus&, unsigned long, WebCore::AudioIOPosition const&)  (in WebCore) + 1032  [0x10d065a94]
+    +                   :   4 WebCore::AudioNodeInput::pull(WebCore::AudioBus*, unsigned long)  (in WebCore) + 68  [0x10d072660]
+    +                   :     4 WebCore::AudioNodeInput::sumAllConnections(WebCore::AudioBus&, unsigned long)  (in WebCore) + 244  [0x10d0724c4]
+    +                   :       3 WebCore::AudioNode::processIfNecessary(unsigned long)  (in WebCore) + 208  [0x10d06c7a0]
+    +                   :       | 3 WebCore::AudioNode::pullInputs(unsigned long)  (in WebCore) + 56  [0x10d06cbac]
+    +                   :       |   3 WebCore::AudioNodeInput::pull(WebCore::AudioBus*, unsigned long)  (in WebCore) + 68  [0x10d072660]
+    +                   :       |     3 WebCore::AudioNodeInput::sumAllConnections(WebCore::AudioBus&, unsigned long)  (in WebCore) + 244  [0x10d0724c4]
+    +                   :       |       2 WebCore::AudioNode::processIfNecessary(unsigned long)  (in WebCore) + 208  [0x10d06c7a0]
+    +                   :       |       + 2 WebCore::AudioNode::pullInputs(unsigned long)  (in WebCore) + 56  [0x10d06cbac]
+    +                   :       |       +   2 WebCore::AudioNodeInput::pull(WebCore::AudioBus*, unsigned long)  (in WebCore) + 236  [0x10d072708]
+    +                   :       |       +     2 WebCore::AudioNodeOutput::pull(WebCore::AudioBus*, unsigned long)  (in WebCore) + 156  [0x10d0725d0]
+    +                   :       |       +       1 WebCore::AudioNode::processIfNecessary(unsigned long)  (in WebCore) + 208  [0x10d06c7a0]
+    +                   :       |       +       ! 1 WebCore::AudioNode::pullInputs(unsigned long)  (in WebCore) + 56  [0x10d06cbac]
+    +                   :       |       +       !   1 WebCore::AudioNodeInput::pull(WebCore::AudioBus*, unsigned long)  (in WebCore) + 68  [0x10d072660]
+    +                   :       |       +       !     1 WebCore::AudioNodeInput::sumAllConnections(WebCore::AudioBus&, unsigned long)  (in WebCore) + 244  [0x10d0724c4]
+    +                   :       |       +       !       1 WebCore::AudioNode::processIfNecessary(unsigned long)  (in WebCore) + 208  [0x10d06c7a0]
+    +                   :       |       +       !         1 WebCore::AudioNode::pullInputs(unsigned long)  (in WebCore) + 56  [0x10d06cbac]
+    +                   :       |       +       !           1 WebCore::AudioNodeInput::pull(WebCore::AudioBus*, unsigned long)  (in WebCore) + 236  [0x10d072708]
+    +                   :       |       +       !             1 WebCore::AudioNodeOutput::pull(WebCore::AudioBus*, unsigned long)  (in WebCore) + 156  [0x10d0725d0]
+    +                   :       |       +       !               1 WebCore::AudioBasicProcessorNode::process(unsigned long)  (in WebCore) + 484  [0x10d05bef0]
+    +                   :       |       +       !                 1 WebCore::BiquadProcessor::process(WebCore::AudioBus const&, WebCore::AudioBus&, unsigned long)  (in WebCore) + 404  [0x10d092880]
+    +                   :       |       +       !                   1 WebCore::BiquadDSPKernel::process(std::span<float const, 18446744073709551615ul>, std::span<float, 18446744073709551615ul>)  (in WebCore) + 336  [0x10d089c34]
+    +                   :       |       +       !                     1 WebCore::AudioParam::calculateFinalValues(std::span<float, 18446744073709551615ul>, bool)  (in WebCore) + 384  [0x10d075a8c]
+    +                   :       |       +       !                       1 WebCore::AudioParamTimeline::valuesForFrameRangeImpl(unsigned long, unsigned long, float, std::span<float, 18446744073709551615ul>, double, double)  (in WebCore) + 820  [0x10d07698c]
+    +                   :       |       +       !                         1 WebCore::AudioParamTimeline::valuesForFrameRangeImpl(unsigned long, unsigned long, float, std::span<float, 18446744073709551615ul>, double, double)  (in WebCore) + 2004  [0x10d076e2c]
+    +                   :       |       +       1 WebCore::StereoPannerNode::process(unsigned long)  (in WebCore) + 636  [0x10d0af88c]
+    +                   :       |       +         1 WebCore::AudioParam::calculateFinalValues(std::span<float, 18446744073709551615ul>, bool)  (in WebCore) + 144  [0x10d07599c]
+    +                   :       |       +           1 WebCore::AudioContext::destination() const  (in WebCore) + 0  [0x10d063be8]
+    +                   :       |       1 WebCore::GainNode::process(unsigned long)  (in WebCore) + 548  [0x10d09b074]
+    +                   :       |         1 WebCore::AudioBus::copyWithGainFrom(WebCore::AudioBus const&, float)  (in WebCore) + 580  [0x10da70e98]
+    +                   :       |           1 ???  (in libvDSP.dylib)  load address 0x191683000 + 0x3d790  [0x1916c0790]
+    +                   :       1 WebCore::DynamicsCompressorNode::process(unsigned long)  (in WebCore) + 304  [0x10d09a908]
+    +                   :         1 WebCore::DynamicsCompressor::process(WebCore::AudioBus const&, WebCore::AudioBus&, unsigned int)  (in WebCore) + 2356  [0x10da77a0c]
+    +                   :           1 __exp10f  (in libsystem_m.dylib) + 28  [0x192647394]
+    +                   1 WebCore::DefaultAudioDestinationNode::render(WebCore::AudioBus&, unsigned long, WebCore::AudioIOPosition const&)  (in WebCore) + 0  [0x10d0976a0]
+    372 Thread_15161
+    + 372 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x184472b74]
+    +   372 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x184473e6c]
+    +     372 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1844378b0]
+    372 Thread_15162: Audio Decoder
+    + 372 thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+    +   372 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+    +     372 WTF::wtfThreadEntryPoint(void*)  (in JavaScriptCore) + 16  [0x1103e8d8c]
+    +       372 WTF::Thread::entryPoint(WTF::Thread::NewThreadContext*)  (in JavaScriptCore) + 384  [0x1103e8ce4]
+    +         372 WTF::Detail::CallableWrapper<WTF::RunLoop::create(WTF::ASCIILiteral, WTF::ThreadType, WTF::ThreadQOS)::$_0, void>::call()  (in JavaScriptCore) + 160  [0x110e200ac]
+    +           372 CFRunLoopRun  (in CoreFoundation) + 64  [0x1845dae24]
+    +             372 CFRunLoopRunSpecific  (in CoreFoundation) + 572  [0x184561368]
+    +               372 __CFRunLoopRun  (in CoreFoundation) + 1208  [0x184561ea8]
+    +                 372 __CFRunLoopServiceMachPort  (in CoreFoundation) + 160  [0x18456358c]
+    +                   372 mach_msg  (in libsystem_kernel.dylib) + 24  [0x184435fa8]
+    +                     372 mach_msg_overwrite  (in libsystem_kernel.dylib) + 484  [0x18443e764]
+    +                       372 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x184448338]
+    +                         372 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x184435c34]
+    372 Thread_15175: JSC Heap Collector Thread
+    + 372 thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+    +   372 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+    +     372 WTF::wtfThreadEntryPoint(void*)  (in JavaScriptCore) + 16  [0x1103e8d8c]
+    +       372 WTF::Thread::entryPoint(WTF::Thread::NewThreadContext*)  (in JavaScriptCore) + 384  [0x1103e8ce4]
+    +         372 WTF::Detail::CallableWrapper<WTF::AutomaticThread::start(WTF::AbstractLocker const&)::$_0, void>::call()  (in JavaScriptCore) + 412  [0x11032ea88]
+    +           372 WTF::ParkingLot::parkConditionallyImpl(void const*, WTF::ScopedLambda<bool ()> const&, WTF::ScopedLambda<void ()> const&, WTF::TimeWithDynamicClockType const&)  (in JavaScriptCore) + 6020  [0x1102fe2d0]
+    +             372 WTF::ThreadCondition::timedWait(WTF::Mutex&, WTF::WallTime)  (in JavaScriptCore) + 200  [0x110388474]
+    +               372 _pthread_cond_wait  (in libsystem_pthread.dylib) + 984  [0x18447809c]
+    +                 372 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1844393cc]
+    372 Thread_15195: caulk::deferred_logger
+    + 372 thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+    +   372 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+    +     372 caulk::thread_proxy<std::tuple<caulk::thread::attributes, void (caulk::concurrent::details::worker_thread::*)(), std::tuple<caulk::concurrent::details::worker_thread*>>>(void*)  (in caulk) + 96  [0x18faf5844]
+    +       372 caulk::concurrent::details::worker_thread::run()  (in caulk) + 32  [0x18faf5b70]
+    +         372 caulk::semaphore::timed_wait(double)  (in caulk) + 224  [0x18faf5cc8]
+    +           372 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x184435bb0]
+    372 Thread_15197: caulk.messenger.shared:high
+    + 372 thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+    +   372 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+    +     372 caulk::thread_proxy<std::tuple<caulk::thread::attributes, void (caulk::concurrent::details::worker_thread::*)(), std::tuple<caulk::concurrent::details::worker_thread*>>>(void*)  (in caulk) + 96  [0x18faf5844]
+    +       372 caulk::concurrent::details::worker_thread::run()  (in caulk) + 32  [0x18faf5b70]
+    +         372 caulk::semaphore::timed_wait(double)  (in caulk) + 224  [0x18faf5cc8]
+    +           372 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x184435bb0]
+    372 Thread_15781
+    + 372 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x184472b74]
+    +   372 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x184473e6c]
+    +     372 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1844378b0]
+    372 Thread_15798
+    + 372 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x184472b74]
+    +   372 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x184473e6c]
+    +     372 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1844378b0]
+    372 Thread_15799
+    + 372 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x184472b74]
+    +   372 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x184473e6c]
+    +     372 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1844378b0]
+    370 Thread_15170
+    + 369 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x184472b74]
+    + ! 369 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x184473e6c]
+    + !   369 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1844378b0]
+    + 1 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x184472b6c]
+    370 Thread_15782
+    + 370 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x184472b74]
+    +   370 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x184473e6c]
+    +     370 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1844378b0]
+    25 Thread_15172
+    + 25 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x184472b74]
+    +   25 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x184473e6c]
+    +     25 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1844378b0]
+    4 Thread_<multiple>   DispatchQueue_42: com.apple.IPC.ReceiveQueue  (serial)
+    + 4 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x184472b74]
+    +   4 _pthread_wqthread  (in libsystem_pthread.dylib) + 292  [0x184473e20]
+    +     4 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 540  [0x1842d2ae8]
+    +       4 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 292  [0x1842d3264]
+    +         4 _dispatch_lane_invoke  (in libdispatch.dylib) + 388  [0x1842c8e2c]
+    +           4 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332  [0x1842c81b8]
+    +             4 _dispatch_source_invoke  (in libdispatch.dylib) + 844  [0x1842d62f8]
+    +               4 _dispatch_source_latch_and_call  (in libdispatch.dylib) + 396  [0x1842d7620]
+    +                 4 _dispatch_continuation_pop  (in libdispatch.dylib) + 596  [0x1842c45e0]
+    +                   4 _dispatch_client_callout  (in libdispatch.dylib) + 16  [0x1842d985c]
+    +                     2 invocation function for block in IPC::Connection::platformOpen()  (in WebKit) + 124  [0x1093243d0]
+    +                     ! 2 mach_msg  (in libsystem_kernel.dylib) + 24  [0x184435fa8]
+    +                     !   2 mach_msg_overwrite  (in libsystem_kernel.dylib) + 484  [0x18443e764]
+    +                     !     2 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x184448338]
+    +                     !       2 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x184435c34]
+    +                     2 invocation function for block in IPC::Connection::platformOpen()  (in WebKit) + 1860  [0x109324a98]
+    +                       2 IPC::Connection::processIncomingMessage(WTF::UniqueRef<IPC::Decoder>)  (in WebKit) + 1584  [0x109332b9c]
+    +                         1 IPC::Connection::enqueueIncomingMessage(WTF::UniqueRef<IPC::Decoder>)  (in WebKit) + 488  [0x109332f74]
+    +                         : 1 WTF::RunLoop::dispatch(WTF::Function<void ()>&&)  (in JavaScriptCore) + 152  [0x1102f5fbc]
+    +                         :   1 CFRunLoopSourceSignal  (in CoreFoundation) + 0  [0x18455c408]
+    +                         1 IPC::Connection::enqueueIncomingMessage(WTF::UniqueRef<IPC::Decoder>)  (in WebKit) + 536  [0x109332fa4]
+    +                           1 WTF::ThreadSafeRefCountedAndCanMakeThreadSafeWeakPtr<WTF::SerialFunctionDispatcher, (WTF::DestructionThread)0>::deref() const  (in WebKit) + 0  [0x1081f2574]
+    1 Thread_15169
+      1 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x184472b74]
+        1 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x184473e6c]
+          1 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1844378b0]
+
+Total number in stack (recursive counted multiple, when >=5):
+        12       _pthread_start  (in libsystem_pthread.dylib) + 136  [0x184477bc8]
+        12       thread_start  (in libsystem_pthread.dylib) + 8  [0x184472b80]
+        9       WTF::Thread::entryPoint(WTF::Thread::NewThreadContext*)  (in JavaScriptCore) + 384  [0x1103e8ce4]
+        9       WTF::wtfThreadEntryPoint(void*)  (in JavaScriptCore) + 16  [0x1103e8d8c]
+        9       start_wqthread  (in libsystem_pthread.dylib) + 8  [0x184472b74]
+        8       __psynch_cvwait  (in libsystem_kernel.dylib) + 0  [0x1844393c4]
+        8       __workq_kernreturn  (in libsystem_kernel.dylib) + 0  [0x1844378a8]
+        8       _pthread_cond_wait  (in libsystem_pthread.dylib) + 984  [0x18447809c]
+        8       _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x184473e6c]
+        7       WTF::ParkingLot::parkConditionallyImpl(void const*, WTF::ScopedLambda<bool ()> const&, WTF::ScopedLambda<void ()> const&, WTF::TimeWithDynamicClockType const&)  (in JavaScriptCore) + 6020  [0x1102fe2d0]
+        7       WTF::ThreadCondition::timedWait(WTF::Mutex&, WTF::WallTime)  (in JavaScriptCore) + 200  [0x110388474]
+        6       WTF::Detail::CallableWrapper<WTF::AutomaticThread::start(WTF::AbstractLocker const&)::$_0, void>::call()  (in JavaScriptCore) + 412  [0x11032ea88]
+
+Sort by top of stack, same collapsed (when >= 5):
+        __psynch_cvwait  (in libsystem_kernel.dylib)        2604
+        __workq_kernreturn  (in libsystem_kernel.dylib)        2253
+        semaphore_wait_trap  (in libsystem_kernel.dylib)        1111
+        mach_msg2_trap  (in libsystem_kernel.dylib)        1102
+
+Binary Images:
+       0x102c6c000 -        0x102c6c82b  com.apple.WebKit.WebContent (20625 - 20625.2.8.18.4) <3BF2F341-7F65-368A-B3D3-0525FD2D21EF> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+       0x102c98000 -        0x102c98303  com.apple.WebInspectorUI (20625 - 20625.2.8.18.4) <15750C3A-DC7A-3D90-941D-E6B144153E45> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/WebInspectorUI.framework/Versions/A/WebInspectorUI
+       0x102f34000 -        0x102f5c41d  com.apple.SafariServices.framework (20625 - 20625.2.8.18.4) <4CA9994D-E918-390C-8025-76275FB7A060> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/SafariServices.framework/Versions/A/SafariServices
+       0x103028000 -        0x10335cd95  libANGLE-shared.dylib (625.2.8.18.4) <751F2FDC-E6FE-3A83-8D2A-8DBB0A2F2624> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/libANGLE-shared.dylib
+       0x10383c000 -        0x103850982  com.apple.AuthenticationServices.SwiftUI (1.0 - 20625.2.8.18.4) <CE2FE8DC-B002-34A9-BE07-7E14697B2785> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/_AuthenticationServices_SwiftUI.framework/Versions/A/_AuthenticationServices_SwiftUI
+       0x103894000 -        0x103ac6c1e  com.apple.WebKitLegacy (20625 - 20625.2.8.18.4) <834B75C7-1D4D-3061-BB07-FE371E3EB6B2> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/WebKitLegacy.framework/Versions/A/WebKitLegacy
+       0x105270000 -        0x1052bc2e5  com.apple.safariswift.framework (20625 - 20625.2.8.18.4) <AA2A347C-A170-31F3-B401-61ECF810A9AD> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/SafariSwift.framework/Versions/A/SafariSwift
+       0x105314000 -        0x10533843c  com.apple.WebPrivacy (46 - 46) <823CD0FE-410A-3739-862B-61C220B63F50> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/WebPrivacy.framework/Versions/A/WebPrivacy
+       0x10538c000 -        0x1053c9732  com.apple.SafariFoundation (20625 - 20625.2.8.18.4) <C0E6E449-AB3B-3378-8E62-0081ACA7B18D> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/SafariFoundation.framework/Versions/A/SafariFoundation
+       0x105424000 -        0x1054e960e  com.apple.WebInspector (20625 - 20625.2.8.18.4) <290B7F15-F36C-3D4C-9425-85C6EE91E3E4> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/WebInspector.framework/Versions/A/WebInspector
+       0x1055dc000 -        0x1055e403f  libobjc-trampolines.dylib (940.4) <55C325B0-66BA-3C80-9E1D-66E03DB01B45> /usr/lib/libobjc-trampolines.dylib
+       0x1055f4000 -        0x1056c8bab  com.apple.AuthenticationServices (12.0 - 20625.2.8.18.4) <55C0144C-178A-3244-AF67-F69F25650E43> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/AuthenticationServices.framework/Versions/A/AuthenticationServices
+       0x1057d8000 -        0x1058ac62d  com.apple.AuthenticationServicesCore (1.0 - 20625.2.8.18.4) <652A8681-668B-34D7-BBA8-D3B6A7BF7A2E> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/AuthenticationServicesCore.framework/Versions/A/AuthenticationServicesCore
+       0x105984000 -        0x105aeaa7e  com.apple.WebBookmarks (20625 - 20625.2.8.18.4) <388934FC-2F77-3789-BF4B-109154FF3CE8> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/WebBookmarks.framework/Versions/A/WebBookmarks
+       0x105c88000 -        0x106883e0d  libwebrtc.dylib (625.2.8.18.4) <72F0D72F-FECF-31DF-81BF-040EABFA4EAF> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/libwebrtc.dylib
+       0x106c18000 -        0x106f8704a  com.apple.Safari.Shared (20625 - 20625.2.8.18.4) <2CE9A28E-0F06-38BC-981B-4A5047357CA5> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/SafariShared.framework/Versions/A/SafariShared
+       0x107cb0000 -        0x107e99d16  com.apple.Safari.Core (20625 - 20625.2.8.18.4) <1828719D-1C52-3302-938B-CF4770C50EBD> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/SafariCore.framework/Versions/A/SafariCore
+       0x108100000 -        0x109770b93  com.apple.WebKit (20625 - 20625.2.8.18.4) <9677B2D9-7D63-3D9C-A03A-EA226AD44CB3> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/WebKit.framework/Versions/A/WebKit
+       0x10aa9c000 -        0x10e73d80b  com.apple.WebCore (20625 - 20625.2.8.18.4) <EC03679E-CE1B-39BA-8B63-251974B9CA21> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/WebCore.framework/Versions/A/WebCore
+       0x1102e4000 -        0x1125492f7  com.apple.JavaScriptCore (20625 - 20625.2.8.18.4) <BB7F15AD-E5B4-3FBA-92E2-EF877208F534> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/JavaScriptCore.framework/Versions/A/JavaScriptCore
+       0x113258000 -        0x1134e5dc9  com.apple.Safari.Shared.UI (20625 - 20625.2.8.18.4) <D264D3FE-6523-3072-9F4C-2A21FA8504F0> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/SafariSharedUI.framework/Versions/A/SafariSharedUI
+       0x14e264000 -        0x14e82297d  com.apple.Passwords.PasswordManagerUI.framework (1.0 - 20625.2.8.18.4) <F6AEBE7A-C593-3D95-8822-B2934F54F24F> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/PasswordManagerUI.framework/Versions/A/PasswordManagerUI
+       0x14fa7c000 -        0x150564673  com.apple.Safari.framework (20625 - 20625.2.8.18.4) <0E61524B-FCAE-3147-BDA3-F8401B65F448> /System/Volumes/Preboot/Cryptexes/App/System/Library/StagedFrameworks/Safari/Safari.framework/Versions/A/Safari
+       0x18407c000 -        0x1840cf8c3  libobjc.A.dylib (940.4) <B2301EC8-BFAE-329D-889D-3A3C247A3C34> /usr/lib/libobjc.A.dylib
+       0x1840d0000 -        0x18416b597  dyld (1.0.0 - 1286.12) <A1EE9680-226E-3DBA-A14C-8C93EEA2E129> /usr/lib/dyld
+       0x18416c000 -        0x18416f168  libsystem_blocks.dylib (96) <FFD241C6-CD72-374B-85DB-641978DE5EDA> /usr/lib/system/libsystem_blocks.dylib
+       0x184170000 -        0x1841ba97f  libxpc.dylib (2894.140.12.706.1) <D3682603-AC67-3242-82EB-1226B435BFF4> /usr/lib/system/libxpc.dylib
+       0x1841bb000 -        0x1841d687f  libsystem_trace.dylib (1643.120.5) <464A597C-198A-3079-8DBF-B73462BF4538> /usr/lib/system/libsystem_trace.dylib
+       0x1841d7000 -        0x184275487  libcorecrypto.dylib (1736.140.2.700.3) <E587FB57-9876-3730-99F4-7638C1708892> /usr/lib/system/libcorecrypto.dylib
+       0x184276000 -        0x1842bd06f  libsystem_malloc.dylib (715.140.5) <03C4A206-C8B2-3486-8697-2549AC281A36> /usr/lib/system/libsystem_malloc.dylib
+       0x1842be000 -        0x18430475f  libdispatch.dylib (1521.140.2) <DB1D6C51-05ED-35AB-A8B5-4132A24E9753> /usr/lib/system/libdispatch.dylib
+       0x184305000 -        0x184307d1b  libsystem_featureflags.dylib (97) <868DC641-E42E-34C0-A0B5-0DFE2055F362> /usr/lib/system/libsystem_featureflags.dylib
+       0x184308000 -        0x18438934b  libsystem_c.dylib (1698.140.3.705.1) <06B987DD-B857-3BE0-BC83-A5C72AA292B2> /usr/lib/system/libsystem_c.dylib
+       0x18438a000 -        0x184416ff7  libc++.1.dylib (1900.181) <2189A7FF-48C7-3886-B9E4-4F57DEC923C5> /usr/lib/libc++.1.dylib
+       0x184417000 -        0x184434fff  libc++abi.dylib (1900.181) <C94DEB91-897C-36CF-811E-EA1329316765> /usr/lib/libc++abi.dylib
+       0x184435000 -        0x1844705f3  libsystem_kernel.dylib (11417.140.69.713.47) <D7A304D7-88F5-3CE0-AA04-F59A5AD8B4FC> /usr/lib/system/libsystem_kernel.dylib
+       0x184471000 -        0x18447da77  libsystem_pthread.dylib (536.0.0.702.1) <7DA8FCD5-D60E-32F7-B055-6CE3F1615B9E> /usr/lib/system/libsystem_pthread.dylib
+       0x18447e000 -        0x1844adf50  libdyld.dylib (1286.12) <543006B5-7AEC-3695-8203-7E7EC5C05F43> /usr/lib/system/libdyld.dylib
+       0x1844ae000 -        0x1844b5e0b  libsystem_platform.dylib (349.140.6) <D67E2CE2-F8E7-3EA8-8361-F7205551848F> /usr/lib/system/libsystem_platform.dylib
+       0x1844b6000 -        0x1844e5d83  libsystem_info.dylib (597.0.0.701.2) <6B05F821-534F-3D8F-B03D-B9F35E6955FF> /usr/lib/system/libsystem_info.dylib
+       0x1844e6000 -        0x184a25fff  com.apple.CoreFoundation (6.9 - 3603.1.419) <CC470A3B-B66D-3656-BC84-9B05DFD1BE73> /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+       0x184a26000 -        0x184d186ff  com.apple.LaunchServices (1141.1 - 1141.1) <BBD0FB83-9303-3C69-87EA-2A00287C9248> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/LaunchServices
+       0x184d19000 -        0x184e9d57f  com.apple.gpusw.MetalTools (1.0 - 1) <F694BF98-A246-33CB-B091-E9671A9AC539> /System/Library/PrivateFrameworks/MetalTools.framework/Versions/A/MetalTools
+       0x184e9e000 -        0x18553172f  libBLAS.dylib (1545) <8EFD75B0-4B41-3062-AF1D-511387A1FFF2> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+       0x185532000 -        0x18563e2df  com.apple.Lexicon-framework (1.0 - 173.9) <889FD9BF-F019-3054-8490-7FAE0F4AB487> /System/Library/PrivateFrameworks/Lexicon.framework/Versions/A/Lexicon
+       0x18563f000 -        0x18573abd7  libSparse.dylib (127.120.9) <510C65CC-58F8-3883-AC19-0236F6D409EE> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparse.dylib
+       0x18573b000 -        0x1857ceb9b  com.apple.SystemConfiguration (1.21 - 1.21) <E060D2CB-F861-371D-A2C1-21B90C5BE1C8> /System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration
+       0x1857cf000 -        0x185803bb7  libCRFSuite.dylib (55) <26961311-A2C6-350C-BE73-1A31500E54A4> /usr/lib/libCRFSuite.dylib
+       0x185804000 -        0x185ad73bf  libmecabra.dylib (1093.502) <10366913-9358-388D-9D2A-61B6CD8CDCFA> /usr/lib/libmecabra.dylib
+       0x185ad8000 -        0x1868c293f  com.apple.Foundation (6.9 - 3603.1.419) <ABC03E82-ACAA-39F7-9E38-9B369ED89A68> /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+       0x1868c3000 -        0x186a7d23f  com.apple.LanguageModeling (1.0 - 425.2) <F67132E1-4B14-3BD6-AA0D-4A7EF7F3F082> /System/Library/PrivateFrameworks/LanguageModeling.framework/Versions/A/LanguageModeling
+       0x186a7e000 -        0x186b9e75f  com.apple.CoreDisplay (288 - 288) <3DDD5177-9019-3AAC-B71A-A05984F086FD> /System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay
+       0x186b9f000 -        0x186f56b7f  com.apple.audio.AudioToolboxCore (1.0 - 1456.725) <370AA73D-A06A-3DF8-9DA3-E105AB329D6D> /System/Library/PrivateFrameworks/AudioToolboxCore.framework/Versions/A/AudioToolboxCore
+       0x186f57000 -        0x187176bdf  com.apple.CoreText (844.20.0.4 - 844.20.0.4) <2C6B7A40-9616-31CE-826C-D9AA09CF06F9> /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText
+       0x187177000 -        0x1878ad5ff  com.apple.audio.CoreAudio (5.0 - 5.0) <3216FB67-BC13-3AE9-BE04-24D7721CDCF8> /System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio
+       0x1878ae000 -        0x187cb2e3f  com.apple.security (7.0 - 61439.140.12.708.12) <F2662C3D-68D7-3573-86A1-52C103E531FC> /System/Library/Frameworks/Security.framework/Versions/A/Security
+       0x187cb3000 -        0x187f7ec1b  libicucore.A.dylib (76104.4.200) <BBC29EE8-049E-34F7-8CA0-EE1E6D6CF388> /usr/lib/libicucore.A.dylib
+       0x187f7f000 -        0x187f89397  libsystem_darwin.dylib (1698.140.3.705.1) <FE3BD229-0A83-3397-9996-3E597A5D22A6> /usr/lib/system/libsystem_darwin.dylib
+       0x187f8a000 -        0x18827a05f  com.apple.CoreServices.CarbonCore (1333 - 1333) <7A0A55B3-64F5-308F-B779-02DC43358655> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/CarbonCore
+       0x18827b000 -        0x1882bb603  com.apple.CoreServicesInternal (505 - 505) <75B9E983-AB25-3E29-953D-9A99690EB627> /System/Library/PrivateFrameworks/CoreServicesInternal.framework/Versions/A/CoreServicesInternal
+       0x1882bc000 -        0x1882fc4df  com.apple.CSStore (1141.1 - 1141.1) <6377C420-E0CA-3B36-9B8D-0F1DC37EAC68> /System/Library/PrivateFrameworks/CoreServicesStore.framework/Versions/A/CoreServicesStore
+       0x1882fd000 -        0x1883df53f  com.apple.framework.IOKit (2.0.2 - 100150.120.2.703.1) <294AE76B-379C-3E52-8A99-E5D7B737AFB9> /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+       0x1883e0000 -        0x1883f1ff3  libsystem_notify.dylib (342.0.0.701.1) <414C11DC-AE3D-3D95-B43A-1D56C2A0E346> /usr/lib/system/libsystem_notify.dylib
+       0x1883f2000 -        0x18844cb4b  libsandbox.1.dylib (2401.140.15.706.1) <BA42C3D7-E37F-33DD-A6E0-25DB23117898> /usr/lib/libsandbox.1.dylib
+       0x18844d000 -        0x1898dd75f  com.apple.AppKit (6.9 - 2575.70.58) <BD3E4863-6425-3326-9349-1C1E9D47DDAD> /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+       0x1898de000 -        0x189a8f59f  com.apple.UIFoundation (1.0 - 970.5.1) <2C1A4443-D6DD-336A-A4C9-26F77901F281> /System/Library/PrivateFrameworks/UIFoundation.framework/Versions/A/UIFoundation
+       0x189a90000 -        0x189aa5d1f  com.apple.UniformTypeIdentifiers (709 - 709) <62B38272-BAB7-38A8-BD07-6A505160F4B5> /System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers
+       0x189aa6000 -        0x189cb5d7f  com.apple.desktopservices (15.5 - 1732.6.2.3.100) <965C0611-5E94-3571-9849-0D6E8F9F8AB6> /System/Library/PrivateFrameworks/DesktopServicesPriv.framework/Versions/A/DesktopServicesPriv
+       0x189cb6000 -        0x189d10cd7  com.apple.metadata.SpotlightLinguistics (1.0 - 2333.57.1.13) <C6F078C4-70B3-30C6-91D5-971FEABE8279> /System/Library/PrivateFrameworks/SpotlightLinguistics.framework/Versions/A/SpotlightLinguistics
+       0x189d11000 -        0x189f465bf  com.apple.CoreDuet (1.0 - 1) <03ED3BB2-04BE-363B-95D3-8F11A83E7BB0> /System/Library/PrivateFrameworks/CoreDuet.framework/Versions/A/CoreDuet
+       0x189f47000 -        0x18a01765f  libboringssl.dylib (486.140.6) <6DBE4E1B-00CD-3F0B-A748-54316F237ECE> /usr/lib/libboringssl.dylib
+       0x18a018000 -        0x18a0183d7  libnetwork.dylib (4277.140.33.703.1) <ED2C1581-B791-37B8-8E74-F66CEA227712> /usr/lib/libnetwork.dylib
+       0x18a019000 -        0x18a3e31bf  com.apple.CFNetwork (1.0 - 3826.600.41.1.1) <9B16CCD6-7D8E-3BB7-B7BE-3CDBFA3D15DB> /System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork
+       0x18a3e4000 -        0x18a3fee8f  libsystem_networkextension.dylib (2063.140.6.701.3) <57D3AC78-B98A-3FAA-B850-720E4B16E786> /usr/lib/system/libsystem_networkextension.dylib
+       0x18a3ff000 -        0x18a400067  libenergytrace.dylib (23) <068F515F-2B05-3E5B-88FB-8B201A17C669> /usr/lib/libenergytrace.dylib
+       0x18a401000 -        0x18a47a81f  libMobileGestalt.dylib (1414.140.6.701.1) <F1663491-2B0C-3A98-98AA-EE7207517C5C> /usr/lib/libMobileGestalt.dylib
+       0x18a47b000 -        0x18a492fdb  libsystem_asl.dylib (402) <9DFAA6B8-B95A-3340-8DC0-1115FC1B8CF4> /usr/lib/system/libsystem_asl.dylib
+       0x18a493000 -        0x18a4b5113  com.apple.TCC (1.0 - 1) <4AA8A197-A646-3EDF-88C6-6AB59F41A091> /System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC
+       0x18a4b6000 -        0x18a9dd07f  com.apple.SkyLight (1.600.0 - 891.10.2.3) <D1990A1D-4164-3B9F-A7A0-3E6573315550> /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight
+       0x18a9de000 -        0x18b1123ff  com.apple.CoreGraphics (2.0 - 1889.101.1) <290C6160-5937-3B07-9EAD-E446E5D81AF0> /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+       0x18b113000 -        0x18b2c8dc7  com.apple.ColorSync (4.13.0 - 3774.101.1) <E4264709-5875-33A7-8453-216AA995FDA6> /System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync
+       0x18b2c9000 -        0x18b3353bf  com.apple.HIServices (1.22 - 807.4) <3151D682-8FD1-3717-BB1E-3AC676079B9A> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/HIServices
+       0x18b435000 -        0x18b648a9f  com.apple.Montreal (1.0 - 178) <92F72B27-2A2C-3423-870A-800336BB5B83> /System/Library/PrivateFrameworks/Montreal.framework/Versions/A/Montreal
+       0x18b649000 -        0x18b742dbf  com.apple.NLP (1.0 - 233) <6EDFB784-A289-3387-A779-529E258B31DC> /System/Library/PrivateFrameworks/NLP.framework/Versions/A/NLP
+       0x18b743000 -        0x18bb9de3f  com.apple.CoreData (120 - 1448.1) <31F4C38D-9099-3BF2-9902-CE8635B2BE11> /System/Library/Frameworks/CoreData.framework/Versions/A/CoreData
+       0x18bb9e000 -        0x18bbb80ff  com.apple.ProtocolBuffer (1 - 303.26.4.18.3) <91883564-5DC6-38D8-9934-F4C6945D76E4> /System/Library/PrivateFrameworks/ProtocolBuffer.framework/Versions/A/ProtocolBuffer
+       0x18bbb9000 -        0x18bd6dc67  libsqlite3.dylib (360.4) <D2B8F0FC-E27C-3643-A842-F80B1E126527> /usr/lib/libsqlite3.dylib
+       0x18bd6e000 -        0x18bdee49f  com.apple.Accounts (113 - 113) <B2601FB4-1231-3146-BA7E-04B91641A659> /System/Library/Frameworks/Accounts.framework/Versions/A/Accounts
+       0x18bdef000 -        0x18be0505f  com.apple.commonutilities (8.0 - 900) <3C3ABB95-977C-333B-A60F-16BC4E2AA61B> /System/Library/PrivateFrameworks/CommonUtilities.framework/Versions/A/CommonUtilities
+       0x18be06000 -        0x18beeaa7f  com.apple.BaseBoard (694.5.5 - 694.5.5) <5E8D603C-555F-3579-934F-7642452CDB78> /System/Library/PrivateFrameworks/BaseBoard.framework/Versions/A/BaseBoard
+       0x18beeb000 -        0x18bf531ff  com.apple.RunningBoardServices (1.0 - 961.100.17) <65B0C277-A901-3BFD-B5B7-E7F1E47DDC86> /System/Library/PrivateFrameworks/RunningBoardServices.framework/Versions/A/RunningBoardServices
+       0x18bf54000 -        0x18bfc903f  com.apple.AE (944 - 944) <42F299C0-2AF3-3348-978E-25EF78E4EE7C> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A/AE
+       0x18bfca000 -        0x18bfda247  libdns_services.dylib (2600.140.3.705.1) <D161F824-5C18-311A-B36E-7FAE43A4D308> /usr/lib/libdns_services.dylib
+       0x18bfdb000 -        0x18bfe33a7  libsystem_symptoms.dylib (2022.140.4.702.1) <E08B8791-9709-3FAB-9002-EF551BE521ED> /usr/lib/system/libsystem_symptoms.dylib
+       0x18bfe4000 -        0x18d08d37f  com.apple.Network (1.0 - 4277.140.33.703.1) <40A0776C-F3EC-3721-9ECD-B59A101D38EE> /System/Library/Frameworks/Network.framework/Versions/A/Network
+       0x18d08e000 -        0x18d0be2ff  com.apple.analyticsd (1.0 - 1) <AB017EEB-DFA0-3B5B-A10E-5775830D2728> /System/Library/PrivateFrameworks/CoreAnalytics.framework/Versions/A/CoreAnalytics
+       0x18d0bf000 -        0x18d0c08d3  libDiagnosticMessagesClient.dylib (113) <7752AC6E-DCF7-3676-AEA9-A96322346934> /usr/lib/libDiagnosticMessagesClient.dylib
+       0x18d0c1000 -        0x18d121eff  com.apple.spotlight.metadata.utilities (1.0 - 2333.57.1.13) <D52213BC-E392-34AE-854D-90906C5E4FC6> /System/Library/PrivateFrameworks/MetadataUtilities.framework/Versions/A/MetadataUtilities
+       0x18d122000 -        0x18d1ac0bf  com.apple.Metadata (15.8 - 2333.57.1.13) <C29111A7-E404-3B6D-BDF3-4C4DD823D752> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Metadata
+       0x18d1ad000 -        0x18d1b620b  com.apple.DiskArbitration (2.7 - 2.7) <3C2E0192-EFB9-3234-856C-1825B49E8454> /System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration
+       0x18d1b7000 -        0x18d5c69fb  com.apple.vImage (8.1 - 611.140.2.701.1) <95E962F8-65CA-3BB8-A6C6-5AD60946D105> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vImage.framework/Versions/A/vImage
+       0x18d5c7000 -        0x18d99ac7f  com.apple.QuartzCore (1.11 - 1156.18.3) <D7D876A9-607D-35C2-83CB-B0093AB805E8> /System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore
+       0x18d99b000 -        0x18d9ec27f  libFontRegistry.dylib (391.20.0.5) <7779B698-6770-3744-BBAA-F70558F618EA> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Resources/libFontRegistry.dylib
+       0x18d9ed000 -        0x18db466ff  com.apple.coreui (2.1 - 918.9.1) <26F891B3-8874-36F9-903D-6C8814F24C82> /System/Library/PrivateFrameworks/CoreUI.framework/Versions/A/CoreUI
+       0x18db47000 -        0x18dc770ff  com.apple.ViewBridge (770.1 - 770.1) <DA886FFD-B4E6-3454-B8DC-848D4AB0A31B> /System/Library/PrivateFrameworks/ViewBridge.framework/Versions/A/ViewBridge
+       0x18dc78000 -        0x18dc81d3f  com.apple.PerformanceAnalysis (1.385.15 - 385.15) <6334F0C8-38B6-3737-992E-CA6E71F5C601> /System/Library/PrivateFrameworks/PerformanceAnalysis.framework/Versions/A/PerformanceAnalysis
+       0x18dc82000 -        0x18dc8fa7f  com.apple.OpenDirectory (15.8 - 643) <75D8A63D-26A8-3A6D-94BA-C5113FF80283> /System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory
+       0x18dc90000 -        0x18dcae053  com.apple.CFOpenDirectory (15.8 - 643) <9E46C67F-A57E-3632-B04D-A892D9033C37> /System/Library/Frameworks/OpenDirectory.framework/Versions/A/Frameworks/CFOpenDirectory.framework/Versions/A/CFOpenDirectory
+       0x18dcaf000 -        0x18dcbc83b  com.apple.CoreServices.FSEvents (1400.100.1 - 1400.100.1) <ED51CAE0-72B8-3D0B-BD64-36305DF999A2> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/FSEvents
+       0x18dcbd000 -        0x18dce683f  com.apple.coreservices.SharedFileList (225 - 225) <53CAC3A2-265C-350A-976A-3B2A2C7DF01E> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A/SharedFileList
+       0x18dce7000 -        0x18dcea0af  libapp_launch_measurement.dylib (17) <D9BC7831-CFE5-35CE-8BFF-0C953D76907D> /usr/lib/libapp_launch_measurement.dylib
+       0x18dceb000 -        0x18dd3455f  com.apple.CoreAutoLayout (1.0 - 33) <71D8792B-CCB3-3B49-9E78-2ED87C014794> /System/Library/PrivateFrameworks/CoreAutoLayout.framework/Versions/A/CoreAutoLayout
+       0x18dd35000 -        0x18de1ef83  libxml2.2.dylib (38.19) <593DADB0-323B-3FED-9B19-C0249EDC522F> /usr/lib/libxml2.2.dylib
+       0x18de1f000 -        0x18de8009f  com.apple.CoreVideo (1.8 - 0.0) <D715181D-8436-3D2D-8F1D-C416F4D99CE6> /System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo
+       0x18de81000 -        0x18de83e7f  com.apple.loginsupport (3.0 - 259.5.1.102) <1709359A-77AF-3F15-98B7-0F7915389DFF> /System/Library/PrivateFrameworks/login.framework/Versions/A/Frameworks/loginsupport.framework/Versions/A/loginsupport
+       0x18de84000 -        0x18dec001f  com.apple.aps.framework (4.0 - 4.0) <33B4839D-4627-3014-8D24-F9541DB3D6E9> /System/Library/PrivateFrameworks/ApplePushService.framework/Versions/A/ApplePushService
+       0x18dec1000 -        0x18deeb57f  com.apple.UserManagement (1.0 - 1) <DCDB2DE7-0002-3870-A02A-23B4A77340B5> /System/Library/PrivateFrameworks/UserManagement.framework/Versions/A/UserManagement
+       0x18deec000 -        0x18e2a617f  com.apple.cloudkit.CloudKit (2270.50.2 - 2270.50.2) <A2495C3B-0B84-35B5-937C-9B3FC2D2BB8B> /System/Library/Frameworks/CloudKit.framework/Versions/A/CloudKit
+       0x18e2a7000 -        0x18e38675f  com.apple.CloudDocs (1.0 - 3437.140.4.703.1) <88F7B656-3080-389F-8682-B1890BC113D3> /System/Library/PrivateFrameworks/CloudDocs.framework/Versions/A/CloudDocs
+       0x18e387000 -        0x18eb3a53f  com.apple.CoreML (1.0 - 3405.2.1.1) <E3DFE455-7FC0-3309-9C29-9F1F756D59E7> /System/Library/Frameworks/CoreML.framework/Versions/A/CoreML
+       0x18f6de000 -        0x18f82c25f  com.apple.corelocation (2964.0.8.2 - 2964.0.8.2) <CA4B6762-C61B-3A37-82EC-7ECB685EEF2F> /System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation
+       0x18f82d000 -        0x18f85d213  libsystem_containermanager.dylib (689.100.6.702.2) <D3C2833D-0D2C-382A-AACC-CF586B417897> /usr/lib/system/libsystem_containermanager.dylib
+       0x18f85e000 -        0x18f876edf  com.apple.IOSurface (372.5.4 - 372.5.4) <508E6E2C-D20B-3656-BD4C-D9E0A9E6237B> /System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface
+       0x18f877000 -        0x18f880e9f  com.apple.IOAccelerator (485.2 - 485.2) <7A3EC464-7E5B-381C-81DA-B9F3B8127955> /System/Library/PrivateFrameworks/IOAccelerator.framework/Versions/A/IOAccelerator
+       0x18f881000 -        0x18faf3b7f  com.apple.Metal (368.54 - 368.54) <2750EE2D-29AE-3EA6-8929-184DF7D23C92> /System/Library/Frameworks/Metal.framework/Versions/A/Metal
+       0x18faf4000 -        0x18fb1c11f  com.apple.audio.caulk (1.0 - 181.700.1) <11880386-B2C2-381B-BCF6-939274619838> /System/Library/PrivateFrameworks/caulk.framework/Versions/A/caulk
+       0x18fb1d000 -        0x18fc78dff  com.apple.CoreMedia (1.0 - 3235.14.105.10) <B331D638-5504-37A8-B508-4E52E1EC41C0> /System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia
+       0x18fc79000 -        0x18ff4b4ff  libFontParser.dylib (423.20.0.6) <92092233-C79F-3641-AF9F-24837A2C437D> /System/Library/PrivateFrameworks/FontServices.framework/libFontParser.dylib
+       0x18ff4c000 -        0x190252fdf  com.apple.HIToolbox (2.1.1 - 1221) <3560BCFD-0918-3688-A263-A156CC70E384> /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox
+       0x190253000 -        0x1902674bf  com.apple.framework.DFRFoundation (1.0 - 287.0.100) <FB9D6F44-AC5A-3592-940A-DCE17EE3DFF2> /System/Library/PrivateFrameworks/DFRFoundation.framework/Versions/A/DFRFoundation
+       0x190268000 -        0x19026d35f  com.apple.dt.XCTTargetBootstrap (15.8 - 23790) <DAC55933-D3FA-3D12-AC37-FDB91BFBF6FA> /System/Library/PrivateFrameworks/XCTTargetBootstrap.framework/Versions/A/XCTTargetBootstrap
+       0x19026e000 -        0x1902a86ff  com.apple.CoreSVG (1.0 - 341) <1CD71D6C-B6F6-31A2-83BE-39BBC0A9DA27> /System/Library/PrivateFrameworks/CoreSVG.framework/Versions/A/CoreSVG
+       0x1902a9000 -        0x19062fdff  com.apple.ImageIO (3.3.0 - 2661.101.1) <2D05659D-C222-3A7B-B989-5B9F7D632EA3> /System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO
+       0x190630000 -        0x1909ea99f  com.apple.CoreImage (19.0.0 - 1510.140.3) <22269C1C-0A09-3AEE-B8D4-D52BD6FA43BC> /System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage
+       0x1909eb000 -        0x190a9addf  com.apple.MetalPerformanceShaders.MPSCore (1.0 - 1) <8A49718E-1D4B-32F3-BEEA-41C0293D8D47> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSCore.framework/Versions/A/MPSCore
+       0x190a9b000 -        0x190a9f5df  libsystem_configuration.dylib (1351.140.5.704.3) <8AADE915-A467-31EA-B5B9-590575B12C56> /usr/lib/system/libsystem_configuration.dylib
+       0x190aa0000 -        0x190aa66ff  libsystem_sandbox.dylib (2401.140.15.706.1) <03C37E8F-F4B6-320C-A8FB-4A20C2A47CC4> /usr/lib/system/libsystem_sandbox.dylib
+       0x190aa7000 -        0x190aa817f  com.apple.AggregateDictionary (1.0 - 1) <2952819B-0D93-3E51-BF6D-0679BF8A038F> /System/Library/PrivateFrameworks/AggregateDictionary.framework/Versions/A/AggregateDictionary
+       0x190aa9000 -        0x190aad59b  com.apple.AppleSystemInfo (3.1.5 - 3.1.5) <C1B408CC-F419-3ACB-ACBB-4897ACB78D82> /System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A/AppleSystemInfo
+       0x190aae000 -        0x190aaf44f  liblangid.dylib (140) <7B8DEF7A-5FFB-391F-ABB1-0F5907ECB608> /usr/lib/liblangid.dylib
+       0x190ab0000 -        0x190bccfbf  com.apple.CoreNLP (1.0 - 313) <9A070666-8951-3E44-945A-5DA795533582> /System/Library/PrivateFrameworks/CoreNLP.framework/Versions/A/CoreNLP
+       0x190bcd000 -        0x190bd355f  com.apple.LinguisticData (1.0 - 483.10) <5B71745E-C40A-3751-AB32-9DCEE228A021> /System/Library/PrivateFrameworks/LinguisticData.framework/Versions/A/LinguisticData
+       0x190bd4000 -        0x191682b7f  libBNNS.dylib (1497.120.5.701.1) <E278D438-ECA4-33D7-BF6A-EF500DA6E8B8> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBNNS.dylib
+       0x191683000 -        0x191774cff  libvDSP.dylib (1068.100.12) <2845B1AF-9BBF-3F05-B27E-6249642CDE3A> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib
+       0x191775000 -        0x1917a76df  com.apple.CoreEmoji (1.0 - 239.218) <F64794D1-C38E-3A6B-A337-84A69A714B6F> /System/Library/PrivateFrameworks/CoreEmoji.framework/Versions/A/CoreEmoji
+       0x1917a8000 -        0x1917b87e7  com.apple.IOMobileFramebuffer (343.0.0 - 343.0.0) <41CED59B-B76F-31FB-8785-3E39CA6AAE9E> /System/Library/PrivateFrameworks/IOMobileFramebuffer.framework/Versions/A/IOMobileFramebuffer
+       0x1917b9000 -        0x191838a9f  com.apple.framework.CoreWLAN (16.0 - 1657) <34C79E1D-37A6-32AA-B799-115B5CE87733> /System/Library/Frameworks/CoreWLAN.framework/Versions/A/CoreWLAN
+       0x191839000 -        0x1919b759f  com.apple.CoreUtils (7.9 - 790.25) <7BBFAA19-0D0D-3641-8034-DE712FE41A85> /System/Library/PrivateFrameworks/CoreUtils.framework/Versions/A/CoreUtils
+       0x1919b8000 -        0x1919d4ddf  com.apple.MobileKeyBag (2.0 - 1.0) <6ADADE2F-8148-37F2-8083-ACFE276A6C09> /System/Library/PrivateFrameworks/MobileKeyBag.framework/Versions/A/MobileKeyBag
+       0x1919d5000 -        0x1919e315f  com.apple.AssertionServices (1.0 - 961.100.17) <4349768E-9DF8-3715-B608-9F146C8FE60C> /System/Library/PrivateFrameworks/AssertionServices.framework/Versions/A/AssertionServices
+       0x1919e4000 -        0x191a729df  com.apple.securityfoundation (6.0 - 55290) <6EFECE6D-E595-3174-9DDE-95C82944DC97> /System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation
+       0x191a73000 -        0x191aa115f  com.apple.coreservices.BackgroundTaskManagement (1.0 - 104) <C77EEBA9-4AB0-3A0F-BE88-CFF3B9F5F0FD> /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/BackgroundTaskManagement
+       0x191aa2000 -        0x191aac87f  com.apple.xpc.ServiceManagement (1.0 - 1) <E6EB57FF-8AAF-34F2-8178-173E7EE13D31> /System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement
+       0x191aad000 -        0x191aaffc3  libquarantine.dylib (181.120.2.702.3) <611161B7-D515-339D-AA6A-E9C9B61DD735> /usr/lib/system/libquarantine.dylib
+       0x191ab0000 -        0x191abb323  libCheckFix.dylib (33) <56DD7A36-EC43-31E3-9DCE-8E5507018EEA> /usr/lib/libCheckFix.dylib
+       0x191abc000 -        0x191ad344f  libcoretls.dylib (186) <5163F966-D958-3536-9FB2-7DF3F7301216> /usr/lib/libcoretls.dylib
+       0x191ad4000 -        0x191ae526b  libbsm.0.dylib (89.0.0.700.1) <5E1383D6-23D8-33C9-938C-B0D71DB16999> /usr/lib/libbsm.0.dylib
+       0x191ae6000 -        0x191b4581f  libmecab.dylib (1093.502) <6772CDB2-F81A-3B61-BD64-BB285CA33CA6> /usr/lib/libmecab.dylib
+       0x191b46000 -        0x191b4844b  libgermantok.dylib (31) <864087DE-71C3-37C6-A7F5-3EA04E802DE6> /usr/lib/libgermantok.dylib
+       0x191b49000 -        0x191b5da5f  libLinearAlgebra.dylib (1545) <244D290C-D9FD-30DF-B2A2-43EEEA96C5EE> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLinearAlgebra.dylib
+       0x191b5e000 -        0x191da931f  com.apple.MetalPerformanceShaders.MPSNeuralNetwork (1.0 - 1) <386D4ABF-EADA-3A32-8BE4-327F202744DB> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNeuralNetwork.framework/Versions/A/MPSNeuralNetwork
+       0x191daa000 -        0x191dfe7df  com.apple.MetalPerformanceShaders.MPSRayIntersector (1.0 - 1) <0F410D9A-E8CE-36B8-A806-553F28C95632> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSRayIntersector.framework/Versions/A/MPSRayIntersector
+       0x191dff000 -        0x191f9413f  com.apple.MLCompute (1.0 - 1) <FB7B207D-596D-3CA3-9C8D-BE9FC4236C79> /System/Library/Frameworks/MLCompute.framework/Versions/A/MLCompute
+       0x191f95000 -        0x191fc623f  com.apple.MetalPerformanceShaders.MPSMatrix (1.0 - 1) <BBFBF7CA-88BA-3348-A205-5D156A8996B4> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSMatrix.framework/Versions/A/MPSMatrix
+       0x191fc7000 -        0x192114d7f  com.apple.MetalPerformanceShaders.MPSNDArray (1.0 - 1) <AA33CE02-E9ED-37AB-B41C-E4D9C950A985> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNDArray.framework/Versions/A/MPSNDArray
+       0x192115000 -        0x1921a915f  com.apple.MetalPerformanceShaders.MPSImage (1.0 - 1) <7D668EE7-64D2-3E60-99C5-BF5F9CEE69DA> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework/Versions/A/MPSImage
+       0x1921aa000 -        0x1921b51b3  com.apple.AppleFSCompression (170.0.0.700.1 - 1.0) <F24F53E4-9048-3B40-9CA6-19AA3395C1EB> /System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A/AppleFSCompression
+       0x1921b6000 -        0x1921c256b  libbz2.1.0.dylib (46) <5EEA26C1-67C0-3CAF-992D-F90C1119EE5F> /usr/lib/libbz2.1.0.dylib
+       0x1921c3000 -        0x1921c9fa3  libsystem_coreservices.dylib (178.6.9) <FF33CA2D-C09E-3C32-9F6C-132DBA72056C> /usr/lib/system/libsystem_coreservices.dylib
+       0x1921ca000 -        0x1921fc29f  com.apple.CoreServices.OSServices (1141.1 - 1141.1) <6F575835-26FA-303A-9DAB-0851111D2C8C> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/OSServices.framework/Versions/A/OSServices
+       0x1921fd000 -        0x1924a091f  com.apple.AuthKit (1.0 - 1) <135F0291-574F-3CB4-A450-97F87A3C9002> /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/AuthKit
+       0x1924a1000 -        0x1924ee21f  com.apple.UserNotifications (1.0 - 579.6.4) <03A7BA2D-A8ED-358B-A74D-9FC98596E1B6> /System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications
+       0x1924ef000 -        0x1926318df  com.apple.CoreSpotlight (1.0 - 2333.57.1.13) <A66F4138-B137-37AD-9756-4AED684CDD4D> /System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight
+       0x192632000 -        0x192640eb7  libz.1.dylib (98.0.0.700.1) <672B8FB8-CBB3-3A65-A9B4-A1060AB6C1F0> /usr/lib/libz.1.dylib
+       0x192641000 -        0x19267e2b7  libsystem_m.dylib (3291.100.4) <02A18612-2405-37FE-AD9D-43C340F7C3BA> /usr/lib/system/libsystem_m.dylib
+       0x19267f000 -        0x19267fc9b  libcharset.1.dylib (109.100.2.701.1) <989837A8-0C44-3E6D-93BB-58E05B67C31B> /usr/lib/libcharset.1.dylib
+       0x192680000 -        0x1926834e7  libmacho.dylib (1024.3) <DE7963A2-B790-3081-86F8-887A48D90FB0> /usr/lib/system/libmacho.dylib
+       0x192684000 -        0x19269cdfb  libkxld.dylib (11417.140.69.713.47) <F62F5FFF-D768-39CA-B6FF-9D33920AB87D> /usr/lib/system/libkxld.dylib
+       0x19269d000 -        0x1926aa5ef  libcommonCrypto.dylib (600035) <17FE8FEC-FB07-3FE5-A7A5-FADCAD4DB24B> /usr/lib/system/libcommonCrypto.dylib
+       0x1926ab000 -        0x1926b4ad7  libunwind.dylib (1900.125) <9CE50DD0-896C-39E2-94D4-0EA337C402CB> /usr/lib/system/libunwind.dylib
+       0x1926b5000 -        0x1926bc109  liboah.dylib (349) <9C6BE278-D18F-365D-97BE-E27C0DC5E9CE> /usr/lib/liboah.dylib
+       0x1926bd000 -        0x1926c7bb7  libcopyfile.dylib (224.0.0.703.1) <E3379F3E-8815-39AB-A20A-6B8A14B429C2> /usr/lib/system/libcopyfile.dylib
+       0x1926c8000 -        0x1926cb98f  libcompiler_rt.dylib (103.3) <404D4C48-670F-3B2B-A086-E23E1A8843C8> /usr/lib/system/libcompiler_rt.dylib
+       0x1926cc000 -        0x1926d0a1b  libsystem_collections.dylib (1698.140.3.705.1) <239A6D71-1325-3D88-B8D6-876E714143D1> /usr/lib/system/libsystem_collections.dylib
+       0x1926d1000 -        0x1926d42c7  libsystem_secinit.dylib (153.140.2) <2D3D6117-DB58-35F4-B7BE-DE04FD8FBD6D> /usr/lib/system/libsystem_secinit.dylib
+       0x1926d5000 -        0x1926d7b6f  libremovefile.dylib (81) <08848440-1868-3FCF-A466-2FA44038B4DE> /usr/lib/system/libremovefile.dylib
+       0x1926d8000 -        0x1926d8f27  libkeymgr.dylib (31) <56163FDF-F247-3B51-A7F8-6E968BA3A2B5> /usr/lib/system/libkeymgr.dylib
+       0x1926d9000 -        0x1926e1d5f  libsystem_dnssd.dylib (2600.140.3.705.1) <CA9C7F8D-4830-3775-961E-DE7DCB7C6C42> /usr/lib/system/libsystem_dnssd.dylib
+       0x1926e2000 -        0x1926e70b3  libcache.dylib (95) <A19B4E8F-D340-3195-B473-A920E01DFD66> /usr/lib/system/libcache.dylib
+       0x1926e8000 -        0x1926e9ca3  libSystem.B.dylib (1351) <E8CBD68D-5444-3924-83E2-A9B8731CDAA9> /usr/lib/libSystem.B.dylib
+       0x1926ea000 -        0x1926ec03f  libfakelink.dylib (5) <A713BFFB-B8CF-3067-91CF-D1DEAB7E8B02> /usr/lib/libfakelink.dylib
+       0x1926ed000 -        0x1926eda63  com.apple.SoftLinking (1.0 - 65) <03785B47-CC04-3EBC-88C6-0613DB3CA906> /System/Library/PrivateFrameworks/SoftLinking.framework/Versions/A/SoftLinking
+       0x192724000 -        0x19272b2db  libiconv.2.dylib (109.100.2.701.1) <73C34EE1-DBB3-3F45-B906-EBE49352A0DC> /usr/lib/libiconv.2.dylib
+       0x19272c000 -        0x19273e587  libcmph.dylib (9) <CE3C2DAB-6528-3D6F-9317-2C399DB32B80> /usr/lib/libcmph.dylib
+       0x19273f000 -        0x19283707f  libarchive.2.dylib (151.140.2.705.1) <1C1D33CA-671F-3A0F-8D4B-18CA4E954809> /usr/lib/libarchive.2.dylib
+       0x192838000 -        0x19289f57f  com.apple.SearchKit (1.4.2 - 1.4.2) <DCA7FDE1-6B05-3D83-A8FB-40100363F353> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A/SearchKit
+       0x1928a0000 -        0x1928a809f  libThaiTokenizer.dylib (28) <A585F875-17AA-3625-B1F0-A7532CD3FF7A> /usr/lib/libThaiTokenizer.dylib
+       0x1928a9000 -        0x1928cd187  com.apple.applesauce (1.0 - 16.62) <31A4C545-E7FC-316D-BCA6-411C62B941C7> /System/Library/PrivateFrameworks/AppleSauce.framework/Versions/A/AppleSauce
+       0x1928ce000 -        0x1928e79ff  libapple_nghttp2.dylib (29) <58E705B3-A719-3EE4-9362-CE911EE935FE> /usr/lib/libapple_nghttp2.dylib
+       0x1928e8000 -        0x19290eac3  libSparseBLAS.dylib (1545) <B0396350-6F84-395B-8E05-CA884D8681D6> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparseBLAS.dylib
+       0x19290f000 -        0x19291059f  com.apple.MetalPerformanceShaders.MetalPerformanceShaders (1.0 - 1) <A41A8D04-45FC-348A-9701-E41D00CCF9CC> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders
+       0x192911000 -        0x192916f7f  libpam.2.dylib (34) <D41E436A-E58B-3DCB-AB20-BA9F889D58C5> /usr/lib/libpam.2.dylib
+       0x192917000 -        0x1929e71a7  libcompression.dylib (181.100.1.700.2) <BB1A4AAF-8205-3AEF-B533-18F90AC8E2CA> /usr/lib/libcompression.dylib
+       0x1929e8000 -        0x1929ec1e7  libQuadrature.dylib (8) <AF2C3194-BDAB-34A9-9CE6-2F7DC90830A9> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libQuadrature.dylib
+       0x1929ed000 -        0x193c4e2df  libLAPACK.dylib (1545) <CAF15B22-55B4-341C-B163-D37DECE3364D> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib
+       0x193c4f000 -        0x193ca531f  com.apple.DictionaryServices (1.2 - 368.203) <C2CE321A-0137-3E1B-A5B0-0244129870A8> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A/DictionaryServices
+       0x193ca6000 -        0x193cc48bf  liblzma.5.dylib (20) <2227756F-0083-3EA8-891A-B5A707B814BC> /usr/lib/liblzma.5.dylib
+       0x193cc5000 -        0x193cc6867  libcoretls_cfhelpers.dylib (186) <29AF21F1-3B85-3CF0-A9E6-4DA9E2D85B31> /usr/lib/libcoretls_cfhelpers.dylib
+       0x193cc7000 -        0x193d38b8f  com.apple.APFS (2332.140.13 - 2332.140.13) <8D24587C-2444-3CA7-88A8-CAC1002EEEB6> /System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS
+       0x193d39000 -        0x193d4760b  libxar.1.dylib (501.0.0.702.1) <CCE74C0F-5493-38E4-BC0F-6A76FEBDECFF> /usr/lib/libxar.1.dylib
+       0x193d48000 -        0x193d4b7fb  libutil.dylib (72) <45B3C4F9-10CC-3A23-BC5F-33B74A37A882> /usr/lib/libutil.dylib
+       0x193d4c000 -        0x193d7774f  libxslt.1.dylib (21.11.1) <931634ED-3F30-3766-AE3A-66B959527419> /usr/lib/libxslt.1.dylib
+       0x193d78000 -        0x193d7f077  libChineseTokenizer.dylib (44) <8A5CB377-5250-38B3-A027-9D7DBA7FC02F> /usr/lib/libChineseTokenizer.dylib
+       0x193d80000 -        0x193df97c7  libvMisc.dylib (1068.100.12) <12DEE118-5FC8-32C2-A8B3-67A4B7CD1B74> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvMisc.dylib
+       0x193dfa000 -        0x193e8a4ff  libate.dylib (3.0.12) <CF7E77F1-8FFF-3EAE-8292-F6F61D3BECD1> /usr/lib/libate.dylib
+       0x193e8b000 -        0x193e939eb  libIOReport.dylib (107) <502538B1-984D-3D75-88DB-4F01CC86F9E4> /usr/lib/libIOReport.dylib
+       0x193e94000 -        0x193ea791f  com.apple.CrashReporterSupport (10.13 - 15131) <77833B9C-9D90-3200-9AE3-692428567D52> /System/Library/PrivateFrameworks/CrashReporterSupport.framework/Versions/A/CrashReporterSupport
+       0x193ea8000 -        0x193ec7fdf  com.apple.AppSSOCore (1.0 - 1) <F6236003-1E07-3920-9A9D-EECDED25FB90> /System/Library/PrivateFrameworks/AppSSOCore.framework/Versions/A/AppSSOCore
+       0x193ec8000 -        0x193fc3cff  com.apple.CVNLP (1.0 - 119) <2414EE6C-C017-327B-A3A4-DF995526A07A> /System/Library/PrivateFrameworks/CVNLP.framework/Versions/A/CVNLP
+       0x193fc4000 -        0x193fe7bdf  com.apple.SharedWebCredentials (1001 - 1021.2) <633606F1-3E95-36EA-80A1-0F9368F84655> /System/Library/PrivateFrameworks/SharedWebCredentials.framework/Versions/A/SharedWebCredentials
+       0x193fe8000 -        0x1940294bf  com.apple.pluginkit.framework (1.0 - 1) <B4FFDEFE-2D23-317A-AA87-60C4D1BD6C92> /System/Library/PrivateFrameworks/PlugInKit.framework/Versions/A/PlugInKit
+       0x19402a000 -        0x194031723  libMatch.1.dylib (48.0.0.700.1) <1FCDA763-1562-35A8-A0BB-EF739EF702D7> /usr/lib/libMatch.1.dylib
+       0x194032000 -        0x19409f967  libCoreStorage.dylib (566) <50D0896F-758C-3810-A816-D394EB34F27D> /usr/lib/libCoreStorage.dylib
+       0x1940a0000 -        0x1940e8ef7  com.apple.AppleVAFramework (6.2.10 - 6.2.10) <66610D0E-319E-38AE-8C42-244588411461> /System/Library/PrivateFrameworks/AppleVA.framework/Versions/A/AppleVA
+       0x1940e9000 -        0x194103d57  libexpat.1.dylib (43.0.0.702.1) <8183AD33-E71E-3106-88A2-669CF9F59E88> /usr/lib/libexpat.1.dylib
+       0x194104000 -        0x19410dbb3  libheimdal-asn1.dylib (693.140.2.703.2) <021F391D-46E6-32AD-9DD0-255030BED18B> /usr/lib/libheimdal-asn1.dylib
+       0x19410e000 -        0x19415af5f  com.apple.IconFoundation (493 - 493) <61817B78-87FB-37A5-BA4F-CED764EC58F2> /System/Library/PrivateFrameworks/IconFoundation.framework/Versions/A/IconFoundation
+       0x19415b000 -        0x1941ed87f  com.apple.IconServices (493 - 493) <079874E7-C523-3276-A5F4-B52F7ED4E74F> /System/Library/PrivateFrameworks/IconServices.framework/Versions/A/IconServices
+       0x1941ee000 -        0x1942947ff  com.apple.MediaExperience (1.0 - 1) <05B90F6E-EDCD-3C74-900D-C8561F44CED5> /System/Library/PrivateFrameworks/MediaExperience.framework/Versions/A/MediaExperience
+       0x194295000 -        0x1942c04bf  com.apple.persistentconnection (1.0 - 1.0) <8FA1D010-E3F0-363E-8922-4EA1E8C2A16F> /System/Library/PrivateFrameworks/PersistentConnection.framework/Versions/A/PersistentConnection
+       0x1942c1000 -        0x1942cceff  com.apple.GraphVisualizer (1.0 - 120.1) <41B0608A-64B2-3B5D-86D1-4AD3125C9DBC> /System/Library/PrivateFrameworks/GraphVisualizer.framework/Versions/A/GraphVisualizer
+       0x1942cd000 -        0x19430d93f  com.apple.OTSVG (1.0 - 844.20.0.4) <6618DED1-1A30-324D-95A7-502037EF9FB1> /System/Library/PrivateFrameworks/OTSVG.framework/Versions/A/OTSVG
+       0x19430e000 -        0x194317a9f  com.apple.xpc.AppServerSupport (1.0 - 2894.140.12.706.1) <988AC515-FF89-3089-B7E5-F096CB468BC6> /System/Library/PrivateFrameworks/AppServerSupport.framework/Versions/A/AppServerSupport
+       0x194318000 -        0x19431e67f  libspindump.dylib (383.17) <0EDD6F58-3CDF-3727-B039-4132AB7D1C30> /usr/lib/libspindump.dylib
+       0x19431f000 -        0x1943dfd1f  com.apple.Heimdal (4.0 - 2.0) <1E1035AA-D0B5-3769-9DB7-2172F39B0612> /System/Library/PrivateFrameworks/Heimdal.framework/Versions/A/Heimdal
+       0x1943e0000 -        0x19440367f  com.apple.login (3.0 - 3.0) <2899BF6A-ADFF-37E9-82AD-A298754D7520> /System/Library/PrivateFrameworks/login.framework/Versions/A/login
+       0x194404000 -        0x19452349f  com.apple.corebrightness (1.0 - 1) <C0EB8642-BAE4-38F6-8062-A2B4BF257F6E> /System/Library/PrivateFrameworks/CoreBrightness.framework/Versions/A/CoreBrightness
+       0x1945d0000 -        0x1945d1207  libodfde.dylib (26) <2E9494DB-11A9-33D4-83E5-402FE6DDCE7D> /usr/lib/libodfde.dylib
+       0x1945d2000 -        0x194647793  com.apple.bom (14.0 - 269.4) <AAE58254-1DC3-3F48-A69C-26F37B626463> /System/Library/PrivateFrameworks/Bom.framework/Versions/A/Bom
+       0x194648000 -        0x19468d37f  com.apple.AppleJPEG (1.0 - 1) <D440F66C-56B9-3B0C-9099-6B0B721D8D9D> /System/Library/PrivateFrameworks/AppleJPEG.framework/Versions/A/AppleJPEG
+       0x19468e000 -        0x19477e5ef  libJP2.dylib (2661.101.5) <6299540A-FA2E-308B-8746-6055D3531015> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJP2.dylib
+       0x19477f000 -        0x194780d53  com.apple.WatchdogClient.framework (1.0 - 299.140.5) <4A1CC763-EC31-33D0-844C-2A6BB74BFB3E> /System/Library/PrivateFrameworks/WatchdogClient.framework/Versions/A/WatchdogClient
+       0x194781000 -        0x1947c67ff  com.apple.MultitouchSupport.framework (8440.6.1 - 8440.6.1) <624557C4-C989-3FBA-B045-8E56826E6200> /System/Library/PrivateFrameworks/MultitouchSupport.framework/Versions/A/MultitouchSupport
+       0x1947c7000 -        0x194c6bedf  com.apple.VideoToolbox (1.0 - 3235.14.105.10) <DB3EF516-D6EC-36D3-99F3-890046F9BE62> /System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox
+       0x194c6c000 -        0x194ca16df  libAudioToolboxUtility.dylib (1456.725) <088BECC5-BAF4-36AD-BC44-413FE6BCBE3B> /usr/lib/libAudioToolboxUtility.dylib
+       0x194ca2000 -        0x194ccb53f  libPng.dylib (2661.101.5) <6AA70222-D4C9-30F4-9DB6-FD227457027A> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libPng.dylib
+       0x194ccc000 -        0x194d2e51b  libTIFF.dylib (2661.101.5) <855232B4-8A87-37AA-A348-EF7206A9C0B8> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libTIFF.dylib
+       0x194d2f000 -        0x194d4e983  com.apple.IOPresentment (67 - 67) <068B0D85-E670-3EEF-A376-2694DFBD296B> /System/Library/PrivateFrameworks/IOPresentment.framework/Versions/A/IOPresentment
+       0x194d4f000 -        0x194d537e3  com.apple.GPUWrangler (8.1.10 - 8.1.10) <3B2F867A-7CFA-311A-BB37-11DC4C8B3D70> /System/Library/PrivateFrameworks/GPUWrangler.framework/Versions/A/GPUWrangler
+       0x194d54000 -        0x194d5694b  libRadiance.dylib (2661.101.5) <D3EE17C8-627D-367F-9B66-C5956054A5AC> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libRadiance.dylib
+       0x194d57000 -        0x194d5c64f  com.apple.DSExternalDisplay (3.1 - 380) <6E6F7BBF-F68C-34B2-818E-3F8702630121> /System/Library/PrivateFrameworks/DSExternalDisplay.framework/Versions/A/DSExternalDisplay
+       0x194d5d000 -        0x194d87e87  libJPEG.dylib (2661.101.5) <AB694543-E550-367D-BE8D-3549F9F7E890> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJPEG.dylib
+       0x194d88000 -        0x194db56e7  com.apple.ATSUI (1.0 - 1) <7804EBC3-14F3-3DDB-B0F1-47B0CA299BCA> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATSUI.framework/Versions/A/ATSUI
+       0x194db6000 -        0x194dbb7a3  libGIF.dylib (2661.101.5) <3EC6BF13-162C-3ADC-9C7C-7BE9BEE76CD1> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libGIF.dylib
+       0x194dbc000 -        0x194dcad1f  com.apple.CMCaptureCore (1.0 - 587.140.12) <DD6052D6-14D1-32A2-B9E0-4D90DE12C838> /System/Library/PrivateFrameworks/CMCaptureCore.framework/Versions/A/CMCaptureCore
+       0x194dcb000 -        0x194e4163f  com.apple.print.framework.PrintCore (19 - 610.1) <D1455A4F-A88A-3305-A2DC-E014667FB006> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/PrintCore.framework/Versions/A/PrintCore
+       0x194e42000 -        0x194ee10bf  com.apple.TextureIO (3.10.11 - 3.10.11) <3D079772-80D8-3101-A52B-A089AD341BAB> /System/Library/PrivateFrameworks/TextureIO.framework/Versions/A/TextureIO
+       0x194ee2000 -        0x1951e9c3f  com.apple.InternationalSupport (1.0 - 74) <F10812CE-5C19-31AD-96AF-9C07EEF041C8> /System/Library/PrivateFrameworks/InternationalSupport.framework/Versions/A/InternationalSupport
+       0x1951ea000 -        0x19523877f  com.apple.datadetectorscore (8.0 - 801.2) <789397AF-EBB9-356F-9900-9516493AB4AF> /System/Library/PrivateFrameworks/DataDetectorsCore.framework/Versions/A/DataDetectorsCore
+       0x195239000 -        0x1952a6f7f  com.apple.UserActivity (551 - 551) <FA675B56-20AF-3C91-978B-8C8E2A72ADFE> /System/Library/PrivateFramew
