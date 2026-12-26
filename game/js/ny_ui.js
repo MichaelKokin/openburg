@@ -1,4 +1,5 @@
 // Праздник: кнопка «Новый год» на карте и в игре (клавиша G), снег и огни на карте города. Сам праздник — ny.js
+import {g2} from './bayty.js';
 const $=i=>document.getElementById(i),{min,max,sin,cos,PI}=Math;
 // ёлочка: выключена — силуэт, включена — с огоньками
 const ICO='<svg viewBox="0 0 24 28" aria-hidden="true"><path class="e" d="M12 4.2c.5 2.1 2.2 4 4.3 5.3-.7.4-1.4.5-2.2.5 1 1.9 2.7 3.6 4.9 4.7-.8.5-1.8.7-2.8.7 1.2 2.3 3 4.3 5.3 5.6-2.6 1.5-6 2.1-9.5 2.100s-6.9-.6-9.5-2.100c2.3-1.3 4.1-3.3 5.3-5.6-1 0-2-.2-2.8-.7 2.2-1.1 3.9-2.8 4.9-4.7-.8 0-1.5-.1-2.2-.5 2.1-1.3 3.8-3.2 4.3-5.300z"/><path class="e" d="M10.8 22.900h2.400v3.300h-2.400z"/><path class="z" d="m12 .8 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z"/><g class="o"><circle cx="9.7" cy="12.2" r="1.15"/><circle cx="14.1" cy="14.6" r="1.15"/><circle cx="8.3" cy="18" r="1.15"/><circle cx="13.3" cy="19.6" r="1.15"/><circle cx="17.2" cy="20" r="1.15"/></g></svg>';
@@ -6,12 +7,12 @@ export function nyKnopka(G,ui){const M=ui.map2,mk=(id,h)=>{const b=document.crea
  addEventListener('keydown',e=>{if(e.code!=='KeyG'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||!G.play||ui.open||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;G.setNy(!G.ny)});
  const show=()=>{for(const b of[A,B]){b.setAttribute('aria-pressed',!!G.ny);b.title=G.ny?'Вернуть обычный день':'Город в ночь на первое января'}document.body.classList.toggle('ny',!!G.ny);M.dirty=1;sneg()};G.onNy=show;M.ny={on:()=>!!G.ny,city:(g,o)=>{if(G.ny)karta(M,g,o)},over:(g,z)=>elki(M,g,z)};
  // ── снег над картой ──
- const c=document.createElement('canvas');c.id='nysn';c.setAttribute('aria-hidden','true');$('glint').after(c);const q=c.getContext('2d');let run=0,F=[],last=0;
+ const c=document.createElement('canvas');c.id='nysn';c.setAttribute('aria-hidden','true');$('glint').after(c);const q=g2(c);let run=0,F=[],last=0;
  function sneg(){if(!G.ny||M.still){run=0;q.clearRect(0,0,c.width,c.height);return}if(run)return;run=1;const n=innerWidth<760?90:230;F=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),r:.7+Math.random()**3*2.5,a:Math.random()*6.3}));requestAnimationFrame(step)}
  function step(ts){if(!run)return;requestAnimationFrame(step);if(document.hidden||!M.on||M.S.scrollTop>innerHeight||ts-last<30)return;const dt=min(.08,(ts-last)/1000||.03),w=innerWidth,h=innerHeight,d=min(2,devicePixelRatio||1);last=ts;if(c.width!==(w*d|0)||c.height!==(h*d|0)){c.width=w*d|0;c.height=h*d|0}q.setTransform(d,0,0,d,0,0);q.clearRect(0,0,w,h);q.fillStyle='#f6f8ff';for(const f of F){f.y+=dt*(.022+f.r*.017);f.a+=dt*.8;f.x+=dt*(.004+sin(f.a)*.007);if(f.y>1.02){f.y=-.02;f.x=Math.random()}if(f.x>1.02)f.x-=1.04;q.globalAlpha=.34+.5*f.r/3.2;q.beginPath();q.arc(f.x*w,f.y*h,f.r,0,7);q.fill()}q.globalAlpha=1}
  show()}
 // тёплая точка света, рисуется один раз
-let T=null;const dot=()=>{if(T)return T;T=document.createElement('canvas');T.width=T.height=32;const g=T.getContext('2d'),l=g.createRadialGradient(16,16,0,16,16,16);l.addColorStop(0,'rgba(255,206,120,.85)');l.addColorStop(.3,'rgba(255,176,84,.28)');l.addColorStop(1,'rgba(255,160,70,0)');g.fillStyle=l;g.fillRect(0,0,32,32);return T};
+let T=null;const dot=()=>{if(T)return T;T=document.createElement('canvas');T.width=T.height=32;const g=g2(T),l=g.createRadialGradient(16,16,0,16,16,16);l.addColorStop(0,'rgba(255,206,120,.85)');l.addColorStop(.3,'rgba(255,176,84,.28)');l.addColorStop(1,'rgba(255,160,70,0)');g.fillStyle=l;g.fillRect(0,0,32,32);return T};
 const ELKI=[[30.3158,59.9392,30],[30.3385,59.9349,22],[30.35485,59.93872,22],[30.3063,59.9335,20],[30.3252,59.9508,20]];// Дворцовая, Манежная, сквер у Маяковского, Исаакиевская, Петропавловка
 // город под снегом. Рисуется поверх готовой плитки карты (map.js draw): o.M ставит координаты города, o.L — что попало в плитку.
 // Всё случайное берём из самих точек, иначе на стыках плиток будет шов

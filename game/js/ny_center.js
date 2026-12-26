@@ -1,7 +1,7 @@
 // Праздник, центр: Нева, Троицкий, Всадник, Исаакий, Зингер, Фонтанка, салют. Договор — в начале ny.js и в ny_kit.js
 // Опоры: карточки мест Google, зимние снимки. Дом Зингера — холодная бахрома по карнизу, клинья света между окнами, сетка на углу;
 // Исаакиевская — высокая ель с холодным светом и снежинкой; у Казанского — ель и гирлянды на деревьях.
-import {CX,CW,SG,sgW} from './center_def.js';import {BX,WY} from './bridge.js';import {BANK,bank,lineY,PIERS,MALY,KAND} from './razvod_geo.js';import {LX} from './venues.js';import {FX,FW,WEST,EAST,BR,brW,arch} from './fontanka_def.js';
+import {CX,CW,SG,sgW} from './center_def.js';import {BX,WY} from './bridge.js';import {BANK,bank,lineY,PIERS,MALY,KAND} from './razvod_geo.js';import {STEN,LAV,NIZ,KRAJ,sdv} from './plosh.js';import {LX} from './venues.js';import {FX,FW,WEST,EAST,BR,brW,arch} from './fontanka_def.js';
 import {E as IS} from './isaac_data.js';import {RND,ci,ic} from './isaac_def.js';import {dr} from './center_def.js';import {handPt as HP} from './folk.js';
 import * as Q from './ny_kit.js';import {Salut,podsvetka,tochki} from './ny_salut.js';
 const fw=(s,t)=>{const q=brW(s,t);return[FX+q[0],q[1]]};
@@ -38,7 +38,7 @@ function most(m,K){m.zone='br';const X=x=>BX+x;
  // снег на перилах, кусками между канделябрами
  K.begin(m,'снег перила',{snow:1});const cut=[-219,-203,-145,-63.2,38.6,120.4,180.4];for(const s of[-1,1])for(let i=0;i<cut.length-1;i++){if(i===0)continue;K.begin(m,'снег перила '+i,{snow:1});const a=cut[i]+.6,b=cut[i+1]-.6;polosa(m,[[X(a),1.305,s*11.45],[X(b),1.305,s*11.45]],.125,.062,{seed:i+s*9,step:.34,golo:.2});polosa(m,[[X(a),.17,s*11.05],[X(b),.17,s*11.05]],.75,.20,{seed:i*3+s,step:.8,golo:.05})}
  // парапет набережной и спуски: снег подушками
- for(const s of[-1,1]){K.begin(m,'снег набережная '+s,{snow:1});const P=[[-291,14*s],[-300,60*s],[bank(BANK.S,110*s),110*s]];polosa(m,P.map(p=>[X(p[0]),1.075,p[1]]),.62,.17,{seed:20+s,step:.5,golo:0});polosa(m,P.map(p=>[X(p[0]-1.0),.17,p[1]]),1.1,.30,{seed:31+s,step:.8,golo:0});polosa(m,P.map(p=>[X(p[0]+.95),WY+.05,p[1]]),2.2,.65,{seed:40+s,step:1.3,golo:0})}
+ for(const s of[-1,1]){K.begin(m,'снег набережная '+s,{snow:1});const L=(P,y,w,h,e,d=0,o={})=>polosa(m,(d?sdv(P,d):P).map(p=>[X(p[0]),y,p[1]*s]),w,h,{seed:e+s,step:.5,golo:0,...o}),N=NIZ[s];L(STEN,1.355,.54,.15,20);L(LAV,1.115,.54,.16,22);L(LAV,.585,.5,.13,24,.57);L(N,.995,.56,.16,26);L(N.slice(3),.17,1.1,.30,31,.95,{step:.8});L(KRAJ[s].slice(2),WY+.05,2.2,.65,40,-.95,{step:1.3})}
  // огни: линия по нижнему поясу пролётов — видна с обоих берегов — и спираль на фонарных столбах
  for(let i=1;i<5;i++){const a=PIERS[i][1]+.8,b=PIERS[i+1][0]-.8,n=round((b-a)/2.2);K.begin(m,'огни пролёт '+i);for(const s of[-1,1]){const P=Array.from({length:n+1},(_,j)=>{const x=lerp(a,b,j/n);return[X(x),lineY(x)-.12,s*12.05]});niti(m,P,{c:[0xffd9a0,0xffe6c0],step:1.1,r:.045,g:.55,b:RITM.rovno,i:4,wire:0,k:.8})}}
  for(const x of MALY){if(abs(x)>200)continue;K.begin(m,'огни столб '+x);for(const s of[-1,1]){const P=[];for(let i=0;i<=40;i++){const t=i/40,a=t*TP*7;P.push([X(x)+cos(a)*.12,1.55+t*2.3,s*11.4+sin(a)*.12])}niti(m,P,{c:TEP,step:.085,r:.010,g:.09,b:RITM.volna,wl:3,wire:0});svet(m,X(x),2.6,s*10.9,TEP[0],.55,5)}}

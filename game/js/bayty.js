@@ -16,3 +16,6 @@ export async function whole(b){const z=await rows(b),o=new Uint8Array(z.w*z.h*3)
 export async function pic(b){const i=new Image(),u=URL.createObjectURL(b);i.src=u;try{await i.decode()}finally{URL.revokeObjectURL(u)}return i}
 export const APPLE=typeof navigator!=='undefined'&&!!navigator.vendor?.startsWith('Apple');
 export const bitmap=(b,o)=>APPLE?pic(b):createImageBitmap(b,o);
+// Холст. В Сафари он живёт в видеопроцессе, и первый штрих на новом холсте иногда ждёт ответа пятнадцать секунд: карта стоит, а потом Сафари закрывает видеопроцесс вместе с городом.
+// С пометкой willReadFrequently холст лежит в памяти страницы, и ждать некого. Вид тот же. Пометку решает самый первый getContext, поэтому холсты заводим только отсюда.
+export const g2=(c,o)=>c.getContext('2d',APPLE?{willReadFrequently:true,...o}:o);

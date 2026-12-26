@@ -81,11 +81,26 @@ export function buildProps(){const m=new Mesh();const P=(n,f)=>{m.begin(n,'p');m
  const R=rng(5);[[0xf2b705,3],[0x24364f,1],[0xd9dadb,4]].forEach(([c,k],i)=>P('car'+i,()=>car(m,R,0,0,0,c,k,{run:1,seed:i})));
  // те же, но стоят: без водителя и огней
  [[0x24364f,1],[0xd9dadb,4],[0x3a3d42,7],[0x8b1f1c,7]].forEach(([c,k],i)=>P('car'+(i+1)+'p',()=>car(m,R,0,0,0,c,k,{seed:i+3})));
+ avtobus(P,m);
  // кот
  P('cat',()=>{m.set(M.LEATHER,0xb06a34);m.push().T(0,.16,0).S(1,.95,1.5);m.sphere(0,0,0,.085,14);m.pop();m.push().T(0,.13,-.06);m.sphere(0,0,0,.1,14);m.pop();m.push().T(0,.285,.115);m.sphere(0,0,0,.062,14);for(const s of[-1,1]){m.push().T(s*.036,.045,0).RZ(-s*.25);m.lathe([[.021,0],[.0,.045]],6);m.pop();m.set(M.EMIT,0x9ad04a,.18);m.sphere(s*.024,.012,.053,.0085,8);m.set(M.LEATHER,0xb06a34)}m.set(M.SMOOTH,0xf0e6da);m.sphere(0,-.018,.052,.02,8);m.pop();m.set(M.LEATHER,0xb06a34);for(const s of[-1,1])m.tube([[s*.04,.2,.1],[s*.04,.08,.13],[s*.04,.005,.14]],.02,7);m.tube([[0,.06,-.15],[.1,.03,-.19],[.17,.03,-.08],[.15,.03,.04]],t=>.022-t*.008,7)});
  nevaProps(P,m);
  razvodProps(P,m);// разводка Троицкого моста
  return m}
 import {nevaProps} from './nevaeggs.js';
+// белый туристический автобус, перёд — на +x: стоят у Мраморного дворца. Без надписей
+function avtobus(P,m){const {PI,sin,cos,min,max}=Math,W=1.27,WH=0xeceeee,GL=0x12161a;P('avtobus',()=>{
+ // обвод сверху: сзади налево вперёд и обратно; f — насколько перёд отступает на этой высоте
+ const ob=(d,f)=>{const o=[],X=5.98-f-d,Z=W-d,x0=-5.95+d*.6,r=.42,q=.2;for(let i=0;i<=2;i++){const a=PI+i/2*PI/2;o.push([x0+q+cos(a)*q,-Z+q+sin(a)*q,cos(a),sin(a)])}o.push([-2,-Z,0,-1],[2,-Z,0,-1]);for(let i=0;i<=4;i++){const a=-PI/2+i/4*PI/2;o.push([X-r+cos(a)*r,-Z+r+sin(a)*r,cos(a),sin(a)])}const n=o.length;for(let i=n-1;i>=0;i--)o.push([o[i][0],-o[i][1],o[i][2],-o[i][3]]);return o};
+ const F=y=>y<1.1?.05*(1.1-y)*(1.1-y):.15*(y-1.1)*(.35+.33*(y-1.1)),lo=(Y,mt,c,a,i0=0,i1=99,e=0)=>{m.set(mt,c,a);const b=m.n;let w=0;for(const[y,d,ny]of Y){const L=ob(d-e,F(y)).slice(i0,i1);w=L.length;for(const[x,z,u,v]of L)m.v(x,y,z,u*(1-abs(ny)*.7),ny,v*(1-abs(ny)*.7),x+z,y)}for(let j=0;j<Y.length-1;j++)for(let i=0;i<(i1>50?w:w-1);i++){const p=b+j*w+i,r=b+j*w+(i+1)%w;m.tri(p,p+w,r+w);m.tri(p,r+w,r)}return[b,w]},abs=Math.abs;
+ const Y=[[.3,.05,-.3],[.42,0,0],[1.1,0,0],[1.7,0,0],[2.4,0,0],[3.0,0,.02],[3.25,.02,.12],[3.42,.09,.5],[3.52,.22,.85],[3.56,.5,1]];const[b,w]=lo(Y,M.CARPAINT,WH);{const c=m.v(-1,3.57,0,0,1,0,0,0),t=b+(Y.length-1)*w;for(let i=0;i<w;i++)m.tri(t+i,c,t+(i+1)%w)}
+ // низ сзади-спереди тёмный, лобовое стекло от борта до борта, стёкла по бортам одной лентой
+ lo([[.26,.06,0],[.44,-.0,0]],M.SMOOTH,0x24272a,1,0,99,.006);const n=ob(0,0).length;lo([[1.02,0,0],[1.6,0,0],[2.3,0,0],[3.02,0,0]],M.GLOSS,GL,1,5,n-5,.008);
+ for(const s of[-1,1]){const z=s*(W+.007),k=(x0,x1,y0,y1,mt,c,a=1,e=0)=>{m.set(mt,c,a);s>0?m.quad([x0,y0,z+e],[x1-x0,0,0],[0,y1-y0,0],3):m.quad([x1,y0,z-e],[x0-x1,0,0],[0,y1-y0,0],3)};k(-5.55,5.34,1.62,2.86,M.GLOSS,GL);for(let i=0;i<7;i++)k(-5.55+(i+.85)*1.55,-5.55+(i+.85)*1.55+.025,1.62,2.86,M.GLOSS,0x2c3338,1,.003);k(-5.7,5.3,1.405,1.42,M.SMOOTH,0x8f9596);for(const x of[-1.75,-.45,.85])k(x,x+.012,.46,1.4,M.SMOOTH,0x8f9596);
+  // колёса и арки
+  for(const x of[-2.95,3.05]){m.set(M.SMOOTH,0x101214);const c=m.v(x,.5,z+s*.004,0,0,s,0,0);for(let i=0;i<=10;i++){const a=PI*i/10;m.v(x+cos(a)*.62,.42+sin(a)*.62,z+s*.004,0,0,s,cos(a),sin(a))}for(let i=0;i<10;i++)s>0?m.tri(c,c+1+i,c+2+i):m.tri(c,c+2+i,c+1+i);m.push().T(x,.5,s*(W-.13)).RX(s*PI/2);m.set(M.SMOOTH,0x17181a);m.lathe([[.5,-.16],[.5,.10],[.44,.145],[.30,.11]],16);m.set(M.METAL,0xb4b8ba,.45);m.lathe([[0,.06],[.12,.07],[.15,.03],[.27,.05],[.31,.115]].reverse(),14);m.pop()}
+  // фары, фонари, зеркала-«уши»
+  m.set(M.GLOSS,0xdfe6ea);m.box(5.55,.66,s*.98-.17,5.93,.86,s*.98+.17,'XYzZ',2);m.set(M.GLOSS,0x7a1210);m.box(-5.972,.9,s*1.02-.1,-5.9,1.5,s*1.02+.1,'xzZY',2);m.set(M.SMOOTH,0x15181a);m.tube([[5.35,3.18,s*1.12],[5.78,3.2,s*1.34],[6.05,2.98,s*1.42]],.028,4);m.rbox(5.97,2.36,s*1.42-.12,6.13,2.98,s*1.42+.12,.04,.4)}
+ m.set(M.GLOSS,GL);m.quad([-5.957,1.75,-.95],[0,0,1.9],[0,1.05,0],3);m.set(M.SMOOTH,0xd9dcdc);m.box(5.9,.42,-.26,5.965,.54,.26,'XYyzZ',2)})}
 // сквер у Исаакия: розы и пледы
 import {props as isaProps} from './isaac_play.js';const props0=buildProps;buildProps=()=>{const m=props0();isaProps(m);return m};

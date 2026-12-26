@@ -1,10 +1,11 @@
 // Готовая картинка города. Рисуется плитками в холст с запасом вокруг экрана, а палец двигает холст целиком:
 // в кадре жеста город не перерисовывается. Новые плитки и чёткость после щипка подходят порциями.
 // Снизу лежит весь город помельче: он виден по краям, пока плиток ещё нет.
+import {g2} from './bayty.js';
 const {floor,ceil,min,max,round,hypot,abs}=Math;
 const OV=10e6;// больше стольких точек холст не заводим (у айфона предел 16,7 млн)
 class Buf{
- constructor(c){this.c=c;this.g=c.getContext('2d');this.done=new Set();this.s=0;this.ver=-1;this.nx=this.ny=0}
+ constructor(c){this.c=c;this.g=g2(c);this.done=new Set();this.s=0;this.ver=-1;this.nx=this.ny=0}
  size(nx,ny,T,d){if(nx===this.nx&&ny===this.ny&&T===this.T&&d===this.d)return;Object.assign(this,{nx,ny,T,d});this.c.width=nx*T;this.c.height=ny*T;this.c.style.width=nx*T/d+'px';this.c.style.height=ny*T/d+'px';this.done.clear();this.s=0;this.ver=-1}
  reset(s,ver){this.s=s;this.sd=s*this.d;this.ver=ver;this.done.clear();this.g.setTransform(1,0,0,1,0,0);this.g.clearRect(0,0,this.c.width,this.c.height)}
  // какие плитки видны, если смотреть из v

@@ -1,6 +1,6 @@
 // Разводка Троицкого моста: табло, мигалки, дежурные, шлагбаумы, подъём крыла, сухогруз, сведение.
 // Размеры и само крыло — razvod_geo.js, поворот — uHg в шейдере мира. График 1:20–4:50 — навигация 2019 года.
-import {STAMPS} from './data.js';import {M} from './mesh.js';import {RZ,BANK,bank,lineY} from './razvod_geo.js';import {handPt} from './folk.js';import {randomPerson} from './cast.js';import {polS} from './suvorov.js';
+import {STAMPS} from './data.js';import {M} from './mesh.js';import {RZ,lineY} from './razvod_geo.js';import {handPt} from './folk.js';import {randomPerson} from './cast.js';import {polS} from './plosh.js';
 const {sin,cos,min,max,abs,hypot,atan2,sqrt,floor,round,random,PI,exp}=Math;const BX=4000,WY=-8.6,X=x=>BX+x,cl=(x,a=0,b=1)=>min(b,max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},pick=a=>a[random()*a.length|0];
 STAMPS.push(['razvod','Увидеть разводку Троицкого']);
 // ── точечные буквы табло: пять на семь, строка — число ──
@@ -81,14 +81,16 @@ const OH=[['m0','Поехал! Снимай, снимай.'],['f2','Каждый
 // всё, что произносят вслух: id клипа → голос и текст
 export const SAY={};RZ_TALK.forEach((q,i)=>{SAY['rz'+i]=[q[0],q[1]];q[2].forEach((r,j)=>SAY['rz'+i+'bc'[j]]=[q[0],r[1]])});DUTY.forEach((t,i)=>SAY['rz_d'+i]=['m1',t]);OH.forEach((q,i)=>SAY['rz_u'+i]=q);
 // где стоят зрители: вдоль гранита по обе стороны моста и у шлагбаумов
-const WX=z=>bank(BANK.S,z),ROW=[...Array.from({length:10},(_,i)=>[17.6+i*2.35,1]),...Array.from({length:5},(_,i)=>[18.4+i*3.1,-1])];
+const ROW=[[-294.65,13.5],[-294.6,15.1],[-294.65,16.9],[-301.2,24.4],[-301.3,26.2],[-301.2,29.4],[-301.35,31.8],[-301.2,35],[-302.2,43.6],[-302.2,46],[-294.65,-13.9],[-294.6,-16.4],[-301.25,-25.2],[-301.3,-29],[-304.8,-44]];
+// как к ним идут: тротуаром у дома, через переходы, между столбов
+const PUT={'-1':[[-326,-35.4],[-323.6,-31.2],[-323.2,-23.5],[-323.2,-20.7],[-320,-18.9],[-305.4,-19.4]],1:[[-326,35.7],[-323.6,33.9],[-322.1,30.5],[-321.9,25],[-320.7,21.9],[-306.5,21.2]]};
 const EZ=u=>{const r=.1;return u<=0?0:u>=1?1:u<r?u*u/(2*r*(1-r)):u>1-r?1-(1-u)**2/(2*r*(1-r)):(u-r/2)/(1-r)};
 const T_={warn:21,up:52,down:40};
 export function razvod(H){const{G,R:gR,ui,snd,add,say,speak,endTalk,answer,stamp,m4,toWorld,BOX,AREA,PN,veh}=H;
  const Z={st:'idle',t:0,a:0,w:0,next:75,arm:0,red:0,n:0,sz:null,go1:0,clk:'01:16',crowd:[],duty:[]};const shut=[X(RZ.s)-.2,-13,X(RZ.n)+.2,13];
  const lock=on=>{const i=BOX.indexOf(shut);if(on&&i<0)BOX.push(shut);if(!on&&i>=0)BOX.splice(i,1)};
- // к граниту набережной теперь можно подойти вплотную
- for(const s of[-1,1]){for(const[x,a,b]of[[-293.3,16,22.6],[-294.6,22.4,29.1],[-295.75,28.9,35.1],[-296.7,34.9,40]])AREA.br.push([X(-297.2),X(x),s>0?a:-b,s>0?b:-a]);BOX.push([X(-297.7),s>0?12.6:-15.8,X(-294.4),s>0?15.8:-12.6]);for(const x of[RZ.s,RZ.n])BOX.push([X(x)-.2,s*9.05-.2,X(x)+.2,s*9.05+.2])}
+ // шлагбаумы: тумбы у тротуаров
+ for(const s of[-1,1]){for(const x of[RZ.s,RZ.n])BOX.push([X(x)-.2,s*9.05-.2,X(x)+.2,s*9.05+.2])}
  for(const[x,d]of[[RZ.s,-1],[RZ.n,1]])for(const s of[-1,1])BOX.push([X(x)+d*1.9-.1,s*9.04-.1,X(x)+d*1.9+.1,s*9.04+.1]);
  const pin={n:'Дежурный: когда разводят?',c:'tr',z0:'br',x:X(-265.4),z:-9.2,y:2.5,R:26};PN.push(pin);
  const inside=(x,z=0,r=0)=>x>shut[0]-r&&x<shut[2]+r&&abs(z)<13,on=()=>G.zone==='br'&&!G.inside,near=(d=80)=>1/(1+(hypot(G.p.x-X(RZ.hx),G.p.z)/d)**2),calm=()=>G.mode<2;
@@ -125,15 +127,16 @@ export function razvod(H){const{G,R:gR,ui,snd,add,say,speak,endTalk,answer,stamp
  // сухогруз подгадывает к проёму: пока крыло не встало, ждёт в стороне
  function boat(dt){if(Z.sz===null){if(!Z.go1)return;Z.go1=0;Z.sz=-520;Z.sv=4.2}const hold=Z.st!=='open'&&Z.sz>-125&&Z.sz<60;Z.sv+=cl((hold?0:4.2)-Z.sv,-.4*dt,.4*dt);Z.sz+=Z.sv*dt;if(Z.sz>560)Z.sz=null;else if(Z.sz>-190&&Z.hn!==Z.n){Z.hn=Z.n;for(const[f,v]of[[98,.1],[123.5,.07],[147,.05]])snd.tone(f,2.6,{v:v*near(200),a:.18,type:'sawtooth'})}}
  // ── люди: дежурные, зрители ──
+ const put_=s=>{const a=(random()-.5)*.9,b=(random()-.5)*.9;return PUT[s].map(([x,z])=>[X(x)+a,z+b])};
  const pose=(n,x,z,yaw)=>{n.rz={to:[X(x),z],yaw,v:1.2+random()*.3,dl:0}};
  function duty(){for(const[i,h,b,x,z]of[[0,'m03','m05',-265.4,-9.15],[1,'m17','m03',-214.9,9.15]]){let n=Z.duty[i];if(n&&G.npc.includes(n))continue;n=Z.duty[i]=add({x:X(x),z,y:.16,yaw:i?PI/2:-2.4,k:'stand',zone:'br',h,b,o:{top:0xc9e01e,ta:1,bot:0x23272f,raw:0,stub:.6},role:'bar',hold:'rz_zh',rzd:1,hl:1e9,gv:1e9,sc:1});n.rz=null}
   // кто стоял на крыле до нас — перешёл на бык
   for(const n of G.npc)if(n.zone==='br'&&!n.walk&&!n.rzd&&!n.rz&&!n.trm&&inside(n.x)&&!n.name)n.x=X(n.z<0?-196:-281)+(n.x%1.3)}
- function gather(){leave(1);for(const[z,s]of ROW){const x=WX(z*s)-.68,n=add({x:X(-343),z:s*(12+random()*22),y:.06,yaw:PI/2,k:'walk',zone:'br',c:randomPerson(random,true),role:'rail'});pose(n,x,s*z,atan2(-243-x,-s*z));n.rz.dl=random()*7;n.rz.two=random()<.45;Z.crowd.push(n)}
+ function gather(){leave(1);for(const[x,z]of ROW){const s=z<0?-1:1,n=add({x:X(-344-random()*3),z:s*(35.2+random()*1.9),y:.16,yaw:PI/2,k:'walk',zone:'br',c:randomPerson(random,true),role:'rail'});pose(n,x,z,atan2(-243-x,-z));n.rz.via=[...put_(s),n.rz.to];n.rz.to=n.rz.via.shift();n.rz.v+=.35;n.rz.dl=random()*7;n.rz.two=random()<.45;Z.crowd.push(n)}
   let a=0,b=0;const W=G.npc.filter(n=>n.zone==='br'&&n.walk&&!n.rz).sort((p,q)=>abs(p.x-X(-243))-abs(q.x-X(-243)));for(const n of W){const nr=n.x>X(-243);if(nr?a>5:b>3)continue;const i=nr?a++:b++;n.rzw=n.walk;n.walk=0;const x=nr?-211.2+i%3*.95:RZ.s-2.7-i%3*.95,z=(nr===G.p.x>X(-243)?G.p.z<0?1:-1:n.z<0?-1:1)*(10.95-(i/3|0)*.8);pose(n,x,z,nr?-PI/2:PI/2);n.rz.v=2.1;Z.crowd.push(n)}}
- function leave(now){for(const n of Z.crowd){if(n.rzw){n.walk=n.rzw;n.rzw=0;n.rz=null;n.k='walk';continue}if(now){const i=G.npc.indexOf(n);if(i>=0)G.npc.splice(i,1)}else{n.rz={to:[X(-344),(n.z<0?-1:1)*(12+random()*22)],yaw:n.yaw0,v:1.15,dl:random()*14,out:1}}}if(now)Z.crowd=[];else Z.crowd=Z.crowd.filter(n=>n.rz)}
+ function leave(now){for(const n of Z.crowd){if(n.rzw){n.walk=n.rzw;n.rzw=0;n.rz=null;n.k='walk';continue}if(now){const i=G.npc.indexOf(n);if(i>=0)G.npc.splice(i,1)}else{const s=n.z<0?-1:1,via=[...put_(s).reverse(),[X(-345),s*(35.2+random()*1.9)]];n.rz={to:via.shift(),via,yaw:n.yaw0,v:1.15,dl:random()*14,out:1}}}if(now)Z.crowd=[];else Z.crowd=Z.crowd.filter(n=>n.rz)}
  function folk(dt){const p=G.p,act=Z.st!=='idle';const D=Z.duty,w=act&&Z.st!=='lift';pin.z0=act?'':'br';[w?[-272.6,-10.6,-1.75]:[-265.4,-9.15,-2.4],w?[-212.8,10.6,1.4]:[-214.9,9.15,1.6]].forEach(([x,z,y],i)=>{const n=D[i];if(n&&(!n.rz||n.rz.key!==w)){pose(n,x,z,y);n.rz.key=w;n.rz.v=1.5}});
-  for(const n of[...D,...Z.crowd]){const q=n.rz;if(!q)continue;if(q.dl>0){q.dl-=dt;if(!q.out){n.k='stand';continue}}const talk=G.tk?.n===n&&G.tk.st<2,dx=q.to[0]-n.x,dz=q.to[1]-n.z,d=hypot(dx,dz);if(d>.08&&!talk&&!(q.dl>0)){const v=min(q.v*dt,d);n.x+=dx/d*v;n.z+=dz/d*v;n.k='walk';n.yaw0=atan2(dx,dz);n.y=floor_(n.x,n.z)??n.y;if(n.role==='bar')n.yaw+=ang(n.yaw0-n.yaw)*min(1,dt*7);if(d-v<.08&&q.out){const i=G.npc.indexOf(n);if(i>=0)G.npc.splice(i,1);n.gone=1}}
+  for(const n of[...D,...Z.crowd]){const q=n.rz;if(!q)continue;if(q.dl>0){q.dl-=dt;if(!q.out){n.k='stand';continue}}const talk=G.tk?.n===n&&G.tk.st<2,dx=q.to[0]-n.x,dz=q.to[1]-n.z,d=hypot(dx,dz);if(q.via?.length&&d<.6){q.to=q.via.shift();continue}if(d>.08&&!talk&&!(q.dl>0)){const v=min(q.v*dt,d);n.x+=dx/d*v;n.z+=dz/d*v;n.k='walk';n.yaw0=atan2(dx,dz);n.y=floor_(n.x,n.z)??n.y;if(n.role==='bar')n.yaw+=ang(n.yaw0-n.yaw)*min(1,dt*7);if(d-v<.08&&q.out){const i=G.npc.indexOf(n);if(i>=0)G.npc.splice(i,1);n.gone=1}}
    else{const fr=n.role==='bar'?(hypot(p.x-n.x,p.z-n.z)<4.2?atan2(p.x-n.x,p.z-n.z):q.yaw):q.yaw;n.yaw0=fr;if(n.role==='bar'){n.yaw+=ang(fr-n.yaw)*min(1,dt*4);n.k='stand'}else n.k=(Z.st==='up'||Z.st==='open'||Z.st==='bar'||Z.st==='down')&&(q.two!==undefined?n.ph%5<3.6:n.ph%5<2.5)?'film':'stand'}}
   if(Z.crowd.some(n=>n.gone))Z.crowd=Z.crowd.filter(n=>!n.gone);
   // пока закрыто, между шлагбаумами никого; перед закрытием прохожие прибавляют шагу
@@ -178,7 +181,7 @@ export function razvod(H){const{G,R:gR,ui,snd,add,say,speak,endTalk,answer,stamp
   for(const n of ppl){if(!n.amb||!R.has(n))continue;if(n.rzd){const f=n.bones,o=2*12,sc=n.sc??1,cY=cos(n.yaw),sY=sin(n.yaw);for(const[y,a,b,h,dz]of[[128,20.6,14.2,4.4,1.5],[112,18.6,13.4,4.4,2]]){const q=(v,w)=>[0,1,2].map(i=>f[o+i*4]*v[0]+f[o+i*4+1]*v[1]+f[o+i*4+2]*v[2]+(w?f[o+i*4+3]:0)),P=toWorld(n,q([0,y,dz],1)),V=v=>{const u=q(v,0);return[(u[0]*cY+u[2]*sY)*.01*sc,u[1]*.01*sc,(-u[0]*sY+u[2]*cY)*.01*sc]},ax=V([a,0,0]),ay=V([0,h,0]),az=V([0,0,b]);put('rz_band',new Float32Array([...ax,0,...ay,0,...az,0,...P,1]),n.amb)}}
    if(n.k==='film'&&hypot(n.x-p.x,n.z-p.z)<60){const two=n.ph>10,a=handPt(n.bones,n.g,1,2.4,9),c=two?handPt(n.bones,n.g,0,2.4,9):a,P=toWorld(n,[(a[0]+c[0])/2,(a[1]+c[1])/2+(two?1.5:4),(a[2]+c[2])/2+1]);put(two?'rz_tell':'rz_telp',m4(...P,n.yaw+PI,.06,0,1.06),n.amb,{em:1.15,nr:1})}}
   R.fill(buf,gs.slice(0,2400))}
- const floor_=(x,z)=>{if(x<2500)return;if(x<BX-303)return polS(x-BX,z);if(abs(x-BX)>345)return;const a=abs(z),d=abs(x-BX);if(d>289&&a>11.75){const e=x<BX?bank(BANK.S,z)-(x-BX):9;return e<3.82||x<BX&&a<14.7&&x>BX-298.5?.16:x<BX?.06:0}if(a<.7)return .22;if(d>296)return a<8.6?0:.16;return a<8.3?0:a<8.76?.66:.16};
+ const floor_=(x,z)=>{if(x<2500)return;if(x<BX-292)return polS(x-BX,z);if(x-BX>345)return;const a=abs(z),d=abs(x-BX);if(d>289&&a>11.75)return .16;if(a<.7)return .22;if(d>296)return a<8.6?0:.16;return a<8.3?0:a<8.76?.66:.16};
  return Object.assign(Z,{go,ask,chat,reset,morning,floor:floor_,
   // красный свет перед шлагбаумом: кто не доехал — тормозит, кто на крыле — уезжает
   hold(q,dir,tg){if(!Z.red)return tg;const a=dir>0?X(RZ.s)-2.2-q.x-q.L:q.x-q.L-X(RZ.n)-2.2;return a>-1.2?min(tg,sqrt(max(0,a-.05)*3.4)):tg},

@@ -1,19 +1,19 @@
 // Троицкий мост по настоящим размерам: отверстия от левого берега 11,4 + 43 + 53,3 + 76,4 + 96,4 + 76,4 + 53,3 + 22 + 20 + 18 м.
 // Разводной пролёт у левого берега: одно крыло, неподвижная ось, четыре фермы (8 + 4 + 8 м, у оси 4,2 м), подъём до 72°.
 // Крыло — отдельный кусок «развод»: шейдер поворачивает его вокруг оси, см. razvod.js. Длины в метрах вдоль моста, 0 — середина.
-import {M,lerp} from './mesh.js';import {maly} from './fonari.js';export {maly};
+import {M,lerp} from './mesh.js';import {maly} from './fonari.js';import {NEAR} from './plosh.js';export {maly,NEAR};
 const {PI,sin,cos,abs,min,max,ceil,floor,round,sqrt}=Math;const BX=4000,WY=-8.6,GR=0x66765c,GR2=0x7b8a6e,GRD=0x4d5a47;
 // hx, hy — ось; e — шов у левого берега; t — кончик; s, n — где стоят шлагбаумы
 export const RZ={hx:-265.2,hy:-2.2,e:-266.9,t:-219.44,s:-271.5,n:-213.9,max:70*PI/180,w0:-262.5,w1:-219.3};
 export const PIERS=[[-277.6,-262.5],[-219.3,-201],[-147.7,-142.3],[-65.9,-60.5],[35.9,41.3],[117.7,123.1],[176.4,184.4],[206.4,210.4],[230.4,234.4]];
 // шестнадцать больших канделябров, двадцать четыре малых, двадцать один столб контактной сети
 export const KAND=[-264.45,-217.6,-202.8,-145,-63.2,38.6,120.4,180.4],MALY=[-284,-174.3,-116.8,-91.4,-28.4,3.7,66.8,92.2,149.7,218.4,262],LEAFL=-240.9;
-export const STOLB=[-332,-309,-287,-268.6,...Array.from({length:19},(_,k)=>-210+29.5*k)],LEAFS=[-243,-221.2];
+export const STOLB=[-291,-268.6,...Array.from({length:19},(_,k)=>-210+29.5*k)],LEAFS=[-243,-221.2];
 const LINE=0xeef6ff,WARM=0xffd27a;
 // ── полотно ──
 export function road(m,xa,xb,lf=0){const cut=[xa,xb,-296,296,-262.4];for(let x=-360;x<=360;x+=40)cut.push(x);const X=[...new Set(cut)].filter(x=>x>=xa&&x<=xb).sort((a,b)=>a-b);
  for(let i=0;i<X.length-1;i++){const a=X[i],b=X[i+1],L=b-a,c=(a+b)/2,out=abs(c)>296,gran=c<-262.5||c>184.4,zb=out?8.6:lf?8.75:8.3;
-  for(const s of[-1,1]){m.set(M.ASPHALT,0x7b7a79);m.quad([a,0,s>0?zb:-.7],[L,0,0],[0,0,.7-zb],.9);
+  for(const s of[-1,1]){m.set(M.ASPHALT,0x9c9b9a);m.quad([a,0,s>0?zb:-.7],[L,0,0],[0,0,.7-zb],.9);
    if(out){m.set(M.STONE,0xa99f92);m.box(a,0,s>0?8.6:-8.75,b,.16,s>0?8.75:-8.6,'YzZ',.8)}
    else if(lf){// на разводном пролёте вместо гранита — сварное ограждение полметра высотой
     const z=s*8.5;m.set(M.GLOSS,0x8b9186);m.box(a,.54,z-.07,b,.62,z+.07,'yYzZ',1.2);m.box(a,.3,z-.03,b,.38,z+.03,'yYzZ',1.2);m.box(a,0,z-.12,b,.12,z+.12,'YzZ',1.2);m.quad([s>0?b:a,0,s*8.75],[-s*L,0,0],[0,.16,0],1.2);for(let x=ceil(a/1.5)*1.5;x<b;x+=1.5)m.box(x-.05,.1,z-.05,x+.05,.56,z+.05,'xXzZ',1)}
@@ -67,7 +67,7 @@ function parapet(m,a,b){m.set(M.STONE,0xa79a90);block(m,a,b,.16,1.18,11.32,11.88
 const pylon=(m,a,b)=>{m.set(M.STONE,0xa79a90);block(m,a,b,-.42,1.3,11.06,12.62,'xXIO');m.set(M.STONE,0xb2a69b);block(m,a-.06,b+.06,1.3,1.44,11.0,12.7,'xXyYIO')};
 export function opory(m){m.begin('мост опоры','br');m.push().T(BX,0,0);const W=12.4,S1=0x8d8378,[p1,p2]=PIERS,Y0=WY-1;
  // левобережный пролёт: гранит, пологий свод, за ним бык с осью крыла
- vault(m,-289,-277.6,-7.3,-3.0,W,S1);m.set(M.STONE,S1);for(const s of[-1,1]){wall(m,span(-291.4,-289),Y0,-.35,s*W,s);wall(m,span(p1[0],p1[1]),Y0,-.35,s*W,s)}
+ vault(m,-289,-277.6,-7.3,-3.0,W,S1);m.set(M.STONE,S1);for(const s of[-1,1]){wall(m,span(-293.4,-289),Y0,-.35,s*W,s);wall(m,span(p1[0],p1[1]),Y0,-.35,s*W,s)}
  m.set(M.STONE,0x988d82);for(const x of[-277.5,-270.7,-263.7])block(m,x,x+1.1,Y0,-.42,W,W+.24,'xXO');m.set(M.STONE,0x7d756b);block(m,p1[0]-.1,p1[1]+.12,Y0,-7.1,W,W+.42,'xXYO');
  // лицо быка к проёму: понизу стена, выше щель, куда уходит хвост крыла
  m.set(M.STONE,0x978d83);m.quad([p1[1],Y0,W],[0,0,-2*W],[0,4.3,0],1.4);for(const s of[-1,1])m.quad([p1[1],-5.3,s>0?W:-10.9],[0,0,10.9-W],[0,5.46,0],1.3);m.set(M.CONCRETE,0x4a4844);m.quad([-271,-5.3,10.9],[8.5,0,0],[0,0,-21.8],2.2);m.quad([-271,-5.3,10.9],[0,0,-21.8],[0,5,0],2.2);m.quad([-271,-5.3,-10.9],[8.5,0,0],[0,5.1,0],2.2);m.quad([p1[1],-5.3,10.9],[-8.5,0,0],[0,5.1,0],2.2);m.quad([-271,-.3,-10.9],[4.05,0,0],[0,0,21.8],2.2);
@@ -85,8 +85,8 @@ export function opory(m){m.begin('мост опоры','br');m.push().T(BX,0,0);
  // каменная аркада правого берега
  const a7=PIERS[6][0],R=[[184.4,206.4],[210.4,230.4],[234.4,252.4]];m.set(M.STONE,S1);for(const s of[-1,1])for(const[a,b]of[[a7,184.4],[206.4,210.4],[230.4,234.4],[252.4,291.4]])wall(m,span(a,b),Y0,-.35,s*W,s);m.quad([a7,Y0,-W],[0,0,2*W],[0,8.6,0],1.6);for(const[a,b]of R)vault(m,a,b,-7.4,-2.3,W,S1);m.set(M.STONE,0x877d73);for(const[x,r]of[[180.4,3.6],[208.4,1.8],[232.4,1.8]])for(const s of[-1,1]){m.push().T(x,Y0,s*W);m.lathe([[r,0],[r,2.5],[r*.8,3.1],[r*.4,3.35],[0,3.45]],14);m.pop()}
  pylon(m,178.7,182.1);parapet(m,184.4,291.4);m.set(M.STONE,0x9c9086);block(m,a7,184.4,-.42,.16,11.6,12.62,'xXyYO',1.4);
- // стык устоев с набережной
- m.set(M.STONE,0x978d83);for(const e of[-1,1])block(m,e*291.4-.5,e*291.4+.5,Y0,1.1,11.9,14.5,'xXYO',1.4);
+ // стык устоя с северной набережной
+ m.set(M.STONE,0x978d83);block(m,290.9,291.9,Y0,1.1,11.9,14.5,'xXYO',1.4);
  m.pop();m.end()}
 // ── пять металлических пролётов: сквозные фермы с криволинейным нижним поясом, по нему белая линия ──
 export function fermy(m){m.begin('мост фермы','br');m.push().T(BX,0,0);
@@ -98,26 +98,9 @@ export function fermy(m){m.begin('мост фермы','br');m.push().T(BX,0,0);
 // лампы у подножия чугунных перил
 export const feet=(m,xs)=>{for(const x of xs)for(const s of[-1,1])foot(m,x,s*11.66)};
 // ── берега: линия гранита по обеим сторонам реки, земля кончается ровно у стенки ──
-export const BANK={S:[[-930,-1500],[-900,-1420],[-705,-937],[-500,-480],[-318,-245],[-307,-151],[-300,-60],[-291,-14],[-291,14],[-300,60],[-250,480],[-150,960],[-80,1400],[40,1900]],N:[[590,-543],[574,-373],[555,-297],[528,-219],[505,-170],[487,-145],[461,-131],[320,-106],[305,-92],[300,-60],[291,-14],[291,14],[300,60],[318,300],[392,520],[560,820],[760,1200],[812,1300]]},NEAR=110;
+export const BANK={S:[[-930,-1500],[-900,-1420],[-705,-937],[-500,-480],[-318,-245],[-305.3,-151],[-303.8,-60],[-303.8,-41.9],[-299.5,-41.2],[-299.5,-23.3],[-293.4,-22.7],[-293.4,-12.5],[-291.4,-12.4],[-291.4,12.4],[-293.4,12.5],[-293.4,22.7],[-299.5,23.3],[-299.5,41.2],[-301.2,41.9],[-301.2,76],[-299,120],[-297.8,145],[-296,230],[-250,480],[-150,960],[-80,1400],[40,1900]],N:[[590,-543],[574,-373],[555,-297],[528,-219],[505,-170],[487,-145],[461,-131],[320,-106],[305,-92],[300,-60],[291,-14],[291,14],[300,60],[318,300],[392,520],[560,820],[760,1200],[812,1300]]};
 export const bank=(P,z)=>{let i=0;while(i<P.length-2&&z>P[i+1][1])i++;const[a,b]=[P[i],P[i+1]];return a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1])};
 // лист земли: строки по z, в каждой строке свои x
 function sheet(m,zs,f,y){const b=m.n;let W=0;for(const z of zs){const X=f(z);W=X.length;for(const x of X)m.v(x,y.call?y(x):y,z,0,1,0,x,z)}for(let j=0;j<zs.length-1;j++)for(let i=0;i<W-1;i++){const a=b+j*W+i;m.tri(a,a+W,a+W+1);m.tri(a,a+W+1,a+1)}}
 const rows=(P,z0,z1,d)=>[...new Set([z0,z1,...P.map(p=>p[1]),...Array.from({length:floor((z1-z0)/d)},(_,i)=>z0+(i+1)*d)])].filter(z=>z>=z0&&z<=z1).sort((a,b)=>a-b),TT=[0,.3,.55,.75,.88,.95,1];
-export function landS(m){const S=BANK.S;m.set(M.ASPHALT,0x807e7a);for(const[a,b,k]of[[-1500,-NEAR,0],[-NEAR,NEAR,'п'],[NEAR,1900,0]])sheet(m,rows(S,a,b,60),z=>TT.map(t=>lerp(-1500,k?-440:bank(S,z),t)),-.05);for(const s of[-1,1])sheet(m,(s>0?rows(S,11.7,NEAR,3.5):rows(S,-NEAR,-11.7,3.5)),z=>{const x=bank(S,z);return Array.from({length:24},(_,i)=>lerp(-440,x,i/23))},.06);sheet(m,[-11.7,-6,0,6,11.7],()=>Array.from({length:16},(_,i)=>lerp(-440,-360,i/15)),(x)=>x>-361?0:.06)}
-// набережная у моста: отсюда смотрят разводку. Стенка с валиком, парапет из блоков, гранитный тротуар, фонари у проезжей части
-export function embank(m){const L0=[];m.begin('набережная у моста','br');m.push().T(BX,0,0);
- for(const s of[-1,1]){const P=[[-291,14*s],[-300,60*s],[bank(BANK.S,NEAR*s),NEAR*s]];let run=0;for(let i=0;i<2;i++){const[a,b]=[P[i],P[i+1]],L=Math.hypot(b[0]-a[0],b[1]-a[1]);m.push().T(a[0],0,a[1]).RY(-Math.atan2(b[1]-a[1],b[0]-a[0]));
-  // r — сторона реки в осях отрезка
-  const r=-s,bx=(x0,x1,y0,y1,o0,o1,f,t=1.4)=>m.box(x0,y0,min(r*o0,r*o1),x1,y1,max(r*o0,r*o1),f.replace('R',r>0?'Z':'z').replace('L',r>0?'z':'Z'),t);
-  m.set(M.STONE,0x8f8a85);bx(0,L,WY-1,-.45,0,.36,'R',2.2);m.set(M.STONE,0xa8a29c);bx(0,L,-.62,-.4,.3,.5,'RYy',2);m.tube([[0,-.2,r*.4],[L,-.2,r*.4]],.17,8);bx(0,L,0,1.08,-.33,.33,'RLY',1.4);
-  m.set(M.STONE,0x6f6a64);for(let x=1.1;x<L;x+=2.2)bx(x-.008,x+.008,.02,1.084,-.334,.334,'RLY',2);
-  m.set(M.STONE,0xaea79f);for(let x=(i?5:9);x<L-2;x+=13.2)bx(x-.5,x+.5,0,1.17,-.41,.41,'RLYxX',1);
-  // тротуар и поребрик
-  m.set(M.STONE,0xa39c92);{const o0=-3.62,q=r*o0;m.quad(r>0?[0,.16,-.33]:[0,.16,3.62],[L,0,0],[0,0,-3.29],1.6)}m.set(M.STONE,0xb5ada2);bx(0,L,-.02,.165,-3.8,-3.6,'LYxX',1.6);
-  m.pop();
-  // фонари
-  const ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L;for(let x=i?14:16;x<L;x+=27){const o=-3.3*r,X=a[0]+ux*x-uz*o,Z=a[1]+uz*x+ux*o;m.push().T(X,0,Z).S(1.22);maly(m,0,0);m.pop();L0.push([X,Z])}}
-  // угол у обелиска: тротуар моста сходится с тротуаром набережной
-  const z0=min(11.6*s,14.7*s),z1=max(11.6*s,14.7*s);m.set(M.STONE,0xa39c92);m.quad([-298.4,.158,z1],[7.4,0,0],[0,0,z0-z1],1.6);m.set(M.STONE,0xb5ada2);m.box(-298.58,-.02,z0,-298.38,.163,z1,'xYXzZ',1.6);m.box(-298.58,-.02,s*14.7-.1,-294.6,.163,s*14.7+.1,'xYzZ',1.6);m.box(-360,-.02,s*11.68-.09,-298.4,.163,s*11.68+.09,'YzZ',1.6)}
- for(const s of[-1,1])for(const z of[17,24,31,38,48,60])m.probe(bank(BANK.S,z*s)-1.6,1.3,z*s);
- m.pop();m.end();return L0}
+export function landS(m){const S=BANK.S;m.set(M.ASPHALT,0xa2a5a5);for(const[a,b,k]of[[-1500,-NEAR,0],[-NEAR,NEAR,'п'],[NEAR,1900,0]])sheet(m,k?rows([],a,b,60):rows(S,a,b,60),z=>TT.map(t=>lerp(-1500,k?-440:bank(S,z),t)),-.05)}

@@ -1,5 +1,5 @@
 // Карта города: настоящие Нева, каналы, парки и улицы (assets/city.json), открытые места светятся окнами
-import {PLACES,ART} from './places.js';import {Sloi} from './map_sloi.js';import {Ruki} from './map_ruki.js';import {veer,polki} from './map_veer.js';
+import {PLACES,ART} from './places.js';import {Sloi} from './map_sloi.js';import {g2} from './bayty.js';import {Ruki} from './map_ruki.js';import {veer,polki} from './map_veer.js';
 const $=i=>document.getElementById(i),{min,max,sin,cos,hypot,exp,abs,log,round}=Math;
 const FT=.78,SM=5,WG=250;// где у значка земля (доля высоты) и самый крупный масштаб
 const pl=n=>n%10===1&&n%100!==11?'место':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'места':'мест';
@@ -7,7 +7,7 @@ const LAB=[['Нева',30.3395,59.9517,-.06,27],['Большая Нева',30.28
 const SP=[[30.3166,59.9501,34],[30.3086,59.9375,27]];// шпили: Петропавловка и Адмиралтейство
 const BOAT=[[30.405,59.948],[30.3935,59.9535],[30.375,59.9535],[30.3493,59.9515],[30.3275,59.9487],[30.3105,59.9425],[30.2985,59.9375],[30.2835,59.9325],[30.268,59.9275]];
 export class CityMap{
- constructor(pick){this.pick=pick;this.S=$('start');this.c=$('map');this.g=this.c.getContext('2d');this.f=$('glint');this.fg=this.f.getContext('2d');this.on=true;this.v={x:0,y:0,s:1};this.t=0;this.M=[];this.fv=0;this.W0=0;this.at=true;this.sloi=new Sloi($('sloi'),this.c,(g,v,w,h,d,R)=>{this.tv=[v,w,h];this.draw(g,v,w,h,d,R);this.tv=null});this.still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ constructor(pick){this.pick=pick;this.S=$('start');this.c=$('map');this.g=g2(this.c);this.f=$('glint');this.fg=g2(this.f);this.on=true;this.v={x:0,y:0,s:1};this.t=0;this.M=[];this.fv=0;this.W0=0;this.at=true;this.sloi=new Sloi($('sloi'),this.c,(g,v,w,h,d,R)=>{this.tv=[v,w,h];this.draw(g,v,w,h,d,R);this.tv=null});this.still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   for(const p of PLACES)this.mark(p);
   this.ruki=new Ruki(this,this.S,this.f,$('marks'),$('sloi'));$('zi').onclick=()=>this.zoomTo(1.5);$('zo').onclick=()=>this.zoomTo(1/1.5);
   const mk=$('marks');mk.addEventListener('focusin',e=>this.near(e.target));mk.addEventListener('scroll',()=>{mk.scrollLeft=mk.scrollTop=0});
@@ -101,7 +101,7 @@ export class CityMap{
   {const b=this.box,y0=(b[1]-v.y)*v.s+h/2,y1=(b[3]-v.y)*v.s+h/2,B=h-this.dd,F=(y,s,a,c)=>{if(a<=0)return;const l=g.createLinearGradient(0,y,0,y+s*46);l.addColorStop(0,`rgba(${c},${a})`);l.addColorStop(1,`rgba(${c},0)`);g.fillStyle=l;g.fillRect(0,y,w,s*46)};F(y0,1,min(1,(y0-3)/30),'33,43,80');F(y1,-1,min(1,(B-3-y1)/30),'22,31,60')}
   for(const[x,y,e]of this.spp){if(x<-e||x>w+e)continue;g.fillStyle='#f3e4c6';g.fillRect(x-e*.2,y-e*.2,e*.4,e*.22);g.fillRect(x-e*.1,y-e*.42,e*.2,e*.24);g.fillStyle='#ffc94f';g.beginPath();g.moveTo(x-e*.075,y-e*.4);g.lineTo(x,y-e*1.35);g.lineTo(x+e*.075,y-e*.4);g.fill()}
   // свет один раз нарисован, дальше только ставим
-  if(!this.lamp){const c=this.lamp=document.createElement('canvas');c.width=c.height=256;const q=c.getContext('2d'),l=q.createRadialGradient(128,128,0,128,128,128);l.addColorStop(0,'rgba(255,200,110,.5)');l.addColorStop(.5,'rgba(255,186,92,.2)');l.addColorStop(1,'rgba(255,180,90,0)');q.fillStyle=l;q.fillRect(0,0,256,256)}
+  if(!this.lamp){const c=this.lamp=document.createElement('canvas');c.width=c.height=256;const q=g2(c),l=q.createRadialGradient(128,128,0,128,128,128);l.addColorStop(0,'rgba(255,200,110,.5)');l.addColorStop(.5,'rgba(255,186,92,.2)');l.addColorStop(1,'rgba(255,180,90,0)');q.fillStyle=l;q.fillRect(0,0,256,256)}
   const k=this.kk(z);for(const c of this.H){const m=c[0];if(m.p.soon)continue;const p=this.X(m.q),x=p[0]+(m.A?.[2]??0),y=p[1]+(m.A?.[3]??0),r=(46+m.p.w*.42)*k*(c.length>1?1.25:1);if(x<-r||y<-r||x>w+r||y>h+r)continue;g.drawImage(this.lamp,x-r,y-r*.52,2*r,2*r*.52)}
   // веер: ниточка от значка к настоящему месту
   g.lineWidth=1.2;for(const c of this.H){const m=c[0],A=m.A;if(!m.fan||!A||hypot(A[2],A[3])<12)continue;const p=this.X([m.q[0]+A[0],m.q[1]+A[1]]);g.strokeStyle='rgba(255,226,170,.6)';g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]+A[2],p[1]+A[3]);g.stroke();g.fillStyle='#ffe2aa';g.beginPath();g.arc(p[0],p[1],2.6,0,7);g.fill()}
