@@ -1,0 +1,19 @@
+# позы людей: одна текстура (Сафари каждый кадр ждёт видеокарту) или по кругу. v=5 — две, v=6 — три
+mk1 | ids=Некрасова&walk=12&reset
+mk2 | ids=Некрасова&walk=12&reset&v=6
+mk3 | ids=Некрасова&walk=12&reset&v=5
+mk4 | ids=Медный&walk=12&reset
+mk5 | ids=Медный&walk=12&reset&v=6
+mk6 | ids=Медный&walk=12&reset&v=5
+# телефон, новогодний город: там кадров меньше всего
+mq1 | ids=Некрасова&walk=14&reset&ng
+mq2 | ids=Некрасова&walk=14&reset&ng&v=6
+mq3 | ids=Медный&walk=14&reset&ng
+mq4 | ids=Медный&walk=14&reset&ng&v=6
+# компьютер, новогодний вход: были остановки по четыре секунды. v=3 — игра до правок
+mkn1 | ids=Троицкий,Некрасова&krug&walk=8&reset&ng&lim=130
+mkn2 | ids=Троицкий,Некрасова&krug&walk=8&reset&ng&v=6&lim=130
+mkn3 | ids=Троицкий,Некрасова&krug&walk=8&reset&ng&v=3&lim=130
+# чем занят видеопоток на ходу
+mkp1 | ids=Некрасова&walk=8&reset&prof
+mkp2 | ids=Некрасова&walk=8&reset&prof&v=6
