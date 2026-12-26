@@ -184,7 +184,11 @@ if(M<16||M==32){int T=M==32?16:M;float sc=SC[T];vec2 uv=vU*sc;
 #endif
 ${GRNDM}if(M==5||M==6)rough*=.85;if(M==14&&vC.a<.9){float pg=fbm(vU*1.3+3.);col*=mix(vec3(.82,.78,.74),vec3(1.16,1.12,1.06),smoothstep(.3,.7,pg));rough=mix(.1,.3,pg);coat=.35;}}
 else if(M==16){if(vC.a>.6&&vC.a<.95){// старая бронза памятников: своего цвета у патины много, металл только блестит. Прозрачность .62–.92 — от впадины к затёртому ребру
- float k=clamp((vC.a-.62)/.3,0.,1.),st=vn(vec2((vP.x+vP.z)*5.3,vP.y*.8))*.55+vn(vec2((vP.x-vP.z)*13.,vP.y*2.1))*.45;col*=(.45+.80*k)*(.74+.52*st);col=mix(col,vec3(.075,.125,.105)*(.5+.8*st),smoothstep(.58,.84,st)*(1.-.7*k)*.6);rough=mix(.66,.40,k);coat=.30+.42*k;cf0=.075;}else{met=.85;rough=.42;col*=.8;}}else if(M==17){met=1.;rough=.26;}else if(M==18){rough=.22;coat=.5;if(vC.a>.5&&vC.a<.7){float nv=min(abs(dot(N,V)),1.);trans=col*(1.1+3.2*nv*nv);col*=.35;rough=.09;coat=1.;}}else if(M==27){met=1.;rough=.12;}
+ float k=clamp((vC.a-.62)/.3,0.,1.),st=vn(vec2((vP.x+vP.z)*5.3,vP.y*.8))*.55+vn(vec2((vP.x-vP.z)*13.,vP.y*2.1))*.45;col*=(.45+.80*k)*(.74+.52*st);col=mix(col,vec3(.075,.125,.105)*(.5+.8*st),smoothstep(.58,.84,st)*(1.-.7*k)*.6);rough=mix(.66,.40,k);coat=.30+.42*k;cf0=.075;}else{met=.85;rough=.42;col*=.8;}}else if(M==17){met=1.;rough=.26;}else if(M==18){rough=.22;coat=.5;
+#ifndef DYN
+ if(abs(vP.z)<13.5&&abs(vP.x-4000.)<310.){rough=.46;coat=.15;}/* чугун Троицкого моста под старой краской, это не лак */
+#endif
+ if(vC.a>.5&&vC.a<.7){float nv=min(abs(dot(N,V)),1.);trans=col*(1.1+3.2*nv*nv);col*=.35;rough=.09;coat=1.;}}else if(M==27){met=1.;rough=.12;}
 else if(M==19){em=col*(vC.a*vC.a*14.+vC.a*1.5);if(vU.x>900.){float l=dot(uSkyA,vec3(.3,.6,.1))+1e-4;em=col*mix(vec3(1.),uSkyA/l,.3)*1.8*(1.-exp(-.5*l));col*=.6;rough=.2;/* витраж изнутри: светит небо за ним, ночью он тёмный */}else if(vC.a<.4){float dl=smoothstep(.3,2.5,uSunC.r);em*=1.-.85*dl;col=mix(col,vec3(.05,.06,.075),dl);rough=mix(rough,.2,dl);}else if(uArt<.2&&uIn<.5&&vP.y>2.3&&vC.r>.9&&vC.g>.6&&(abs(vP.z)<11.4&&vP.x>-345.&&vP.x<610.||vP.x>2500.&&vC.g>.65)){em*=.06;col=vec3(.52,.50,.44);rough=.3;coat=.6;}}
 else if(M==20){float shop=step(.95,vC.a),lit=vC.a>.35?1.:0.;vec3 s=vC.rgb;
 #ifdef CHEAP
