@@ -1,0 +1,425 @@
+##### mk1 WebContent 1650
+======================================================================
+com.apple.WebKit.WebContent [1650]: 64-bit    Footprint: 1096 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+ 949 MB        0 B          0 B        216    Owned physical footprint (unmapped) (graphics)
+  93 MB        0 B       425 MB         54    WebKit malloc
+  12 MB        0 B      5424 KB          5    JS JIT generated code
+  11 MB        0 B       172 MB        547    JS VM Gigacage
+8816 KB        0 B          0 B         56    untagged (VM_ALLOCATE)
+7040 KB        0 B        26 MB        647    MALLOC_SMALL
+2944 KB        0 B          0 B          3    untagged (VM_ALLOCATE) (graphics)
+2438 KB     368 KB          0 B       1230    __AUTH_CONST
+1735 KB        0 B          0 B          1    page table
+1679 KB        0 B          0 B       1046    __DATA_DIRTY
+1622 KB     176 KB          0 B       1180    __DATA
+1216 KB        0 B       176 KB         13    MALLOC metadata
+1163 KB    3152 KB          0 B       1237    __DATA_CONST
+ 608 KB        0 B          0 B          6    dyld private memory
+ 528 KB        0 B        64 KB         32    stack
+ 517 KB        0 B          0 B        802    __AUTH
+ 468 KB        0 B          0 B       2983    unused dyld shared cache area
+ 288 KB        0 B          0 B         27    CG raster data
+ 192 KB        0 B          0 B          1    MALLOC_TINY
+ 128 KB        0 B          0 B          2    __TPRO_CONST
+  16 KB        0 B          0 B          1    CoreServices
+  16 KB        0 B          0 B          1    os_alloc_once
+  16 KB        0 B          0 B          1    Foundation
+  16 KB        0 B          0 B          1    ColorSync
+    0 B        0 B        80 MB         22    MALLOC_LARGE
+    0 B        0 B        35 MB         18    ImageIO
+    0 B      73 MB          0 B       1261    __TEXT
+    0 B    7008 KB          0 B        101    mapped file
+    0 B     448 KB          0 B         27    __LINKEDIT
+    0 B        0 B          0 B          1    app-specific tag 1
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B        215    guard
+    ---        ---          ---        ---    ---
+1096 MB      83 MB       744 MB      11741    TOTAL
+
+Auxiliary data:
+    phys_footprint: 1097 MB
+    phys_footprint_peak: 1208 MB
+
+##### mk1 WebContent 1823
+======================================================================
+com.apple.WebKit.WebContent [1823]: 64-bit    Footprint: 15 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+3360 KB        0 B          0 B          7    WebKit malloc
+2438 KB     320 KB          0 B       1225    __AUTH_CONST
+2096 KB        0 B          0 B        311    MALLOC_SMALL
+1378 KB        0 B          0 B       1043    __DATA_DIRTY
+1255 KB     192 KB          0 B       1179    __DATA
+1019 KB     816 KB          0 B       1233    __DATA_CONST
+ 707 KB        0 B          0 B          1    page table
+ 608 KB        0 B          0 B          6    dyld private memory
+ 484 KB        0 B          0 B        801    __AUTH
+ 466 KB        0 B          0 B       2998    unused dyld shared cache area
+ 400 KB        0 B          0 B          5    JS JIT generated code
+ 288 KB        0 B          0 B          8    MALLOC metadata
+ 144 KB        0 B          0 B          1    MALLOC_TINY
+ 128 KB        0 B          0 B          2    __TPRO_CONST
+ 112 KB        0 B          0 B          4    stack
+  80 KB        0 B          0 B          6    untagged (VM_ALLOCATE)
+  16 KB        0 B          0 B          1    Foundation
+  16 KB        0 B          0 B        545    JS VM Gigacage
+  16 KB        0 B          0 B          1    os_alloc_once
+    0 B      18 MB          0 B       1258    __TEXT
+    0 B     944 KB          0 B          8    mapped file
+    0 B     432 KB          0 B         26    __LINKEDIT
+    0 B        0 B          0 B          1    app-specific tag 1
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B         44    guard
+    ---        ---          ---        ---    ---
+  15 MB      21 MB          0 B      10718    TOTAL
+
+Auxiliary data:
+    phys_footprint: 15 MB
+    phys_footprint_peak: 16 MB
+
+##### mk1 WebKit.GPU 1825
+======================================================================
+com.apple.WebKit.GPU [1825]: 64-bit    Footprint: 29 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+  14 MB        0 B      2592 KB        634    MALLOC_SMALL
+6912 KB        0 B       896 KB         61    IOAccelerator (graphics)
+1552 KB        0 B      1872 KB          8    WebKit malloc
+1446 KB        0 B          0 B          1    page table
+1113 KB      96 KB          0 B        470    __DATA_DIRTY
+1009 KB     144 KB          0 B        509    __DATA
+ 672 KB        0 B          0 B         11    MALLOC metadata
+ 496 KB        0 B        96 KB         30    stack
+ 336 KB        0 B          0 B         27    untagged (VM_ALLOCATE)
+ 267 KB        0 B          0 B       1399    unused dyld shared cache area
+ 256 KB     864 KB          0 B        558    __DATA_CONST
+ 224 KB        0 B          0 B          1    MALLOC_TINY
+ 192 KB        0 B          0 B          7    IOKit
+ 176 KB        0 B          0 B        209    IOAccelerator
+ 128 KB        0 B          0 B          2    __TPRO_CONST
+ 107 KB        0 B          0 B        285    __AUTH
+  80 KB        0 B          0 B          4    app-specific tag 2
+  64 KB        0 B          0 B          1    dyld private memory
+  32 KB        0 B          0 B          1    Activity Tracing
+  16 KB        0 B          0 B          1    CoreServices
+  16 KB        0 B          0 B          1    os_alloc_once
+  16 KB        0 B          0 B          1    ColorSync
+    0 B      12 MB          0 B        575    __TEXT
+    0 B    4640 KB          0 B         44    mapped file
+    0 B     256 KB          0 B        552    __AUTH_CONST
+    0 B     208 KB          0 B         13    __LINKEDIT
+    0 B        0 B          0 B          1    app-specific tag 1
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          6    IOSurface
+    0 B        0 B          0 B         32    JS VM Gigacage
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B        280    guard
+    ---        ---          ---        ---    ---
+  29 MB      19 MB      5456 KB       5728    TOTAL
+
+Auxiliary data:
+    phys_footprint: 29 MB
+    phys_footprint_peak: 123 MB
+
+##### mk1 WebContent 3737
+======================================================================
+com.apple.WebKit.WebContent [3737]: 64-bit    Footprint: 9490 KB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+4320 KB        0 B      1328 KB          5    WebKit malloc
+1255 KB        0 B          0 B        538    __DATA_DIRTY
+1088 KB        0 B      1392 KB        283    MALLOC_SMALL
+ 628 KB        0 B          0 B        576    __DATA
+ 594 KB        0 B          0 B          1    page table
+ 400 KB        0 B          0 B          5    JS JIT generated code
+ 288 KB        0 B          0 B          8    MALLOC metadata
+ 208 KB        0 B          0 B          1    MALLOC_TINY
+ 181 KB        0 B          0 B       1573    unused dyld shared cache area
+ 176 KB        0 B        96 KB         12    stack
+  80 KB        0 B          0 B        340    __AUTH
+  80 KB        0 B          0 B          4    app-specific tag 2
+  64 KB        0 B          0 B          5    untagged (VM_ALLOCATE)
+  48 KB        0 B          0 B          2    __TPRO_CONST
+  32 KB        0 B          0 B        545    JS VM Gigacage
+  16 KB        0 B          0 B        628    __DATA_CONST
+  16 KB        0 B          0 B          1    CoreServices
+  16 KB        0 B          0 B          1    os_alloc_once
+    0 B    3440 KB          0 B         13    mapped file
+    0 B      16 KB          0 B        646    __TEXT
+    0 B      16 KB          0 B          3    __LINKEDIT
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B        624    __AUTH_CONST
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B         28    guard
+    ---        ---          ---        ---    ---
+9490 KB    3472 KB      2816 KB       5846    TOTAL
+
+Auxiliary data:
+    phys_footprint: 9522 KB
+    phys_footprint_peak: 10 MB
+
+##### mk1 WebContent 3765
+======================================================================
+com.apple.WebKit.WebContent [3765]: 64-bit    Footprint: 9426 KB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+4256 KB        0 B      2256 KB          6    WebKit malloc
+1255 KB        0 B          0 B        538    __DATA_DIRTY
+1008 KB        0 B      5360 KB        342    MALLOC_SMALL
+ 610 KB        0 B          0 B          1    page table
+ 596 KB        0 B          0 B        576    __DATA
+ 400 KB        0 B          0 B          5    JS JIT generated code
+ 336 KB        0 B          0 B          9    MALLOC metadata
+ 208 KB        0 B        64 KB         10    stack
+ 192 KB        0 B          0 B          1    MALLOC_TINY
+ 181 KB        0 B          0 B       1573    unused dyld shared cache area
+ 128 KB        0 B          0 B          5    untagged (VM_ALLOCATE)
+  80 KB        0 B          0 B          4    app-specific tag 2
+  48 KB        0 B          0 B        340    __AUTH
+  48 KB        0 B          0 B          2    __TPRO_CONST
+  32 KB        0 B          0 B        545    JS VM Gigacage
+  16 KB        0 B          0 B          1    CoreServices
+  16 KB        0 B          0 B        628    __DATA_CONST
+  16 KB        0 B          0 B          1    os_alloc_once
+    0 B        0 B        32 KB          1    app-specific tag 1
+    0 B    2848 KB          0 B         13    mapped file
+    0 B      16 KB          0 B        646    __TEXT
+    0 B      16 KB          0 B          3    __LINKEDIT
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B        624    __AUTH_CONST
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B         32    guard
+    ---        ---          ---        ---    ---
+9426 KB    2880 KB      7712 KB       5910    TOTAL
+
+Auxiliary data:
+    phys_footprint: 9458 KB
+    phys_footprint_peak: 10 MB
+
+##### mk1 WebContent 3766
+======================================================================
+com.apple.WebKit.WebContent [3766]: 64-bit    Footprint: 9314 KB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+4112 KB        0 B      2448 KB          5    WebKit malloc
+1255 KB        0 B          0 B        538    __DATA_DIRTY
+1024 KB        0 B      5328 KB        345    MALLOC_SMALL
+ 642 KB        0 B          0 B          1    page table
+ 596 KB        0 B          0 B        576    __DATA
+ 400 KB        0 B          0 B          5    JS JIT generated code
+ 320 KB        0 B          0 B          9    MALLOC metadata
+ 240 KB        0 B          0 B         10    stack
+ 181 KB        0 B          0 B       1573    unused dyld shared cache area
+ 176 KB        0 B          0 B          1    MALLOC_TINY
+ 112 KB        0 B          0 B          5    untagged (VM_ALLOCATE)
+  80 KB        0 B          0 B          4    app-specific tag 2
+  48 KB        0 B          0 B        340    __AUTH
+  48 KB        0 B          0 B          2    __TPRO_CONST
+  32 KB        0 B          0 B        545    JS VM Gigacage
+  16 KB        0 B          0 B        628    __DATA_CONST
+  16 KB        0 B          0 B          1    CoreServices
+  16 KB        0 B          0 B          1    os_alloc_once
+    0 B        0 B        32 KB          1    app-specific tag 1
+    0 B    2848 KB          0 B         13    mapped file
+    0 B      16 KB          0 B        646    __TEXT
+    0 B      16 KB          0 B          3    __LINKEDIT
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B        624    __AUTH_CONST
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B         33    guard
+    ---        ---          ---        ---    ---
+9314 KB    2880 KB      7808 KB       5913    TOTAL
+
+Auxiliary data:
+    phys_footprint: 9346 KB
+    phys_footprint_peak: 11 MB
+
+##### mk1 WebContent 4055
+======================================================================
+com.apple.WebKit.WebContent [4055]: 64-bit    Footprint: 9538 KB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+4368 KB        0 B      1856 KB          6    WebKit malloc
+1239 KB        0 B          0 B        538    __DATA_DIRTY
+1136 KB        0 B      1504 KB        324    MALLOC_SMALL
+ 626 KB        0 B          0 B          1    page table
+ 596 KB        0 B          0 B        576    __DATA
+ 400 KB        0 B          0 B          5    JS JIT generated code
+ 288 KB        0 B          0 B          8    MALLOC metadata
+ 208 KB        0 B          0 B          1    MALLOC_TINY
+ 181 KB        0 B          0 B       1573    unused dyld shared cache area
+ 176 KB        0 B        96 KB         12    stack
+  80 KB        0 B          0 B          4    app-specific tag 2
+  64 KB        0 B          0 B          5    untagged (VM_ALLOCATE)
+  48 KB        0 B          0 B        340    __AUTH
+  48 KB        0 B          0 B          2    __TPRO_CONST
+  32 KB        0 B          0 B        545    JS VM Gigacage
+  16 KB        0 B          0 B        628    __DATA_CONST
+  16 KB        0 B          0 B          1    CoreServices
+  16 KB        0 B          0 B          1    os_alloc_once
+    0 B        0 B        32 KB          1    app-specific tag 1
+    0 B    2848 KB          0 B         13    mapped file
+    0 B      16 KB          0 B        646    __TEXT
+    0 B      16 KB          0 B          3    __LINKEDIT
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B        624    __AUTH_CONST
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B         29    guard
+    ---        ---          ---        ---    ---
+9538 KB    2880 KB      3488 KB       5890    TOTAL
+
+Auxiliary data:
+    phys_footprint: 9570 KB
+    phys_footprint_peak: 11 MB
+
+##### mk2 WebContent 4623
+======================================================================
+com.apple.WebKit.WebContent [4623]: 64-bit    Footprint: 1229 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+ 990 MB        0 B          0 B        334    Owned physical footprint (unmapped) (graphics)
+ 163 MB        0 B        71 MB         57    WebKit malloc
+  26 MB        0 B       384 KB          5    JS JIT generated code
+  14 MB        0 B      1600 KB        548    JS VM Gigacage
+  13 MB        0 B          0 B        117    untagged (VM_ALLOCATE)
+7584 KB        0 B        30 MB        665    MALLOC_SMALL
+2960 KB        0 B          0 B          4    untagged (VM_ALLOCATE) (graphics)
+2438 KB     272 KB          0 B       1228    __AUTH_CONST
+1831 KB        0 B          0 B          1    page table
+1679 KB        0 B          0 B       1046    __DATA_DIRTY
+1622 KB      48 KB          0 B       1183    __DATA
+1216 KB        0 B          0 B        114    CG raster data
+1163 KB    2464 KB          0 B       1237    __DATA_CONST
+1024 KB        0 B       384 KB         13    MALLOC metadata
+ 608 KB        0 B          0 B          6    dyld private memory
+ 544 KB        0 B        96 KB         32    stack
+ 517 KB        0 B          0 B        802    __AUTH
+ 468 KB        0 B          0 B       2994    unused dyld shared cache area
+ 192 KB        0 B          0 B          1    MALLOC_TINY
+ 128 KB        0 B          0 B          2    __TPRO_CONST
+  16 KB        0 B          0 B          1    CoreServices
+  16 KB        0 B          0 B          1    os_alloc_once
+  16 KB        0 B          0 B          1    Foundation
+  16 KB        0 B          0 B          1    ColorSync
+    0 B        0 B        55 MB         76    ImageIO
+    0 B        0 B        43 MB         21    MALLOC_LARGE
+    0 B      74 MB          0 B       1263    __TEXT
+    0 B    5296 KB          0 B         79    mapped file
+    0 B     224 KB          0 B         27    __LINKEDIT
+    0 B        0 B          0 B          1    app-specific tag 1
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B        311    guard
+    ---        ---          ---        ---    ---
+1229 MB      82 MB       202 MB      12175    TOTAL
+
+Auxiliary data:
+    phys_footprint: 1229 MB
+    phys_footprint_peak: 1283 MB
+
+##### mk2 WebContent 4646
+======================================================================
+com.apple.WebKit.WebContent [4646]: 64-bit    Footprint: 15 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+3344 KB        0 B          0 B          7    WebKit malloc
+2438 KB      32 KB          0 B       1225    __AUTH_CONST
+2192 KB        0 B          0 B        381    MALLOC_SMALL
+1394 KB        0 B          0 B       1043    __DATA_DIRTY
+1255 KB        0 B          0 B       1179    __DATA
+1019 KB      64 KB          0 B       1233    __DATA_CONST
+ 755 KB        0 B          0 B          1    page table
+ 608 KB        0 B          0 B          6    dyld private memory
+ 484 KB        0 B          0 B        801    __AUTH
+ 467 KB        0 B          0 B       2998    unused dyld shared cache area
+ 400 KB        0 B          0 B          5    JS JIT generated code
+ 352 KB        0 B          0 B          9    MALLOC metadata
+ 176 KB        0 B          0 B          1    MALLOC_TINY
+ 128 KB        0 B          0 B          2    __TPRO_CONST
+ 112 KB        0 B          0 B          4    stack
+  80 KB        0 B          0 B          6    untagged (VM_ALLOCATE)
+  16 KB        0 B          0 B          1    Foundation
+  16 KB        0 B          0 B        545    JS VM Gigacage
+  16 KB        0 B          0 B          1    os_alloc_once
+    0 B      20 MB          0 B       1259    __TEXT
+    0 B     944 KB          0 B          8    mapped file
+    0 B     224 KB          0 B         26    __LINKEDIT
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          1    app-specific tag 1
+    0 B        0 B          0 B         41    guard
+    ---        ---          ---        ---    ---
+  15 MB      21 MB          0 B      10787    TOTAL
+
+Auxiliary data:
+    phys_footprint: 15 MB
+    phys_footprint_peak: 16 MB
+
+##### mk2 WebKit.GPU 4647
+======================================================================
+com.apple.WebKit.GPU [4647]: 64-bit    Footprint: 38 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+  24 MB        0 B       176 KB        743    MALLOC_SMALL
+6080 KB        0 B      2048 KB        219    IOAccelerator (graphics)
+1904 KB        0 B       608 KB         13    WebKit malloc
+1494 KB        0 B          0 B          1    page table
+1097 KB        0 B          0 B        470    __DATA_DIRTY
+1009 KB      32 KB          0 B        511    __DATA
+ 752 KB        0 B          0 B         11    MALLOC metadata
+ 496 KB        0 B        96 KB         30    stack
+ 336 KB        0 B          0 B         27    untagged (VM_ALLOCATE)
+ 267 KB        0 B          0 B       1410    unused dyld shared cache area
+ 256 KB     512 KB          0 B        558    __DATA_CONST
+ 240 KB        0 B          0 B          1    MALLOC_TINY
+ 192 KB        0 B          0 B          7    IOKit
+ 176 KB        0 B          0 B        327    IOAccelerator
+ 128 KB        0 B          0 B          2    __TPRO_CONST
+ 107 KB        0 B          0 B        285    __AUTH
+  80 KB        0 B          0 B          4    app-specific tag 2
+  64 KB        0 B          0 B          1    dyld private memory
+  32 KB        0 B          0 B          1    Activity Tracing
+  16 KB        0 B          0 B          1    CoreServices
+  16 KB        0 B          0 B          1    os_alloc_once
+  16 KB        0 B          0 B          1    ColorSync
+    0 B      13 MB          0 B        575    __TEXT
+    0 B    5360 KB          0 B         33    mapped file
+    0 B     128 KB          0 B        552    __AUTH_CONST
+    0 B      32 KB          0 B         13    __LINKEDIT
+    0 B        0 B          0 B          1    app-specific tag 1
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          6    IOSurface
+    0 B        0 B          0 B         32    JS VM Gigacage
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B        363    guard
+    ---        ---          ---        ---    ---
+  38 MB      19 MB      2928 KB       6203    TOTAL
+
+Auxiliary data:
+    phys_footprint: 39 MB
+    phys_footprint_peak: 120 MB
+
