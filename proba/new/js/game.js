@@ -110,7 +110,13 @@ const load=async(u0,f,on)=>{let u=G.tel?.url(u0)??u0;let r=await(G.tel?G.tel.get
 function build(){const put=d=>{for(const k in d.V)Object.assign(V[k],d.V[k]);CARS.length=0;CARS.push(...d.CARS);LBOX.length=LCIRC.length=0;LBOX.push(...d.LBOX);LCIRC.push(...d.LCIRC);carBoxes();return d.m};if(TEL)return TEL.load('m',TEL.first[1]).then(put);const here=()=>import('./world.js').then(w=>{const m=w.buildWorld();carBoxes();return m});return new Promise(ok=>{let w;const no=()=>{w?.terminate();ok(here())};try{w=new Worker(new URL('./world_worker.js',import.meta.url),{type:'module'});w.onmessage=e=>ok(put(e.data));w.onerror=no}catch{no()}})}
 const grab=()=>{const got={},prog=(k,g,w)=>{got[k]=min(1,g/w);ui.progress(.05+.3*(got.l??0)+.08*(got.p??0),'Включаем фонари')},files=Promise.all([TEL?.first[1]==='-'?null:load('assets/light.webp','blob',g=>prog('l',g,6.7e6)).then(bmp),load('assets/light.json','json'),load(Y.can?'assets/t/lyudi.bin':'assets/folk.webp','blob',g=>prog('p',g,3.8e6)).then(b=>Y.can?Y.whole(b):bmp(b)),load('assets/folk.json','json')]);files.catch(()=>{});return files};
 // компьютер: город качается и строится сразу, а видеокарту включаем, когда карта уже нарисована и не дёргается. В Сафари они мешали друг другу: вкладка замирала, и картинка пропадала ещё до входа
-const mapFirst=()=>new Promise(ok=>{let n=0,p=0;const f=t=>{n=document.body.classList.contains('maplive')&&t-p<70?n+1:0;p=t;n>20?ok():requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(ok,6000)});
+const mapFirst=()=>new Promise(ok=>{
+ let n=0,p=0,id;
+ const finish=()=>{clearTimeout(timer);cancelAnimationFrame(id);ok()};
+ const f=t=>{n=document.body.classList.contains('maplive')&&t-p<70?n+1:0;p=t;
+  if(n>20)finish();else id=requestAnimationFrame(f)};
+ const timer=setTimeout(finish,6000);id=requestAnimationFrame(f)
+});
 // компьютер: картинка пропала — загружаемся заново и встаём на то же место. Второй раз за три минуты не пробуем: на экране слова и кнопка
 const gone=()=>{const to=G.play?G.to??0:0,go=()=>{store.set('eshe',[to,Date.now()]);location.reload()},e=store.get('eshe',null);
  if(!e||Date.now()-e[1]>18e4){if(!document.hidden){go();return}document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})}
@@ -381,7 +387,15 @@ G.frame=(dt,test)=>{G.dt=dt;G.t+=dt;G.props.length=0;/* в вагоне снач
  if(!G.inside&&G.zone==='street'){G.catA??=R.ambient([104.2,.6,YARD.z0+2.1],'street',{});if(hypot(G.p.x-104,G.p.z-YARD.z0)<40)G.props.push({k:'cat',m:m4(104.2,SW,YARD.z0+2.1,.5+sin(G.t*.2)*.2),amb:G.catA,zone:'street'})}
  // бутылка кашасы на столике у компании
  {const v=V.hroniki,a=v.spots.vip;if(a&&(G.zone==='hroniki'||hypot(G.p.x-93,G.p.z+15)<30)){const s=G.npc.find(n=>n.vip==='oxxxy');const[x,z]=toW(v,(a[0].x+a[1].x)/2,(a[0].d+a[1].d)/2-.62);if(s?.amb&&v.vt)G.props.push({k:'kbottle',m:m4(v.vt[0],v.vt[1],v.vt[2],.4),amb:s.amb,zone:'hroniki'})}}
- const sh=[];for(const n of ppl){if(n.arms||n.gh)continue;const st=n.h2?.36:n.k[0]==='c'&&n.k[1]==='u'?.4:.42,y=n.y+.012;sh.push(n.x,y+(n.walk?.0:0),n.z,st*1.25,0,0,0,.5);if(!n.h2&&!n.k.startsWith('curb')){const c=cos(n.yaw),s=sin(n.yaw);for(const q of[-.105,.105])sh.push(n.x+q*c+.05*s,y+.004,n.z-q*s+.05*c,.17,0,0,0,.55)}}for(const q of G.props)if(q.k==='troll'||q.k==='tram'||q.k.startsWith('car'))for(let i=-2;i<=2;i++)sh.push(q.m[12]+i*(q.k.startsWith('car')?.8:2.4),.02,q.m[14],q.k.startsWith('car')?1.35:2.1,0,0,0,.4);
+ const sh=[];for(const n of ppl){if(n.arms||n.gh)continue;const st=n.h2?.36:n.k[0]==='c'&&n.k[1]==='u'?.4:.42,y=n.y+.012;sh.push(n.x,y+(n.walk?.0:0),n.z,st*1.25,0,0,0,.5);if(!n.h2&&!n.k.startsWith('curb')){const c=cos(n.yaw),s=sin(n.yaw);for(const q of[-.105,.105])sh.push(n.x+q*c+.05*s,y+.004,n.z-q*s+.05*c,.17,0,0,0,.55)}}
+ // Пять пятен на машину, как раньше. У потока крайние два смещены к осям.
+ for(const q of G.props)if(q.k==='troll'||q.k==='tram'||q.k.startsWith('car')){
+  const car=q.k.startsWith('car'),moving=car&&q.k.length===4;
+  for(let i=-2;i<=2;i++){
+   const axle=abs(i)===2&&(moving||q.k==='tram');
+   sh.push(q.m[12]+i*(moving?.65:car?.8:2.4),.02,q.m[14],car?1.35:2.1,0,0,0,axle?.78:.4)
+  }
+ }
  if(!G.inside&&!G.ride)for(const q of G.pins()){if(q.d>26||q.c==='tr'||q.n==='Стихи у памятника')continue;const f=.5+.5*sin(G.t*2.4),z=q.z+(q.id?(V[q.id].side==='S'?-.55:.55):0);sh.push(q.x,floorY(q.x,z,.1)+.016,z,.95,1.5,.85,.22,(.16+.12*f)*min(1,(q.R-q.d)/8))}
  const sm=[];for(const n of ppl)if(n.k==='smoke'&&n.tip){for(let i=0;i<4;i++){const f=((G.t*.35+i*.25+n.ph)%1);sm.push(n.tip[0]+sin(f*5+n.ph+i)*.05*f,n.tip[1]+.06+f*.75,n.tip[2]+f*.12,.03+f*.16,0,0,.30*(1-f)*min(1,f*6),i*.21+n.ph%1)}}
  if(G.play&&G.tip){const q=G.tip;for(let i=0;i<5;i++){const f=(G.t*.42+i*.2)%1;sm.push(q[0]+sin(f*6+i)*.018*f,q[1]+f*.34,q[2]+cos(f*5+i*2)*.014*f,.006+f*.035,0,0,.2*(1-f)*min(1,f*7),i*.21)}const e=G.t-(G.puff??-9);if(e<2.4){const y=cam.yaw,c=cos(cam.pit);for(let i=0;i<7;i++){const f=clamp(e/2.4-i*.05,0,1);if(!f)continue;const d=.24+f*1.1;sm.push(cam.p[0]+sin(y)*c*d+sin(i*2.4)*.13*f,cam.p[1]-.11+sin(cam.pit)*d+f*.16+cos(i*1.7)*.07*f,cam.p[2]-cos(y)*c*d+cos(i*2.4)*.13*f,.03+f*.17,0,0,.3*(1-f),i*.17)}}}
@@ -395,8 +409,21 @@ const gv={ms:[],bad:0,good:0,rest:0,from:0,base:0,up:-99,mem:0};// mem — до 
 // ниже этой ступени не опускаемся никогда: лучше реже кадр, чем мыло вместо города
 // телефон входит со ступени 3, а сглаживание и тени в углах (0–2) включаем уже на прогулке, по ступеньке: так и память, и кадры видно заранее
 const DNO=mob?5:0,VH=mob?3:0;
-const level=(i,first)=>{i=max(min(i,DNO),TEL?.top()??0);const was=G.lv;if(TEL&&i<2&&!(was<2))TEL.sled('чётко');G.lv=i;Object.assign(R.q,LV[i]);R.key=null;gv.ms.length=gv.bad=gv.good=0;if(!first)store.set(mob?'lvt3':'lv2',i)};
-function govern(raw){if(raw>=400||window.TEST_Q||!G.texOk&&!mob||G.t<gv.rest)return;gv.ms.push(raw);const N=mob?30:48;if(gv.ms.length<N)return;const a=gv.ms.sort((x,y)=>x-y),ms=a[N*.625|0];gv.ms=[];
+const level=(i,first)=>{i=max(min(i,DNO),TEL?.top()??0);const was=G.lv;if(TEL&&i<2&&!(was<2))TEL.sled('чётко');G.lv=i;Object.assign(R.q,LV[i]);gv.ms.length=gv.bad=gv.good=0;if(!first)store.set(mob?'lvt3':'lv2',i)};
+// Не переносить удачные замеры через паузу или серию зависаний.
+// Один длинный кадр не меняет качество. Второй обнуляет старое окно,
+// но не портит картинку и не записывает временную перегрузку в настройки.
+function resetWindow(){gv.ms.length=gv.good=gv.bad=gv.stalls=0}
+let resumed=true;
+document.addEventListener('visibilitychange',()=>{resumed=true;resetWindow()});
+function govern(raw){
+ if(window.TEST_Q||!G.texOk&&!mob||G.t<gv.rest||!(raw>0))return;
+ if(raw>=400){
+  if(gv.stalls)resetWindow();
+  gv.stalls=1;
+  return
+ }
+ gv.stalls=0;gv.ms.push(raw);const N=mob?30:48;if(gv.ms.length<N)return;const a=gv.ms.sort((x,y)=>x-y),ms=a[N*.625|0];gv.ms=[];
  if(ms>19.5){gv.good=0;if(++gv.bad<2&&ms<34)return;
   // две ступени вниз не помогли: значит, кадры ограничивает сам экран или процессор. Возвращаем красоту
   if(gv.base&&G.lv>=gv.from+2&&ms>gv.base*.93){level(gv.from);gv.base=0;gv.rest=G.t+(gv.n=(gv.n??0)*3+300);return}
@@ -404,8 +431,10 @@ function govern(raw){if(raw>=400||window.TEST_Q||!G.texOk&&!mob||G.t<gv.rest)ret
  else{gv.bad=gv.base=0;if(ms<17.8&&G.lv>(TEL?.top()??0)&&++gv.good>=(mob?G.lv>gv.mem?2:6:26)&&!(gv.hold>G.t)){gv.up=G.t;level(G.lv-1)}}}
 // телефон: новый кадр не ставим, пока видеокарта не разобралась с позапрошлым. Иначе очередь растёт, а с ней встаёт весь айфон
 const FQ=[],late=t=>{const g=R.gl;while(FQ.length){const[f,a]=FQ[0];if(g.clientWaitSync(f,0,0)===g.TIMEOUT_EXPIRED&&t-a<3000)break;g.deleteSync(f);FQ.shift()}return FQ.length>1};
-function loop(ts){requestAnimationFrame(loop);const off=document.hidden||!G.play||TEL?.busy||G.hot;if(TEL&&!off&&late(ts))return;const dt=min(.05,(ts-last)/1000||.016);const raw=ts-last;last=ts;if(off)return;step(dt,raw);if(TEL){TEL.n++;const g=R.gl,f=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);if(f){FQ.push([f,ts]);g.flush()}}}
-const step=G.step=(dt,raw=999)=>{const ppl=G.frame(dt);
+function loop(ts){requestAnimationFrame(loop);const off=document.hidden||!G.play||TEL?.busy||G.hot;if(TEL&&!off&&late(ts))return;const dt=min(.05,(ts-last)/1000||.016);const raw=ts-last;last=ts;
+ if(off){if(!resumed)resetWindow();resumed=true;return}
+ const sample=resumed?0:raw;resumed=false;step(dt,sample);if(TEL){TEL.n++;const g=R.gl,f=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);if(f){FQ.push([f,ts]);g.flush()}}}
+const step=G.step=(dt,raw=0)=>{const ppl=G.frame(dt);
  govern(raw);
  if(G.play){talks(dt);const T=targets();G.near=T[0]??null;ui.prompt(ui.open?null:G.near?.t)}ui.tick(ppl);
  bubT+=dt;if(bubT>.1){bubT=0;const g=G.gtr,dg=hypot(g.x-G.p.x,g.z-G.p.z);const out=G.npc.reduce((a,n)=>a+(n.role==='smoke'&&hypot(n.x-G.p.x,n.z-G.p.z)<9?1:0),0);if(G.zone==='br'&&G.mode===3&&G.play&&!G.gunned&&(G.gn=(G.gn??50)-.1)<0){G.gunned=1;snd.gun();G.boom=G.t;ui.toast('Полдень','Пушка Петропавловской крепости. Вздрогнули все, даже чайки');for(const t of[500,900,1500,2200])setTimeout(()=>snd.gull(),t)}snd.mix({dt:.1,ride:!!G.ride,x:G.p.x,z:G.p.z,yaw:G.p.yaw,zone:G.zone,high:G.p.y>12,inside:G.inside,room:!!G.mi,sea:!!MS.view()?.wy,env:MODES[G.mode],crowd:min(1,out/4),gtr:!G.inside&&G.zone==='street'&&dg<30?[.55/(1+(dg/3.5)**1.6),sin(atan2(g.x-G.p.x,-(g.z-G.p.z))-G.p.yaw)*.8]:null});net.send()}

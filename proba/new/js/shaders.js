@@ -84,6 +84,13 @@ uniform mat4 uM;
 out vec3 vP,vN,vR;out vec2 vU;out vec4 vC;centroid out vec3 vA;centroid out vec2 vS;out float vMf;
 void main(){int vM=int(aN.w*127.+.5);vMf=float(vM);vec3 p=aP;vN=aN.xyz;vC=aC;vU=aU;
 #ifdef DYN
+// Литые диски машин из cars.js. Угол по пути, поэтому поворот замирает вместе с машиной.
+if(vM==16&&(aU.y==-310.||aU.y==-345.)){
+ float r=-aU.y*.001,angle=-uM[0].x*uM[3].x/r;
+ vec2 axle=vec2(aU.x,r);
+ float c=cos(angle),s=sin(angle);mat2 spin=mat2(c,s,-s,c);
+ p.xy=axle+spin*(p.xy-axle);vN.xy=spin*vN.xy;
+}
 p=(uM*vec4(p,1.)).xyz;vN=mat3(uM)*vN;vA=vec3(0);vS=vec2(0);
 #else
 if(uLMi.x==1){int i=gl_VertexID+uLMi.z;ivec2 q=ivec2(i&2047,i>>11);vec3 a=texelFetch(uLM,q,0).rgb,b=texelFetch(uLM,q+ivec2(0,uLMi.y),0).rgb;vA=pow(a,vec3(2.2))*8.;vS=vec2(pow(b.r,2.2),pow(b.g,2.2)*8.);}else{vA=vec3(.15,.12,.09);vS=vec2(.4,.1);}

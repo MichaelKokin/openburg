@@ -26,15 +26,27 @@ export const slova=(G,id)=>{const n=kuda(G,id);return SAY[n[0]==='p'?'p':n[0]+n[
 export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,first:['m','s'],want:null,n:0};
  let bye=0;
  // ── защита от петли: если прошлый запуск оборвался посреди игры, следующий легче ──
- const S=store.get('tel4',{})??{};let lv=S.l|0,good=S.n|0,live=0,step='карта';const save=on=>store.set('tel4',{l:lv,n:good,on:on?1:0,st:step}),was=S.on?S.st:'';/* на чём оборвалось: видно в ?fps */
- /* Сафари после вылета сам открывает страницу заново, поэтому обрывы храним отдельно: последние три */const FELL=store.get('obryv',[])??[];if(S.on){lv=min(1,lv+1);good=0;T.fell=1;FELL.unshift([was,Date.now()]);FELL.length=min(3,FELL.length);store.set('obryv',FELL)}else if(lv&&good>=3){lv--;good=0}save(0);
+ const S=store.get('tel4',{})??{};let lv=S.l?1:0,good=lv?max(0,S.n|0):0,seconds=lv?max(0,min(59,S.s|0)):0,live=0,step='карта';const save=on=>store.set('tel4',{l:lv,n:good,s:seconds,on:on?1:0,st:step}),was=S.on?S.st:'';/* на чём оборвалось: видно в ?fps */
+ /* Сафари после вылета сам открывает страницу заново, поэтому обрывы храним отдельно: последние три */const FELL=store.get('obryv',[])??[];if(S.on){lv=1;good=seconds=0;T.fell=1;FELL.unshift([was,Date.now()]);FELL.length=min(3,FELL.length);store.set('obryv',FELL)}else if(lv&&good>=3){lv=good=seconds=0}save(0);
  // чёрный ящик: последние шаги с временем. Упадёт вкладка — в ?fps видно, на чём именно
  const LAST=S.on?store.get('sled',[])??[]:null,SL=[],t00=performance.now(),sled=T.sled=s=>{SL.push(((performance.now()-t00)/1e3).toFixed(1)+' '+s);if(SL.length>30)SL.shift();store.set('sled',SL)};if(LAST)store.set('sled0',LAST);
  /* звук и самые подробные стены для входа не нужны. Если страница закрылась сразу после такого шага, в следующий раз без него */const bad=store.get('bez2',[])??[],bez=T.bez=k=>bad.includes(k);{const e=LAST?.map(x=>x.split(' ')).filter((x,i,a)=>/^(звук|steny_a2|чётко)$/.test(x[1])&&a[a.length-1][0]-x[0]<=1.6).pop()?.[1];if(e&&!bez(e)){bad.push(e);store.set('bez2',bad)}
-  // дважды упало на прогулке со сглаживанием: значит, этому телефону оно не по силам
-  if(S.on&&/чётко/.test(S.st)){const k=(store.get('chet',0)|0)+1;store.set('chet',k);if(k>1&&!bez('чётко')){bad.push('чётко');store.set('bez2',bad)}}}
- // выше какой ступени картинку не поднимаем (game.js, LV)
- T.top=()=>lv||bez('чётко')?3:0;
+  // Один обрыв при включении сглаживания может быть случайным. Два — оставляем без MSAA.
+  if(S.on&&(e==='чётко'||/чётко/.test(S.st))){const k=(store.get('chet',0)|0)+1;store.set('chet',k);if(k>1&&!bez('чётко')){bad.push('чётко');store.set('bez2',bad)}}}
+ const noAA=(store.get('chet',0)|0)>=2;
+ // В старых записях даже один оборванный запуск мог запретить сглаживание навсегда.
+ if(!lv&&bez('чётко')&&!noAA)lv=1;
+ // Разрешаем регулятору пробовать AO через минуту и MSAA через три. Стартовый кадр и запас людей не меняем на ходу.
+ T.top=()=>lv&&!good?3:lv||noAA?2:0;
+ const recover=f=>{
+  if(!lv||f<20||!G.texOk||bye||G.dead||T.gone||++seconds<60)return;
+  seconds=0;
+  if(++good===3){
+   lv=good=0;
+   if(!noAA&&bez('чётко')){bad.splice(bad.indexOf('чётко'),1);store.set('bez2',bad)}
+  }
+  mark()
+ };
  const mark=()=>save(live&&!document.hidden);let seen=0;document.addEventListener('visibilitychange',()=>{seen=performance.now();mark();if(!document.hidden)snd.ctx?.resume?.().catch?.(()=>{})});
  // после звонка или блокировки экрана айфон ждёт касания, чтобы вернуть звук
  document.addEventListener('touchend',()=>{const c=snd.ctx;if(c&&c.state!=='running')c.resume?.().catch?.(()=>{})},{passive:true});
@@ -45,7 +57,7 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  document.addEventListener('touchcancel',drop,{passive:true});
  // картинку отобрали (видеопамять кончилась или долго были в другом окне): один раз за три минуты начинаем заново сами и везём туда же. Повторится — покажем кнопку
  const anew=()=>{const e=store.get('eshe',null);if(!T.to||e&&Date.now()-e[1]<18e4)return false;store.set('eshe',[T.to,Date.now()]);live=0;save(0);bye=1;location.reload();return true};
- T.lost=()=>{sled('картинка потеряна');if(bye)return true;if(!document.hidden&&performance.now()-seen>3000&&live){lv=min(1,lv+1);good=0}if(document.hidden)T.gone=1;else if(anew())return true;live=0;save(0)};
+ T.lost=()=>{sled('картинка потеряна');if(bye)return true;if(!document.hidden&&performance.now()-seen>3000&&live){lv=1;good=seconds=0}if(document.hidden)T.gone=1;else if(anew())return true;live=0;save(0)};
  // кнопка везёт туда же, где картинка пропала
  T.again=()=>{if(T.to)store.set('eshe',[T.to,Date.now()]);location.reload()};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T.gone){T.gone=0;anew()}});
@@ -60,11 +72,13 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  const warm=async ok=>{const r=R(),p=G.p,t=performance.now(),k=r.q.scale,
   // пробные кадры крошечные, а готовности ждём не стоя: страница живёт, процент идёт
   draw=(a=0,full)=>{const y=p.yaw;p.yaw=y+a*1.5708;r.q.scale=full?k:.25;try{G.frame(.001)}finally{p.yaw=y;r.q.scale=k}},rest=()=>calm(12e3),shot=(a,full)=>{draw(a,full);return rest()},
-  // сглаживание и тени в углах включаются уже на прогулке (game.js, level), а рисунки у них свои. Собираем и их здесь: на ходу они собирались все в одном кадре, и картинка замирала на две-три секунды
-  all=(a,f)=>{const m=r.q.msaa;return drip.all(r,ok,T.top()<2?[m,m>1?0:4]:[m],()=>draw(a),rest,()=>ui.progress(.88+.1*min(1,drip.pipe.size/28)),f)};
-  await frames(2);for(const a of[0,1,2,3]){if(!ok())return;await all(a,a?0:1)}for(const a of[1,2,3,0]){if(!ok())return;sled('кадр '+(a||'полный'));await shot(a,!a)}while(ok()&&performance.now()-t<3e3&&(fl||r.fh||Object.values(r.skT??{}).some(z=>!z.t))){await frames(3);await shot(0,1)}
+  // сглаживание и тени в углах включаются уже на прогулке (game.js, level), а рисунки у них свои. Собираем и их здесь, даже после обрыва: через три минуты прогулки сглаживание вернётся. На ходу они собирались все в одном кадре, и картинка замирала на две-три секунды
+  all=(a,f)=>{const m=r.q.msaa;return drip.all(r,ok,noAA?[m]:[m,m>1?0:4],()=>draw(a),rest,()=>ui.progress(.88+.1*min(1,drip.pipe.size/28)),f)};
+  await frames(2);for(const a of[0,1,2,3]){if(!ok())return;await all(a,a?0:1)}// последний полный кадр покажем сразу. Если стены ещё едут, ждём их вместе с последним боковым видом
+  let walls;for(const a of[1,2,3,0]){if(!ok())return;if(a===3&&T.soon&&!T.fine)walls=Promise.race([T.soon,new Promise(s=>setTimeout(s,1500))]);if(!a&&walls){await walls;if(!ok())return;T.fine=1}sled('кадр '+(a||'полный'));await shot(a,!a)}
+  while(ok()&&performance.now()-t<3e3&&(fl||r.fh||Object.values(r.skT??{}).some(z=>!z.t))){await frames(3);await shot(0,1)}
   // руки и люди доехали последними
-  if(ok()){await all(0,1);await shot(0,1)}if(T.soon&&!T.fine){T.fine=1;await Promise.race([T.soon,new Promise(s=>setTimeout(s,1500))])}G.snap=2};
+  if(ok()){await all(0,1);await shot(0,1)}G.snap=2};
  const go=(a,b,x=0,y=1)=>{lo=top=x;hi=y;ui.wait(1,a,b)};
  ui.progress=v=>{if(!T.busy||!ti)return;{const q=top*10|0;top=max(top,lo+(hi-lo)*min(1,v));if((top*10|0)!==q&&live){step=ti[0]+' '+(top*100|0)+'%';mark()}}const e=document.getElementById('wait')?.lastChild;if(e?.tagName==='SPAN')e.textContent=ti[1]+' · '+(top*100|0)+'%'};
  ui.fail=t=>{live=0;save(0);lost(G,ui,'Не загрузилось',t)};
@@ -84,13 +98,16 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  // ── заранее ── открыли карточку места — его файлы уже едут, и «Гулять» почти не ждёт. Видеокарту и карту города это не трогает
  const held=new Map(),box=new Map();T.get=u=>{const f=box.get(u);box.delete(u);return f?take(f,u):fetch(u)};Z.net.get=T.get;Z.net.calm=()=>calm();
  const hold=(w,p)=>{const k=w+p;if(!held.has(k))try{const W=new Worker(new URL('./part_worker.js',import.meta.url),{type:'module'});W.all=new Promise(s=>{W.got=s});W.onmessage=e=>{if(e.data.got)W.got()};W.onerror=e=>{e.preventDefault?.();held.delete(k);W.got()};W.postMessage({w,p,u:T.geo(w,p),hold:1});held.set(k,W)}catch{}};
- const early=n=>{const[w,p]=n??[],K=new Set(),L=[];if(n){K.add(w+p);if(!T.on){K.add('veshi');if(w!=='m')K.add('m-');L.push(Y.can?'assets/t/lyudi.bin':'assets/folk.webp','assets/folk.json','assets/light.json');if(T.can!==false)for(const u of['list','steny_a','steny_b','leaf'])L.push('assets/t/astc/'+u+'.bin')}
-   if(Y.can)L.push('assets/t/svet_'+(w==='p'?'':w)+p+'.bin');if(w==='cen')L.push('assets/light_c.json');if(w==='fon')L.push('assets/light_f.json');if(w==='p'&&T.can!==false)L.push('assets/t/astc/m_'+p+'.bin')}
+ // Это только подсказка для предзагрузки. Возможности всегда проверяем
+ // заново у настоящего контекста, когда человек нажал «Гулять».
+ const preAstc=()=>T.can??(typeof DecompressionStream!=='undefined'&&store.get('astcHint',true));
+ const early=n=>{const[w,p]=n??[],K=new Set(),L=[];if(n){K.add(w+p);if(!T.on){K.add('veshi');if(w!=='m')K.add('m-');L.push(Y.can?'assets/t/lyudi.bin':'assets/folk.webp','assets/folk.json','assets/light.json');if(preAstc())for(const u of['list','steny_a','steny_b','leaf'])L.push('assets/t/astc/'+u+'.bin')}
+   if(Y.can)L.push('assets/t/svet_'+(w==='p'?'':w)+p+'.bin');if(w==='cen')L.push('assets/light_c.json');if(w==='fon')L.push('assets/light_f.json');if(w==='p'&&preAstc())L.push('assets/t/astc/m_'+p+'.bin')}
   // передумали: дома прошлого места не нужны, а общее пусть доедет
   for(const[k,W]of held)if(!K.has(k)&&!(!T.on&&/^(veshi|m-)$/.test(k))){W.terminate();held.delete(k)}for(const[u,f]of box)if(!L.includes(u)&&/svet_|\/m_/.test(u)){f.stop();box.delete(u)}
   for(const k of K)k==='veshi'?hold(k,''):hold(k==='m-'?'m':w,k==='m-'?'-':p);for(const u of L)if(!box.has(u))box.set(u,feed(u));
   // стены поподробнее — следом, когда приедет всё нужное для входа
-  if(n&&!T.on&&T.can!==false){const all=Promise.race([Promise.allSettled([...[...K].map(k=>held.get(k)?.all),...L.map(u=>box.get(u)?.all)]),new Promise(s=>setTimeout(s,4e4))]);let q=all;for(const k of['steny_a1','steny_b1']){const u='assets/t/astc/'+k+'.bin',o=box.get(u);if(!o?.on){o?.stop();box.set(u,feed(u,q))}q=box.get(u).all}}};
+  if(n&&!T.on&&preAstc()){const all=Promise.race([Promise.allSettled([...[...K].map(k=>held.get(k)?.all),...L.map(u=>box.get(u)?.all)]),new Promise(s=>setTimeout(s,4e4))]);let q=all;for(const k of['steny_a1','steny_b1']){const u='assets/t/astc/'+k+'.bin',o=box.get(u);if(!o?.on){o?.stop();box.set(u,feed(u,q))}q=box.get(u).all}}};
  // программы видеокарты — самое долгое при первом входе. Открыли карточку — собираем их заранее, строго по одной, на холсте в одну точку: города на видеокарте ещё нет.
  // Потом холст отдаём, а браузер собранное помнит и при входе достаёт сразу. Начался вход — бросаем и сразу отдаём холст: настоящий заводим, когда этого уже нет. Остальное соберёт вход
  let pre=1,zar=null,stop=0;const ahead=async()=>{if(!pre||R())return;pre=0;const cv=document.createElement('canvas');cv.width=cv.height=1;let r;try{r=new Renderer(cv)}catch{return}const gl=r.gl,e=gl.getExtension('KHR_parallel_shader_compile'),L=[],off=()=>stop||R()||gl.isContextLost();let n=0;r.lite=1;r.prog=(n,v,f)=>{const q=r.progs[n]={p:null,u:null,n,v,f};L.push(q);return q};
@@ -114,7 +131,10 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  T.paper=()=>{const r=R();if(r.tAt)r.gl.deleteTexture(r.tAt);T.zip=0;r.as=q.as;const s=q.as,h=1024,c=document.createElement('canvas');drawAtlas(c,s,0,h);P.atlas.call(r,c,AH*s);for(let y=h;y<ceil(A.$h*s);y+=h){drawAtlas(c,s,y,h);P.atlasPut.call(r,c,0,y)}P.atlasDone.call(r);c.width=c.height=0};
  // ── рисовальщик под телефон ──
  let keep=null;// лампы и зонды улиц одни на все части: на них держатся огни разводки
- T.fit=r=>{const gl=r.gl;Object.assign(r.q,{sh:q.sh,hd:3.4,kb:1});r.lite=1;let W=null;const zip=T.can=Z.can(gl);if(zip){ls=Z.open('list');ls.catch(()=>{})}
+ T.fit=r=>{const gl=r.gl;Object.assign(r.q,{sh:q.sh,hd:3.4,kb:1});r.lite=1;let W=null;const zip=T.can=Z.can(gl);
+  store.set('astcHint',zip);
+  if(!zip)for(const[u,f]of box)if(u.startsWith('assets/t/astc/')){f.stop();box.delete(u)}
+  if(zip){ls=Z.open('list');ls.catch(()=>{})}
   // программы видеокарты собираем строго по одной. Все шестнадцать разом айфон собирает в несколько потоков, и на это уходит больше памяти, чем на сам город
   const line=[];let later=0,busy=0,mute=0;const pump=async()=>{if(busy)return;busy=1;const e=gl.getExtension('KHR_parallel_shader_compile');try{while(line.length){const q=line.shift();if(q.p)continue;r.build(q);const t=performance.now();while(e&&!mute&&!gl.isContextLost()&&!gl.getProgramParameter(q.p,e.COMPLETION_STATUS_KHR)){if(performance.now()-t>6e3)mute=r.mute=1;/* не отвечает: дальше спрашиваем напрямую */await new Promise(s=>setTimeout(s,6))}if(!e||mute){gl.getProgramParameter(q.p,gl.LINK_STATUS);await frames(1)}}}finally{busy=0}};
   r.prog=function(n,v,f){if(!later)return P.prog.call(this,n,v,f);const q=this.progs[n]={p:null,u:null,n,v,f};line.push(q);return q};
@@ -200,8 +220,8 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  // первый вход и переезд начинаем, когда их уже нет: иначе на видеокарте разом и карта (полсотни мегабайт), и город
  const off=()=>{sled('карта убрана');for(const c of document.querySelectorAll('#top canvas'))c.width=c.height=1;/* сама страница с картой, листами и значками тоже: под игрой её не видно, а слои экрана она держит */document.getElementById('start').hidden=true},fold=()=>setTimeout(()=>{if(G.play)off()},900),shut=()=>new Promise(r=>setTimeout(()=>{if(T.busy)off();setTimeout(r,120)},420));
  // страницу закрывают или обновляют — видеопамять отдаём сразу: новая прогулка начинается, когда старая ещё не убрана
- addEventListener('pagehide',()=>{const r=R();if(!r?.gl)return;bye=1;live=0;save(0);r.gl.getExtension('WEBGL_lose_context')?.loseContext();r.cv.width=r.cv.height=1;off()});const back=()=>{if(bye&&!document.hidden)location.reload()};addEventListener('pageshow',e=>{if(e.persisted)back()});document.addEventListener('visibilitychange',back);
+ addEventListener('pagehide',()=>{const r=R();if(!live&&!r?.gl)return;bye=1;live=0;save(0);if(!r?.gl)return;r.gl.getExtension('WEBGL_lose_context')?.loseContext();r.cv.width=r.cv.height=1;off()});const back=()=>{if(bye&&!document.hidden)location.reload()};addEventListener('pageshow',e=>{if(e.persisted)back()});document.addEventListener('visibilitychange',back);
  // помечаем, где гуляем: первые пятнадцать секунд — каждую, потом раз в пять
- let sec=0,nk=0;setInterval(()=>{const f=T.n-nk;nk=T.n;if(live&&G.play&&!T.busy&&!document.hidden){sec++;const n=(performance.now()-vh)/1e3|0;if(n>15&&sec%5)return;step='гуляем: '+G.zone+', '+n+' с'+(G.lv<2?', чётко':'');sled(step+' · '+f+' к/с');mark()}},1000);
- T.start=s=>(o,g)=>{T.to=g??'mayak';stop=1;clearTimeout(pk);if(T.on||!boot){live=1;mark();fold();return s(o,g)}snd.start();live=1;save(1);G.play=false;const n=need(g??'mayak'),t=slova(G,g??'mayak');T.half=n[0]!=='m';sled('вход '+(g??'?')+' '+n.join(''));go(t[0],t[1],0,T.half?.5:1);early(n);Promise.all([shut(),zar]).then(()=>begin(n)).then(k=>{if(!k)return;s(o,g);fold();if(!T.mv)ui.wait(0);setTimeout(()=>{if(live){good++;mark()}},60000)})};
+ let sec=0,nk=0;setInterval(()=>{const f=T.n-nk;nk=T.n;if(live&&G.play&&!T.busy&&!document.hidden){recover(f);sec++;const n=(performance.now()-vh)/1e3|0;if(n>15&&sec%5)return;step='гуляем: '+G.zone+', '+n+' с'+(G.lv<2?', чётко':'');sled(step+' · '+f+' к/с');mark()}},1000);
+ T.start=s=>(o,g)=>{T.to=g??'mayak';stop=1;clearTimeout(pk);if(T.on||!boot){live=1;mark();fold();return s(o,g)}snd.start();live=1;mark();G.play=false;const n=need(g??'mayak'),t=slova(G,g??'mayak');T.half=n[0]!=='m';sled('вход '+(g??'?')+' '+n.join(''));go(t[0],t[1],0,T.half?.5:1);early(n);Promise.all([shut(),zar]).then(()=>begin(n)).then(k=>{if(!k)return;s(o,g);fold();if(!T.mv)ui.wait(0)})};
  return T}

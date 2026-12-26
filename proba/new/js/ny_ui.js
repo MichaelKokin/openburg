@@ -18,9 +18,9 @@ const ELKI=[[30.3158,59.9392,30],[30.3385,59.9349,22],[30.35485,59.93872,22],[30
 // Всё случайное берём из самих точек, иначе на стыках плиток будет шов
 function karta(K,g,{v,w,h,d,R,L,M,fill,z}){const mb=innerWidth<760,I=1/v.s,E=()=>g.setTransform(d,0,0,d,0,0);
  // Нева подо льдом
- g.save();M();g.clip(L.water,'evenodd');g.globalCompositeOperation='color';g.fillStyle='#a3b4d2';fill();g.globalCompositeOperation='multiply';g.fillStyle='#cdd6ee';fill();g.globalCompositeOperation='source-over';
+ if(L.wet){g.save();M();g.clip(L.water,'evenodd');g.globalCompositeOperation='color';g.fillStyle='#a3b4d2';fill();g.globalCompositeOperation='multiply';g.fillStyle='#cdd6ee';fill();g.globalCompositeOperation='source-over';
  for(let i=0;i<K.gl.length;i++){const[x,y,a,k]=K.gl[i],r=(9+k*17)*(i%5===0?2.1:1),n=5+i%3;if(x+r*2<R[0]||x-r*2>R[2]||y+r*2<R[1]||y-r*2>R[3])continue;g.fillStyle=i%3?'rgba(238,243,255,.30)':'rgba(238,243,255,.16)';g.beginPath();for(let j=0;j<n;j++){const u=a+j*2*PI/n,e=r*(.68+.42*sin(a*7+j*2.3));j?g.lineTo(x+cos(u)*e*1.35,y+sin(u)*e):g.moveTo(x+cos(u)*e*1.35,y+sin(u)*e)}g.closePath();g.fill()}
- g.strokeStyle='rgba(246,249,255,.5)';g.lineWidth=9*I;g.stroke(L.water);g.restore();
+ g.strokeStyle='rgba(246,249,255,.5)';g.lineWidth=9*I;g.stroke(L.bereg);g.restore()}
  // снег на крышах вдоль улиц и в парках
  g.save();M();g.lineJoin=g.lineCap='round';g.globalCompositeOperation='screen';g.fillStyle='rgba(168,190,232,.72)';g.fill(L.park,'evenodd');for(const[k,l,a]of[['b',58,.13],['a',84,.12],['a',46,.10]]){g.strokeStyle=`rgba(168,188,236,${a})`;g.lineWidth=l;g.stroke(L.rd[k])}g.restore();
  // окна теплее

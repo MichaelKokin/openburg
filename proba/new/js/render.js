@@ -107,9 +107,48 @@ export class Renderer{
  async leaves(){const r=await fetch('assets/leaf.webp'),b=await bitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'}),gl=this.gl;const t=this.up(b,1);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LEVEL,6);this.tLf=t;this.sk=[null,null]}
  props(m){this.P=this.upload(m);this.pr={};for(const c of m.chunks)this.pr[c.name]=c}
  fx(){const n=2600,d=new Float32Array(n*8);let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<n;i++){d[i*8]=r();d[i*8+1]=r();d[i*8+2]=r();d[i*8+3]=r()}this.drops=this.sprites(d);this.shad=this.sprites(null,220);this.smoke=this.sprites(null,640)}
- resize(){const gl=this.gl,d=min(window.devicePixelRatio||1,this.q.dpr,Math.sqrt((this.q.px??4.2e6)/max(1,this.cv.clientWidth*this.cv.clientHeight)))*this.q.scale,ow=this.cv.clientWidth*d,oh=this.cv.clientHeight*d,mx=min(1,Math.sqrt((this.q.mx??1e9)/max(1,ow*oh))),w=max(64,Math.round(ow*mx)),h=max(64,Math.round(oh*mx));const key=[w,h,this.q.msaa,this.q.refl].join();if(key===this.key)return;this.key=key;this.cv.width=w;this.cv.height=h;this.w=w;this.h=h;/* картинка мельче экрана — экран её размывает, возвращаем резкость. Без сглаживания вдвое слабее: лесенки она тоже подчёркивает */this.shp=min(.8,max(0,((window.devicePixelRatio||1)*this.cv.clientWidth/w-1)*2.2))*(this.q.msaa>1?1:.5);for(const t of this.T??[])gl.deleteTexture(t);for(const f of this.F??[])gl.deleteFramebuffer(f);for(const r of this.RB??[])gl.deleteRenderbuffer(r);this.T=[];this.F=[];this.RB=[];const T=(...a)=>{const t=this.tex(...a);this.T.push(t);return t},F=(t,z)=>{const f=this.fbo(t,z);this.F.push(f);return f};const HF=this.hf?gl.RGBA16F:gl.RGBA8,Z=gl.DEPTH_COMPONENT24;
+ // MSAA меняется отдельно от размеров города, отражений и свечения.
+ // Сохраняем уже выделенные текстуры при переходах 3 ↔ 2 ↔ 1.
+ multisample(w,h,HF,Z){
+  const gl=this.gl;
+  if(this.fM)gl.deleteFramebuffer(this.fM);
+  for(const r of this.RB??[])gl.deleteRenderbuffer(r);
+  this.RB=[];this.fM=null;
+  if(this.q.msaa<=1)return;
+  const samples=f=>gl.getInternalformatParameter(gl.RENDERBUFFER,f,gl.SAMPLES)??[];
+  const depth=samples(Z);
+  const common=Array.from(samples(HF)).filter(n=>n>1&&depth.includes(n));
+  const count=common.find(n=>n<=this.q.msaa)??common.at(-1);
+  if(!count)return;
+  const f=gl.createFramebuffer();
+  if(!f)return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,f);
+  for(const[a,fmt]of[[gl.COLOR_ATTACHMENT0,HF],[gl.DEPTH_ATTACHMENT,Z]]){
+   const r=gl.createRenderbuffer();if(!r)break;
+   this.RB.push(r);gl.bindRenderbuffer(gl.RENDERBUFFER,r);
+   gl.renderbufferStorageMultisample(gl.RENDERBUFFER,count,fmt,w,h);
+   gl.framebufferRenderbuffer(gl.FRAMEBUFFER,a,gl.RENDERBUFFER,r)
+  }
+  if(this.RB.length===2&&gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE)this.fM=f;
+  else{gl.deleteFramebuffer(f);for(const r of this.RB)gl.deleteRenderbuffer(r);this.RB=[]}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+ }
+ resize(){const gl=this.gl,d=min(window.devicePixelRatio||1,this.q.dpr,Math.sqrt((this.q.px??4.2e6)/max(1,this.cv.clientWidth*this.cv.clientHeight)))*this.q.scale,ow=this.cv.clientWidth*d,oh=this.cv.clientHeight*d,mx=min(1,Math.sqrt((this.q.mx??1e9)/max(1,ow*oh))),w=max(64,Math.round(ow*mx)),h=max(64,Math.round(oh*mx));
+  const key=[w,h,this.q.msaa,this.q.refl].join();if(key===this.key)return;
+  const reuse=this.w===w&&this.h===h&&this.lastRefl===this.q.refl;
+  this.key=key;this.lastRefl=this.q.refl;
+  const HF=this.hf?gl.RGBA16F:gl.RGBA8,Z=gl.DEPTH_COMPONENT24;
+  if(!reuse){
+   for(const t of this.T??[])gl.deleteTexture(t);
+   for(const f of this.F??[])gl.deleteFramebuffer(f);
+   this.cv.width=w;this.cv.height=h;this.w=w;this.h=h
+  }
+  this.multisample(w,h,HF,Z);
+  // Без фактического сглаживания не подчёркиваем лесенки на проводах.
+  this.shp=min(.8,max(0,((window.devicePixelRatio||1)*this.cv.clientWidth/w-1)*2.2))*(this.fM?1:.5);
+  if(reuse)return;
+  this.T=[];this.F=[];const T=(...a)=>{const t=this.tex(...a);this.T.push(t);return t},F=(t,z)=>{const f=this.fbo(t,z);this.F.push(f);return f};
   this.tC=T(w,h,HF);this.tD=T(w,h,Z,{min:gl.NEAREST,mag:gl.NEAREST});this.fR=F(this.tC,this.tD);
-  if(this.q.msaa>1){const s=min(this.q.msaa,gl.getInternalformatParameter(gl.RENDERBUFFER,HF,gl.SAMPLES)?.[0]??0);if(s>1){this.fM=gl.createFramebuffer();this.F.push(this.fM);gl.bindFramebuffer(gl.FRAMEBUFFER,this.fM);for(const[a,f]of[[gl.COLOR_ATTACHMENT0,HF],[gl.DEPTH_ATTACHMENT,Z]]){const r=gl.createRenderbuffer();this.RB.push(r);gl.bindRenderbuffer(gl.RENDERBUFFER,r);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,s,f,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,a,gl.RENDERBUFFER,r)}if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)this.fM=null}else this.fM=null}else this.fM=null;
   const rw=this.lite&&!this.q.refl?64:max(32,w>>1),rh=this.lite&&!this.q.refl?64:max(32,h>>1);this.rw=rw;this.rh=rh;this.tR=T(rw,rh,HF,{lv:min(7,1+Math.floor(Math.log2(max(rw,rh)))),min:gl.LINEAR_MIPMAP_LINEAR});this.fRf=F(this.tR,T(rw,rh,Z,{min:gl.NEAREST,mag:gl.NEAREST}));
   this.tAO=T(rw,rh,gl.R8);this.fAO=F(this.tAO);this.bl=[];let a=w,b=h;for(let i=0;i<6;i++){a=max(4,a>>1);b=max(4,b>>1);const t=T(a,b,HF),t2=T(a,b,HF);this.bl.push({t,f:F(t),t2,f2:F(t2),w:a,h:b})}
   if(!this.ex){this.ex=[0,1].map(()=>{const t=this.tex(1,1,HF,{min:gl.NEAREST,mag:gl.NEAREST});const f=this.fbo(t);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);return{t,f}});this.ei=0}gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
