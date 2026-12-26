@@ -405,7 +405,7 @@ G.frame=(dt,test)=>{G.dt=dt;G.t+=dt;G.props.length=0;/* в вагоне снач
  return ppl};
 // ── скорость: держим 60 кадров. Ступени качества вниз и обратно вверх, ступень помним до следующего захода ──
 const mob=matchMedia('(pointer:coarse)').matches,LV=(mob?[[1.6,4,1,1,0],[1.33,4,1,1,0],[1.33,0,1,1,0],[1.33,0,1,0,0],[1.15,0,1,0,0],[1,0,1,0,0]]:[[1,4,1,1,1],[.86,4,1,1,1],[.8,2,1,1,1],[.72,2,1,0,.5],[.62,0,1,0,0],[.5,0,0,0,0],[.42,0,0,0,0]]).map(q=>({scale:q[0],msaa:q[1],refl:q[2],ao:q[3],rel:q[4]}));
-const gv={ms:[],bad:0,good:0,rest:0,from:0,base:0,up:-99,mem:0};// mem — до какой ступени дошли в прошлый раз
+const gv={ms:[],bad:0,good:0,from:0,base:0,bt:0,up:-99,mem:0,key:'',R:{},W:{}};// mem — до какой ступени дошли в прошлый раз; R и W — для каждого места: до какой секунды не трогаем ступень и какие кадры были, когда так решили
 // ниже этой ступени не опускаемся никогда: лучше реже кадр, чем мыло вместо города
 // телефон входит со ступени 3, а сглаживание и тени в углах (0–2) включаем уже на прогулке, по ступеньке: так и память, и кадры видно заранее
 const DNO=mob?5:0,VH=mob?3:0;
@@ -417,23 +417,31 @@ function resetWindow(){gv.ms.length=gv.good=gv.bad=gv.stalls=0}
 let resumed=true;
 document.addEventListener('visibilitychange',()=>{resumed=true;resetWindow()});
 function govern(raw){
- if(window.TEST_Q||!G.texOk&&!mob||G.t<gv.rest||!(raw>0))return;
+ if(window.TEST_Q||!G.texOk&&!mob||!(raw>0))return;
  if(raw>=400){
   if(gv.stalls)resetWindow();
   gv.stalls=1;
   return
  }
- gv.stalls=0;gv.ms.push(raw);const N=mob?30:48;if(gv.ms.length<N)return;const a=gv.ms.sort((x,y)=>x-y),ms=a[N*.625|0];gv.ms=[];
- // телефон на ступенях 4 и 5 рисует размыто. Наверх зовём уже с 42 кадров: следующая ступень тяжелее на треть и 30 удержит
+ gv.stalls=0;
+ // другое место или праздник — другая картинка: выводы о ступенях у каждого места свои
+ const key=G.zone+(G.NY?.k?'+':'');if(key!==gv.key){gv.key=key;gv.base=0;resetWindow()}
+ gv.ms.push(raw);const N=mob?30:48;if(gv.ms.length<N)return;const a=gv.ms.sort((x,y)=>x-y),ms=a[N*.625|0],sr=a.slice(0,N*.9|0).reduce((x,y)=>x+y)/(N*.9|0);gv.ms=[];// ms — обычный кадр, sr — среднее без редких рывков: им и меряем, стало ли легче
+ // экономия заряда: Сафари сам держит ровно 30 кадров, сколько ни убавляй. Картинка тут ни при чём, поэтому ступени идут вверх как обычно
+ const rov=mob&&a[N*.1|0]>30&&a[N*.9|0]<37;gv.fs=max(0,min(90,(gv.fs??0)+a.filter(x=>x<25).length-rov));/* недавно были быстрые кадры: экран ни при чём, это тяжёлая картинка */if(G.lv>2)gv.lk=rov&&!gv.fs;const sam=rov&&gv.lk;
+ if(G.t<(gv.R[key]??0)){if(!(sr>34&&sr>gv.W[key]*(G.t-gv.bt<6?1.12:1.25)))return;gv.R[key]=gv.base=0}// решили не трогать, но стало заметно хуже, чем тогда: решаем заново
+ // телефон на ступенях 4 и 5 рисует размыто. Наверх зовём уже с 42 кадров: следующая ступень тяжелее не больше чем на треть и 30 удержит
  const mut=mob&&G.lv>3;
- if(ms>(mut?24:19.5)){gv.good=0;if(++gv.bad<2&&ms<34)return;
+ if((mut?sr>24:ms>19.5||sr>34||G.lv<2&&sr>21)&&!sam){gv.good=0;if(++gv.bad<2&&sr<34)return;
+  if(G.t-gv.bt>6)gv.base=0;// сравниваем только с тем, что было только что: за шесть секунд человек успевает повернуться к другой улице
   // две ступени вниз не помогли: значит, кадры ограничивает сам экран или процессор. Возвращаем красоту
-  if(gv.base&&G.lv>=gv.from+2&&ms>gv.base*.93){level(gv.from);gv.base=0;gv.rest=G.t+(gv.n=(gv.n??0)*3+300);return}
+  if(gv.base&&G.lv>=gv.from+2&&sr>gv.base*.93){level(gv.from);gv.base=0;gv.bt=G.t;gv.W[key]=sr;gv.R[key]=G.t+(gv.n=(gv.n??0)*3+300);return}
   // телефон: чёткость (ступени 4 и 5) отдаём, только если меньше 30 кадров. При 45–55 оставляем её: мыло заметнее, чем пара кадров
-  if(mob&&G.lv>=3){if(ms>34&&G.lv<DNO){gv.base=ms;gv.from=G.lv;gv.low=G.t+(gv.pau=min(240,(gv.pau??8)*2));level(G.lv+2)}return}
-  if(!gv.base){gv.base=ms;gv.from=G.lv}
-  if(G.t-gv.up<16)gv.hold=G.t+240;if(G.lv<DNO)level(G.lv+(ms>34&&G.lv?2:1))}
- else{gv.bad=gv.base=0;if((mut||ms<17.8)&&G.lv>(TEL?.top()??0)&&++gv.good>=(mob?G.lv>gv.mem?2:6:26)&&!((mut?gv.low:gv.hold)>G.t)){gv.up=G.t;level(G.lv-1)}}}
+  if(mob&&G.lv>=3&&(sr<=34||G.lv===DNO))return;
+  if(!gv.base){gv.base=sr;gv.from=G.lv}gv.bt=G.t;
+  if(mob&&G.lv>=3){if(G.t-gv.up<8)gv.fs=90;if(G.lv===3||G.t-gv.up<8)gv.pau=min(240,(gv.pau??8)*2);gv.low=G.t+gv.pau;level(G.lv+1);return}
+  if(G.t-gv.up<16)gv.hold=G.t+240;if(G.lv<DNO)level(sr>34&&G.lv?3:G.lv+1)}
+ else{gv.bad=gv.base=0;if((mut||sam||ms<17.8)&&G.lv>(TEL?.top()??0)&&++gv.good>=(mob?G.lv>gv.mem?2:6:26)&&!((mut?gv.low:gv.hold)>G.t)){gv.up=G.t;level(G.lv-1)}}}
 // телефон: новый кадр не ставим, пока видеокарта не разобралась с позапрошлым. Иначе очередь растёт, а с ней встаёт весь айфон
 const FQ=[],late=t=>{const g=R.gl;while(FQ.length){const[f,a]=FQ[0];if(g.clientWaitSync(f,0,0)===g.TIMEOUT_EXPIRED&&t-a<3000)break;g.deleteSync(f);FQ.shift()}return FQ.length>1};
 function loop(ts){requestAnimationFrame(loop);const off=document.hidden||!G.play||TEL?.busy||G.hot;if(TEL&&!off&&late(ts))return;const dt=min(.05,(ts-last)/1000||.016);const raw=ts-last;last=ts;
