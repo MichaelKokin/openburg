@@ -27,8 +27,8 @@ export function most(m){const R=rng(1784),S=BR.S,W=8.75,yf=s=>arch(s)+.004,G0=()
      for(const e of[-1,1]){const c=[];for(let j=0;j<7;j++){const t=j/6,g=-PI/2+e*-t*PI*1.55,rr=.078*(1-t*.62);c.push([h+e*.088+cos(g)*rr*1,.845+sin(g)*rr,0])}m.tube(c,.009,3);m.tube(c.map(([x,yy])=>[x,1.47-yy,0]),.009,3);m.tube([[h-e*h*.94,.13,0],[h+e*h*.94,.72,0]],.0085,3)}m.box(h-.03,.395,-.02,h+.03,.455,.02,'xXyYzZ',9);for(const e of[-1,1]){const c=[];for(let j=0;j<5;j++){const g=PI*j/4;c.push([h+e*h*.5+cos(g)*.085,.13+sin(g)*.1,0])}m.tube(c,.008,3)}}m.pop()}}m.pop()}
  m.pop();m.end();
  // арки и опоры
- m.begin('мост камень','fon');m.push().T(FX+BR.c[0],0,BR.c[1]).RY(BR.a);const ys=FW+.35,A=[[-17.85,9.35,-.5],[0,5.5,-.16],[17.85,9.35,-.5]],N=2.45;const curve=([c,h,yc],n)=>{const o=[];for(let i=0;i<=n;i++){const g=PI*(1-i/n),u=cos(g),v=sin(g);o.push([c+h*Math.sign(u)*Math.abs(u)**(2/N),ys+(yc-ys)*Math.abs(v)**(2/N)])}return o};
- const intr=s=>{for(const[c,h,yc]of A){const u=Math.abs(s-c)/h;if(u<1)return ys+(yc-ys)*(1-u**N)**(1/N)}return null};
+ m.begin('мост камень','fon');m.push().T(FX+BR.c[0],0,BR.c[1]).RY(BR.a);const ys=FW+.35,A=[[-17.85,9.35,-.5],[0,5.5,-.16],[17.85,9.35,-.5]],N=2.45;const curve=([c,h,yc],n)=>{const o=[];for(let i=0;i<=n;i++){const g=PI*(1-i/n),u=cos(g),v=sin(g);o.push([c+h*Math.sign(u)*Math.pow(Math.abs(u),2/N),ys+(yc-ys)*Math.pow(Math.abs(v),2/N)])}return o};
+ const intr=s=>{for(const[c,h,yc]of A){const u=Math.abs(s-c)/h;if(u<1)return ys+(yc-ys)*Math.pow(1-Math.pow(u,N),1/N)}return null};
  for(const a of A){const n=a[1]>8?34:22,C=curve(a,n),F=[[a[0]-a[1],FW-1],...C,[a[0]+a[1],FW-1]];// свод
   // ряды клинчатых камней с тёмными швами, у воды мокрая полоса
   const Q0=rng(59),z1=W+.05,wet=y=>lerp(.5,1,Math.min(1,Math.max(0,(y-FW-.1)/.4)));let L=0;for(let i=0;i<F.length-1;i++){const p=F[i],q=F[i+1],l=hyp(q[0]-p[0],q[1]-p[1]),nx=(q[1]-p[1])/l,ny=-(q[0]-p[0])/l,at=(t,o)=>[lerp(p[0],q[0],t)+nx*o,lerp(p[1],q[1],t)+ny*o];
@@ -91,7 +91,7 @@ export function cirk(m,near){const R=rng(1877),Y=0xe3d2ac,WH=0xf0e9d8,GY=0x8d949
  for(const e of[-1,1]){m.tube([[.57,2.55,e*.07],[.56,2.71,e*.09]],t=>.036*(1-t)+.004,4);m.tube([[-.36,1.02,e*.14],[-.12,.74,e*.17],[-.38,.44,e*.17],[-.31,.1,e*.17]],t=>t<.5?.18-.22*t:.07-.02*t,7);m.push().T(-.29,.1,e*.17);m.lathe([[.085,0],[.06,.12]],8);m.pop();m.tube([[.36,1.62,e*.13],[.74,1.68+e*.09,e*.15],[.84,1.36+e*.12,e*.15],[.72,1.2+e*.14,e*.15]],t=>.11-.065*t,6)}
  m.tube([[-.46,1.05,0],[-.72,1.1,0],[-.93,.8,0],[-.92,.38,0],[-.8,.12,0]],t=>.045+.075*sin(PI*Math.min(1,t*1.1)),7);for(let k=0;k<6;k++)m.tube([[.22+k*.065,1.92+k*.125,0],[.05+k*.07,1.95+k*.115,(k%2?.05:-.05)],[-.02+k*.08,1.78+k*.12,(k%2?.09:-.09)]],t=>.05-.035*t,5);m.pop();
  // серо-бежевый бивень на тротуаре
- m.push().T(9.2,0,6.6);m.set(M.STONE,0x8f8a84);m.lathe([[.5,0],[.48,.1],[.3,.12]],12);m.set(M.SMOOTH,0xa3917c);m.tube([[0,.05,0],[.02,.55,0],[.1,1.1,0],[.28,1.65,0],[.56,2.15,0],[.92,2.6,0],[1.12,2.78,0]],t=>.27*(1-t)**.75+.025,11);m.pop();
+ m.push().T(9.2,0,6.6);m.set(M.STONE,0x8f8a84);m.lathe([[.5,0],[.48,.1],[.3,.12]],12);m.set(M.SMOOTH,0xa3917c);m.tube([[0,.05,0],[.02,.55,0],[.1,1.1,0],[.28,1.65,0],[.56,2.15,0],[.92,2.6,0],[1.12,2.78,0]],t=>.27*Math.pow(1-t,.75)+.025,11);m.pop();
  m.pop();m.end();
  // афиша «Сегодня в цирке»: тёмная рама с козырьком, рисованный плакат, герб и ковка сверху, за ней газон
  m.begin('цирк афиша','fon');m.push().T(FX-73.4,0,-39.4).RY(.62);m.set(M.GRASS,0x8a9a62);m.quad([-7,.05,-.3],[14,0,0],[0,0,-2.4],2);m.set(M.METAL,0x16181b);m.box(-6.4,.85,-.28,6.4,4.6,0,'xXyYzZ',2.4);m.box(-6.75,4.55,-.45,6.75,4.95,1.05,'xXyYzZ',2.4);for(const x of[-5.8,-2.9,0,2.9,5.8])m.box(x-.12,0,-.32,x+.12,.85,-.06,'xXzZ',9);

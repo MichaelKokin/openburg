@@ -215,7 +215,7 @@ export function nevaEggs(K){const{G,PN,add,say,speak,stamp:st0,give,take,pay,pur
    let k='A',y=0;if(b.k){k=sin(G.t*7+b.ph)>.1?'B':'A'}else{b.yaw+=ang((b.go??0)-b.yaw)*min(1,dt*5);b.x+=sin(b.yaw)*.28*dt;b.z+=cos(b.yaw)*.28*dt;y=abs(sin(G.t*9+b.ph))*.004}
    const X=F.x+b.x,Z=F.z+b.z;S.props.push({k:'pig'+k,m:m4(X,y,Z,b.yaw,0,0,1.06),amb:F.amb,zone:'cen'});if(d<30)S.shadows.push(X,.012,Z,.13,0,0,0,.5)}};
  // ── полуденный выстрел: сначала дымок над бастионом, потом звук. Свет быстрее ──
- const BAST={cen:[CX+670,-1460],br:[BX+238,-872]};const gun={st:0,t:0,cnt:50,day:0,chk:0};
+ const BAST={cen:[CX+670,-1460],br:[BX+101,-557]};const gun={st:0,t:0,cnt:50,day:0,chk:0};
  const shoot=()=>{const b=BAST[G.zone];if(!b||gun.st)return;Object.assign(gun,{st:1,t:0,z:G.zone,day:1,b,wait:hypot(b[0]-p.x,b[1]-p.z)/340})};
  // люди вздрагивают и смотрят на часы, потом идут дальше
  const react=n=>{if(n.ne||n.h2||n.trm||n.pause||G.tk?.n===n||n===W.old||/^(curb|guitar|read|recite|sit|cry|kiss)/.test(n.k)||n.hold?.startsWith('umb'))return;n.ne=1;const s={k:n.k,k0:n.k0,walk:n.walk,path:n.path,yaw0:n.yaw0},d=random()*.3;later(d,()=>{n.walk=0;n.path=null;n.k=n.k0='duck';n.yaw0=n.yaw});later(d+.5,()=>{n.k=n.k0='clock'});later(d+3+random()*1.8,()=>{Object.assign(n,s);n.ne=0})};

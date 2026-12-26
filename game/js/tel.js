@@ -2,8 +2,7 @@
 // Поэтому здесь всё по одному: на видеокарте только та часть города, где вы стоите (kuski.js), прежняя выгружается
 // ДО того, как строится новая; картинки людей и неба мельче, лишние отпускаются; лендинг ничего не грузит, пока не открыли карточку места.
 // Настольная версия этот файл не трогает: tel() вызывается только на телефоне. ───
-import {Renderer} from './render.js';import {CH} from './folk.js';import {TX,HAIR} from './cast.js';import {A,AH,drawAtlas,local,fonts} from './atlas.js';import * as Z from './astc.js';import * as Y from './bayty.js';import {feed,take} from './zaran.js';import {HEAD,QUAD} from './shaders.js';
-const FOTO=HEAD+`uniform sampler2D uS;uniform float uR;out vec4 o;void main(){vec2 p=gl_FragCoord.xy/uR;p.y=clamp(p.y,.5/uR,1.-.5/uR)/3.;o=vec4(texture(uS,p).rgb,texture(uS,p+vec2(0.,2./3.)).r);}`;
+import {Renderer} from './render.js';import {CH} from './folk.js';import {TX,HAIR} from './cast.js';import {A,AH,drawAtlas,local,fonts} from './atlas.js';import * as Z from './astc.js';import * as Y from './bayty.js';import {feed,take} from './zaran.js';import {FOTO,QUAD} from './shaders.js';
 const P=Renderer.prototype,{min,max,abs,hypot,ceil}=Math,RAW={premultiplyAlpha:'none',colorSpaceConversion:'none'};
 const frames=n=>new Promise(r=>{let i=0;const f=()=>++i>n?r():setTimeout(f,17);f()}),clear=b=>{try{b.transfer?.(0)}catch{}};
 // уменьшенная картинка: сразу при раскрытии, а где браузер так не умеет — через холст

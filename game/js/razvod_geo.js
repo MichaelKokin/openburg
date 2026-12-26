@@ -98,13 +98,12 @@ export function fermy(m){m.begin('мост фермы','br');m.push().T(BX,0,0);
 // лампы у подножия чугунных перил
 export const feet=(m,xs)=>{for(const x of xs)for(const s of[-1,1])foot(m,x,s*11.66)};
 // ── берега: линия гранита по обеим сторонам реки, земля кончается ровно у стенки ──
-export const BANK={S:[[-930,-1500],[-900,-1420],[-705,-937],[-500,-480],[-300,-60],[-291,-14],[-291,14],[-300,60],[-250,480],[-150,960],[-80,1400],[40,1900]],N:[[340,-300],[322,-190],[300,-60],[291,-14],[291,14],[300,60],[318,300],[392,520],[560,820],[760,1200],[812,1300]]},NEAR=110;
+export const BANK={S:[[-930,-1500],[-900,-1420],[-705,-937],[-500,-480],[-318,-245],[-307,-151],[-300,-60],[-291,-14],[-291,14],[-300,60],[-250,480],[-150,960],[-80,1400],[40,1900]],N:[[590,-543],[574,-373],[555,-297],[528,-219],[505,-170],[487,-145],[461,-131],[320,-106],[305,-92],[300,-60],[291,-14],[291,14],[300,60],[318,300],[392,520],[560,820],[760,1200],[812,1300]]},NEAR=110;
 export const bank=(P,z)=>{let i=0;while(i<P.length-2&&z>P[i+1][1])i++;const[a,b]=[P[i],P[i+1]];return a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1])};
 // лист земли: строки по z, в каждой строке свои x
-function sheet(m,zs,f,y){const b=m.n;let W=0;for(const z of zs){const X=f(z);W=X.length;for(const x of X)m.v(x,y,z,0,1,0,x,z)}for(let j=0;j<zs.length-1;j++)for(let i=0;i<W-1;i++){const a=b+j*W+i;m.tri(a,a+W,a+W+1);m.tri(a,a+W+1,a+1)}}
+function sheet(m,zs,f,y){const b=m.n;let W=0;for(const z of zs){const X=f(z);W=X.length;for(const x of X)m.v(x,y.call?y(x):y,z,0,1,0,x,z)}for(let j=0;j<zs.length-1;j++)for(let i=0;i<W-1;i++){const a=b+j*W+i;m.tri(a,a+W,a+W+1);m.tri(a,a+W+1,a+1)}}
 const rows=(P,z0,z1,d)=>[...new Set([z0,z1,...P.map(p=>p[1]),...Array.from({length:floor((z1-z0)/d)},(_,i)=>z0+(i+1)*d)])].filter(z=>z>=z0&&z<=z1).sort((a,b)=>a-b),TT=[0,.3,.55,.75,.88,.95,1];
-export function landS(m){const S=BANK.S;m.set(M.ASPHALT,0x807e7a);for(const[a,b,k]of[[-1500,-NEAR,0],[-NEAR,NEAR,56],[NEAR,1900,0]])sheet(m,rows(S,a,b,60),z=>TT.map(t=>lerp(-1500,bank(S,z)-k,t)),-.05);for(const s of[-1,1])sheet(m,(s>0?rows(S,11.7,NEAR,3.5):rows(S,-NEAR,-11.7,3.5)),z=>{const x=bank(S,z);return Array.from({length:16},(_,i)=>x-56.4+i*3.52)},0)}
-export function landN(m){const N=BANK.N;m.set(M.ASPHALT,0x807e7a);sheet(m,rows(N,-300,1300,60),z=>TT.map(t=>lerp(bank(N,z),1218,1-TT[TT.length-1-TT.indexOf(t)])),-.05)}
+export function landS(m){const S=BANK.S;m.set(M.ASPHALT,0x807e7a);for(const[a,b,k]of[[-1500,-NEAR,0],[-NEAR,NEAR,'п'],[NEAR,1900,0]])sheet(m,rows(S,a,b,60),z=>TT.map(t=>lerp(-1500,k?-440:bank(S,z),t)),-.05);for(const s of[-1,1])sheet(m,(s>0?rows(S,11.7,NEAR,3.5):rows(S,-NEAR,-11.7,3.5)),z=>{const x=bank(S,z);return Array.from({length:24},(_,i)=>lerp(-440,x,i/23))},.06);sheet(m,[-11.7,-6,0,6,11.7],()=>Array.from({length:16},(_,i)=>lerp(-440,-360,i/15)),(x)=>x>-361?0:.06)}
 // набережная у моста: отсюда смотрят разводку. Стенка с валиком, парапет из блоков, гранитный тротуар, фонари у проезжей части
 export function embank(m){const L0=[];m.begin('набережная у моста','br');m.push().T(BX,0,0);
  for(const s of[-1,1]){const P=[[-291,14*s],[-300,60*s],[bank(BANK.S,NEAR*s),NEAR*s]];let run=0;for(let i=0;i<2;i++){const[a,b]=[P[i],P[i+1]],L=Math.hypot(b[0]-a[0],b[1]-a[1]);m.push().T(a[0],0,a[1]).RY(-Math.atan2(b[1]-a[1],b[0]-a[0]));

@@ -1,5 +1,5 @@
 // Выгрузка сцены для расчёта света
-import {readFileSync,writeFileSync} from 'node:fs';import {M} from '../game/js/mesh.js';
+import {readFileSync,writeFileSync} from 'node:fs';import '../game/js/mat.js';import {M} from '../game/js/mesh.js';
 const out=process.argv[2],W=process.argv[3]??'';// place:имя — место из game/places
 const place=async id=>{const rd=f=>JSON.parse(readFileSync(new URL('../game/places/'+id+'/'+f,import.meta.url),'utf8')),def=rd('place.json'),K=await import('../game/js/mesto_kit.js'),b=await import('../game/places/'+id+'/build.js'),p=def.pics?await import('../game/places/'+id+'/pics.js'):null;return K.make(def,rd('topo.json'),b.default,p?.default).m};
 const m=W.startsWith('place:')?await place(W.slice(6)):W==='center'?(await import('../game/js/center.js')).buildCenter():W==='fontanka'?(await import('../game/js/fontanka.js')).buildFontanka():(await import('../game/js/world.js')).buildWorld();const n=m.n;

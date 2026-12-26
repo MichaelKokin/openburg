@@ -1,5 +1,6 @@
 // Картинки для телефона в формате, который видеокарта читает сжатыми (ASTC): вывески, стены, картинки мест, люди, листва.
 // Несжатыми они занимали больше ста мегабайт видеопамяти, и айфон закрывал вкладку.
+// Вывески и картинки мест кладём ещё и обычными картинками (assets/t/list.webp, m_место.webp): их берёт Сафари на компьютере.
 // node tools/pack_astc.mjs [лист] [стены] [места] [люди]   — без слов делает всё; проверка свежести: node tools/pack_astc.mjs проверка
 // Нужны Playwright с Хромиумом и Питон (PY=путь) с пакетами astc-encoder-py, numpy, pillow.
 import fs from 'fs';import path from 'path';import http from 'http';import os from 'os';import crypto from 'crypto';import {spawnSync} from 'child_process';import {createRequire} from 'module';import {fileURLToPath} from 'url';

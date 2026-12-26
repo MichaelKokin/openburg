@@ -71,6 +71,12 @@ def raw(n, w, h):
     return np.concatenate([np.fromfile(p, np.uint8) for p in f]).reshape(h, w, 4)
 
 
+def web(k, x):  # тот же лист обычной картинкой: для Сафари на компьютере
+    f = f'{G}assets/t/{k}.webp'
+    Image.fromarray(x[..., :3]).save(f, quality=90, method=5, use_sharp_yuv=True)
+    return f'{k}.webp: {os.path.getsize(f) / 2**20:.2f} МБ'
+
+
 jobs = []
 for k in want:
     m = M['meta'].get(k)
@@ -79,10 +85,13 @@ for k in want:
             x = np.full((m['H'], m['w'], 4), 255, np.uint8)
             x[..., :3] = 136
             x[:m['h']] = raw('list', m['w'], m['h'])
-            return save('list', [x], 8, True, 7, r=m['r'])
+            return save('list', [x], 8, True, 7, r=m['r']) + '\n' + web('list', x[:m['h']])
         jobs.append(f)
     elif k.startswith('m_'):
-        jobs.append(lambda k=k, m=m: save(k, [raw(k, m['w'], m['h'])], 8, True, 7, r=m['r'], y=m['y']))
+        def f(k=k, m=m):
+            x = raw(k, m['w'], m['h'])
+            return save(k, [x], 8, True, 7, r=m['r'], y=m['y']) + '\n' + web(k, x)
+        jobs.append(f)
     elif k == 'steny':
         def g(c):
             L = [np.fromfile(f'{D}/steny_{c}{l}', np.uint8).reshape(1024, 1024, 4) for l in range(17)]

@@ -2,7 +2,7 @@
 // Переделывать после каждой правки геометрии (world, venues, street, liteyny, bridge, skver, center*, singer*, dome, fontanka, kuski); проверка: node tools/pack_geo.mjs проверка
 import fs from 'fs';import zlib from 'zlib';import path from 'path';import crypto from 'crypto';import assert from 'assert';import {fileURLToPath} from 'url';
 import {Worker,isMainThread,workerData,parentPort} from 'worker_threads';
-import {part} from '../game/js/kuski.js';import {QP,QU,guess,open1,size1,gotovo} from '../game/js/gotovo.js';import {MATS} from '../game/js/shaders.js';
+import '../game/js/mat.js';import {part} from '../game/js/kuski.js';import {QP,QU,guess,open1,size1,gotovo} from '../game/js/gotovo.js';import {MATS} from '../game/js/shaders.js';
 const R=path.dirname(path.dirname(fileURLToPath(import.meta.url))),T=R+'/game/assets/t/',ALL={'m-':['m','-'],ms:['m','s'],ml:['m','l'],mb:['m','b'],cena:['cen','a'],cenb:['cen','b'],fon:['fon',''],veshi:['veshi','']},PL=JSON.parse(fs.readFileSync(R+'/game/places/index.json')).map(p=>p.id);
 // места из game/places: свет считан по этой же сборке. Телефон, который строит дом сам, может ошибиться на пару точек, и свет к нему не подойдёт
 for(const id of PL)ALL['p_'+id]=['p',id];const key=k=>PL.includes(k)?'p_'+k:k;
@@ -28,10 +28,10 @@ async function one(id){globalThis.fetch=async u=>new Response(fs.readFileSync(fi
  const J=JSON.stringify({o:flat(o),C});
  const j=Buffer.from(J),l=Buffer.alloc(4);l.writeUInt32LE(j.length);const z=zlib.gzipSync(Buffer.concat([l,j,...A,...B]),{level:9});return{id,z,C:C.length,v,raw,j:j.length,a:A.reduce((a,b)=>a+b.length,0),o}}
 // от каких файлов зависит сборка: всё, что тянет за собой kuski.js
-const GOROD=['world.js','venues.js','street.js','liteyny.js','center.js','fontanka.js','gotovo.js','props.js'];
+const GOROD=['mat.js','world.js','venues.js','street.js','liteyny.js','center.js','fontanka.js','gotovo.js','props.js'];
 function src(L){const S=new Set(),J=R+'/game/js/',go=f=>{if(S.has(f)||!fs.existsSync(J+f))return;S.add(f);for(const m of fs.readFileSync(J+f,'utf8').matchAll(/(?:from|import\()\s*'\.\/([\w.]+\.js)'/g))go(m[1])};L.forEach(go);return[...S].sort()}
 const sum=(L,D='')=>{const h=crypto.createHash('sha1');for(const f of src(L))h.update(f+'\0').update(fs.readFileSync(R+'/game/js/'+f));for(const f of D?['place.json','topo.json','build.js','pics.js']:['../../js/kuski.js']){const q=R+'/game/places/'+(D||'x')+'/'+f;if(fs.existsSync(q)||!D)h.update(f+'\0').update(fs.readFileSync(D?q:R+'/game/js/kuski.js'))}return h.digest('hex').slice(0,12)};
-const sums=()=>({s:sum(GOROD),...Object.fromEntries(PL.map(p=>['p_'+p,sum(['mesto_kit.js','gotovo.js'],p)]))});
+const sums=()=>({s:sum(GOROD),...Object.fromEntries(PL.map(p=>['p_'+p,sum(['mat.js','mesto_kit.js','gotovo.js'],p)]))});
 if(!isMainThread){const r=await one(workerData);const f=T+'geo_'+r.id+'.bin';fs.writeFileSync(f,r.z);/* и сразу читаем тем же путём, что телефон */globalThis.fetch=async()=>new Response(r.z);let n=0;const o=await gotovo(f,()=>n++),same=(a,b,p)=>{if(b===undefined)return a===undefined;if(b&&typeof b==='object'){assert.equal(a?.constructor,b.constructor,p);const K=Object.keys(b);for(const k of K)same(a[k],b[k],p+'.'+k)}else assert(Object.is(a,b)||a===b,p+' '+a+' '+b)};same(o,r.o,'o');assert.equal(n,r.C);parentPort.postMessage({...r,o:0,z:r.z.length})}
 else{const a=process.argv.slice(2),M=T+'geo.json';if(a[0]==='проверка'){const j=JSON.parse(fs.readFileSync(M)),n=sums(),bad=Object.keys(n).filter(k=>n[k]!==j[k]);console.log(bad.length?'ГОТОВАЯ СБОРКА УСТАРЕЛА ('+bad.map(k=>k==='s'?'город':k.slice(2)).join(', ')+'): node tools/pack_geo.mjs':'готовая сборка свежая');process.exit(bad.length?1:0)}
  const L=(a.length?a.map(key):Object.keys(ALL)).slice(),was=fs.existsSync(M)?JSON.parse(fs.readFileSync(M)):{},done=new Set(L),n=sums();const run=async()=>{while(L.length){const id=L.shift();await new Promise((ok,no)=>{const w=new Worker(new URL(import.meta.url),{workerData:id});w.on('message',r=>{console.log(r.id.padEnd(5),r.C,'кусков ·',(r.v/1e6).toFixed(2),'млн точек · сырое',(r.raw/2**20).toFixed(1),'→',(r.z/2**20).toFixed(2),'МБ · описание',(r.j/1024|0)+'к · сетки',(r.a/1024|0)+'к')});w.on('error',no);w.on('exit',c=>c?no(new Error(id+' '+c)):ok())})}};

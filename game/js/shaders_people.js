@@ -52,13 +52,13 @@ void main(){if(uClip>.5&&vP.y<uPY)discard;if(uArms>.5&&vK.y<.35)discard;vec3 Ng=
  vec3 r=c*E*md*aoc;float sv=0.;
  if(uSunC.r>.002){sv=sunV(vP,Ng)*smoothstep(.01,.07,A4.a);float nl=dot(N,uSunD),ng=dot(Ns,uSunD);vec3 df=mix(vec3(max(nl,0.)),vec3(smoothstep(-.2,1.,ng),smoothstep(-.1,1.,ng)*.5+max(nl,0.)*.5,max(nl,0.)*.8+max(ng,0.)*.2),skin);r+=c*uSunC*sv*df*mix(vec3(1.),aoc,.4);if(hr>.5){float bk=pow(max(dot(-V,uSunD),0.),6.);r+=c*uSunC*sv*bk*1.6;}}
 #ifndef CHEAP
- float nv=max(dot(N,V),0.);vec3 env=A4.rgb+skyC*A4.a;vec3 F0=vec3(mix(.04,.028,skin));
+ float nv=clamp(dot(N,V),0.,1.);vec3 env=A4.rgb+skyC*A4.a;vec3 F0=vec3(mix(.04,.028,skin));
  if(hr>.5&&uHair+float(hd)>.5){vec3 t=uHair>1.5?normalize(vT):normalize(cross(N,normalize(vec3(.35,.12,1.))));t=normalize(t+N*(uHair>1.5?.34*(vn(vec2(vU.x*130.,vU.y*3.))-.5):.12*(vn(vec2(vR.x*9.,vR.z*9.))-.5)));vec3 s=vec3(0);for(int i=0;i<4;i++){if(i>=uLN)break;vec3 l=uLP[i].xyz-vP;float d2=dot(l,l);vec3 H=normalize(l/sqrt(d2)+V);float th=dot(t,H);s+=uLC[i]/max(d2,.3)*(pow(max(1.-th*th,0.),70.)*.05+pow(max(1.-th*th,0.),16.)*c*.16)*clamp(A4.g*4.,0.,1.);}if(sv>0.){vec3 H=normalize(uSunD+V);float th=dot(t,H);s+=uSunC*sv*(pow(max(1.-th*th,0.),90.)*.028+pow(max(1.-th*th,0.),18.)*c*.35);}r+=s*ao+env*c*.25*pow(1.-nv,2.);}
  else{vec3 sL=specL(vP,N,V,ro,F0,env);r+=sL*(ro>.8?.35:1.)*ao*mix(1.,.65+sp*2.,skin);if(sv>0.){vec3 H=normalize(uSunD+V);float a=ro*ro;r+=uSunC*sv*min(D(max(dot(N,H),0.),a)*F0.x*max(dot(N,uSunD),0.)*.35*mix(1.,.6+sp*2.4,skin),6.);}}
  float rim=pow(1.-nv,4.);r+=(E*.18+skyC*A4.a*.3)*rim*(sheen+.12+skin*.25)*ao;
- if(eye>.5){vec3 Rf=reflect(-V,normalize(mix(Ng,N,.3)));float F=.03+.6*pow(1.-max(dot(Ng,V),0.),5.);vec3 ev=mix(envIn(Rf,E),envOut(vP,Rf,A4.a),smoothstep(.02,.2,A4.a)*(1.-uIn));r+=ev*F*smoothstep(-.3,.3,Rf.y+.2)+specL(vP,Ng,V,.07,vec3(.04),env)*.7;}
+ if(eye>.5){vec3 Rf=reflect(-V,normalize(mix(Ng,N,.3)));float F=.03+.6*pow(1.-clamp(dot(Ng,V),0.,1.),5.);vec3 ev=mix(envIn(Rf,E),envOut(vP,Rf,A4.a),smoothstep(.02,.2,A4.a)*(1.-uIn));r+=ev*F*smoothstep(-.3,.3,Rf.y+.2)+specL(vP,Ng,V,.07,vec3(.04),env)*.7;}
 #endif
  // дух (P.ghost): цвета почти нет, один дым. Книзу редеет, к краям плотнее, внутри медленно тянется вверх
  if(uGh>0.){float l=dot(r,vec3(.32,.52,.16)),n=vn(vec2(vR.x*.045+vR.z*.04,vR.y*.04-uT*.22))*.6+vn(vec2(vR.x*.12-vR.z*.09,vR.y*.10-uT*.4))*.4,e=1.-abs(dot(N,V));
   r=mix(l*vec3(.94,.98,1.05),r,.16)*(1.+.35*e*e);al=clamp(uGh*smoothstep(2.,105.,vR.y)*mix(.62,1.2,n)*(.86+.5*e*e),0.,.97);}
- o=vec4(fog(r,vP),al);}`.replace('uniform float uWet2;','uniform float uWet2;uniform vec3 uEyeC;uniform vec3 uHrB;');
+ r=fog(r,vP);if(bad(r))r=fog(A4.rgb*.3,vP);o=vec4(r,al);}`.replace('uniform float uWet2;','uniform float uWet2;uniform vec3 uEyeC;uniform vec3 uHrB;');

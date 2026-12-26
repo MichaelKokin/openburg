@@ -15,7 +15,7 @@ export function pack(m,k,B=0){const {v0,v1,i0,i1,g0,g1,...o}=k,n=v1-v0,vb=new Ar
  const even=()=>{if(j&1){I[j]=I[j+1]=I[j+2]=0;j+=3}};
  // сначала сплошное, потом вырезное: рисуются разными программами (shaders.js)
  for(const k of[0,1]){if(k){let cut=false;for(let i=i0;i<i1&&!cut;i+=3)cut=!!CUT[m.nrm[m.idx[i]*4+3]];if(cut)even();io=j}for(let i=i0;i<i1;i+=3){const v=m.idx[i];if((CUT[m.nrm[v*4+3]]|0)===k){I[j++]=v-v0;I[j++]=m.idx[i+1]-v0;I[j++]=m.idx[i+2]-v0}}}
- /* листву перемешиваем карточками: вдали рисуем только начало списка, и крона редеет ровно */const th=j>io&&all22(m,i0,i1);if(th){const q=(j-io)/6|0,S=I.slice(io,io+q*6);let t=1;t=Math.max(1,Math.round(q*.618));while(gcd(t,q)>1)t++;for(let i=0;i<q;i++){const s=i*t%q*6;for(let c=0;c<6;c++)I[io+i*6+c]=S[s+c]}}
+ /* листву перемешиваем карточками: вдали рисуем только начало списка, и крона редеет ровно *//* у моста деревья и так дальние, карточки в них сосчитаны: если прореживать, от крон остаются клочья */const th=j>io&&k.zone!=='br'&&all22(m,i0,i1);if(th){const q=(j-io)/6|0,S=I.slice(io,io+q*6);let t=1;t=Math.max(1,Math.round(q*.618));while(gcd(t,q)>1)t++;for(let i=0;i<q;i++){const s=i*t%q*6;for(let c=0;c<6;c++)I[io+i*6+c]=S[s+c]}}
  if(g)even();const a=j;for(let i=0;i<g;i++)I[a+i]=m.gidx[g0+i]-v0;
  return{c:{...o,v0:B+v0,v1:B+v1,i0:0,i1:a,io,th,g0:0,g1:g},vb,ib:I.slice(0,a+g).buffer,w:I.BYTES_PER_ELEMENT}}
 // «машины street» тянутся на всю улицу и рисовались бы всегда. Режем такие куски там, где соседние вершины ничем не связаны:
