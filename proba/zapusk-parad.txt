@@ -1,0 +1,7 @@
+# телефон, новогодняя парадная: идём двадцать секунд. v=3 — тест 1, v=6 — позы по кругу, v=8 — позы по кругу и не больше одной новой картинки за кадр
+mr1 | ids=Парадная&walk=20&chit=5&reset&ng&zaly
+mr2 | ids=Парадная&walk=20&chit=5&reset&ng&zaly&v=6
+mr3 | ids=Парадная&walk=20&chit=5&reset&ng&zaly&v=3
+mr4 | ids=Парадная&walk=20&chit=5&reset&ng&zaly&v=8
+mr5 | ids=Подписные&walk=20&chit=5&reset&ng&zaly
+mr6 | ids=Подписные&walk=20&chit=5&reset&ng&zaly&v=8

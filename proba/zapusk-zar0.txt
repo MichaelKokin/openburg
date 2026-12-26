@@ -1,0 +1,4 @@
+# холодная видеокарта, карточку читаем 12 секунд. Игра как есть, пара к zar7
+mz1 | ids=Троицкий&walk=8&chit=12&reset&lim=170
+mz2 | ids=Некрасова&walk=8&chit=12&reset&ng&lim=170
+mz3 | ids=Парадная&walk=8&chit=3&reset
