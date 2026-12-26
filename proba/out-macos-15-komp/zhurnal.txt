@@ -1,0 +1,1477 @@
+1798308795.6 === СТРАНИЦА ОТКРЫТА, раз 1 · /?m=mz1&fps&kart=1&bench&coarse
+1798308802.4 mz1 3.45 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798308803.1 mz1 7.33 КАРТА 0 обход 0 ожила 4.73 · без остановок · nysn 300×150 clearRect 837 мс новый в 2.8
+1798308807.2 mz1 11.36 ЗАМЕР обход 0 масштаб 1 · плитка 384 точек, 36 шт · плитка 1/6 (макс 18) · без clip 1/9 (макс 29) · без fillRect 0/4 (макс 16) · без stroke 1/2 (макс 5) · без fill 1/7 (макс 23) · без clip+stroke 0/2 (макс 5) · без clip+stroke+fillRect+fill 0/0 (макс 1) · окон в средней плитке 348 · верхний холст 1/2 (макс 9) · чтение 0/0 (макс 0) · сдвиг слоя 0/11 (макс 11)
+1798308811.0 mz1 15.15 ЗАМЕР обход 0 масштаб 2.2 · плитка 384 точек, 36 шт · плитка 1/4 (макс 12) · без clip 1/10 (макс 19) · без fillRect 0/3 (макс 5) · без stroke 0/2 (макс 2) · без fill 1/4 (макс 6) · без clip+stroke 0/2 (макс 3) · без clip+stroke+fillRect+fill 0/0 (макс 1) · окон в средней плитке 691 · верхний холст 1/2 (макс 6) · чтение 0/0 (макс 0) · сдвиг слоя 0/8 (макс 8)
+1798308815.2 mz1 19.02 ЗАМЕР обход 0 масштаб 5 · плитка 384 точек, 36 шт · плитка 1/3 (макс 9) · без clip 1/12 (макс 27) · без fillRect 0/2 (макс 5) · без stroke 0/2 (макс 5) · без fill 1/4 (макс 10) · без clip+stroke 0/3 (макс 6) · без clip+stroke+fillRect+fill 0/0 (макс 1) · окон в средней плитке 292 · верхний холст 0/1 (макс 3) · чтение 0/0 (макс 0) · сдвиг слоя 0/9 (макс 10)
+1798308819.0 mz1 23.25 ЗАМЕР обход 0 масштаб 0.75 · плитка 384 точек, 36 шт · плитка 1/5 (макс 50) · без clip 0/7 (макс 61) · без fillRect 0/3 (макс 37) · без stroke 0/1 (макс 5) · без fill 0/4 (макс 47) · без clip+stroke 0/2 (макс 7) · без clip+stroke+fillRect+fill 0/0 (макс 1) · окон в средней плитке 195 · верхний холст 1/3 (макс 10) · чтение 0/0 (макс 0) · сдвиг слоя 0/7 (макс 8)
+1798308840.6 mz1 44.82 ЩИПОК обход 0 · только слои 55 к/с p95 31 макс 43 · слои и верхний 55 к/с p95 19 макс 349 · слои и плитки 40 к/с p95 52 макс 93 · всё 34 к/с p95 75 макс 130
+1798308840.6 mz1 44.83 ГОТОВО mz1
+1798308862.6 === СТРАНИЦА ОТКРЫТА, раз 2 · /?m=mn1&fps&kart=1&pl&coarse
+1798308864.1 mn1 1.49 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798308868.0 mn1 5.28 КАРТА 0 обход 0 ожила 2.68 · без остановок · nysn 300×150 clearRect 541 мс новый в 0.9
+1798308883.7 mn1 21.07 ПЛАВНО обход 0 · стоит 59 к/с p50 17 p95 18 макс 69 паузы [] · тащим 59 к/с p50 17 p95 24 макс 33 паузы [] · щипок 50 к/с p50 17 p95 54 макс 75 паузы [240] · после 59 к/с p50 17 p95 18 макс 40 паузы [] · холсты 2304×2304 true, 804×1428 true, 2304×2304 true, 1400×1050 true
+1798308883.7 mn1 21.07 ГОТОВО mn1
+1798308900.0 === СТРАНИЦА ОТКРЫТА, раз 3 · /?m=ms1&fps&kart=1&pl&sp=5&coarse
+1798308902.8 ms1 2.32 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798308903.5 ms1 3.16 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.5 ms1 3.19 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.5 ms1 3.47 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.5 ms1 3.44 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.5 ms1 3.45 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.5 ms1 3.50 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.5 ms1 3.36 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.5 ms1 3.50 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.5 ms1 3.52 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.5 ms1 3.54 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.5 ms1 3.42 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.6 ms1 3.55 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.6 ms1 3.42 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.6 ms1 3.58 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.6 ms1 3.57 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.6 ms1 3.60 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.6 ms1 3.62 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.6 ms1 3.64 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.6 ms1 3.65 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.7 ms1 3.67 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.7 ms1 3.69 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.7 ms1 3.70 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.7 ms1 3.72 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.7 ms1 3.73 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.7 ms1 3.75 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.8 ms1 3.77 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.8 ms1 3.78 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.8 ms1 3.80 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.8 ms1 3.82 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.8 ms1 3.83 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.9 ms1 3.85 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.9 ms1 3.87 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.9 ms1 3.88 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.9 ms1 3.90 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308903.9 ms1 3.92 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308904.0 ms1 3.93 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308904.0 ms1 3.95 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308904.0 ms1 3.97 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308905.8 ms1 5.81 КАРТА 0 обход 5 ожила 3.21 · без остановок · nysn 300×150 clearRect 486 мс новый в 1.8
+1798308914.5 ms1 14.49 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.5 ms1 14.50 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.5 ms1 14.52 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.5 ms1 14.54 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.5 ms1 14.55 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.6 ms1 14.57 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.6 ms1 14.59 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.6 ms1 14.60 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.6 ms1 14.62 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.6 ms1 14.63 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.6 ms1 14.65 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.7 ms1 14.67 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.7 ms1 14.68 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.7 ms1 14.70 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308914.7 ms1 14.72 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308915.4 ms1 15.38 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308915.4 ms1 15.40 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308915.4 ms1 15.42 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308915.5 ms1 15.47 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308915.5 ms1 15.48 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308915.5 ms1 15.50 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308915.5 ms1 15.52 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308915.5 ms1 15.54 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308915.5 ms1 15.55 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308915.6 ms1 15.57 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308916.9 ms1 16.89 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308916.9 ms1 16.90 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308916.9 ms1 16.92 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308917.5 ms1 17.45 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308917.5 ms1 17.47 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308917.5 ms1 17.48 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308917.5 ms1 17.50 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308917.5 ms1 17.52 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308917.5 ms1 17.54 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308917.5 ms1 17.55 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308917.6 ms1 17.57 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308917.6 ms1 17.59 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308917.6 ms1 17.60 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308917.6 ms1 17.62 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308917.6 ms1 17.63 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.0 ms1 18.03 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.0 ms1 18.00 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.0 ms1 18.02 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.0 ms1 18.05 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.1 ms1 18.07 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.1 ms1 18.08 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.1 ms1 18.10 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.1 ms1 18.12 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.1 ms1 18.13 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.1 ms1 18.15 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.2 ms1 18.17 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.2 ms1 18.18 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.2 ms1 18.20 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.2 ms1 18.22 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.2 ms1 18.23 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.9 ms1 18.89 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.9 ms1 18.92 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.9 ms1 18.90 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.9 ms1 18.93 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308918.9 ms1 18.95 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.0 ms1 18.97 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.0 ms1 18.98 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.0 ms1 19.00 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.0 ms1 19.02 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.0 ms1 19.03 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.0 ms1 19.05 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.1 ms1 19.07 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.1 ms1 19.08 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.1 ms1 19.10 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.1 ms1 19.12 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.1 ms1 19.13 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.1 ms1 19.15 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.2 ms1 19.17 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.2 ms1 19.18 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.2 ms1 19.20 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.2 ms1 19.22 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.2 ms1 19.23 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.3 ms1 19.25 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.3 ms1 19.27 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.3 ms1 19.28 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.3 ms1 19.30 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.3 ms1 19.32 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.3 ms1 19.33 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.3 ms1 19.35 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.4 ms1 19.37 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.4 ms1 19.38 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.4 ms1 19.40 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.4 ms1 19.42 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.4 ms1 19.43 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.4 ms1 19.45 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308919.5 ms1 19.47 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798308921.6 ms1 21.57 ПЛАВНО обход 5 · стоит 60 к/с p50 17 p95 18 макс 20 паузы [] · тащим 60 к/с p50 17 p95 18 макс 19 паузы [] · щипок 59 к/с p50 17 p95 18 макс 41 паузы [] · после 60 к/с p50 17 p95 18 макс 18 паузы [] · холсты 2304×2304 false, 804×1428 false, 2304×2304 false, 1400×1050 false
+1798308921.6 ms1 21.57 ГОТОВО ms1
+1798308957.6 === СТРАНИЦА ОТКРЫТА, раз 4 · /?m=mn2&fps&kart=1&pl&coarse
+1798308960.5 mn2 2.72 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798308964.7 mn2 6.96 КАРТА 0 обход 0 ожила 4.36 · СТОЯЛА [[1.2,1592],[2.8,1568]] · nysn 300×150 clearRect 917 мс новый в 1.6
+1798308980.5 mn2 22.79 ПЛАВНО обход 0 · стоит 60 к/с p50 17 p95 18 макс 21 паузы [] · тащим 51 к/с p50 17 p95 35 макс 61 паузы [] · щипок 45 к/с p50 17 p95 55 макс 99 паузы [151] · после 46 к/с p50 17 p95 52 макс 95 паузы [] · холсты 2304×2304 true, 804×1428 true, 2304×2304 true, 1400×1050 true
+1798308980.5 mn2 22.79 ГОТОВО mn2
+1798309000.9 === СТРАНИЦА ОТКРЫТА, раз 5 · /?m=ms2&fps&kart=1&pl&sp=5&coarse
+1798309002.7 ms2 1.73 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798309003.6 ms2 2.62 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.7 ms2 2.67 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.7 ms2 2.71 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.7 ms2 2.71 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.7 ms2 2.75 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.7 ms2 2.72 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.9 ms2 2.89 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.9 ms2 2.91 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.9 ms2 2.92 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.9 ms2 2.92 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.9 ms2 2.93 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.9 ms2 2.96 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.9 ms2 2.97 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309003.9 ms2 2.99 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.0 ms2 3.00 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.0 ms2 3.02 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.0 ms2 3.03 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.0 ms2 3.05 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.0 ms2 3.07 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.0 ms2 3.10 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.0 ms2 3.08 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.1 ms2 3.12 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.1 ms2 3.13 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.1 ms2 3.15 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.1 ms2 3.17 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.1 ms2 3.18 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.1 ms2 3.20 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.2 ms2 3.22 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.2 ms2 3.23 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.2 ms2 3.25 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.2 ms2 3.27 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.2 ms2 3.28 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.2 ms2 3.30 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.3 ms2 3.32 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.3 ms2 3.33 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.3 ms2 3.35 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.3 ms2 3.37 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.3 ms2 3.38 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.3 ms2 3.40 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.4 ms2 3.42 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.4 ms2 3.43 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309004.4 ms2 3.45 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309006.3 ms2 5.34 КАРТА 0 обход 5 ожила 2.74 · без остановок · nysn 300×150 clearRect 509 мс новый в 1.2
+1798309015.0 ms2 14.01 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.0 ms2 14.02 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.0 ms2 14.04 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.0 ms2 14.05 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.0 ms2 14.07 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.0 ms2 14.08 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.1 ms2 14.10 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.1 ms2 14.12 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.1 ms2 14.13 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.1 ms2 14.15 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.1 ms2 14.17 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.1 ms2 14.19 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.1 ms2 14.20 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.2 ms2 14.22 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.2 ms2 14.23 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.9 ms2 14.95 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.9 ms2 14.97 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.9 ms2 14.98 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309015.9 ms2 15.00 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309016.0 ms2 15.02 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309016.0 ms2 15.03 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309016.0 ms2 15.05 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309016.0 ms2 15.07 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309016.0 ms2 15.08 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309016.0 ms2 15.10 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309016.1 ms2 15.12 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309017.4 ms2 16.42 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309017.4 ms2 16.45 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309017.4 ms2 16.43 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309017.9 ms2 16.98 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309017.9 ms2 17.00 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.0 ms2 17.02 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.0 ms2 17.04 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.0 ms2 17.05 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.0 ms2 17.07 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.0 ms2 17.08 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.0 ms2 17.10 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.1 ms2 17.12 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.1 ms2 17.13 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.1 ms2 17.15 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.1 ms2 17.17 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.5 ms2 17.52 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.5 ms2 17.53 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.5 ms2 17.55 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.5 ms2 17.57 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.5 ms2 17.58 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.5 ms2 17.60 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.6 ms2 17.62 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.6 ms2 17.63 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.6 ms2 17.65 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.6 ms2 17.67 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.6 ms2 17.68 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.6 ms2 17.70 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.7 ms2 17.72 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.7 ms2 17.73 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309018.7 ms2 17.75 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.4 ms2 18.42 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.4 ms2 18.43 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.4 ms2 18.45 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.4 ms2 18.47 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.4 ms2 18.48 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.4 ms2 18.50 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.5 ms2 18.52 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.5 ms2 18.53 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.5 ms2 18.55 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.5 ms2 18.57 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.5 ms2 18.59 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.5 ms2 18.60 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.6 ms2 18.62 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.6 ms2 18.64 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.6 ms2 18.65 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.6 ms2 18.66 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.7 ms2 18.68 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.7 ms2 18.70 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.7 ms2 18.72 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.7 ms2 18.73 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.7 ms2 18.75 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.7 ms2 18.77 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.7 ms2 18.78 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.7 ms2 18.80 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.8 ms2 18.82 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.8 ms2 18.83 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.8 ms2 18.85 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.8 ms2 18.87 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.9 ms2 18.88 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.9 ms2 18.90 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.9 ms2 18.92 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.9 ms2 18.93 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.9 ms2 18.95 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.9 ms2 18.97 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.9 ms2 18.98 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309019.9 ms2 19.00 ОШИБКА InvalidStateError: The object is in an invalid state. :23
+1798309022.0 ms2 21.10 ГОТОВО ms2
+1798309022.0 ms2 21.10 ПЛАВНО обход 5 · стоит 60 к/с p50 17 p95 19 макс 62 паузы [] · тащим 60 к/с p50 17 p95 19 макс 23 паузы [] · щипок 60 к/с p50 17 p95 18 макс 19 паузы [] · после 60 к/с p50 17 p95 18 макс 19 паузы [] · холсты 2304×2304 false, 804×1428 false, 2304×2304 false, 1400×1050 false
+1798309036.7 === СТРАНИЦА ОТКРЫТА, раз 6 · /?m=mn3&fps&kart=2&pl&coarse
+1798309037.6 mn3 0.82 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798309041.1 mn3 4.28 КАРТА 0 обход 0 ожила 1.68 · без остановок · nysn 300×150 clearRect 320 мс новый в 0.5
+1798309041.2 === СТРАНИЦА ОТКРЫТА, раз 7 · /?m=mn3&fps=&kart=2&pl=&coarse=&i=1
+1798309041.2 mn3 4.46 страница закрыта
+1798309041.3 mn3 0.09 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798309044.8 mn3 3.52 КАРТА 1 обход 0 ожила 0.91 · без остановок · 
+1798309060.6 mn3 19.30 ПЛАВНО обход 0 · стоит 60 к/с p50 17 p95 18 макс 19 паузы [] · тащим 57 к/с p50 17 p95 28 макс 37 паузы [] · щипок 49 к/с p50 17 p95 49 макс 69 паузы [228,200] · после 59 к/с p50 17 p95 24 макс 35 паузы [] · холсты 2304×2304 true, 804×1428 true, 2304×2304 true, 1400×1050 true
+1798309060.6 mn3 19.31 ГОТОВО mn3
+1798309075.5 === СТРАНИЦА ОТКРЫТА, раз 8 · /?m=mny&fps&kart=1&pl&ng&coarse
+1798309077.0 mny 1.47 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798309080.7 mny 5.23 КАРТА 0 обход 0 ожила 2.63 · без остановок · nysn 300×150 clearRect 413 мс новый в 1.0
+1798309096.7 mny 21.16 ПЛАВНО обход 0 · стоит 59 к/с p50 17 p95 19 макс 69 паузы [] · тащим 59 к/с p50 17 p95 24 макс 40 паузы [] · щипок 47 к/с p50 17 p95 55 макс 82 паузы [260,215] · после 59 к/с p50 17 p95 19 макс 35 паузы [] · холсты 2304×2304 true, 804×1428 true, 2304×2304 true, 1400×1050 true
+1798309096.7 mny 21.16 ГОТОВО mny
+1798309110.4 === СТРАНИЦА ОТКРЫТА, раз 9 · /?m=mt1&fps&ids=%D0%9F%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%BD%D1%8B%D0%B5&walk=4&reset&vag&coarse
+1798309111.2 mt1 0.79 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798309112.1 mt1 1.67 карта ожила
+1798309114.1 mt1 3.67 карта · паузы: [[0.3,516],[0.8,848],[1.7,191]] сумма 1555 мс · видеокарта: [] · вызовы {} · буферов 0.0 МБ
+1798309114.1 mt1 3.67 → Подписные
+1798309116.8 mt1 6.38 карточка: Подписные издания
+1798309116.8 mt1 6.38 кнопка «Гулять» включена
+1798309117.3 mt1 6.82   Литейный проспект / Ждём зелёного, он тут длинный
+1798309117.7 mt1 7.22   Литейный проспект / Ждём зелёного, он тут длинный · 38%
+1798309118.1 mt1 7.68   Литейный проспект / Ждём зелёного, он тут длинный · 92%
+1798309126.8 mt1 16.36   Литейный проспект / Ждём зелёного, он тут длинный · 94%
+1798309127.5 mt1 17.02   Литейный проспект / Ждём зелёного, он тут длинный · 96%
+1798309129.5 mt1 19.03   Литейный проспект / Ждём зелёного, он тут длинный · 97%
+1798309129.9 mt1 19.44   Литейный проспект / Ждём зелёного, он тут длинный · 98%
+1798309130.7 mt1 20.25   Литейный проспектЖдём зелёного, он тут длинный · 98%
+1798309130.8 mt1 20.33 вход Подписные · паузы: [[4.1,273],[12.3,155],[12.8,216],[14.3,317],[16.7,269]] сумма 1230 мс · видеокарта: [[14.4,"fenceSync",288],[16.8,"fenceSync",262],[12.9,"fenceSync",134],[18.3,"fenceSync",113],[13.7,"fenceSync",93],[12.3,"getProgramParameter",91],[19.1,"fenceSync",89],[4.2,"getProgramParameter",71],[18.7,"fenceSync",64],[13.4,"fenceSync",45],[16.1,"fenceSync",40],[16.2,"fenceSync",37],[14.3,"fenceSync",33],[19.5,"fenceSync",33],[16.5,"fenceSync",31],[19.6,"fenceSync",31]] · вызовы {"compileShader":40,"linkProgram":20,"getProgramParameter":747,"texStorage3D":4,"compressedTexSubImage3D":38,"fenceSync":75,"clientWaitSync":500,"bufferData":345,"texStorage2D":151,"compressedTexSubImage2D":698,"texSubImage2D":78,"bindFramebuffer":1004,"getActiveUniform":407,"getUniformLocation":407,"useProgram":1165,"drawElements":2561,"generateMipmap":57,"bufferSubData":110,"drawArrays":143,"drawArraysInstanced":41,"renderbufferStorageMultisample":10,"checkFramebufferStatus":5,"blitFramebuffer":38} · буферов 62.6 МБ
+1798309130.8 mt1 20.33 ВОШЛИ в Подписные за 16.7 с · 
+1798309130.8 mt1 20.33 шаги: 6.41 вход podp ml | 6.42 программ заранее 2 | 6.83 карта убрана | 7.01 стены | 7.17 дома 20 МБ | 7.2 дома 23 МБ | 7.21 дома 26 МБ | 7.23 дома 29 МБ | 7.25 дома 31 МБ | 7.26 дома 35 МБ | 7.29 дома 39 МБ | 7.3 дома 40 МБ | 7.33 дома 46 МБ | 7.35 дома 51 МБ | 7.39 дома 55 МБ | 7.39 вывески | 7.43 свет m | 7.48 люди | 7.49 листва | 7.49 вещи | 12.23 программы готовы | 12.24 steny_a1 | 12.27 steny_b1 | 12.33 рисунок stc1 | 12.85 рисунок lf1 | 13.13 карта убрана | 13.34 лицо m20 | 13.34 рисунок ppc1 | 13.63 рисунок ppcб1 | 13.7 рисунок dyc1 | 14.18 рисунок sky1 | 14.26 рисунок glow11.1 | 14.35 рисунок st0 | 15.94 рисунок lf0 | 15.97 рисунок ppc0 | 15.99 рисунок ppcб0 | 16.01 рисунок dyc0 | 16.04 рисунок sky0 | 16.05 рисунок glow01.771 | 16.08 рисунок sg01.771 | 16.2 рисунок dg01.771 | 16.32 рисунок glow01.1 | 16.34 рисунок ao | 16.43 рисунок down | 16.47 рисунок up | 16.51 рисунок expo | 16.55 рисунок post | 16.66 рисунок lf1а | 16.75 рисунок st0с4 | 18.31 рисунок lf0ас4 | 18.73 рисунок ppc0с4 | 18.89 рисунок ppc0ас4 | 19.02 рисунок ppcб0с4 | 19.04 рисунок ppcб0ас4 | 19.05 рисунок dyc0с4 | 19.42 рисунок sky0с4 | 19.48 рисунок glow01.771с4 | 19.54 рисунок sg01.771с4 | 19.65 рисунок dg01.771с4 | 19.74 рисунок glow01.1с4 | 19.91 лицо m16 | 19.93 кадр 1 | 19.98 кадр 2 | 20.01 кадр 3 | 20.06 кадр полный | 20.08 лицо m01 | 20.25 гуляем: lit
+1798309131.4 mt1 20.96 СВЕТ среднее 35.68 нулей 10.3% · НЕБО 0: среднее 105.80 нулей 0.0% · ЛЮДИ 792061249 · лиц 36
+1798309131.5 mt1 21.04 ступень 3 802×1424 сгл 0 тени 0 · 50 к/с
+1798309131.5 mt1 21.09 кадр 0-vhod 802×1424 ступень 3 сгл 0 тени 0
+1798309132.5 mt1 22.05 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309133.5 mt1 23.05 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309134.5 mt1 24.06 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309135.5 mt1 25.06 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309135.5 mt1 25.10 Подписные стоим · кадров/с 60 · p50 17 p95 20 макс 43 мс · ступень 2 · 802×1424 · экран 402×714@3 · lit · треугольников 999506 · окно visible без фокуса
+1798309135.5 mt1 25.10 шаги: 21.04 гуляем: lit, 0 с · 31 к/с | 22.05 гуляем: lit, 1 с · 56 к/с | 23.05 гуляем: lit, 2 с · 57 к/с | 24.06 гуляем: lit, 3 с · 58 к/с | 24.35 звук books | 25.06 гуляем: lit, 4 с · 55 к/с
+1798309135.6 mt1 25.10 стоим · паузы: [[20.8,209]] сумма 209 мс · видеокарта: [[22.5,"fenceSync",38]] · вызовы {"clientWaitSync":406,"texSubImage2D":255,"bindFramebuffer":3878,"useProgram":5148,"drawElements":73185,"drawArrays":3873,"drawArraysInstanced":1020,"generateMipmap":255,"bufferSubData":510,"fenceSync":255,"checkFramebufferStatus":2,"readPixels":3} · буферов 62.6 МБ
+1798309136.5 mt1 26.07 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309137.5 mt1 27.07 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309138.5 mt1 28.07 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309139.5 mt1 29.08 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309139.6 mt1 29.11 идём · паузы: [] сумма 0 мс · видеокарта: [[27.8,"fenceSync",35],[25.6,"fenceSync",34],[26.7,"fenceSync",29]] · вызовы {"clientWaitSync":385,"texSubImage2D":199,"bindFramebuffer":3184,"useProgram":4179,"drawElements":47203,"drawArrays":3184,"drawArraysInstanced":796,"generateMipmap":199,"bufferSubData":398,"fenceSync":204,"texStorage2D":1,"compressedTexSubImage2D":12,"texStorage3D":1,"compressedTexSubImage3D":11,"bufferData":2} · буферов 62.9 МБ
+1798309139.6 mt1 29.11 Подписные идём · кадров/с 58 · p50 17 p95 24 макс 61 мс · ступень 2 · 802×1424 · экран 402×714@3 · lit · треугольников 892702 · окно visible без фокуса
+1798309139.6 mt1 29.11 шаги: 25.42 звук crowd | 26.03 лицо sol | 26.07 гуляем: lit, 5 с · 46 к/с | 26.22 звук city | 26.44 steny_a2 | 27.07 гуляем: lit, 6 с · 45 к/с | 28.07 гуляем: lit, 7 с · 53 к/с | 29.08 гуляем: lit, 8 с · 56 к/с
+1798309139.8 mt1 29.38 кадр 0-konec 802×1424 ступень 2 сгл 0 тени 1
+1798309140.5 mt1 30.09 ступень 2 802×1424 сгл 0 тени 1 · 50 к/с
+1798309141.5 mt1 31.09 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309141.7 mt1 31.25 кадр vag-ugol 802×1424 ступень 2 сгл 0 тени 1
+1798309142.5 mt1 32.10 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309143.6 mt1 33.11 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309143.6 mt1 33.16 кадр vag-kabina 802×1424 ступень 2 сгл 0 тени 1
+1798309144.7 mt1 34.14 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309145.5 mt1 35.05 кадр vag-bok 802×1424 ступень 3 сгл 0 тени 0
+1798309145.6 mt1 35.15 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309146.6 mt1 36.16 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309147.4 mt1 36.92 кадр vag-zad 802×1424 ступень 3 сгл 0 тени 0
+1798309147.5 mt1 37.02 ВАГОН подсказка: Сесть в трамвай
+1798309147.6 mt1 37.16 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309147.9 mt1 37.43 ВАГОН сели
+1798309148.6 mt1 38.17 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309149.4 mt1 38.94 посадка · паузы: [] сумма 0 мс · видеокарта: [[29.8,"fenceSync",74],[29.1,"readPixels",36],[35,"readPixels",36],[30.8,"fenceSync",34],[33.1,"readPixels",34],[31.4,"fenceSync",31],[37.1,"fenceSync",28],[36,"fenceSync",27],[33.3,"fenceSync",26]] · вызовы {"clientWaitSync":965,"texSubImage2D":484,"bindFramebuffer":7498,"useProgram":9913,"drawElements":128659,"drawArrays":7493,"drawArraysInstanced":1936,"generateMipmap":484,"bufferSubData":968,"fenceSync":484,"readPixels":5,"bufferData":8,"texStorage2D":23,"compressedTexSubImage2D":224} · буферов 63.7 МБ
+1798309149.4 mt1 38.94 шаги: 30.09 гуляем: lit, 9 с · 38 к/с | 31.09 гуляем: lit, 10 с · 54 к/с | 32.1 гуляем: lit, 11 с · 46 к/с | 33.11 гуляем: lit, 12 с · 49 к/с | 34.14 гуляем: lit, 13 с · 45 к/с | 35.15 гуляем: lit, 14 с · 47 к/с | 36.16 гуляем: lit, 15 с · 56 к/с | 36.95 лицо f02 | 36.98 лицо f05
+1798309149.6 mt1 39.19 ступень 3 802×1424 сгл 0 тени 0 · 62 к/с
+1798309150.7 mt1 40.21 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309150.8 mt1 40.37 кадр vag-okno 802×1424 ступень 3 сгл 0 тени 0
+1798309151.7 mt1 41.22 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309152.1 mt1 41.62 кадр vag-vpered 802×1424 ступень 3 сгл 0 тени 0
+1798309152.7 mt1 42.26 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309153.4 mt1 43.00 кадр vag-salon 802×1424 ступень 3 сгл 0 тени 0
+1798309153.7 mt1 43.26 ступень 3 802×1424 сгл 0 тени 0 · 56 к/с
+1798309154.7 mt1 44.27 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309154.8 mt1 44.36 кадр vag-nazad 802×1424 ступень 3 сгл 0 тени 0
+1798309154.8 mt1 44.36 шаги: 40.21 гуляем: lit, 19 с · 44 к/с | 41.4 лицо m16 | 41.41 лицо dm01
+1798309154.8 mt1 44.36 взгляды · паузы: [] сумма 0 мс · видеокарта: [[42.2,"fenceSync",39],[40.2,"readPixels",31],[44.2,"readPixels",30],[44.3,"fenceSync",30],[43.3,"fenceSync",28],[42.8,"readPixels",27],[43,"fenceSync",26],[43.3,"fenceSync",26]] · вызовы {"clientWaitSync":517,"texSubImage2D":260,"bindFramebuffer":3904,"useProgram":5200,"drawElements":67547,"drawArrays":3900,"drawArraysInstanced":1040,"generateMipmap":260,"bufferSubData":520,"fenceSync":260,"readPixels":4,"bufferData":6,"texStorage2D":2,"compressedTexSubImage2D":22} · буферов 64.3 МБ
+1798309155.7 mt1 45.27 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309156.7 mt1 46.28 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309157.7 mt1 47.29 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309158.7 mt1 48.29 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309159.7 mt1 49.29 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309160.9 mt1 50.30 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309161.8 mt1 51.30 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309162.8 mt1 52.31 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309163.8 mt1 53.31 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309164.7 mt1 54.32 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309165.8 mt1 55.32 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309166.8 mt1 56.33 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309168.8 mt1 58.34 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309169.8 mt1 59.34 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309170.8 mt1 60.35 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309171.8 mt1 61.35 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309172.8 mt1 62.35 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309173.8 mt1 63.36 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309174.8 mt1 64.36 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309174.9 mt1 64.38 едем · кадров/с 60 · p50 17 p95 19 макс 35 мс · ступень 3 · 802×1424 · экран 402×714@3 · br · треугольников 444862 · окно visible без фокуса
+1798309174.9 mt1 64.38 шаги: 45.27 гуляем: lit, 25 с · 52 к/с | 50.3 гуляем: lit, 30 с · 60 к/с | 55.32 гуляем: lit, 35 с · 60 к/с | 56.88 едем mb | 57.17 дома 58 МБ | 57.19 дома 61 МБ | 57.22 дома 65 МБ | 57.24 дома 69 МБ | 57.26 дома 72 МБ | 57.27 дома 75 МБ | 57.31 дома 82 МБ | 57.31 дома 84 МБ | 57.32 дома 85 МБ | 57.33 свет m | 57.33 дома 87 МБ | 57.67 кадр 1 | 57.75 кадр 2 | 57.77 кадр 3 | 57.78 кадр полный | 57.97 гуляем: br | 58.34 гуляем: br, 0 с · 22 к/с | 59.34 гуляем: br, 1 с · 59 к/с | 60.35 гуляем: br, 2 с · 60 к/с | 61.35 гуляем: br, 3 с · 60 к/с | 62.35 гуляем: br, 4 с · 59 к/с | 63.36 гуляем: br, 5 с · 60 к/с | 64.36 гуляем: br, 6 с · 59 к/с
+1798309174.9 mt1 64.38 едем · паузы: [] сумма 0 мс · видеокарта: [[48.5,"fenceSync",28],[49.5,"fenceSync",26]] · вызовы {"clientWaitSync":1574,"texSubImage2D":1138,"bindFramebuffer":16932,"useProgram":23005,"drawElements":165970,"drawArrays":16620,"drawArraysInstanced":4470,"generateMipmap":1122,"bufferSubData":1897,"fenceSync":1133,"texStorage2D":81,"compressedTexSubImage2D":114,"bufferData":337,"renderbufferStorageMultisample":10,"checkFramebufferStatus":5,"blitFramebuffer":14} · буферов 97.1 МБ
+1798309174.9 mt1 64.38 ВАГОН br x 3666 едем true
+1798309175.8 mt1 65.37 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309176.4 mt1 65.88 ГОТОВО mt1
+1798309176.8 mt1 66.37 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309177.8 mt1 67.38 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309178.8 mt1 68.38 ступень 3 802×1424 сгл 0 тени 0 · 62 к/с
+1798309179.8 mt1 69.39 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309180.8 mt1 70.40 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309181.9 mt1 71.40 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309182.8 mt1 72.40 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309196.1 === СТРАНИЦА ОТКРЫТА, раз 10 · /?m=mt2&fps&ids=%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B8%D0%B9&walk=240&reset&sboy&coarse
+1798309198.0 mt2 1.81 открыта · обрывы null · {"l":1,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798309199.2 mt2 3.06 карта ожила
+1798309201.2 mt2 5.06 карта · паузы: [[0.1,227],[1.1,794],[1.9,1192],[3,366],[3.8,316]] сумма 2895 мс · видеокарта: [] · вызовы {} · буферов 0.0 МБ
+1798309201.3 mt2 5.06 → Троицкий
+1798309203.9 mt2 7.79 карточка: Троицкий мост
+1798309204.0 mt2 7.79 кнопка «Гулять» включена
+1798309204.4 mt2 8.24   Троицкий мост / Мост сведён, я проверил
+1798309205.0 mt2 8.64   Троицкий мост / Мост сведён, я проверил · 21%
+1798309205.3 mt2 9.04   Троицкий мост / Мост сведён, я проверил · 92%
+1798309209.2 mt2 13.08   Троицкий мост / Мост сведён, я проверил · 94%
+1798309209.6 mt2 13.48   Троицкий мост / Мост сведён, я проверил · 95%
+1798309211.3 mt2 15.10   Троицкий мост / Мост сведён, я проверил · 96%
+1798309211.7 mt2 15.51   Троицкий мост / Мост сведён, я проверил · 97%
+1798309212.1 mt2 15.91   Троицкий мост / Мост сведён, я проверил · 98%
+1798309212.5 mt2 16.33 ВОШЛИ в Троицкий за 11.3 с · 
+1798309212.5 mt2 16.33 шаги: 6.68 программ заранее 17 | 7.83 вход troi mb | 8.25 карта убрана | 8.42 стены | 8.68 дома 20 МБ | 8.7 дома 22 МБ | 8.72 дома 24 МБ | 8.74 дома 28 МБ | 8.77 дома 32 МБ | 8.8 дома 36 МБ | 8.86 дома 43 МБ | 8.87 дома 48 МБ | 8.87 дома 48 МБ | 8.87 вывески | 8.88 дома 48 МБ | 8.91 свет m | 8.96 люди | 8.97 листва | 8.97 вещи | 9.58 программы готовы | 9.6 steny_a1 | 9.63 steny_b1 | 9.69 рисунок stc1 | 10.18 рисунок lf1 | 10.49 карта убрана | 10.6 лицо f07 | 10.61 рисунок dyc1 | 11.04 рисунок sky1 | 11.07 рисунок glow11.1 | 11.13 рисунок st0 | 12.56 рисунок lf0 | 12.57 рисунок sky0 | 12.59 рисунок ppc0 | 12.71 рисунок ppcб0 | 12.75 рисунок dyc0 | 12.77 рисунок glow01.771 | 12.8 рисунок dg01.771 | 12.86 рисунок glow01.1 | 12.88 рисунок ao | 12.92 рисунок down | 12.95 рисунок up | 12.98 рисунок expo | 13.01 рисунок post | 13.09 рисунок lf1а | 13.13 рисунок st0с4 | 14.68 рисунок lf0ас4 | 14.99 рисунок sky0с4 | 15.03 рисунок ppc0с4 | 15.13 рисунок ppc0ас4 | 15.24 рисунок ppcб0с4 | 15.26 рисунок dyc0с4 | 15.65 рисунок glow01.771с4 | 15.69 рисунок dg01.771с4 | 15.78 рисунок glow01.1с4 | 15.82 рисунок ppcб0ас4 | 15.94 кадр 1 | 16.02 кадр 2 | 16.07 кадр 3 | 16.1 кадр полный | 16.27 гуляем: br
+1798309212.5 mt2 16.33 вход Троицкий · паузы: [[5.5,352]] сумма 352 мс · видеокарта: [[9.7,"texSubImage2D",29],[5.6,"getProgramParameter",28]] · вызовы {"compileShader":68,"linkProgram":34,"getProgramParameter":206,"texStorage3D":4,"compressedTexSubImage3D":38,"fenceSync":66,"clientWaitSync":523,"bufferData":359,"texStorage2D":105,"compressedTexSubImage2D":254,"texSubImage2D":68,"bufferSubData":98,"bindFramebuffer":890,"getActiveUniform":407,"getUniformLocation":407,"useProgram":1169,"drawElements":1546,"generateMipmap":50,"drawArrays":113,"drawArraysInstanced":40,"renderbufferStorageMultisample":10,"checkFramebufferStatus":5,"blitFramebuffer":34} · буферов 51.6 МБ
+1798309213.2 mt2 16.99 СВЕТ среднее 42.00 нулей 16.9% · НЕБО 0: среднее 105.80 нулей 0.0% · ЛЮДИ 792061249 · лиц 13
+1798309213.3 mt2 17.10 ступень 3 802×1424 сгл 0 тени 0 · 48 к/с
+1798309213.3 mt2 17.14 кадр 0-vhod 802×1424 ступень 3 сгл 0 тени 0
+1798309214.3 mt2 18.11 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309215.3 mt2 19.12 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309216.3 mt2 20.12 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309217.3 mt2 21.13 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309217.3 mt2 21.14 Троицкий стоим · кадров/с 60 · p50 17 p95 19 макс 33 мс · ступень 3 · 802×1424 · экран 402×714@3 · br · треугольников 448461 · окно visible без фокуса
+1798309217.3 mt2 21.14 шаги: 17.14 гуляем: br, 0 с · 36 к/с | 18.14 гуляем: br, 1 с · 54 к/с | 19.14 гуляем: br, 2 с · 59 к/с | 20.15 гуляем: br, 3 с · 59 к/с | 20.34 звук city
+1798309217.3 mt2 21.15 стоим · паузы: [[16.9,199]] сумма 199 мс · видеокарта: [[18.1,"fenceSync",26]] · вызовы {"clientWaitSync":361,"bufferSubData":528,"texSubImage2D":264,"bindFramebuffer":3965,"useProgram":6072,"drawElements":58380,"drawArrays":3960,"drawArraysInstanced":1320,"generateMipmap":264,"fenceSync":264,"checkFramebufferStatus":2,"readPixels":3} · буферов 51.6 МБ
+1798309218.3 mt2 22.14 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309219.3 mt2 23.14 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309220.3 mt2 24.14 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309221.3 mt2 25.15 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309222.3 mt2 26.16 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309223.3 mt2 27.17 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309224.3 mt2 28.17 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309225.3 mt2 29.18 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309226.3 mt2 30.18 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309227.5 mt2 31.19 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309228.3 mt2 32.19 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309229.4 mt2 33.19 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309230.4 mt2 34.20 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309231.4 mt2 35.21 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309232.4 mt2 36.21 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309233.4 mt2 37.21 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309234.4 mt2 38.22 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309235.4 mt2 39.22 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309236.4 mt2 40.23 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309237.4 mt2 41.23 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309238.4 mt2 42.24 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309239.4 mt2 43.24 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309240.4 mt2 44.24 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309241.4 mt2 45.25 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309242.4 mt2 46.26 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309243.4 mt2 47.26 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309244.4 mt2 48.27 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309245.4 mt2 49.27 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309246.4 mt2 50.28 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309247.4 mt2 51.28 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309248.4 mt2 52.28 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309249.5 mt2 53.30 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309250.5 mt2 54.30 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309251.5 mt2 55.30 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309252.5 mt2 56.31 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309253.5 mt2 57.31 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309254.5 mt2 58.32 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309255.5 mt2 59.32 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309256.5 mt2 60.32 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309257.5 mt2 61.33 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309258.5 mt2 62.33 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309259.5 mt2 63.35 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309260.5 mt2 64.36 ступень 3 802×1424 сгл 0 тени 0 · 56 к/с
+1798309261.5 mt2 65.36 ступень 3 802×1424 сгл 0 тени 0 · 58 к/с
+1798309262.6 mt2 66.38 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309263.6 mt2 67.38 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309264.7 mt2 68.47 ступень 3 802×1424 сгл 0 тени 0 · 49 к/с
+1798309265.6 mt2 69.48 ступень 3 802×1424 сгл 0 тени 0 · 49 к/с
+1798309266.7 mt2 70.49 ступень 3 802×1424 сгл 0 тени 0 · 56 к/с
+1798309267.6 mt2 71.49 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309268.7 mt2 72.49 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309269.7 mt2 73.50 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309270.7 mt2 74.50 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309271.7 mt2 75.51 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309272.7 mt2 76.51 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309273.7 mt2 77.52 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309274.7 mt2 78.52 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309275.7 mt2 79.52 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309276.7 mt2 80.53 ступень 3 802×1424 сгл 0 тени 0 · 57 к/с
+1798309277.7 mt2 81.54 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309278.7 mt2 82.54 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309279.7 mt2 83.55 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309280.7 mt2 84.56 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309281.7 mt2 85.56 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309282.7 mt2 86.56 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309283.7 mt2 87.57 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309284.7 mt2 88.57 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309285.7 mt2 89.58 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309286.7 mt2 90.58 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309287.8 mt2 91.59 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309288.8 mt2 92.59 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309289.8 mt2 93.60 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309290.8 mt2 94.60 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309291.8 mt2 95.60 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309292.8 mt2 96.61 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309293.8 mt2 97.61 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309294.8 mt2 98.62 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309295.8 mt2 99.63 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309296.8 mt2 100.63 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309297.8 mt2 101.64 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309298.8 mt2 102.64 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309299.8 mt2 103.64 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309300.8 mt2 104.65 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309301.8 mt2 105.66 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309302.8 mt2 106.67 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309303.8 mt2 107.67 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309304.8 mt2 108.67 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309305.8 mt2 109.68 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309306.9 mt2 110.69 ступень 2 802×1424 сгл 0 тени 1 · 56 к/с
+1798309307.9 mt2 111.69 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309308.9 mt2 112.70 ступень 2 802×1424 сгл 0 тени 1 · 55 к/с
+1798309309.9 mt2 113.70 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309310.9 mt2 114.70 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309311.9 mt2 115.71 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309312.9 mt2 116.71 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309313.9 mt2 117.72 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309314.9 mt2 118.72 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309315.9 mt2 119.72 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309316.9 mt2 120.73 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309317.9 mt2 121.74 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309318.9 mt2 122.74 ступень 2 802×1424 сгл 0 тени 1 · 57 к/с
+1798309319.9 mt2 123.75 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309320.9 mt2 124.76 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309322.0 mt2 125.76 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309322.9 mt2 126.76 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309323.9 mt2 127.77 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309324.9 mt2 128.77 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309325.9 mt2 129.78 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309326.9 mt2 130.78 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309327.9 mt2 131.78 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309329.0 mt2 132.79 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309330.0 mt2 133.79 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309331.0 mt2 134.80 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309332.0 mt2 135.80 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309333.0 mt2 136.81 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309334.0 mt2 137.81 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309335.0 mt2 138.82 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309336.0 mt2 139.83 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309337.0 mt2 140.83 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309338.0 mt2 141.85 ступень 2 802×1424 сгл 0 тени 1 · 62 к/с
+1798309339.0 mt2 142.86 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309340.0 mt2 143.86 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309341.0 mt2 144.86 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309342.0 mt2 145.87 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309343.1 mt2 146.88 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309344.1 mt2 147.88 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309345.1 mt2 148.89 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309346.1 mt2 149.89 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309347.1 mt2 150.90 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309348.1 mt2 151.90 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309349.1 mt2 152.92 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309350.1 mt2 153.92 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309351.1 mt2 154.93 ступень 2 802×1424 сгл 0 тени 1 · 57 к/с
+1798309352.1 mt2 155.94 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309353.1 mt2 156.94 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309354.1 mt2 157.95 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309355.1 mt2 158.96 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309356.2 mt2 159.96 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309357.1 mt2 160.97 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309358.1 mt2 161.98 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309359.2 mt2 162.98 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309360.1 mt2 163.99 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309361.2 mt2 164.99 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309362.2 mt2 166.01 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309363.2 mt2 167.01 ступень 2 802×1424 сгл 0 тени 1 · 54 к/с
+1798309364.2 mt2 168.03 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309365.2 mt2 169.05 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309366.2 mt2 170.08 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309367.3 mt2 171.09 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309368.3 mt2 172.09 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309369.3 mt2 173.09 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309370.3 mt2 174.10 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309371.3 mt2 175.10 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309372.3 mt2 176.11 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309373.3 mt2 177.11 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309374.3 mt2 178.13 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309375.3 mt2 179.13 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309376.3 mt2 180.14 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309377.3 mt2 181.14 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309378.3 mt2 182.15 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309379.4 mt2 183.16 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309380.3 mt2 184.16 ступень 2 802×1424 сгл 0 тени 1 · 55 к/с
+1798309381.3 mt2 185.16 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309382.4 mt2 186.19 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309383.4 mt2 187.21 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309384.4 mt2 188.21 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309385.4 mt2 189.22 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309386.4 mt2 190.22 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309387.4 mt2 191.23 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309388.4 mt2 192.24 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309389.4 mt2 193.24 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309390.4 mt2 194.25 ступень 2 802×1424 сгл 0 тени 1 · 57 к/с
+1798309391.4 mt2 195.25 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309392.4 mt2 196.26 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309393.4 mt2 197.27 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309394.4 mt2 198.28 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309395.5 mt2 199.28 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309396.4 mt2 200.28 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309397.4 mt2 201.29 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309398.5 mt2 202.29 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309399.5 mt2 203.30 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309400.5 mt2 204.31 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309401.5 mt2 205.31 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309402.5 mt2 206.32 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309403.5 mt2 207.32 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309404.5 mt2 208.33 ступень 1 802×1424 сгл 4 тени 1 · 58 к/с
+1798309405.5 mt2 209.34 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309406.5 mt2 210.35 ступень 1 802×1424 сгл 4 тени 1 · 34 к/с
+1798309407.9 mt2 211.72 ступень 2 802×1424 сгл 0 тени 1 · 41 к/с
+1798309409.9 mt2 213.72 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309411.9 mt2 215.74 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309413.9 mt2 217.72 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309415.9 mt2 219.72 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309417.9 mt2 221.72 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309419.9 mt2 223.72 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309421.9 mt2 225.72 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309423.9 mt2 227.73 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309425.9 mt2 229.72 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309427.9 mt2 231.72 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309429.9 mt2 233.72 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309431.8 mt2 235.60 ступень 1 802×1424 сгл 4 тени 1 · 56 к/с
+1798309432.8 mt2 236.62 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309433.8 mt2 237.63 ступень 1 802×1424 сгл 4 тени 1 · 59 к/с
+1798309434.8 mt2 238.65 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309435.8 mt2 239.66 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309436.8 mt2 240.66 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309437.8 mt2 241.68 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309438.9 mt2 242.69 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309439.9 mt2 243.70 ступень 1 802×1424 сгл 4 тени 1 · 51 к/с
+1798309440.9 mt2 244.71 ступень 1 802×1424 сгл 4 тени 1 · 55 к/с
+1798309441.9 mt2 245.72 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309442.9 mt2 246.72 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309443.9 mt2 247.74 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309444.9 mt2 248.74 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309445.9 mt2 249.76 ступень 1 802×1424 сгл 4 тени 1 · 59 к/с
+1798309446.9 mt2 250.77 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309448.0 mt2 251.79 ступень 1 802×1424 сгл 4 тени 1 · 59 к/с
+1798309449.0 mt2 252.81 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309450.0 mt2 253.84 ступень 1 802×1424 сгл 4 тени 1 · 62 к/с
+1798309451.0 mt2 254.85 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309452.0 mt2 255.88 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309453.0 mt2 256.88 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309454.1 mt2 257.88 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309455.1 mt2 258.90 ступень 1 802×1424 сгл 4 тени 1 · 59 к/с
+1798309456.1 mt2 259.91 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309457.1 mt2 260.92 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309457.3 mt2 261.17 Троицкий идём · кадров/с 56 · p50 17 p95 33 макс 57 мс · ступень 1 · 802×1424 · экран 402×714@3 · br · треугольников 1262588 · окно visible без фокуса
+1798309457.3 mt2 261.19 шаги: 21.16 гуляем: br, 4 с · 59 к/с | 22.16 гуляем: br, 5 с · 60 к/с | 22.43 steny_a2 | 23.16 гуляем: br, 6 с · 54 к/с | 24.17 гуляем: br, 7 с · 58 к/с | 25.17 гуляем: br, 8 с · 59 к/с | 26.18 гуляем: br, 9 с · 53 к/с | 27.18 гуляем: br, 10 с · 60 к/с | 28.19 гуляем: br, 11 с · 61 к/с | 29.19 гуляем: br, 12 с · 59 к/с | 30.2 гуляем: br, 13 с · 60 к/с | 31.2 гуляем: br, 14 с · 59 к/с | 32.2 гуляем: br, 15 с · 59 к/с | 36.22 гуляем: br, 19 с · 58 к/с | 41.25 гуляем: br, 24 с · 60 к/с | 46.28 гуляем: br, 30 с · 59 к/с | 51.31 гуляем: br, 35 с · 60 к/с | 56.33 гуляем: br, 40 с · 60 к/с | 61.36 гуляем: br, 45 с · 56 к/с | 66.39 гуляем: br, 50 с · 52 к/с | 71.63 гуляем: br, 55 с · 55 к/с | 76.65 гуляем: br, 60 с · 59 к/с | 81.67 гуляем: br, 65 с · 58 к/с | 86.7 гуляем: br, 70 с · 60 к/с | 91.73 гуляем: br, 75 с · 59 к/с | 96.78 гуляем: br, 80 с · 59 к/с | 101.8 гуляем: br, 85 с · 61 к/с | 106.83 гуляем: br, 90 с · 58 к/с | 111.86 гуляем: br, 95 с · 50 к/с | 116.88 гуляем: br, 100 с · 61 к/с | 121.91 гуляем: br, 105 с · 57 к/с | 126.94 гуляем: br, 110 с · 60 к/с | 131.96 гуляем: br, 115 с · 60 к/с | 137 гуляем: br, 120 с · 55 к/с | 142.08 гуляем: br, 125 с · 46 к/с | 147.11 гуляем: br, 130 с · 48 к/с | 152.15 гуляем: br, 135 с · 50 к/с | 157.17 гуляем: br, 140 с · 54 к/с | 162.2 гуляем: br, 145 с · 54 к/с | 167.23 гуляем: br, 150 с · 45 к/с | 172.26 гуляем: br, 155 с · 49 к/с | 177.31 гуляем: br, 161 с · 54 к/с | 182.33 гуляем: br, 166 с · 55 к/с | 187.36 гуляем: br, 171 с · 51 к/с | 192.41 гуляем: br, 176 с · 56 к/с | 197.46 гуляем: br, 181 с · 46 к/с | 202.49 гуляем: br, 186 с · 57 к/с | 207.52 гуляем: br, 191 с · 59 к/с | 207.68 чётко | 214.72 гуляем: br, 198 с · 60 к/с | 214.88 чётко | 224.72 гуляем: br, 208 с, чётко · 60 к/с | 234.72 гуляем: br, 218 с, чётко · 60 к/с | 239.79 гуляем: br, 223 с, чётко · 45 к/с | 244.89 гуляем: br, 228 с, чётко · 43 к/с | 249.95 гуляем: br, 233 с, чётко · 42 к/с | 255.01 гуляем: br, 238 с, чётко · 44 к/с | 260.05 гуляем: br, 243 с, чётко · 46 к/с
+1798309457.4 mt2 261.19 идём · паузы: [[67.4,174],[68.9,175],[209.4,287],[209.7,999],[210.7,999],[211.7,1003],[212.7,1002],[213.7,999],[214.7,1012],[215.7,986],[216.7,999],[217.7,999],[218.7,997],[219.7,1004],[220.7,1000],[221.7,1002],[222.7,996],[223.7,1004],[224.7,997],[225.7,1000],[226.7,1005],[227.7,994],[228.7,1003],[229.7,998],[230.7,1004],[231.7,999],[232.7,996],[233.7,1004],[234.7,873],[243.5,181]] сумма 26691 мс · видеокарта: [[67.4,"fenceSync",164],[68.9,"fenceSync",162],[243.5,"fenceSync",154],[68.3,"fenceSync",130],[112.1,"fenceSync",80],[183.9,"fenceSync",73],[64,"fenceSync",60],[69.7,"fenceSync",56],[69.6,"fenceSync",54],[110.3,"fenceSync",54],[249.4,"fenceSync",50],[111.1,"fenceSync",47],[199.7,"fenceSync",43],[200.8,"fenceSync",42],[68.2,"fenceSync",41],[154.9,"fenceSync",41]] · вызовы {"clientWaitSync":19565,"bufferSubData":24650,"texSubImage2D":12325,"bindFramebuffer":196909,"useProgram":385210,"drawElements":3590228,"drawArrays":193205,"drawArraysInstanced":61625,"generateMipmap":12325,"fenceSync":12329,"texStorage3D":1,"compressedTexSubImage3D":11,"texStorage2D":79,"compressedTexSubImage2D":755,"bufferData":56,"renderbufferStorageMultisample":4,"checkFramebufferStatus":2,"blitFramebuffer":3700} · буферов 53.5 МБ
+1798309457.4 mt2 261.28 кадр 0-konec 802×1424 ступень 1 сгл 4 тени 1
+1798309458.1 mt2 261.92 ступень 1 802×1424 сгл 4 тени 1 · 56 к/с
+1798309458.9 mt2 262.79 ГОТОВО mt2
+1798309459.1 mt2 262.92 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309460.1 mt2 263.93 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309461.1 mt2 264.95 ступень 1 802×1424 сгл 4 тени 1 · 62 к/с
+1798309462.1 mt2 265.95 ступень 1 802×1424 сгл 4 тени 1 · 57 к/с
+1798309463.1 mt2 266.96 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309464.2 mt2 267.97 ступень 1 802×1424 сгл 4 тени 1 · 55 к/с
+1798309465.1 mt2 268.97 ступень 1 802×1424 сгл 4 тени 1 · 59 к/с
+1798309466.2 mt2 269.97 ступень 1 802×1424 сгл 4 тени 1 · 58 к/с
+1798309487.1 === СТРАНИЦА ОТКРЫТА, раз 11 · /?m=mr&fps&ids=%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B8%D0%B9,%D0%9C%D0%B5%D0%B4%D0%BD%D1%8B%D0%B9&walk=5&reset&krug&coarse
+1798309489.1 mr 1.87 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798309490.3 mr 3.18 карта ожила
+1798309492.3 mr 5.18 карта · паузы: [[0.1,343],[0.5,317],[1,929],[1.9,1254],[3.2,416],[3.8,169],[4,166]] сумма 3594 мс · видеокарта: [] · вызовы {} · буферов 0.0 МБ
+1798309492.3 mr 5.18 → Троицкий
+1798309495.1 mr 7.90 карточка: Троицкий мост
+1798309495.1 mr 7.90 кнопка «Гулять» включена
+1798309495.5 mr 8.36   Троицкий мост / Мост сведён, я проверил
+1798309497.0 mr 8.80   Троицкий мост / Мост сведён, я проверил · 21%
+1798309497.2 mr 9.19   Троицкий мост / Мост сведён, я проверил · 79%
+1798309497.3 mr 9.60   Троицкий мост / Мост сведён, я проверил · 92%
+1798309501.2 mr 14.10   Троицкий мост / Мост сведён, я проверил · 93%
+1798309501.6 mr 14.50   Троицкий мост / Мост сведён, я проверил · 95%
+1798309504.0 mr 16.93   Троицкий мост / Мост сведён, я проверил · 96%
+1798309504.4 mr 17.33   Троицкий мост / Мост сведён, я проверил · 97%
+1798309504.8 mr 17.74   Троицкий мост / Мост сведён, я проверил · 98%
+1798309505.2 mr 18.07 ВОШЛИ в Троицкий за 12.9 с · 
+1798309505.2 mr 18.07 вход Троицкий · паузы: [[5.6,405],[7.9,169]] сумма 574 мс · видеокарта: [[5.7,"getProgramParameter",36]] · вызовы {"compileShader":68,"linkProgram":34,"getProgramParameter":250,"texStorage3D":4,"compressedTexSubImage3D":38,"fenceSync":69,"clientWaitSync":612,"bufferData":365,"texStorage2D":105,"compressedTexSubImage2D":255,"texSubImage2D":71,"bufferSubData":104,"bindFramebuffer":935,"getActiveUniform":407,"getUniformLocation":407,"useProgram":1238,"drawElements":2229,"generateMipmap":53,"drawArrays":158,"drawArraysInstanced":55,"renderbufferStorageMultisample":10,"checkFramebufferStatus":5,"blitFramebuffer":34} · буферов 51.5 МБ
+1798309505.2 mr 18.07 шаги: 6.89 программ заранее 17 | 7.94 вход troi mb | 8.37 карта убрана | 8.58 стены | 8.93 дома 21 МБ | 8.93 дома 21 МБ | 8.97 дома 24 МБ | 9 дома 27 МБ | 9.06 дома 30 МБ | 9.08 дома 34 МБ | 9.11 дома 36 МБ | 9.15 дома 41 МБ | 9.17 дома 44 МБ | 9.19 дома 48 МБ | 9.2 вывески | 9.28 свет m | 9.35 люди | 9.36 листва | 9.37 вещи | 10.18 программы готовы | 10.2 steny_a1 | 10.24 steny_b1 | 10.32 рисунок stc1 | 10.72 рисунок lf1 | 11.1 карта убрана | 11.15 лицо m20 | 11.16 рисунок dyc1 | 11.56 рисунок sky1 | 11.61 рисунок glow11.1 | 11.66 рисунок st0 | 13.51 рисунок lf0 | 13.53 рисунок sky0 | 13.54 рисунок ppc0 | 13.77 рисунок ppcб0 | 13.83 рисунок dyc0 | 13.89 рисунок glow01.771 | 13.99 рисунок dg01.771 | 14.06 рисунок glow01.1 | 14.08 рисунок ao | 14.15 рисунок down | 14.18 рисунок up | 14.22 рисунок expo | 14.26 рисунок post | 14.36 рисунок lf1а | 14.42 рисунок st0с4 | 16.18 рисунок lf0ас4 | 16.63 рисунок sky0с4 | 16.67 рисунок ppc0с4 | 16.8 рисунок ppc0ас4 | 16.95 рисунок ppcб0с4 | 16.97 рисунок dyc0с4 | 17.37 рисунок glow01.771с4 | 17.43 рисунок dg01.771с4 | 17.5 рисунок glow01.1с4 | 17.53 рисунок ppcб0ас4 | 17.64 кадр 1 | 17.7 кадр 2 | 17.75 кадр 3 | 17.78 кадр полный | 17.96 гуляем: br
+1798309505.4 mr 18.24 ступень 3 802×1424 сгл 0 тени 0 · 56 к/с
+1798309505.8 mr 18.71 СВЕТ среднее 42.00 нулей 16.9% · НЕБО 0: среднее 105.80 нулей 0.0% · ЛЮДИ 792061249 · лиц 14
+1798309506.0 mr 18.92 кадр 0-vhod 802×1424 ступень 3 сгл 0 тени 0
+1798309506.4 mr 19.25 ступень 3 802×1424 сгл 0 тени 0 · 50 к/с
+1798309507.5 mr 20.25 ступень 3 802×1424 сгл 0 тени 0 · 59 к/с
+1798309508.4 mr 21.26 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309509.5 mr 22.26 ступень 3 802×1424 сгл 0 тени 0 · 20 к/с
+1798309510.1 mr 22.93 Троицкий стоим · кадров/с 49 · p50 17 p95 26 макс 342 мс · ступень 2 · 802×1424 · экран 402×714@3 · br · треугольников 448023 · окно visible без фокуса
+1798309510.1 mr 22.93 шаги: 18.38 гуляем: br, 0 с · 23 к/с | 19.38 гуляем: br, 1 с · 44 к/с | 20.39 гуляем: br, 2 с · 57 к/с | 21.4 гуляем: br, 3 с · 49 к/с | 22.1 звук city | 22.4 гуляем: br, 4 с · 20 к/с
+1798309510.1 mr 22.93 стоим · паузы: [[18.6,159],[21.4,283],[21.7,355]] сумма 797 мс · видеокарта: [[21.7,"fenceSync",339],[21.4,"fenceSync",264],[21.3,"fenceSync",81],[22.2,"fenceSync",44],[22.2,"fenceSync",41]] · вызовы {"clientWaitSync":338,"bufferSubData":440,"texSubImage2D":220,"bindFramebuffer":3319,"useProgram":5074,"drawElements":48685,"drawArrays":3314,"drawArraysInstanced":1100,"generateMipmap":220,"fenceSync":220,"checkFramebufferStatus":2,"readPixels":3} · буферов 51.5 МБ
+1798309510.4 mr 23.26 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309511.4 mr 24.30 ступень 2 802×1424 сгл 0 тени 1 · 57 к/с
+1798309512.7 mr 25.31 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309513.6 mr 26.32 ступень 1 802×1424 сгл 4 тени 1 · 60 к/с
+1798309514.6 mr 27.36 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309515.1 mr 27.94 Троицкий идём · кадров/с 58 · p50 17 p95 19 макс 60 мс · ступень 1 · 802×1424 · экран 402×714@3 · br · треугольников 443891 · окно visible без фокуса
+1798309515.1 mr 27.94 шаги: 23.41 гуляем: br, 5 с · 59 к/с | 24.3 steny_a2 | 24.41 гуляем: br, 6 с · 51 к/с | 25.44 гуляем: br, 7 с · 62 к/с | 25.87 чётко | 26.44 гуляем: br, 8 с, чётко · 56 к/с | 27.45 гуляем: br, 9 с, чётко · 58 к/с
+1798309515.1 mr 27.94 идём · паузы: [] сумма 0 мс · видеокарта: [[23.9,"fenceSync",56],[24,"fenceSync",52],[27.3,"fenceSync",29]] · вызовы {"clientWaitSync":351,"bufferSubData":568,"texSubImage2D":284,"bindFramebuffer":4782,"useProgram":6816,"drawElements":62751,"drawArrays":4544,"drawArraysInstanced":1420,"generateMipmap":284,"fenceSync":288,"texStorage3D":1,"compressedTexSubImage3D":11,"renderbufferStorageMultisample":2,"checkFramebufferStatus":1,"blitFramebuffer":236} · буферов 51.5 МБ
+1798309515.2 mr 28.06 кадр 0-konec 802×1424 ступень 1 сгл 4 тени 1
+1798309515.5 mr 28.36 ступень 1 802×1424 сгл 4 тени 1 · 57 к/с
+1798309516.7 mr 29.36 ступень 0 965×1714 сгл 4 тени 1 · 56 к/с
+1798309517.1 mr 29.57 → Медный
+1798309520.9 mr 33.74 снова карта · паузы: [[29.5,198],[29.7,490]] сумма 688 мс · видеокарта: [[28,"readPixels",48],[29.1,"fenceSync",34],[29.1,"fenceSync",27]] · вызовы {"clientWaitSync":128,"bufferSubData":170,"texSubImage2D":85,"bindFramebuffer":1549,"useProgram":2040,"drawElements":18842,"drawArrays":1360,"drawArraysInstanced":425,"generateMipmap":85,"blitFramebuffer":170,"fenceSync":85,"readPixels":1,"renderbufferStorageMultisample":2,"checkFramebufferStatus":1,"texStorage2D":17} · буферов 51.5 МБ
+1798309520.9 mr 33.74 шаги: 28.45 гуляем: br, 10 с, чётко · 58 к/с | 29.46 гуляем: br, 11 с, чётко · 53 к/с
+1798309520.9 mr 33.74 СНИМОК снова карта
+1798309527.3 mr 40.20 карточка: Медный всадник
+1798309527.3 mr 40.20 кнопка «Гулять» включена
+1798309528.0 mr 40.66   Сенатская площадь / Медный всадник никуда не ускакал · 25%
+1798309528.2 mr 41.07   Сенатская площадь / Медный всадник никуда не ускакал · 80%
+1798309529.1 mr 41.98   Сенатская площадь / Медный всадник никуда не ускакал · 98%
+1798309530.6 mr 43.10 ВОШЛИ в Медный за 13.5 с · 
+1798309530.6 mr 43.10 шаги: 40.21 едем cena | 40.53 дома 49 МБ | 40.64 дома 58 МБ | 40.66 дома 64 МБ | 40.67 дома 68 МБ | 40.67 дома 68 МБ | 40.68 дома 70 МБ | 40.68 дома 70 МБ | 40.69 дома 71 МБ | 40.72 дома 74 МБ | 40.8 дома 88 МБ | 40.8 дома 88 МБ | 40.8 дома 90 МБ | 40.81 дома 92 МБ | 40.81 дома 93 МБ | 40.82 дома 94 МБ | 40.88 дома 99 МБ | 40.89 дома 102 МБ | 40.91 дома 105 МБ | 40.92 дома 110 МБ | 40.93 дома 112 МБ | 40.93 свет cen | 40.94 дома 112 МБ | 41.1 карта убрана | 41.2 рисунок stc0с4 | 41.92 лицо m20 | 41.94 лицо f02 | 41.94 рисунок stc0 | 42.05 лицо f14 | 42.07 рисунок ppc1 | 42.11 кадр 1 | 42.17 кадр 2 | 42.19 кадр 3 | 42.23 кадр полный | 43.01 гуляем: cen
+1798309530.9 mr 43.10 вход Медный · паузы: [[38,260],[41.1,445]] сумма 705 мс · видеокарта: [[41.2,"fenceSync",359],[42.3,"fenceSync",79],[40.6,"fenceSync",26]] · вызовы {"bufferData":1105,"fenceSync":51,"clientWaitSync":100,"texStorage2D":97,"texSubImage2D":90,"bindFramebuffer":534,"renderbufferStorageMultisample":16,"checkFramebufferStatus":8,"useProgram":563,"generateMipmap":26,"drawElements":4855,"bufferSubData":26,"blitFramebuffer":38,"compressedTexSubImage2D":272,"drawArrays":192,"drawArraysInstanced":36} · буферов 117.6 МБ
+1798309530.9 mr 43.59 ступень 0 965×1714 сгл 4 тени 1 · 54 к/с
+1798309530.9 mr 43.72 СВЕТ среднее 23.99 нулей 34.2% · НЕБО 0: среднее 105.80 нулей 0.0% · ЛЮДИ 792061249 · лиц 26
+1798309531.2 mr 44.10 кадр 1-vhod 965×1714 ступень 1 сгл 4 тени 1
+1798309531.7 mr 44.59 ступень 1 802×1424 сгл 4 тени 1 · 50 к/с
+1798309532.8 mr 45.59 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309533.7 mr 46.60 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309534.7 mr 47.60 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309535.2 mr 48.11 Медный стоим · кадров/с 59 · p50 17 p95 24 макс 33 мс · ступень 2 · 802×1424 · экран 402×714@3 · cen · треугольников 948173 · окно visible без фокуса
+1798309535.2 mr 48.11 шаги: 43.6 гуляем: cen, 0 с, чётко · 20 к/с | 44.63 гуляем: cen, 1 с, чётко · 34 к/с | 45.63 гуляем: cen, 2 с · 39 к/с | 46.63 гуляем: cen, 3 с · 53 к/с | 47.65 гуляем: cen, 4 с · 55 к/с
+1798309535.2 mr 48.11 стоим · паузы: [] сумма 0 мс · видеокарта: [[43.7,"readPixels",38],[43.3,"fenceSync",30],[43.3,"fenceSync",26]] · вызовы {"clientWaitSync":488,"texSubImage2D":222,"bindFramebuffer":3751,"useProgram":4884,"drawElements":105357,"drawArrays":3552,"drawArraysInstanced":666,"generateMipmap":222,"bufferSubData":222,"blitFramebuffer":176,"fenceSync":222,"checkFramebufferStatus":3,"readPixels":3,"renderbufferStorageMultisample":2,"texStorage2D":17} · буферов 117.6 МБ
+1798309535.7 mr 48.61 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309536.7 mr 49.63 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309537.8 mr 50.64 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309538.8 mr 51.65 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309539.8 mr 52.67 ступень 2 802×1424 сгл 0 тени 1 · 62 к/с
+1798309540.2 mr 53.11 Медный идём · кадров/с 59 · p50 17 p95 21 макс 34 мс · ступень 2 · 802×1424 · экран 402×714@3 · cen · треугольников 898147 · окно visible без фокуса
+1798309540.2 mr 53.11 шаги: 48.66 гуляем: cen, 5 с · 54 к/с | 49.66 гуляем: cen, 6 с · 51 к/с | 50.68 гуляем: cen, 7 с · 50 к/с | 51.68 гуляем: cen, 8 с · 53 к/с | 52.7 гуляем: cen, 9 с · 53 к/с
+1798309540.2 mr 53.11 идём · паузы: [] сумма 0 мс · видеокарта: [[49.6,"fenceSync",29],[52.7,"fenceSync",27]] · вызовы {"clientWaitSync":526,"texSubImage2D":257,"bindFramebuffer":4112,"useProgram":5654,"drawElements":119051,"drawArrays":4112,"drawArraysInstanced":771,"generateMipmap":257,"bufferSubData":257,"fenceSync":257} · буферов 117.6 МБ
+1798309540.4 mr 53.24 кадр 1-konec 802×1424 ступень 2 сгл 0 тени 1
+1798309540.8 mr 53.67 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309541.8 mr 54.68 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309541.9 mr 54.75 ГОТОВО mr
+1798309542.8 mr 55.68 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309543.8 mr 56.69 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309544.8 mr 57.70 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309545.8 mr 58.71 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309546.8 mr 59.71 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309547.8 mr 60.72 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309548.9 mr 61.74 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309549.9 mr 62.75 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309550.9 mr 63.76 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309569.5 === СТРАНИЦА ОТКРЫТА, раз 12 · /?m=mb&fps&ids=%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B8%D0%B9&walk=14&ng&reset&poz=3648.1,9.6,-.71,-.2&coarse
+1798309571.5 mb 1.95 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798309572.9 mb 3.32 карта ожила
+1798309574.9 mb 5.33 карта · паузы: [[0.1,316],[0.4,310],[0.8,1200],[2,1349],[3.3,428],[3.8,241],[4.3,266]] сумма 4110 мс · видеокарта: [] · вызовы {} · буферов 0.0 МБ
+1798309574.9 mb 5.33 → Троицкий
+1798309578.0 mb 8.19 карточка: Троицкий мост
+1798309578.0 mb 8.20 кнопка «Гулять» включена
+1798309578.2 mb 8.67   Троицкий мост / Мост сведён, я проверил
+1798309578.9 mb 9.07   Троицкий мост / Мост сведён, я проверил · 21%
+1798309579.2 mb 9.52   Троицкий мост / Мост сведён, я проверил · 80%
+1798309579.5 mb 9.92   Троицкий мост / Мост сведён, я проверил · 92%
+1798309580.2 mb 10.50   Новый год / Развешиваем гирлянды
+1798309593.6 mb 24.05   Новый год / Развешиваем гирлянды · 92%
+1798309597.2 mb 27.65   Новый год / Развешиваем гирлянды · 94%
+1798309597.8 mb 28.29   Новый год / Развешиваем гирлянды · 96%
+1798309599.5 mb 29.99   Новый год / Развешиваем гирлянды · 97%
+1798309602.3 mb 32.70   Новый год / Развешиваем гирлянды · 98%
+1798309603.5 mb 33.95 ВОШЛИ в Троицкий за 28.6 с · 
+1798309603.5 mb 33.95 шаги: 7.38 программ заранее 17 | 8.25 вход troi mb | 8.67 карта убрана | 8.89 стены | 9.12 дома 18 МБ | 9.15 дома 23 МБ | 9.17 дома 24 МБ | 9.21 дома 28 МБ | 9.24 дома 32 МБ | 9.26 дома 34 МБ | 9.28 дома 40 МБ | 9.29 дома 41 МБ | 9.33 дома 47 МБ | 9.34 дома 48 МБ | 9.34 вывески | 9.4 свет m | 9.45 люди | 9.46 листва | 9.46 вещи | 10.16 программы готовы | 10.18 steny_a1 | 10.21 steny_b1 | 11.07 карта убрана | 21.56 рисунок stc+1 | 23.81 рисунок lf+1 | 24.32 лицо dm01 | 24.32 рисунок fl+1 | 26.32 рисунок dyc+1 | 26.81 рисунок sky1 | 26.84 рисунок glow11.1 | 26.89 рисунок sal | 26.94 рисунок stc+0 | 26.97 рисунок lf+0 | 26.99 рисунок fl+0 | 27.01 рисунок sky0 | 27.03 рисунок ppc+0 | 27.28 рисунок ppc+б0 | 27.33 рисунок dyc+0 | 27.35 рисунок glow01.771 | 27.38 рисунок dg+01.771 | 27.48 рисунок glow01.1 | 27.5 рисунок nys | 27.56 рисунок ao | 27.64 рисунок down | 27.67 рисунок up | 27.7 рисунок expo | 27.73 рисунок post | 27.81 рисунок lf+1а | 27.89 рисунок fl+1а | 27.91 рисунок stc+0с4 | 29.83 рисунок lf+0ас4 | 30.35 рисунок fl+0ас4 | 32.34 рисунок sky0с4 | 32.39 рисунок ppc+0с4 | 32.62 рисунок ppc+0ас4 | 32.74 рисунок ppc+б0с4 | 32.76 рисунок dyc+0с4 | 33.2 рисунок glow01.771с4 | 33.24 рисунок dg+01.771с4 | 33.34 рисунок glow01.1с4 | 33.38 рисунок ppc+б0ас4 | 33.53 кадр 1 | 33.58 кадр 2 | 33.63 кадр 3 | 33.66 кадр полный | 33.82 гуляем: br
+1798309603.5 mb 33.95 вход Троицкий · паузы: [[5.4,166],[5.7,389],[6.5,166],[10.2,291],[20.8,698],[21.5,506],[24.3,444],[27.9,397],[29.8,184],[30.3,348]] сумма 3589 мс · видеокарта: [[21.6,"getProgramParameter",466],[24.3,"fenceSync",397],[27.9,"fenceSync",381],[30.4,"fenceSync",328],[29.8,"fenceSync",158],[23.8,"fenceSync",130],[26.3,"fenceSync",111],[32.8,"fenceSync",91],[32.4,"fenceSync",86],[27,"fenceSync",71],[10.4,"getProgramParameter",43],[33.2,"fenceSync",37],[22.3,"texSubImage2D",36],[27.4,"fenceSync",32]] · вызовы {"compileShader":90,"linkProgram":45,"getProgramParameter":1799,"texStorage3D":4,"compressedTexSubImage3D":38,"fenceSync":73,"clientWaitSync":803,"bufferData":394,"texStorage2D":104,"compressedTexSubImage2D":235,"texSubImage2D":256,"bufferSubData":166,"getActiveUniform":460,"getUniformLocation":460,"useProgram":1762,"bindFramebuffer":992,"checkFramebufferStatus":6,"readPixels":59,"drawElements":1582,"generateMipmap":56,"drawArrays":113,"drawArraysInstanced":63,"renderbufferStorageMultisample":10,"blitFramebuffer":38} · буферов 59.6 МБ
+1798309603.9 mb 34.31 ступень 3 802×1424 сгл 0 тени 0 · 55 к/с
+1798309604.1 mb 34.57 СВЕТ среднее 46.41 нулей 6.9% · НЕБО 2: среднее 99.11 нулей 0.0% · ЛЮДИ 792061249 · лиц 12
+1798309604.3 mb 34.72 кадр 0-vhod 802×1424 ступень 3 сгл 0 тени 0
+1798309604.9 mb 35.32 ступень 3 802×1424 сгл 0 тени 0 · 50 к/с
+1798309605.9 mb 36.33 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309606.9 mb 37.33 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309607.9 mb 38.34 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309608.3 mb 38.73 Троицкий стоим · кадров/с 60 · p50 17 p95 19 макс 39 мс · ступень 2 · 802×1424 · экран 402×714@3 · br · треугольников 471853 · окно visible без фокуса
+1798309608.3 mb 38.73 шаги: 34.31 гуляем: br, 0 с · 23 к/с | 35.32 гуляем: br, 1 с · 49 к/с | 36.33 гуляем: br, 2 с · 58 к/с | 37.33 гуляем: br, 3 с · 57 к/с | 37.92 звук city | 38.34 гуляем: br, 4 с · 59 к/с
+1798309608.3 mb 38.73 стоим · паузы: [] сумма 0 мс · видеокарта: [[35.9,"fenceSync",35],[34.6,"readPixels",29]] · вызовы {"clientWaitSync":523,"bufferSubData":801,"texSubImage2D":267,"bindFramebuffer":4098,"useProgram":8365,"drawElements":64386,"drawArrays":4093,"drawArraysInstanced":2136,"generateMipmap":267,"fenceSync":267,"checkFramebufferStatus":2,"readPixels":3} · буферов 59.6 МБ
+1798309608.9 mb 39.35 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309609.9 mb 40.35 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309610.9 mb 41.35 ступень 2 802×1424 сгл 0 тени 1 · 59 к/с
+1798309611.9 mb 42.37 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309612.9 mb 43.37 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309613.9 mb 44.38 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309614.9 mb 45.38 ступень 1 802×1424 сгл 4 тени 1 · 57 к/с
+1798309615.9 mb 46.39 ступень 1 802×1424 сгл 4 тени 1 · 55 к/с
+1798309617.0 mb 47.40 ступень 1 802×1424 сгл 4 тени 1 · 61 к/с
+1798309618.0 mb 48.42 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309619.0 mb 49.43 ступень 2 802×1424 сгл 0 тени 1 · 61 к/с
+1798309620.0 mb 50.44 ступень 2 802×1424 сгл 0 тени 1 · 56 к/с
+1798309621.0 mb 51.45 ступень 2 802×1424 сгл 0 тени 1 · 56 к/с
+1798309622.0 mb 52.45 ступень 2 802×1424 сгл 0 тени 1 · 60 к/с
+1798309622.3 mb 52.75 Троицкий идём · кадров/с 59 · p50 17 p95 24 макс 83 мс · ступень 2 · 802×1424 · экран 402×714@3 · br · треугольников 429578 · окно visible без фокуса
+1798309622.3 mb 52.75 шаги: 39.35 гуляем: br, 5 с · 55 к/с | 40.1 steny_a2 | 40.35 гуляем: br, 6 с · 45 к/с | 41.35 гуляем: br, 7 с · 49 к/с | 42.37 гуляем: br, 8 с · 50 к/с | 43.37 гуляем: br, 9 с · 56 к/с | 44.38 гуляем: br, 10 с · 56 к/с | 45.17 чётко | 45.38 гуляем: br, 11 с, чётко · 50 к/с | 46.39 гуляем: br, 12 с, чётко · 40 к/с | 47.4 гуляем: br, 13 с, чётко · 42 к/с | 48.42 гуляем: br, 14 с · 50 к/с | 49.43 гуляем: br, 15 с · 53 к/с
+1798309622.3 mb 52.75 идём · паузы: [] сумма 0 мс · видеокарта: [[50.1,"fenceSync",46],[50.7,"fenceSync",43],[45.2,"fenceSync",41],[46.2,"fenceSync",38],[50.6,"fenceSync",36],[50.3,"fenceSync",34],[45.3,"fenceSync",33],[50.2,"fenceSync",32],[45.8,"fenceSync",29],[40,"fenceSync",28],[50,"fenceSync",28],[50.4,"fenceSync",27],[41.1,"fenceSync",26],[46.9,"fenceSync",26],[48.3,"fenceSync",26],[50.5,"fenceSync",26]] · вызовы {"clientWaitSync":1385,"bufferSubData":2082,"texSubImage2D":694,"bindFramebuffer":11286,"useProgram":22208,"drawElements":163065,"drawArrays":11104,"drawArraysInstanced":5552,"generateMipmap":694,"fenceSync":698,"texStorage3D":1,"compressedTexSubImage3D":11,"renderbufferStorageMultisample":2,"checkFramebufferStatus":1,"blitFramebuffer":180} · буферов 59.6 МБ
+1798309622.4 mb 52.82 кадр 0-konec 802×1424 ступень 2 сгл 0 тени 1
+1798309623.0 mb 53.45 ступень 2 802×1424 сгл 0 тени 1 · 58 к/с
+1798309624.0 mb 54.47 ступень 3 802×1424 сгл 0 тени 0 · 62 к/с
+1798309625.0 mb 55.49 ступень 3 802×1424 сгл 0 тени 0 · 61 к/с
+1798309626.0 mb 56.50 ступень 4 693×1232 сгл 0 тени 0 · 59 к/с
+1798309627.1 mb 57.52 ступень 5 603×1071 сгл 0 тени 0 · 62 к/с
+1798309627.9 mb 58.33 точка 0 · кадров/с 59 · p50 17 p95 23 макс 40 мс · ступень 5 · 603×1071 · экран 402×714@3 · br · треугольников 298197 · окно visible без фокуса
+1798309627.9 mb 58.39 кадр 0-tochka0 603×1071 ступень 5 сгл 0 тени 0
+1798309628.1 mb 58.53 ступень 5 603×1071 сгл 0 тени 0 · 60 к/с
+1798309629.1 mb 59.54 ступень 5 603×1071 сгл 0 тени 0 · 61 к/с
+1798309629.4 mb 59.89 ГОТОВО mb
+1798309630.1 mb 60.55 ступень 5 603×1071 сгл 0 тени 0 · 60 к/с
+1798309631.1 mb 61.55 ступень 5 603×1071 сгл 0 тени 0 · 59 к/с
+1798309632.1 mb 62.55 ступень 5 603×1071 сгл 0 тени 0 · 60 к/с
+1798309633.1 mb 63.55 ступень 5 603×1071 сгл 0 тени 0 · 60 к/с
+1798309634.1 mb 64.56 ступень 5 603×1071 сгл 0 тени 0 · 61 к/с
+1798309635.1 mb 65.56 ступень 5 603×1071 сгл 0 тени 0 · 60 к/с
+1798309636.1 mb 66.56 ступень 5 603×1071 сгл 0 тени 0 · 60 к/с
+1798309637.1 mb 67.58 ступень 5 603×1071 сгл 0 тени 0 · 61 к/с
+1798309638.1 mb 68.58 ступень 5 603×1071 сгл 0 тени 0 · 60 к/с
+1798309639.1 mb 69.59 ступень 5 603×1071 сгл 0 тени 0 · 60 к/с
+1798309640.3 mb 70.67 ступень 5 603×1071 сгл 0 тени 0 · 62 к/с
+1798309656.1 === СТРАНИЦА ОТКРЫТА, раз 13 · /?m=mc&fps&ids=%D0%9C%D0%B5%D0%B4%D0%BD%D1%8B%D0%B9,hroniki&walk=8&reset&coarse
+1798309657.7 mc 1.63 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798309658.8 mc 2.73 карта ожила
+1798309660.8 mc 4.73 карта · паузы: [[0.1,295],[0.9,800],[1.7,1059],[2.7,309],[3.3,295]] сумма 2758 мс · видеокарта: [] · вызовы {} · буферов 0.0 МБ
+1798309660.8 mc 4.73 → Медный
+1798309664.7 mc 8.66 карточка: Медный всадник
+1798309664.7 mc 8.66 кнопка «Гулять» включена
+1798309665.2 mc 9.15   Сенатская площадь / Медный всадник никуда не ускакал
+1798309665.7 mc 9.56   Сенатская площадь / Медный всадник никуда не ускакал · 22%
+1798309666.0 mc 9.96   Сенатская площадь / Медный всадник никуда не ускакал · 46%
+1798309667.1 mc 10.77   Сенатская площадь / Медный всадник никуда не ускакал · 60%
+1798309667.3 mc 11.17   Сенатская площадь / Медный всадник никуда не ускакал · 90%
+1798309668.1 mc 11.98   Сенатская площадь / Медный всадник никуда не ускакал · 94%
+1798309670.5 mc 14.41   Сенатская площадь / Медный всадник никуда не ускакал · 95%
+1798309670.9 mc 14.81   Сенатская площадь / Медный всадник никуда не ускакал · 97%
+1798309673.7 mc 17.64   Сенатская площадь / Медный всадник никуда не ускакал · 98%
+1798309674.2 mc 18.05   Сенатская площадь / Медный всадник никуда не ускакал · 99%
+1798309674.8 mc 18.67 ВОШЛИ в Медный за 13.9 с · 
+1798309674.8 mc 18.67 вход Медный · паузы: [[6.4,264]] сумма 264 мс · видеокарта: [[9.5,"fenceSync",49],[18.3,"fenceSync",28]] · вызовы {"compileShader":68,"linkProgram":34,"getProgramParameter":191,"texStorage3D":4,"compressedTexSubImage3D":38,"fenceSync":80,"clientWaitSync":581,"bufferData":1116,"texStorage2D":126,"compressedTexSubImage2D":459,"texSubImage2D":116,"bindFramebuffer":892,"getActiveUniform":407,"getUniformLocation":407,"useProgram":1062,"drawElements":2410,"generateMipmap":50,"bufferSubData":49,"drawArrays":113,"drawArraysInstanced":26,"renderbufferStorageMultisample":10,"checkFramebufferStatus":5,"blitFramebuffer":36} · буферов 84.5 МБ
+1798309674.8 mc 18.67 шаги: 7.56 программ заранее 17 | 8.73 вход med cena | 9.16 карта убрана | 9.34 стены | 9.46 вывески | 9.55 дома 16 МБ | 9.56 свет m | 9.56 люди | 9.57 листва | 9.57 вещи | 10.36 программы готовы | 10.37 едем cena | 10.38 steny_a1 | 10.42 steny_b1 | 10.72 дома 20 МБ | 10.75 дома 24 МБ | 10.76 дома 27 МБ | 10.78 дома 30 МБ | 10.8 дома 33 МБ | 10.82 дома 37 МБ | 10.84 дома 39 МБ | 10.87 дома 42 МБ | 10.88 дома 46 МБ | 10.9 дома 48 МБ | 10.92 дома 55 МБ | 10.93 дома 56 МБ | 10.94 дома 60 МБ | 10.95 дома 61 МБ | 10.99 дома 70 МБ | 11 дома 73 МБ | 11 дома 74 МБ | 11 дома 76 МБ | 11.01 дома 77 МБ | 11.03 дома 80 МБ | 11.04 свет cen | 11.32 рисунок dyc1 | 11.34 карта убрана | 11.77 рисунок sky1 | 11.81 лицо f14 | 11.81 рисунок glow11.1 | 11.89 лицо f02 | 11.9 рисунок stc0 | 12.34 лицо m14 | 12.34 рисунок lf0 | 12.75 рисунок st0 | 14.2 рисунок sky0 | 14.22 рисунок ppc0 | 14.4 рисунок ppcб0 | 14.45 рисунок dyc0 | 14.47 рисунок glow01.771 | 14.51 рисунок dg01.771 | 14.57 рисунок glow01.1 | 14.59 рисунок ao | 14.65 рисунок down | 14.68 рисунок up | 14.71 рисунок expo | 14.76 рисунок post | 14.86 рисунок stc0с4 | 15.27 рисунок lf0ас4 | 15.6 рисунок st0с4 | 17.09 рисунок sky0с4 | 17.15 рисунок ppc0с4 | 17.3 рисунок ppc0ас4 | 17.45 рисунок ppcб0с4 | 17.47 рисунок ppcб0ас4 | 17.49 рисунок dyc0с4 | 17.84 рисунок glow01.771с4 | 17.9 рисунок dg01.771с4 | 17.95 рисунок glow01.1с4 | 18.1 кадр 1 | 18.18 кадр 2 | 18.21 кадр 3 | 18.27 кадр полный | 18.55 гуляем: cen
+1798309675.0 mc 18.91 ступень 3 802×1424 сгл 0 тени 0 · 51 к/с
+1798309675.4 mc 19.30 СВЕТ среднее 23.99 нулей 34.2% · НЕБО 0: среднее 105.80 нулей 0.0% · ЛЮДИ 792061249 · лиц 25
+1798309675.5 mc 19.46 кадр 0-vhod 802×1424 ступень 3 сгл 0 тени 0
+1798309676.0 mc 19.91 ступень 3 802×1424 сгл 0 тени 0 · 49 к/с
+1798309677.0 mc 20.92 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309678.0 mc 21.93 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309679.0 mc 22.94 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309679.6 mc 23.48 Медный стоим · кадров/с 59 · p50 17 p95 23 макс 41 мс · ступень 3 · 802×1424 · экран 402×714@3 · cen · треугольников 948951 · окно visible без фокуса
+1798309679.6 mc 23.48 стоим · паузы: [] сумма 0 мс · видеокарта: [[19.3,"readPixels",35],[23.3,"fenceSync",33],[22.3,"fenceSync",31],[23.4,"fenceSync",29],[18.8,"fenceSync",26]] · вызовы {"clientWaitSync":447,"texSubImage2D":205,"bindFramebuffer":3080,"useProgram":4305,"drawElements":93984,"drawArrays":3075,"drawArraysInstanced":615,"generateMipmap":205,"bufferSubData":205,"fenceSync":205,"checkFramebufferStatus":2,"readPixels":3} · буферов 84.5 МБ
+1798309679.6 mc 23.48 шаги: 18.91 гуляем: cen, 0 с · 11 к/с | 19.91 гуляем: cen, 1 с · 36 к/с | 20.92 гуляем: cen, 2 с · 43 к/с | 21.93 гуляем: cen, 3 с · 49 к/с | 22.65 звук city | 22.94 гуляем: cen, 4 с · 45 к/с
+1798309680.0 mc 23.94 ступень 3 802×1424 сгл 0 тени 0 · 52 к/с
+1798309681.1 mc 24.95 ступень 3 802×1424 сгл 0 тени 0 · 51 к/с
+1798309682.0 mc 25.96 ступень 4 693×1232 сгл 0 тени 0 · 55 к/с
+1798309683.0 mc 26.96 ступень 4 693×1232 сгл 0 тени 0 · 61 к/с
+1798309684.1 mc 27.98 ступень 4 693×1232 сгл 0 тени 0 · 61 к/с
+1798309685.1 mc 28.99 ступень 4 693×1232 сгл 0 тени 0 · 59 к/с
+1798309686.1 mc 30.02 ступень 4 693×1232 сгл 0 тени 0 · 55 к/с
+1798309687.1 mc 31.02 ступень 5 603×1071 сгл 0 тени 0 · 55 к/с
+1798309687.6 mc 31.55 Медный идём · кадров/с 56 · p50 17 p95 31 макс 67 мс · ступень 5 · 603×1071 · экран 402×714@3 · cen · треугольников 893440 · окно visible без фокуса
+1798309687.6 mc 31.55 шаги: 23.94 гуляем: cen, 5 с · 38 к/с | 24.76 steny_a2 | 24.96 гуляем: cen, 6 с · 33 к/с | 25.96 гуляем: cen, 7 с · 39 к/с | 26.96 гуляем: cen, 8 с · 48 к/с | 27.98 гуляем: cen, 9 с · 50 к/с | 28.99 гуляем: cen, 10 с · 43 к/с | 30.02 гуляем: cen, 11 с · 37 к/с | 31.02 гуляем: cen, 12 с · 33 к/с
+1798309687.6 mc 31.55 идём · паузы: [] сумма 0 мс · видеокарта: [[30.1,"fenceSync",41],[25.2,"fenceSync",36],[30.5,"fenceSync",34],[29.5,"fenceSync",33],[29.8,"fenceSync",33],[29.8,"fenceSync",33],[30.1,"fenceSync",31],[29.7,"fenceSync",28],[29.7,"fenceSync",28],[29.9,"fenceSync",28],[30.3,"fenceSync",28],[25.4,"fenceSync",27],[25.4,"fenceSync",26],[28.4,"fenceSync",26],[30,"fenceSync",26],[30.3,"fenceSync",26]] · вызовы {"clientWaitSync":725,"texSubImage2D":318,"bindFramebuffer":4802,"useProgram":6678,"drawElements":141127,"drawArrays":4770,"drawArraysInstanced":954,"generateMipmap":318,"bufferSubData":318,"fenceSync":322,"texStorage3D":1,"compressedTexSubImage3D":11,"texStorage2D":34} · буферов 84.5 МБ
+1798309687.8 mc 31.67 кадр 0-konec 603×1071 ступень 5 сгл 0 тени 0
+1798309688.1 mc 32.03 ступень 5 603×1071 сгл 0 тени 0 · 58 к/с
+1798309689.1 mc 33.03 ступень 5 603×1071 сгл 0 тени 0 · 59 к/с
+1798309689.3 mc 33.17 → hroniki
+1798309689.9 mc 33.59   Улица Некрасова / Идём дворами, так быстрее · 7%
+1798309690.2 mc 34.01   Улица Некрасова / Идём дворами, так быстрее · 80%
+1798309690.5 mc 34.41   Улица Некрасова / Идём дворами, так быстрее · 98%
+1798309691.5 mc 35.41 вход hroniki · паузы: [] сумма 0 мс · видеокарта: [[31.6,"readPixels",38],[33.1,"fenceSync",26]] · вызовы {"clientWaitSync":222,"texSubImage2D":114,"bindFramebuffer":1445,"useProgram":1862,"drawElements":28541,"drawArrays":1050,"drawArraysInstanced":217,"generateMipmap":89,"bufferSubData":115,"fenceSync":106,"readPixels":1,"bufferData":403,"texStorage2D":99,"compressedTexSubImage2D":290,"renderbufferStorageMultisample":10,"checkFramebufferStatus":5,"blitFramebuffer":16} · буферов 136.9 МБ
+1798309691.5 mc 35.40 ВОШЛИ в hroniki за 2.2 с · 
+1798309691.5 mc 35.41 шаги: 32.03 гуляем: cen, 13 с · 38 к/с | 33.03 гуляем: cen, 14 с · 40 к/с | 33.17 едем ms | 33.71 дома 82 МБ | 33.75 дома 86 МБ | 33.78 дома 89 МБ | 33.8 дома 92 МБ | 33.83 дома 95 МБ | 33.85 дома 99 МБ | 33.87 дома 102 МБ | 33.89 дома 106 МБ | 33.9 дома 110 МБ | 33.91 дома 115 МБ | 33.91 дома 116 МБ | 33.93 дома 120 МБ | 33.94 дома 123 МБ | 33.96 дома 126 МБ | 33.97 свет m | 33.97 дома 128 МБ | 34.17 рисунок stc1 | 34.26 лицо f01 | 34.27 рисунок lf1 | 34.29 рисунок ppc1 | 34.34 рисунок ppcб1 | 34.4 рисунок sg01.771 | 34.55 рисунок lf1а | 34.58 рисунок sg01.771с4 | 34.76 лицо f12 | 34.91 кадр 1 | 35.03 кадр 2 | 35.08 кадр 3 | 35.13 кадр полный | 35.35 гуляем: street
+1798309692.2 mc 36.10 СВЕТ среднее 37.44 нулей 5.8% · НЕБО 0: среднее 105.80 нулей 0.0% · ЛЮДИ 792061249 · лиц 34
+1798309692.3 mc 36.18 ступень 5 603×1071 сгл 0 тени 0 · 51 к/с
+1798309693.7 mc 37.19 ступень 5 603×1071 сгл 0 тени 0 · 57 к/с
+1798309693.7 mc 37.59 кадр 1-vhod 603×1071 ступень 5 сгл 0 тени 0
+1798309694.3 mc 38.20 ступень 5 603×1071 сгл 0 тени 0 · 59 к/с
+1798309695.3 mc 39.21 ступень 4 693×1232 сгл 0 тени 0 · 61 к/с
+1798309696.3 mc 40.22 ступень 4 693×1232 сгл 0 тени 0 · 57 к/с
+1798309697.3 mc 41.22 ступень 4 693×1232 сгл 0 тени 0 · 59 к/с
+1798309697.7 mc 41.60 стоим · паузы: [[35.9,291]] сумма 291 мс · видеокарта: [[41.5,"fenceSync",38],[36,"readPixels",37],[40,"fenceSync",34],[36.1,"readPixels",28],[41.3,"fenceSync",26]] · вызовы {"clientWaitSync":569,"texSubImage2D":279,"bindFramebuffer":4222,"useProgram":5580,"drawElements":55915,"drawArrays":4185,"drawArraysInstanced":1116,"generateMipmap":279,"bufferSubData":558,"fenceSync":279,"checkFramebufferStatus":2,"readPixels":3,"texStorage2D":34} · буферов 136.9 МБ
+1798309697.7 mc 41.60 шаги: 36.18 гуляем: street, 0 с · 27 к/с | 37.19 гуляем: street, 1 с · 45 к/с | 38.2 гуляем: street, 2 с · 46 к/с | 39.22 гуляем: street, 3 с · 51 к/с | 39.43 звук books | 40.22 гуляем: street, 4 с · 43 к/с | 40.53 звук hroniki | 41.22 гуляем: street, 5 с · 56 к/с | 41.42 звук crowd
+1798309697.7 mc 41.59 hroniki стоим · кадров/с 57 · p50 17 p95 29 макс 44 мс · ступень 3 · 802×1424 · экран 402×714@3 · street · треугольников 535009 · окно visible без фокуса
+1798309698.3 mc 42.22 ступень 3 802×1424 сгл 0 тени 0 · 55 к/с
+1798309699.3 mc 43.23 ступень 3 802×1424 сгл 0 тени 0 · 60 к/с
+1798309700.3 mc 44.25 ступень 3 802×1424 сгл 0 тени 0 · 58 к/с
+1798309701.4 mc 45.26 ступень 4 693×1232 сгл 0 тени 0 · 59 к/с
+1798309702.4 mc 46.28 ступень 4 693×1232 сгл 0 тени 0 · 61 к/с
+1798309703.4 mc 47.28 ступень 4 693×1232 сгл 0 тени 0 · 60 к/с
+1798309704.4 mc 48.29 ступень 4 693×1232 сгл 0 тени 0 · 60 к/с
+1798309705.4 mc 49.30 ступень 4 693×1232 сгл 0 тени 0 · 60 к/с
+1798309705.7 mc 49.61 идём · паузы: [] сумма 0 мс · видеокарта: [[44.1,"fenceSync",46],[42,"fenceSync",44],[44.8,"fenceSync",35],[46.6,"fenceSync",33],[46.6,"fenceSync",28]] · вызовы {"clientWaitSync":770,"texSubImage2D":377,"bindFramebuffer":5671,"useProgram":7219,"drawElements":43217,"drawArrays":5655,"drawArraysInstanced":1508,"generateMipmap":377,"bufferSubData":754,"fenceSync":379,"texStorage2D":22,"compressedTexSubImage2D":57,"bufferData":12} · буферов 138.2 МБ
+1798309705.7 mc 49.61 шаги: 42.22 гуляем: street, 6 с · 40 к/с | 42.25 лицо fp02 | 42.3 звук guitar | 43.23 гуляем: hroniki, 7 с · 51 к/с | 44.25 гуляем: hroniki, 8 с · 39 к/с | 44.53 лицо oxy | 45.01 лицо fen | 45.26 гуляем: hroniki, 9 с · 46 к/с | 46.15 лицо m08 | 46.28 гуляем: hroniki, 10 с · 52 к/с | 46.98 лицо m02 | 47.28 гуляем: hroniki, 11 с · 51 к/с | 48.3 гуляем: hroniki, 12 с · 49 к/с | 49.3 гуляем: hroniki, 13 с · 47 к/с
+1798309705.7 mc 49.60 hroniki идём · кадров/с 59 · p50 17 p95 26 макс 63 мс · ступень 4 · 693×1232 · экран 402×714@3 · hroniki · треугольников 452987 · окно visible без фокуса
+1798309705.8 mc 49.67 кадр 1-konec 693×1232 ступень 4 сгл 0 тени 0
+1798309706.4 mc 50.30 ступень 4 693×1232 сгл 0 тени 0 · 59 к/с
+1798309707.3 mc 51.18 ГОТОВО mc
+1798309707.4 mc 51.30 ступень 4 693×1232 сгл 0 тени 0 · 60 к/с
+1798309708.4 mc 52.31 ступень 4 693×1232 сгл 0 тени 0 · 61 к/с
+1798309709.4 mc 53.33 ступень 4 693×1232 сгл 0 тени 0 · 60 к/с
+1798309710.4 mc 54.33 ступень 4 693×1232 сгл 0 тени 0 · 60 к/с
+1798309711.4 mc 55.34 ступень 4 693×1232 сгл 0 тени 0 · 60 к/с
+1798309712.4 mc 56.34 ступень 4 693×1232 сгл 0 тени 0 · 55 к/с
+1798309713.4 mc 57.34 ступень 4 693×1232 сгл 0 тени 0 · 60 к/с
+1798309714.4 mc 58.35 ступень 4 693×1232 сгл 0 тени 0 · 61 к/с
+1798309731.9 === СТРАНИЦА ОТКРЫТА, раз 14 · /?m=mk1&fps&ids=%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B8%D0%B9&walk=6&reset&poz=3639.1,8.4,0.1,-.32%3B3687.8,14,1.92,.14
+1798309734.1 mk1 1.91 открыта · обрывы null · null · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798309736.0 mk1 3.38 карта ожила
+1798309744.5 mk1 10.46 карта · паузы: [[0,578],[0.8,1336],[2.1,1444],[3.5,379],[3.9,182],[4.6,154],[4.7,5731]] сумма 9804 мс · видеокарта: [[4.7,"getProgramParameter",5256]] · вызовы {"compileShader":34,"linkProgram":17,"getProgramParameter":3,"texStorage3D":2,"bindFramebuffer":2,"getActiveUniform":3,"getUniformLocation":3,"useProgram":1,"drawArrays":34,"generateMipmap":2} · буферов 0.0 МБ
+1798309744.5 mk1 10.47 → Троицкий
+1798309745.6 mk1 13.40 карточка: Троицкий мост
+1798309753.4 mk1 19.33 кнопка «Гулять» включена
+1798309754.6 mk1 21.75   Троицкий мост / Мост сведён, я проверил
+1798309762.7 mk1 30.47 ВОШЛИ в Троицкий за 20.0 с · 
+1798309762.7 mk1 30.48 вход Троицкий · паузы: [[10.4,553],[11,175],[15.9,508],[17.8,414],[18.3,908],[19.2,165],[19.3,2399],[22.2,156],[23.9,376],[24.3,157],[26.3,166],[27.5,284],[30.3,170]] сумма 6431 мс · видеокарта: [[17.9,"texSubImage2D",400],[23.9,"fenceSync",356],[21.3,"getProgramParameter",230],[18.3,"texSubImage2D",227],[27.5,"fenceSync",217],[26.3,"fenceSync",152],[22.2,"texImage2D",129],[16.3,"bufferData",116],[22.9,"fenceSync",115],[20.9,"texSubImage2D",102],[16.1,"bufferData",85],[15.9,"bufferData",76],[16,"bufferData",73],[26.9,"fenceSync",68],[16.2,"bufferData",63],[22.8,"texImage2D",63]] · вызовы {"bufferData":37,"texStorage2D":87,"texSubImage2D":74,"generateMipmap":95,"getProgramParameter":45,"compileShader":2,"linkProgram":1,"bufferSubData":54,"bindFramebuffer":551,"renderbufferStorageMultisample":4,"checkFramebufferStatus":2,"getActiveUniform":374,"getUniformLocation":374,"useProgram":604,"drawElements":388,"blitFramebuffer":54,"fenceSync":25,"clientWaitSync":493,"texImage2D":12,"drawArrays":63,"drawArraysInstanced":13} · буферов 161.2 МБ
+1798309763.1 mk1 30.95 ступень 0 1024×629 сгл 4 тени 1 · 42 к/с
+1798309763.4 mk1 31.23 СВЕТ среднее 38.11 нулей 10.2% · НЕБО 0: среднее 104.14 нулей 0.0% · ЛЮДИ 792061249 · лиц 21
+1798309763.9 mk1 31.71 кадр 0-vhod 1024×629 ступень 0 сгл 4 тени 1
+1798309764.2 mk1 32.02 ступень 0 1024×629 сгл 4 тени 1 · 19 к/с
+1798309765.3 mk1 33.11 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798309766.3 mk1 34.12 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798309767.3 mk1 35.14 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798309767.9 mk1 35.76 Троицкий стоим · кадров/с 21 · p50 46 p95 61 макс 66 мс · ступень 0 · 1024×629 · экран 1024×629@1 · br · треугольников 2326294 · окно visible в фокусе
+1798309767.9 mk1 35.76 стоим · паузы: [[30.7,276],[31.1,250],[31.3,186],[31.5,208],[31.7,182],[32,268],[32.8,165],[33.3,208]] сумма 1743 мс · видеокарта: [[31.2,"readPixels",52],[31.2,"readPixels",49]] · вызовы {"bufferSubData":216,"texSubImage2D":132,"bindFramebuffer":1949,"useProgram":2268,"drawElements":20166,"drawArrays":1728,"drawArraysInstanced":540,"generateMipmap":132,"blitFramebuffer":216,"texStorage2D":24,"checkFramebufferStatus":2,"readPixels":3} · буферов 161.2 МБ
+1798309768.5 mk1 36.29 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798309769.6 mk1 37.36 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798309770.6 mk1 38.38 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798309771.7 mk1 39.50 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798309772.7 mk1 40.55 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798309773.8 mk1 41.60 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798309774.0 mk1 41.77 Троицкий идём · кадров/с 24 · p50 39 p95 61 макс 110 мс · ступень 0 · 1024×629 · экран 1024×629@1 · br · треугольников 2337613 · окно visible в фокусе
+1798309774.0 mk1 41.77 идём · паузы: [[35.8,157],[36.1,177],[37.2,175],[38,166],[38.5,172],[39.6,188],[40.9,171]] сумма 1206 мс · видеокарта: [] · вызовы {"bufferSubData":290,"texSubImage2D":145,"bindFramebuffer":2610,"useProgram":3045,"drawElements":27471,"drawArrays":2320,"drawArraysInstanced":725,"generateMipmap":145,"blitFramebuffer":290,"bufferData":2} · буферов 161.4 МБ
+1798309774.2 mk1 41.97 кадр 0-konec 1024×629 ступень 0 сгл 4 тени 1
+1798309774.8 mk1 42.61 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798309775.9 mk1 43.72 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798309776.9 mk1 44.76 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798309778.0 mk1 45.82 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798309779.1 mk1 46.88 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798309779.8 mk1 47.62 точка 0 · кадров/с 24 · p50 39 p95 62 макс 78 мс · ступень 0 · 1024×629 · экран 1024×629@1 · br · треугольников 744840 · окно visible в фокусе
+1798309780.0 mk1 47.83 кадр 0-tochka0 1024×629 ступень 0 сгл 4 тени 1
+1798309780.1 mk1 47.91 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798309781.1 mk1 48.96 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798309782.2 mk1 49.97 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798309783.2 mk1 50.98 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798309784.2 mk1 51.98 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798309785.2 mk1 53.01 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798309785.6 mk1 53.42 точка 1 · кадров/с 26 · p50 36 p95 63 макс 86 мс · ступень 0 · 1024×629 · экран 1024×629@1 · br · треугольников 2317367 · окно visible в фокусе
+1798309785.7 mk1 53.56 кадр 0-tochka1 1024×629 ступень 0 сгл 4 тени 1
+1798309786.3 mk1 54.12 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798309787.3 mk1 55.08 ГОТОВО mk1
+1798309787.3 mk1 55.14 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798309788.4 mk1 56.22 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798309789.4 mk1 57.25 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798309790.5 mk1 58.27 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798309791.5 mk1 59.28 ступень 0 1024×629 сгл 4 тени 1 · 18 к/с
+1798309809.8 === СТРАНИЦА ОТКРЫТА, раз 15 · /?m=mk2&fps&ids=%D0%9D%D0%B5%D0%BA%D1%80%D0%B0%D1%81%D0%BE%D0%B2%D0%B0,zin&walk=6&tepl
+1798309812.1 mk2 2.09 открыта · обрывы null · null · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798309813.4 mk2 3.37 карта ожила
+1798309818.9 mk2 5.39 карта · паузы: [[0.2,416],[0.6,242],[1.3,863],[2.2,1209],[3.4,314],[4.3,235],[4.5,903]] сумма 4182 мс · видеокарта: [[4.5,"getProgramParameter",588]] · вызовы {"compileShader":34,"linkProgram":17,"getProgramParameter":3,"texStorage3D":2,"bindFramebuffer":2,"getActiveUniform":3,"getUniformLocation":3,"useProgram":1,"drawArrays":34,"generateMipmap":2} · буферов 0.0 МБ
+1798309818.9 mk2 5.39 → Некрасова
+1798309819.5 mk2 9.48 карточка: Улица Некрасова
+1798309828.7 mk2 18.50 кнопка «Гулять» включена
+1798309862.3 mk2 52.25 прогрето на карте
+1798309862.3 mk2 52.25 прогрев на карте · паузы: [[5.4,250],[5.7,175],[5.9,198],[6.1,157],[6.7,265],[14.4,467],[16.5,390],[16.9,1501],[18.7,249],[19.3,457],[19.7,244],[25.2,373],[42.6,769],[46.1,321]] сумма 5816 мс · видеокарта: [[42.6,"fenceSync",757],[16.9,"texSubImage2D",514],[16.5,"texSubImage2D",384],[46.1,"fenceSync",313],[19.7,"clientWaitSync",194],[19.6,"texImage2D",120],[18.7,"texSubImage2D",92],[19.4,"getProgramParameter",90],[20.2,"texImage2D",85],[20.6,"texImage2D",83],[18.6,"texImage2D",72],[14.8,"bufferData",70],[20.4,"texImage2D",68],[27.4,"texSubImage2D",65],[45.8,"fenceSync",62],[21.5,"texImage2D",61]] · вызовы {"bufferData":103,"texStorage2D":111,"texSubImage2D":146,"generateMipmap":167,"getProgramParameter":45,"compileShader":2,"linkProgram":1,"texImage2D":12,"bindFramebuffer":1073,"getActiveUniform":374,"getUniformLocation":374,"useProgram":1114,"drawArrays":33,"renderbufferStorageMultisample":10,"checkFramebufferStatus":5,"drawElements":28,"bufferSubData":58,"blitFramebuffer":90,"fenceSync":58,"clientWaitSync":2027,"drawArraysInstanced":7} · буферов 163.7 МБ
+1798309864.1 mk2 53.98 ступень 0 1024×629 сгл 4 тени 1 · 51 к/с
+1798309864.1 mk2 53.98 вход Некрасова · паузы: [[52.2,1741]] сумма 1741 мс · видеокарта: [] · вызовы {"bindFramebuffer":54,"renderbufferStorageMultisample":2,"checkFramebufferStatus":1,"texStorage2D":17,"texSubImage2D":2,"useProgram":36,"drawElements":231,"drawArrays":32,"drawArraysInstanced":6,"generateMipmap":2,"bufferData":6,"bufferSubData":2,"blitFramebuffer":4} · буферов 164.4 МБ
+1798309864.1 mk2 53.98 ВОШЛИ в Некрасова за 48.6 с · 
+1798309864.7 mk2 54.67 СВЕТ среднее 38.11 нулей 10.2% · НЕБО 0: среднее 104.14 нулей 0.0% · ЛЮДИ 792061249 · лиц 38
+1798309865.0 mk2 55.02 кадр 0-vhod 1024×629 ступень 0 сгл 4 тени 1
+1798309865.0 mk2 55.02 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798309866.2 mk2 56.14 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798309867.3 mk2 57.28 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798309868.5 mk2 58.36 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798309869.1 mk2 59.02 Некрасова стоим · кадров/с 27 · p50 36 p95 51 макс 70 мс · ступень 0 · 1024×629 · экран 1024×629@1 · street · треугольников 1520737 · окно visible в фокусе
+1798309869.1 mk2 59.03 стоим · паузы: [[54.1,154],[54.5,313],[55.3,204],[57.6,152],[58.2,152]] сумма 975 мс · видеокарта: [[54.7,"readPixels",73],[54.6,"readPixels",45],[55.9,"texSubImage2D",38]] · вызовы {"texSubImage2D":137,"bindFramebuffer":2345,"useProgram":2340,"drawElements":16743,"drawArrays":2080,"drawArraysInstanced":390,"generateMipmap":137,"bufferSubData":130,"blitFramebuffer":260,"texStorage2D":7,"bufferData":6,"checkFramebufferStatus":2,"readPixels":3} · буферов 164.5 МБ
+1798309869.5 mk2 59.49 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798309870.6 mk2 60.57 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798309871.7 mk2 61.68 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798309872.7 mk2 62.70 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798309873.8 mk2 63.74 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798309874.8 mk2 64.79 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798309875.1 mk2 65.11 Некрасова идём · кадров/с 25 · p50 39 p95 60 макс 90 мс · ступень 0 · 1024×629 · экран 1024×629@1 · street · треугольников 1517911 · окно visible в фокусе
+1798309875.1 mk2 65.11 идём · паузы: [[59.1,160],[59.6,158],[60.4,153],[61.4,210],[62.7,165],[63,180],[63.3,245],[63.6,167]] сумма 1438 мс · видеокарта: [[63.4,"texSubImage2D",44],[63.2,"texSubImage2D",38]] · вызовы {"texSubImage2D":157,"bindFramebuffer":2754,"useProgram":2754,"drawElements":22064,"drawArrays":2448,"drawArraysInstanced":459,"generateMipmap":157,"bufferSubData":153,"blitFramebuffer":306,"bufferData":2,"texStorage2D":4} · буферов 164.7 МБ
+1798309875.4 mk2 65.36 кадр 0-konec 1024×629 ступень 0 сгл 4 тени 1
+1798309875.9 mk2 65.84 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798309876.9 mk2 66.86 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798309877.1 mk2 66.94 → zin
+1798309877.7 mk2 67.45   Едем в центр / Мосты сведены, пробок нет
+1798309883.5 mk2 73.35 ВОШЛИ в zin за 6.4 с · 
+1798309883.7 mk2 73.35 вход zin · паузы: [[66,161],[66.2,166],[66.5,166],[66.7,157],[66.9,225],[67.1,344],[67.4,163],[67.6,159],[68,176],[68.9,264],[69.2,363],[69.9,161],[70.5,167],[71.2,166],[71.3,151],[71.5,251],[71.7,1210],[73,395]] сумма 4845 мс · видеокарта: [[72.2,"texSubImage2D",390],[71.8,"bufferData",335],[65.1,"readPixels",68],[69.3,"texSubImage2D",57],[71.7,"bufferData",43],[72.8,"texSubImage2D",41],[69.2,"texSubImage2D",40],[72.2,"bufferData",27]] · вызовы {"texSubImage2D":164,"bindFramebuffer":2827,"useProgram":2830,"drawElements":25038,"drawArrays":2512,"drawArraysInstanced":471,"generateMipmap":163,"bufferSubData":157,"blitFramebuffer":314,"readPixels":1,"bufferData":20,"texStorage2D":7} · буферов 292.1 МБ
+1798309884.2 mk2 74.15 СВЕТ среднее 23.10 нулей 35.7% · НЕБО 0: среднее 104.14 нулей 0.0% · ЛЮДИ 792061249 · лиц 38
+1798309884.3 mk2 74.24 ступень 0 1024×629 сгл 4 тени 1 · 19 к/с
+1798309884.4 mk2 74.31 кадр 1-vhod 1024×629 ступень 0 сгл 4 тени 1
+1798309885.4 mk2 75.37 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798309886.4 mk2 76.38 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798309887.5 mk2 77.43 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798309888.4 mk2 78.34 zin стоим · кадров/с 28 · p50 34 p95 56 макс 104 мс · ступень 0 · 1024×629 · экран 1024×629@1 · cen · треугольников 1346064 · окно visible в фокусе
+1798309888.4 mk2 78.34 стоим · паузы: [[73.4,259],[73.8,199],[74,256],[74.4,191],[75,158],[75.1,222],[75.9,197],[77.1,177],[77.7,179]] сумма 1838 мс · видеокарта: [[73.5,"texSubImage2D",62],[75.2,"texSubImage2D",54],[74.2,"readPixels",52],[73.6,"texSubImage2D",35],[74.1,"readPixels",35],[77.2,"texSubImage2D",29]] · вызовы {"texSubImage2D":139,"bindFramebuffer":2363,"useProgram":2620,"drawElements":40515,"drawArrays":2096,"drawArraysInstanced":393,"generateMipmap":139,"bufferSubData":131,"blitFramebuffer":262,"texStorage2D":8,"checkFramebufferStatus":2,"readPixels":3,"bufferData":4} · буферов 292.6 МБ
+1798309888.5 mk2 78.46 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798309889.5 mk2 79.51 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798309890.6 mk2 80.60 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798309891.6 mk2 81.61 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798309892.7 mk2 82.69 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798309893.8 mk2 83.72 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798309894.4 mk2 84.41 zin идём · кадров/с 28 · p50 34 p95 51 макс 284 мс · ступень 0 · 1024×629 · экран 1024×629@1 · cen · треугольников 1309406 · окно visible в фокусе
+1798309894.4 mk2 84.41 идём · паузы: [[78.8,299],[79.1,382],[79.5,175],[79.9,162],[81.1,153]] сумма 1171 мс · видеокарта: [[78.9,"texSubImage2D",35]] · вызовы {"texSubImage2D":169,"bindFramebuffer":3006,"useProgram":3340,"drawElements":49137,"drawArrays":2672,"drawArraysInstanced":501,"generateMipmap":169,"bufferSubData":167,"blitFramebuffer":334,"texStorage2D":2} · буферов 292.6 МБ
+1798309894.6 mk2 84.50 кадр 1-konec 1024×629 ступень 0 сгл 4 тени 1
+1798309894.8 mk2 84.77 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798309895.9 mk2 85.86 ступень 0 1024×629 сгл 4 тени 1 · 34 к/с
+1798309896.2 mk2 86.20 ГОТОВО mk2
+1798309897.0 mk2 86.95 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798309898.1 mk2 88.03 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798309899.2 mk2 89.15 ступень 0 1024×629 сгл 4 тени 1 · 34 к/с
+1798309900.2 mk2 90.17 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798309901.3 mk2 91.25 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798309902.3 mk2 92.27 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798309918.3 === СТРАНИЦА ОТКРЫТА, раз 16 · /?m=mk3&fps&ids=%D0%9F%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%BD%D1%8B%D0%B5&walk=4&reset&vag
+1798309920.5 mk3 1.71 открыта · обрывы null · null · Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1798309921.6 mk3 2.84 карта ожила
+1798309924.3 mk3 4.90 карта · паузы: [[0,371],[0.5,1313],[1.8,1248],[3.1,216],[3.8,1060]] сумма 4208 мс · видеокарта: [[3.8,"getProgramParameter",472]] · вызовы {"compileShader":34,"linkProgram":17,"getProgramParameter":3,"texStorage3D":2,"bindFramebuffer":2,"getActiveUniform":3,"getUniformLocation":3,"useProgram":1,"drawArrays":34,"generateMipmap":2} · буферов 0.0 МБ
+1798309924.4 mk3 4.90 → Подписные
+1798309926.1 mk3 7.64 карточка: Подписные издания
+1798309934.3 mk3 15.69 кнопка «Гулять» включена
+1798309935.0 mk3 16.29   Литейный проспект / Ждём зелёного, он тут длинный
+1798309945.1 mk3 26.45 ВОШЛИ в Подписные за 21.6 с · 
+1798309945.1 mk3 26.45 вход Подписные · паузы: [[4.9,315],[12.2,305],[13.3,769],[14.1,1277],[15.4,307],[15.7,590],[26.2,269]] сумма 3832 мс · видеокарта: [[13.4,"texSubImage2D",744],[14.1,"texSubImage2D",419],[16.1,"getProgramParameter",147],[16,"texImage2D",94],[15.6,"texSubImage2D",86],[16.6,"texImage2D",68],[19.2,"texImage2D",65],[17.6,"texImage2D",62],[16,"getProgramParameter",60],[17.4,"texImage2D",58],[19.5,"texImage2D",58],[19.7,"texImage2D",55],[17.9,"texImage2D",51],[19.9,"texImage2D",50],[12.2,"bufferData",48],[18.5,"texSubImage2D",47]] · вызовы {"bufferData":121,"texStorage2D":132,"texSubImage2D":124,"generateMipmap":145,"getProgramParameter":45,"compileShader":2,"linkProgram":1,"bindFramebuffer":641,"renderbufferStorageMultisample":4,"checkFramebufferStatus":2,"getActiveUniform":374,"getUniformLocation":374,"useProgram":648,"drawElements":883,"bufferSubData":63,"blitFramebuffer":64,"fenceSync":29,"texImage2D":12,"drawArrays":79,"clientWaitSync":591,"drawArraysInstanced":15} · буферов 165.6 МБ
+1798309945.1 mk3 26.51 ступень 0 1024×629 сгл 4 тени 1 · 43 к/с
+1798309946.1 mk3 27.17 СВЕТ среднее 38.11 нулей 10.2% · НЕБО 0: среднее 104.14 нулей 0.0% · ЛЮДИ 792061249 · лиц 39
+1798309946.3 mk3 27.54 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798309946.5 mk3 27.98 кадр 0-vhod 1024×629 ступень 0 сгл 4 тени 1
+1798309947.2 mk3 28.64 ступень 0 1024×629 сгл 4 тени 1 · 36 к/с
+1798309948.2 mk3 29.68 ступень 0 1024×629 сгл 4 тени 1 · 35 к/с
+1798309949.3 mk3 30.80 ступень 0 1024×629 сгл 4 тени 1 · 40 к/с
+1798309950.4 mk3 31.91 ступень 0 1024×629 сгл 4 тени 1 · 36 к/с
+1798309950.5 mk3 32.04 Подписные стоим · кадров/с 34 · p50 29 p95 37 макс 40 мс · ступень 0 · 1024×629 · экран 1024×629@1 · lit · треугольников 1949368 · окно visible в фокусе
+1798309950.5 mk3 32.04 стоим · паузы: [[26.5,162],[26.9,230]] сумма 392 мс · видеокарта: [[27.1,"readPixels",65],[27.2,"readPixels",61]] · вызовы {"texSubImage2D":180,"bindFramebuffer":3191,"useProgram":3363,"drawElements":52198,"drawArrays":2832,"drawArraysInstanced":708,"generateMipmap":180,"bufferSubData":354,"blitFramebuffer":354,"texStorage2D":3,"checkFramebufferStatus":2,"readPixels":3} · буферов 165.6 МБ
+1798309951.5 mk3 33.01 ступень 0 1024×629 сгл 4 тени 1 · 35 к/с
+1798309952.6 mk3 34.11 ступень 0 1024×629 сгл 4 тени 1 · 35 к/с
+1798309953.7 mk3 35.16 ступень 0 1024×629 сгл 4 тени 1 · 37 к/с
+1798309954.6 mk3 36.09 Подписные идём · кадров/с 33 · p50 28 p95 41 макс 68 мс · ступень 0 · 1024×629 · экран 1024×629@1 · lit · треугольников 1375128 · окно visible в фокусе
+1798309954.6 mk3 36.09 идём · паузы: [[33.5,163]] сумма 163 мс · видеокарта: [] · вызовы {"texSubImage2D":135,"bindFramebuffer":2430,"useProgram":2565,"drawElements":34508,"drawArrays":2160,"drawArraysInstanced":540,"generateMipmap":135,"bufferSubData":270,"blitFramebuffer":270,"bufferData":2} · буферов 165.8 МБ
+1798309954.7 mk3 36.16 ступень 0 1024×629 сгл 4 тени 1 · 34 к/с
+1798309954.7 mk3 36.22 кадр 0-konec 1024×629 ступень 0 сгл 4 тени 1
+1798309955.8 mk3 37.28 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798309956.8 mk3 38.23 кадр vag-ugol 1024×629 ступень 0 сгл 4 тени 1
+1798309956.9 mk3 38.36 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798309957.9 mk3 39.41 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798309958.7 mk3 40.22 кадр vag-kabina 1024×629 ступень 0 сгл 4 тени 1
+1798309959.0 mk3 40.43 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798309960.0 mk3 41.46 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798309960.8 mk3 42.30 кадр vag-bok 1024×629 ступень 0 сгл 4 тени 1
+1798309961.0 mk3 42.47 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798309962.0 mk3 43.47 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798309963.0 mk3 44.43 кадр vag-zad 1024×629 ступень 0 сгл 4 тени 1
+1798309963.0 mk3 44.53 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798309963.0 mk3 44.54 ВАГОН подсказка: Сесть в трамвай
+1798309963.5 mk3 44.98 ВАГОН сели
+1798309964.2 mk3 45.74 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798309965.0 mk3 46.53 посадка · паузы: [[36.2,194],[36.5,159],[37,154],[37.3,154],[37.9,151],[38.6,177],[38.9,158],[39.9,164],[40.2,158],[40.8,151],[40.9,161],[41.1,165],[42.9,271],[44.1,152],[44.7,293],[45.5,236],[46.2,243]] сумма 3141 мс · видеокарта: [[40.1,"readPixels",84],[44.2,"readPixels",79],[38.1,"readPixels",69],[42.1,"readPixels",66],[44.8,"texSubImage2D",51],[36.1,"readPixels",50],[45.6,"texSubImage2D",40],[44.8,"texSubImage2D",36],[45.3,"texSubImage2D",36],[45.4,"texSubImage2D",29]] · вызовы {"texSubImage2D":263,"bindFramebuffer":4559,"useProgram":4807,"drawElements":77088,"drawArrays":4048,"drawArraysInstanced":1012,"generateMipmap":263,"bufferSubData":506,"blitFramebuffer":506,"readPixels":5,"bufferData":16,"texStorage2D":10} · буферов 166.7 МБ
+1798309965.3 mk3 46.80 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798309966.3 mk3 47.81 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798309966.5 mk3 47.98 кадр vag-okno 1024×629 ступень 0 сгл 4 тени 1
+1798309967.4 mk3 48.85 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798309967.9 mk3 49.38 кадр vag-vpered 1024×629 ступень 0 сгл 4 тени 1
+1798309968.5 mk3 49.98 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798309969.3 mk3 50.82 кадр vag-salon 1024×629 ступень 0 сгл 4 тени 1
+1798309969.6 mk3 51.03 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798309970.6 mk3 52.11 ступень 0 1024×629 сгл 4 тени 1 · 17 к/с
+1798309970.8 mk3 52.31 кадр vag-nazad 1024×629 ступень 0 сгл 4 тени 1
+1798309970.8 mk3 52.31 взгляды · паузы: [[46.6,162],[50.8,151],[51,281],[51.7,274]] сумма 868 мс · видеокарта: [[49.2,"readPixels",79],[52.1,"readPixels",74],[47.8,"readPixels",71],[50.7,"readPixels",60],[51.2,"texSubImage2D",34],[48.2,"texSubImage2D",33],[51.1,"texSubImage2D",32]] · вызовы {"texSubImage2D":140,"bindFramebuffer":2416,"useProgram":2546,"drawElements":32217,"drawArrays":2144,"drawArraysInstanced":536,"generateMipmap":140,"bufferSubData":268,"blitFramebuffer":268,"readPixels":4,"bufferData":6,"texStorage2D":6} · буферов 167.4 МБ
+1798309971.7 mk3 53.20 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798309972.8 mk3 54.26 ступень 0 1024×629 сгл 4 тени 1 · 36 к/с
+1798309973.8 mk3 55.29 ступень 0 1024×629 сгл 4 тени 1 · 33 к/с
+1798309974.9 mk3 56.41 ступень 0 1024×629 сгл 4 тени 1 · 36 к/с
+1798309976.0 mk3 57.46 ступень 0 1024×629 сгл 4 тени 1 · 38 к/с
+1798309977.0 mk3 58.49 ступень 0 1024×629 сгл 4 тени 1 · 36 к/с
+1798309978.1 mk3 59.54 ступень 0 1024×629 сгл 4 тени 1 · 36 к/с
+1798309979.1 mk3 60.63 ступень 0 1024×629 сгл 4 тени 1 · 38 к/с
+1798309980.1 mk3 61.63 ступень 0 1024×629 сгл 4 тени 1 · 36 к/с
+1798309981.2 mk3 62.67 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798309982.2 mk3 63.70 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798309983.2 mk3 64.72 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798309984.3 mk3 65.78 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798309985.4 mk3 66.87 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798309986.8 mk3 67.92 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798309987.5 mk3 68.95 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798309988.6 mk3 70.08 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798309989.7 mk3 71.19 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798309990.7 mk3 72.22 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798309990.9 mk3 72.34 едем · кадров/с 30 · p50 31 p95 54 макс 175 мс · ступень 0 · 1024×629 · экран 1024×629@1 · br · треугольников 2029813 · окно visible в фокусе
+1798309990.9 mk3 72.34 едем · паузы: [[54.9,210],[55.7,259],[61.7,230],[62.7,206],[63,183],[64.9,168],[65.5,165],[65.8,205],[66.6,160],[68.3,154],[69.4,151],[70.4,199],[70.6,211]] сумма 2501 мс · видеокарта: [] · вызовы {"texSubImage2D":608,"bindFramebuffer":10944,"useProgram":11712,"drawElements":64507,"drawArrays":9728,"drawArraysInstanced":2414,"generateMipmap":608,"bufferSubData":1020,"blitFramebuffer":1216} · буферов 167.4 МБ
+1798309990.9 mk3 72.35 ВАГОН br x 3665 едем true
+1798309991.8 mk3 73.27 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798309992.4 mk3 73.85 ГОТОВО mk3
+1798309992.8 mk3 74.28 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798309993.9 mk3 75.43 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798309995.0 mk3 76.48 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798309996.0 mk3 77.50 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798309997.1 mk3 78.61 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798309998.1 mk3 79.63 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798309999.1 mk3 80.65 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310000.2 mk3 81.69 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310001.3 mk3 82.77 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310002.3 mk3 83.79 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310003.3 mk3 84.84 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310004.4 mk3 85.87 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798310005.5 mk3 86.93 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310006.5 mk3 87.98 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798310007.6 mk3 89.09 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310008.6 mk3 90.10 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310009.6 mk3 91.10 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310010.6 mk3 92.11 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310011.7 mk3 93.15 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310012.7 mk3 94.15 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310021.0 mk3 97.58 ступень 0 1024×629 сгл 4 тени 1 · 8 к/с
+1798310039.5 mk3 95.16 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310040.4 mk3 99.90 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310040.4 mk3 98.80 ступень 0 1024×629 сгл 4 тени 1 · 14 к/с
+1798310040.6 mk3 100.96 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310040.7 mk3 103.06 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310041.2 mk3 104.10 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310041.4 mk3 96.40 ступень 0 1024×629 сгл 4 тени 1 · 11 к/с
+1798310041.6 mk3 105.12 ступень 0 1024×629 сгл 4 тени 1 · 14 к/с
+1798310041.6 mk3 107.20 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310041.7 mk3 108.31 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310042.3 mk3 102.03 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310042.4 mk3 110.35 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310042.6 mk3 112.41 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310042.7 mk3 111.36 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310042.7 mk3 113.45 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310042.7 mk3 106.16 ступень 0 1024×629 сгл 4 тени 1 · 18 к/с
+1798310042.8 mk3 115.60 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798310044.5 mk3 114.51 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310044.6 mk3 109.31 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310044.6 mk3 116.65 ступень 0 1024×629 сгл 4 тени 1 · 12 к/с
+1798310044.6 === СТРАНИЦА ОТКРЫТА, раз 17 · /?m=ip1&fps&kart=1&pl
+1798310044.6 mk3 117.75 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798310044.7 mk3 118.86 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798310044.7 mk3 119.89 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310044.7 mk3 123.04 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310044.7 mk3 124.09 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310045.4 mk3 125.23 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310045.5 mk3 121.95 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310045.7 mk3 126.37 ступень 0 1024×629 сгл 4 тени 1 · 33 к/с
+1798310045.8 mk3 120.93 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310046.0 mk3 127.40 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310048.8 mk3 128.50 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310049.5 mk3 129.62 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310050.1 mk3 130.72 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310050.5 mk3 131.75 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310054.9 mk3 135.04 ступень 0 1024×629 сгл 4 тени 1 · 14 к/с
+1798310055.1 mk3 134.00 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310055.5 mk3 136.07 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310056.0 mk3 137.15 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310057.2 mk3 138.27 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310058.1 mk3 139.38 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310062.5 mk3 140.41 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310063.5 mk3 144.93 ступень 0 1024×629 сгл 4 тени 1 · 33 к/с
+1798310063.5 mk3 141.70 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798310064.9 mk3 145.94 ступень 0 1024×629 сгл 4 тени 1 · 12 к/с
+1798310064.9 mk3 142.75 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310065.6 mk3 143.82 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310066.1 ip1 11.85 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/
+1798310066.2 mk3 146.97 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310068.1 mk3 148.00 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310068.2 mk3 149.00 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310069.0 mk3 150.02 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310070.6 mk3 151.07 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310070.9 ip1 22.85 КАРТА 0 обход 0 ожила 20.24 · СТОЯЛА [[3.9,1731]] · 
+1798310071.2 mk3 152.13 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310072.1 mk3 153.18 ступень 0 1024×629 сгл 4 тени 1 · 19 к/с
+1798310073.0 mk3 154.21 ступень 0 1024×629 сгл 4 тени 1 · 13 к/с
+1798310073.9 mk3 155.23 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798310075.1 mk3 156.41 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310076.1 mk3 157.51 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310077.2 mk3 158.56 ступень 0 1024×629 сгл 4 тени 1 · 19 к/с
+1798310078.2 mk3 159.63 ступень 0 1024×629 сгл 4 тени 1 · 16 к/с
+1798310079.3 mk3 160.67 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310080.5 mk3 161.71 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310081.3 mk3 162.73 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310082.4 mk3 163.75 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310085.0 mk3 164.76 ступень 0 1024×629 сгл 4 тени 1 · 16 к/с
+1798310085.6 mk3 165.80 ступень 0 1024×629 сгл 4 тени 1 · 20 к/с
+1798310085.6 mk3 166.87 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310085.8 ip1 38.67 ПЛАВНО обход 0 · стоит 34 к/с p50 18 p95 80 макс 95 паузы [] · тащим 16 к/с p50 28 p95 198 макс 284 паузы [] · щипок 6 к/с p50 175 p95 377 макс 386 паузы [] · после 23 к/с p50 23 p95 108 макс 162 паузы [] · холсты 2304×2304 true, 804×1428 true, 2304×2304 true, 1400×1050 true
+1798310085.8 ip1 38.67 ГОТОВО ip1
+1798310086.5 mk3 167.99 ступень 0 1024×629 сгл 4 тени 1 · 20 к/с
+1798310087.7 mk3 169.05 ступень 0 1024×629 сгл 4 тени 1 · 16 к/с
+1798310088.7 mk3 170.16 ступень 0 1024×629 сгл 4 тени 1 · 18 к/с
+1798310089.8 mk3 171.30 ступень 0 1024×629 сгл 4 тени 1 · 20 к/с
+1798310090.8 mk3 172.33 ступень 0 1024×629 сгл 4 тени 1 · 17 к/с
+1798310091.9 mk3 173.34 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798310093.2 mk3 174.39 ступень 0 1024×629 сгл 4 тени 1 · 15 к/с
+1798310094.2 mk3 175.39 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310095.8 mk3 176.40 ступень 0 1024×629 сгл 4 тени 1 · 14 к/с
+1798310097.6 mk3 177.43 ступень 0 1024×629 сгл 4 тени 1 · 12 к/с
+1798310097.8 mk3 178.43 ступень 0 1024×629 сгл 4 тени 1 · 12 к/с
+1798310100.4 mk3 179.47 ступень 0 1024×629 сгл 4 тени 1 · 19 к/с
+1798310101.1 mk3 180.53 ступень 0 1024×629 сгл 4 тени 1 · 11 к/с
+1798310102.0 mk3 182.81 ступень 0 1024×629 сгл 4 тени 1 · 9 к/с
+1798310102.3 mk3 181.59 ступень 0 1024×629 сгл 4 тени 1 · 14 к/с
+1798310106.6 mk3 185.93 ступень 0 1024×629 сгл 4 тени 1 · 10 к/с
+1798310107.3 mk3 183.90 ступень 0 1024×629 сгл 4 тени 1 · 8 к/с
+1798310107.6 mk3 188.08 ступень 0 1024×629 сгл 4 тени 1 · 13 к/с
+1798310110.9 mk3 190.15 ступень 0 1024×629 сгл 4 тени 1 · 19 к/с
+1798310111.7 mk3 187.03 ступень 0 1024×629 сгл 4 тени 1 · 11 к/с
+1798310112.0 mk3 191.15 ступень 0 1024×629 сгл 4 тени 1 · 10 к/с
+1798310112.1 mk3 192.17 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310112.5 mk3 184.92 ступень 0 1024×629 сгл 4 тени 1 · 11 к/с
+1798310112.6 mk3 193.19 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310112.7 mk3 194.19 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310112.9 mk3 189.08 ступень 0 1024×629 сгл 4 тени 1 · 12 к/с
+1798310114.1 mk3 195.53 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310115.2 mk3 196.58 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310116.2 mk3 197.60 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310117.2 mk3 198.64 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310118.2 mk3 199.68 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310119.9 mk3 200.70 ступень 0 1024×629 сгл 4 тени 1 · 18 к/с
+1798310120.3 mk3 201.71 ступень 0 1024×629 сгл 4 тени 1 · 17 к/с
+1798310121.5 mk3 202.75 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310122.3 mk3 203.75 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310123.5 mk3 204.81 ступень 0 1024×629 сгл 4 тени 1 · 17 к/с
+1798310124.8 mk3 206.04 ступень 0 1024×629 сгл 4 тени 1 · 16 к/с
+1798310125.9 mk3 207.04 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310127.0 mk3 208.06 ступень 0 1024×629 сгл 4 тени 1 · 20 к/с
+1798310127.8 mk3 209.13 ступень 0 1024×629 сгл 4 тени 1 · 16 к/с
+1798310129.0 mk3 210.32 ступень 0 1024×629 сгл 4 тени 1 · 11 к/с
+1798310130.1 mk3 211.41 ступень 0 1024×629 сгл 4 тени 1 · 12 к/с
+1798310131.5 mk3 212.59 ступень 0 1024×629 сгл 4 тени 1 · 12 к/с
+1798310132.3 mk3 213.61 ступень 0 1024×629 сгл 4 тени 1 · 12 к/с
+1798310133.3 mk3 214.63 ступень 0 1024×629 сгл 4 тени 1 · 18 к/с
+1798310134.2 mk3 215.67 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310135.7 mk3 216.71 ступень 0 1024×629 сгл 4 тени 1 · 18 к/с
+1798310136.4 mk3 217.79 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310137.4 mk3 218.88 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310139.0 mk3 219.92 ступень 0 1024×629 сгл 4 тени 1 · 13 к/с
+1798310139.6 mk3 220.96 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798310140.8 mk3 221.98 ступень 0 1024×629 сгл 4 тени 1 · 17 к/с
+1798310141.6 mk3 223.01 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798310142.6 mk3 224.06 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310143.8 mk3 225.09 ступень 0 1024×629 сгл 4 тени 1 · 15 к/с
+1798310144.8 mk3 226.12 ступень 0 1024×629 сгл 4 тени 1 · 16 к/с
+1798310146.1 mk3 227.34 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798310147.1 mk3 228.39 ступень 0 1024×629 сгл 4 тени 1 · 10 к/с
+1798310148.1 mk3 229.46 ступень 0 1024×629 сгл 4 тени 1 · 8 к/с
+1798310149.2 mk3 230.49 ступень 0 1024×629 сгл 4 тени 1 · 10 к/с
+1798310150.1 mk3 231.61 ступень 0 1024×629 сгл 4 тени 1 · 11 к/с
+1798310152.1 mk3 232.85 ступень 0 1024×629 сгл 4 тени 1 · 11 к/с
+1798310152.6 mk3 233.96 ступень 0 1024×629 сгл 4 тени 1 · 10 к/с
+1798310153.5 mk3 235.01 ступень 0 1024×629 сгл 4 тени 1 · 20 к/с
+1798310155.2 mk3 236.61 ступень 0 1024×629 сгл 4 тени 1 · 20 к/с
+1798310156.2 mk3 237.69 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310157.2 mk3 238.71 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310158.4 mk3 239.88 ступень 0 1024×629 сгл 4 тени 1 · 18 к/с
+1798310160.0 mk3 240.91 ступень 0 1024×629 сгл 4 тени 1 · 19 к/с
+1798310163.3 mk3 243.11 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310163.5 mk3 241.97 ступень 0 1024×629 сгл 4 тени 1 · 18 к/с
+1798310163.5 mk3 244.32 ступень 0 1024×629 сгл 4 тени 1 · 14 к/с
+1798310164.5 mk3 245.33 ступень 0 1024×629 сгл 4 тени 1 · 18 к/с
+1798310165.0 mk3 246.37 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798310165.9 mk3 247.38 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310167.0 mk3 248.45 ступень 0 1024×629 сгл 4 тени 1 · 14 к/с
+1798310168.4 mk3 249.56 ступень 0 1024×629 сгл 4 тени 1 · 10 к/с
+1798310169.1 mk3 250.61 ступень 0 1024×629 сгл 4 тени 1 · 18 к/с
+1798310170.2 mk3 251.63 ступень 0 1024×629 сгл 4 тени 1 · 14 к/с
+1798310171.3 mk3 252.73 ступень 0 1024×629 сгл 4 тени 1 · 14 к/с
+1798310172.4 mk3 253.86 ступень 0 1024×629 сгл 4 тени 1 · 17 к/с
+1798310173.4 mk3 254.90 ступень 0 1024×629 сгл 4 тени 1 · 10 к/с
+1798310174.5 mk3 255.94 ступень 0 1024×629 сгл 4 тени 1 · 17 к/с
+1798310175.6 mk3 257.05 ступень 0 1024×629 сгл 4 тени 1 · 19 к/с
+1798310176.6 mk3 258.09 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310177.8 mk3 259.27 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310178.9 mk3 260.39 ступень 0 1024×629 сгл 4 тени 1 · 19 к/с
+1798310180.0 mk3 261.46 ступень 0 1024×629 сгл 4 тени 1 · 17 к/с
+1798310181.0 mk3 262.51 ступень 0 1024×629 сгл 4 тени 1 · 6 к/с
+1798310182.1 mk3 263.57 ступень 0 1024×629 сгл 4 тени 1 · 7 к/с
+1798310183.3 mk3 264.76 ступень 0 1024×629 сгл 4 тени 1 · 11 к/с
+1798310184.5 mk3 265.98 ступень 0 1024×629 сгл 4 тени 1 · 9 к/с
+1798310185.6 mk3 267.10 ступень 0 1024×629 сгл 4 тени 1 · 7 к/с
+1798310186.9 mk3 268.31 ступень 0 1024×629 сгл 4 тени 1 · 9 к/с
+1798310187.9 mk3 269.35 ступень 0 1024×629 сгл 4 тени 1 · 7 к/с
+1798310188.9 mk3 270.39 ступень 0 1024×629 сгл 4 тени 1 · 9 к/с
+1798310190.2 mk3 271.64 ступень 0 1024×629 сгл 4 тени 1 · 8 к/с
+1798310191.6 mk3 272.72 ступень 0 1024×629 сгл 4 тени 1 · 7 к/с
+1798310192.4 mk3 273.76 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310193.6 mk3 275.13 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310194.8 mk3 276.24 ступень 0 1024×629 сгл 4 тени 1 · 11 к/с
+1798310195.7 mk3 277.24 ступень 0 1024×629 сгл 4 тени 1 · 9 к/с
+1798310197.5 mk3 278.26 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310197.9 mk3 279.28 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310198.9 mk3 280.32 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310200.2 mk3 281.42 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310201.0 mk3 282.45 ступень 0 1024×629 сгл 4 тени 1 · 33 к/с
+1798310205.6 mk3 283.46 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310205.6 mk3 284.56 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310205.6 mk3 286.61 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310205.7 mk3 285.56 ступень 0 1024×629 сгл 4 тени 1 · 13 к/с
+1798310205.7 === СТРАНИЦА ОТКРЫТА, раз 18 · /?m=is1&fps&kart=1&pl&sp=5
+1798310206.2 mk3 287.62 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310208.1 mk3 289.50 ступень 0 1024×629 сгл 4 тени 1 · 12 к/с
+1798310209.9 is1 2.54 открыта · обрывы null · {"l":0,"n":0,"s":0,"on":0,"st":"карта"} · Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/
+1798310209.9 mk3 290.54 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310210.2 mk3 291.55 ступень 0 1024×629 сгл 4 тени 1 · 18 к/с
+1798310211.1 mk3 292.57 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310212.2 mk3 293.62 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310213.0 is1 7.14 КАРТА 0 обход 5 ожила 4.54 · без остановок · map 2304×2304 getImageData 853 мс в 4.2
+1798310213.3 mk3 294.70 ступень 0 1024×629 сгл 4 тени 1 · 19 к/с
+1798310214.3 mk3 295.81 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310215.4 mk3 296.89 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310216.4 mk3 297.91 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310217.5 mk3 299.00 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798310218.5 mk3 300.01 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310219.6 mk3 301.02 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310220.5 mk3 302.03 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310221.7 mk3 303.09 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310223.3 mk3 304.17 ступень 0 1024×629 сгл 4 тени 1 · 36 к/с
+1798310223.9 mk3 305.23 ступень 0 1024×629 сгл 4 тени 1 · 34 к/с
+1798310224.9 mk3 306.34 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798310226.0 mk3 307.44 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798310227.2 mk3 308.58 ступень 0 1024×629 сгл 4 тени 1 · 20 к/с
+1798310228.2 mk3 309.63 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310229.2 is1 23.30 ПЛАВНО обход 5 · стоит 25 к/с p50 33 p95 93 макс 162 паузы [] · тащим 25 к/с p50 17 p95 164 макс 239 паузы [] · щипок 5 к/с p50 198 p95 439 макс 579 паузы [164,281] · после 42 к/с p50 17 p95 60 макс 71 паузы [] · холсты 2304×2304 false, 804×1428 false, 2304×2304 false, 1400×1050 false
+1798310229.2 is1 23.30 ГОТОВО is1
+1798310229.2 mk3 310.69 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310230.3 mk3 311.75 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310231.3 mk3 312.78 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310232.4 mk3 313.84 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310233.4 mk3 314.85 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310234.4 mk3 315.89 ступень 0 1024×629 сгл 4 тени 1 · 17 к/с
+1798310235.4 mk3 316.90 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310236.4 mk3 317.93 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310237.5 mk3 318.96 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310238.6 mk3 320.05 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310239.7 mk3 321.16 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310240.8 mk3 322.27 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310241.9 mk3 323.33 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310242.9 mk3 324.39 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310243.9 mk3 325.43 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310245.0 mk3 326.53 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310246.1 mk3 327.59 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310247.1 mk3 328.63 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310248.2 mk3 329.63 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310249.2 mk3 330.65 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310250.3 mk3 331.76 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310251.4 mk3 332.85 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310252.5 mk3 333.96 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310253.6 mk3 335.07 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310254.6 mk3 336.11 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310255.7 mk3 337.15 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310256.9 mk3 338.35 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310258.0 mk3 339.48 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310259.1 mk3 340.56 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310260.1 mk3 341.62 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310261.2 mk3 342.66 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310262.2 mk3 343.69 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310263.2 mk3 344.71 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310264.3 mk3 345.79 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310265.3 mk3 346.80 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310266.3 mk3 347.83 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310267.4 mk3 348.88 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798310268.5 mk3 349.95 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310269.5 mk3 350.97 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310270.5 mk3 352.02 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310271.6 mk3 353.13 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310272.7 mk3 354.14 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310273.7 mk3 355.20 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310274.7 mk3 356.22 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310275.9 mk3 357.35 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310276.9 mk3 358.38 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310277.9 mk3 359.40 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310278.9 mk3 360.43 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310280.0 mk3 361.46 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310281.0 mk3 362.49 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310282.1 mk3 363.54 ступень 0 1024×629 сгл 4 тени 1 · 21 к/с
+1798310283.1 mk3 364.63 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310284.2 mk3 365.69 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798310285.2 mk3 366.71 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310286.2 mk3 367.71 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310287.4 mk3 368.85 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310288.4 mk3 369.94 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310289.4 mk3 370.94 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310290.5 mk3 372.00 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310291.6 mk3 373.13 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310292.7 mk3 374.18 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310293.7 mk3 375.18 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310294.8 mk3 376.25 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310295.9 mk3 377.27 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310296.8 mk3 378.29 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310298.0 mk3 379.49 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310299.1 mk3 380.55 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310300.2 mk3 381.70 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310301.3 mk3 382.75 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310302.3 mk3 383.80 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310303.3 mk3 384.82 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310304.4 mk3 385.90 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310305.5 mk3 386.96 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310306.5 mk3 388.02 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310307.5 mk3 389.04 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310308.6 mk3 390.12 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310309.7 mk3 391.20 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310310.7 mk3 392.22 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310311.8 mk3 393.23 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310312.8 mk3 394.26 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310313.8 mk3 395.29 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310314.8 mk3 396.29 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310315.8 mk3 397.30 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310316.8 mk3 398.31 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310317.9 mk3 399.40 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310318.9 mk3 400.43 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310320.0 mk3 401.45 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310321.0 mk3 402.46 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310322.0 mk3 403.48 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310323.0 mk3 404.51 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310324.1 mk3 405.59 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310325.2 mk3 406.64 ступень 0 1024×629 сгл 4 тени 1 · 13 к/с
+1798310326.2 mk3 407.66 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310327.2 mk3 408.70 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310328.3 mk3 409.78 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310329.3 mk3 410.84 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798310330.4 mk3 411.85 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310331.4 mk3 412.86 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310332.4 mk3 413.87 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310333.4 mk3 414.89 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310334.4 mk3 415.93 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310335.6 mk3 416.99 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310336.5 mk3 418.00 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310337.6 mk3 419.07 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310338.7 mk3 420.17 ступень 0 1024×629 сгл 4 тени 1 · 23 к/с
+1798310339.8 mk3 421.22 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310340.8 mk3 422.25 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
+1798310341.9 mk3 423.40 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310342.9 mk3 424.44 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310344.1 mk3 425.57 ступень 0 1024×629 сгл 4 тени 1 · 33 к/с
+1798310345.1 mk3 426.61 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798310346.2 mk3 427.62 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310347.2 mk3 428.72 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310348.2 mk3 429.73 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310349.3 mk3 430.77 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798310350.3 mk3 431.84 ступень 0 1024×629 сгл 4 тени 1 · 33 к/с
+1798310351.4 mk3 432.92 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310352.4 mk3 433.92 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310353.4 mk3 434.94 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310354.6 mk3 436.06 ступень 0 1024×629 сгл 4 тени 1 · 34 к/с
+1798310355.7 mk3 437.16 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310356.8 mk3 438.21 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310357.7 mk3 439.22 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310358.8 mk3 440.32 ступень 0 1024×629 сгл 4 тени 1 · 33 к/с
+1798310360.1 mk3 441.41 ступень 0 1024×629 сгл 4 тени 1 · 32 к/с
+1798310361.1 mk3 442.55 ступень 0 1024×629 сгл 4 тени 1 · 33 к/с
+1798310362.1 mk3 443.57 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310363.1 mk3 444.61 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310364.2 mk3 445.66 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310365.3 mk3 446.74 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310366.3 mk3 447.79 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310367.4 mk3 448.84 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310368.4 mk3 449.87 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310369.4 mk3 450.91 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310370.5 mk3 451.96 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310371.5 mk3 453.00 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310372.6 mk3 454.05 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310373.6 mk3 455.06 ступень 0 1024×629 сгл 4 тени 1 · 25 к/с
+1798310374.7 mk3 456.22 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310375.8 mk3 457.27 ступень 0 1024×629 сгл 4 тени 1 · 26 к/с
+1798310376.9 mk3 458.37 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310377.9 mk3 459.41 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310379.1 mk3 460.56 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310380.2 mk3 461.65 ступень 0 1024×629 сгл 4 тени 1 · 28 к/с
+1798310381.2 mk3 462.72 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310382.3 mk3 463.75 ступень 0 1024×629 сгл 4 тени 1 · 22 к/с
+1798310383.5 mk3 464.82 ступень 0 1024×629 сгл 4 тени 1 · 27 к/с
+1798310384.4 mk3 465.89 ступень 0 1024×629 сгл 4 тени 1 · 29 к/с
+1798310385.5 mk3 466.97 ступень 0 1024×629 сгл 4 тени 1 · 31 к/с
+1798310386.6 mk3 468.05 ступень 0 1024×629 сгл 4 тени 1 · 30 к/с
+1798310388.0 mk3 469.45 ступень 0 1024×629 сгл 4 тени 1 · 33 к/с
+1798310389.0 mk3 470.46 ступень 0 1024×629 сгл 4 тени 1 · 24 к/с
