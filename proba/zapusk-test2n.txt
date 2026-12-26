@@ -1,7 +1,7 @@
 # телефон, новогодний город: сборка теста 2 (вещи вне взгляда не рисуем, позы людей по кругу) и тест 1 (v=3)
-nn1 | ids=Некрасова&walk=14&reset&ng
-nn2 | ids=Некрасова&walk=14&reset&ng&v=3
-nn3 | ids=Парадная&walk=14&chit=5&reset&ng&zaly
-nn4 | ids=Парадная&walk=14&chit=5&reset&ng&zaly&v=3
-nn5 | ids=Подписные&walk=14&reset&ng
-nn6 | ids=Медный&walk=14&reset&ng
+mn1 | ids=Некрасова&walk=14&reset&ng
+mn2 | ids=Некрасова&walk=14&reset&ng&v=3
+mn3 | ids=Парадная&walk=14&chit=5&reset&ng&zaly
+mn4 | ids=Парадная&walk=14&chit=5&reset&ng&zaly&v=3
+mn5 | ids=Подписные&walk=14&reset&ng
+mn6 | ids=Медный&walk=14&reset&ng

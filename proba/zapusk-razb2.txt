@@ -1,4 +1,4 @@
 # то же без праздника и у Медного всадника
-rb2 | ids=Парадная&walk=2&reset&razb=8
-rb4 | ids=Некрасова&walk=2&reset&razb=8
-rb5 | ids=Медный&walk=2&reset&ng&razb=8
+mr2 | ids=Парадная&walk=2&reset&razb=8
+mr4 | ids=Некрасова&walk=2&reset&razb=8
+mr5 | ids=Медный&walk=2&reset&ng&razb=8
