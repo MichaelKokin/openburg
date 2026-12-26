@@ -7,7 +7,7 @@ import {razvod} from './razvod.js';
 import {fontanka} from './fontanka_game.js';// мост Белинского
 import {mesta} from './mesta.js';// места, которые добавили люди
 import {ruki} from './ruka.js';
-import * as Y from './bayty.js';import {tel,lost,LOST} from './tel.js';// телефон: память, части мира, защита от падений
+import * as Y from './bayty.js';import {progrev,calm as gpu} from './progrev.js';import {tel,lost,LOST,slova} from './tel.js';// телефон: память, части мира, защита от падений
 const {sin,cos,min,max,abs,hypot,atan2,PI,random,floor}=Math;const SW=.14,clamp=(x,a,b)=>min(b,max(a,x)),ang=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('nevy.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('nevy.'+k,JSON.stringify(v))}catch{}}};
 const G=window.G={t:0,p:{x:-9.9,y:SW,z:13.6,yaw:-2.26,pit:.16,vx:0,vz:0},zone:'street',inside:false,mode:store.get('mode',0),play:false,prom:0,hand:null,stamps:new Set(store.get('stamps',[])),keys:{},joy:null,sit:null,npc:[],props:[],peers:[],anim:null,panel:false};
@@ -115,12 +115,25 @@ const mapFirst=()=>new Promise(ok=>{let n=0,p=0;const f=t=>{n=document.body.clas
 const gone=()=>{const to=G.play?G.to??0:0,go=()=>{store.set('eshe',[to,Date.now()]);location.reload()},e=store.get('eshe',null);
  if(!e||Date.now()-e[1]>18e4){if(!document.hidden){go();return}document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})}
  lost(G,ui,...LOST,go)};
+// компьютер: рисунки для видеокарты собираем по одному, пока человек читает карту (progrev.js). Раньше все собирались в первом же кадре, и прогулка начиналась с остановки на секунды.
+// Нажали «Гулять» раньше — досматриваем под той же заставкой, что при переездах
+async function teplo(){const r=R,q=r.q,gl=r.gl,drip=G.drip=progrev(),w=ui.wait.bind(ui),p=G.p,cv=r.cv.style,st=G.start,ok=()=>!gl.isContextLost(),pause=n=>new Promise(s=>setTimeout(s,n));let on=0,say=0;G.hot=1;
+ ui.wait=(k,...a)=>{on=k;if(!k&&G.hot&&G.play)say=1;else w(k,...a)};
+ G.start=(o,g)=>{if(G.hot){cv.visibility='hidden';setTimeout(()=>{if(G.hot&&!on){say=1;w(1,...slova(G,g??'mayak'))}},450)}st(o,g)};
+ const draw=a=>{const y=p.yaw,k=q.scale;p.yaw=y+a*1.5708;q.scale=.25;try{G.frame(.001,G.play?undefined:{cam:{p:[-13.6,1.6,8.4],yaw:a*1.5708-2.42,pit:0,fov:1.1}})}finally{p.yaw=y;q.scale=k}},
+  all=async(M,ok,f,A=[0,1,2,3])=>{for(const a of A)await drip.all(r,ok,M,()=>draw(a),()=>gpu(gl),()=>pause(G.play?0:50),a?0:f)};
+ try{for(let i=0;i<6&&!G.play;i++)await pause(100);await all([q.msaa],ok,1);
+  // выкройки людей и рука доезжают чуть позже города
+  for(let i=0;i<25&&!(G.play&&r.ft?.[G.body]?.s>0);i++)await pause(60);await all([q.msaa],ok,1,G.play?[0]:undefined);
+  // остальные ступени качества — только пока город не открыли
+  await all([4,2,0].filter(x=>x!==q.msaa),()=>!G.play&&ok(),1)}catch(e){console.warn('прогрев',e)}
+ G.hot=0;G.snap=2;cv.visibility='';if(ui.wait!==w)ui.wait=w;if(say&&!on)w(0)}
 async function boot(){let files,wp;if(!TEL){files=grab();wp=build();wp.catch(()=>{});if(!window.MANUAL)await mapFirst()}
  try{R=new Renderer(document.getElementById('c'))}catch(e){ui.fail('Браузер не дал включить 3D (WebGL 2). Попробуйте Chrome, Safari или Firefox поновее, на компьютере.');return}
  R.q=mob?{dpr:1.5,lod:5,px:1.1e6,mx:1.95e6}:{dpr:1.5,lod:9,px:4.2e6};gv.mem=store.get(mob?'lvt3':'lv2',mob?VH:0)|0;level(max(VH,min(LV.length-1,gv.mem)),1);TEL?.fit(R);R.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!TEL){gone();return}if(TEL.lost()===true)return;lost(G,ui,...LOST,TEL.again)});if(window.TEST_Q)Object.assign(R.q,window.TEST_Q);
  try{files??=grab();
  R.compile();await tick();await R.textures(TEL?.q.tex??1024);await tick();const world=await(wp??build());ui.progress(.45,'Строим улицу');await tick();R.world(world);await tick();R.as=TEL?.q.as??1;if(TEL)await TEL.sheet();else{let c=await Renderer.sheet('list');if(!c){await fonts();c=drawAtlas(document.createElement('canvas'),1)}R.atlas(c,AH)}await tick();
- const[li,lj,pi,pj]=await files;ui.progress(.8,'Зовём людей');if(!await R.light(li,lj))console.warn('свет не совпал с геометрией');await R.people(pi,pj);R.leaves().catch(e=>console.warn('листва',e));if(TEL)await TEL.props(buildProps);else R.props(buildProps());R.fx();await tick();populate();for(const n of G.npc)if(n.name){R.face(n.tx??n.b,.1);R.face(n.tx??n.h,.1)}R.folkLoad();ui.progress(.92,'Протираем стаканы');await R.ready();G.R=R;ui.ready();G.tex=R.photos('assets/tex/',[0,9,8,1,2,14,15,3,5,6,11,16],TEL?.q.tex??1024);G.tex.then(()=>{snd.talks();setTimeout(()=>{G.texOk=1},1500)});window.READY=true;if(!window.MANUAL)requestAnimationFrame(loop);if(!TEL){const e=store.get('eshe',null);if(e?.[0]&&Date.now()-e[1]<9e4){store.set('eshe',[0,e[1]]);ui.go=e[0];document.getElementById('go').onsubmit({preventDefault(){}})}}}catch(e){console.error(e);ui.fail('Улица не загрузилась: '+(e.message||e)+'. Обновите страницу.')}}
+ const[li,lj,pi,pj]=await files;ui.progress(.8,'Зовём людей');if(!await R.light(li,lj))console.warn('свет не совпал с геометрией');await R.people(pi,pj);R.leaves().catch(e=>console.warn('листва',e));if(TEL)await TEL.props(buildProps);else R.props(buildProps());R.fx();await tick();populate();for(const n of G.npc)if(n.name){R.face(n.tx??n.b,.1);R.face(n.tx??n.h,.1)}R.folkLoad();ui.progress(.92,'Протираем стаканы');await R.ready();G.R=R;ui.ready();G.tex=R.photos('assets/tex/',[0,9,8,1,2,14,15,3,5,6,11,16],TEL?.q.tex??1024);G.tex.then(()=>{snd.talks();setTimeout(()=>{G.texOk=1},1500)});window.READY=true;if(!window.MANUAL){requestAnimationFrame(loop);if(!TEL)teplo()}if(!TEL){const e=store.get('eshe',null);if(e?.[0]&&Date.now()-e[1]<9e4){store.set('eshe',[0,e[1]]);ui.go=e[0];document.getElementById('go').onsubmit({preventDefault(){}})}}}catch(e){console.error(e);ui.fail('Улица не загрузилась: '+(e.message||e)+'. Обновите страницу.')}}
 // ── действия ──
 const say=(n,t,d=4.5)=>{n.say=t;n.sayT=G.t+d};
 // ── разговор: человек поворачивается, говорит, ждёт ответа ──
@@ -391,7 +404,7 @@ function govern(raw){if(raw>=400||window.TEST_Q||!G.texOk&&!mob||G.t<gv.rest)ret
  else{gv.bad=gv.base=0;if(ms<17.8&&G.lv>(TEL?.top()??0)&&++gv.good>=(mob?G.lv>gv.mem?2:6:26)&&!(gv.hold>G.t)){gv.up=G.t;level(G.lv-1)}}}
 // телефон: новый кадр не ставим, пока видеокарта не разобралась с позапрошлым. Иначе очередь растёт, а с ней встаёт весь айфон
 const FQ=[],late=t=>{const g=R.gl;while(FQ.length){const[f,a]=FQ[0];if(g.clientWaitSync(f,0,0)===g.TIMEOUT_EXPIRED&&t-a<3000)break;g.deleteSync(f);FQ.shift()}return FQ.length>1};
-function loop(ts){requestAnimationFrame(loop);const off=document.hidden||!G.play||TEL?.busy;if(TEL&&!off&&late(ts))return;const dt=min(.05,(ts-last)/1000||.016);const raw=ts-last;last=ts;if(off)return;step(dt,raw);if(TEL){TEL.n++;const g=R.gl,f=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);if(f){FQ.push([f,ts]);g.flush()}}}
+function loop(ts){requestAnimationFrame(loop);const off=document.hidden||!G.play||TEL?.busy||G.hot;if(TEL&&!off&&late(ts))return;const dt=min(.05,(ts-last)/1000||.016);const raw=ts-last;last=ts;if(off)return;step(dt,raw);if(TEL){TEL.n++;const g=R.gl,f=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);if(f){FQ.push([f,ts]);g.flush()}}}
 const step=G.step=(dt,raw=999)=>{const ppl=G.frame(dt);
  govern(raw);
  if(G.play){talks(dt);const T=targets();G.near=T[0]??null;ui.prompt(ui.open?null:G.near?.t)}ui.tick(ppl);

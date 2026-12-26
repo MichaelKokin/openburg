@@ -2,7 +2,7 @@
 // Поэтому здесь всё по одному: на видеокарте только та часть города, где вы стоите (kuski.js), прежняя выгружается
 // ДО того, как строится новая; картинки людей и неба мельче, лишние отпускаются; лендинг ничего не грузит, пока не открыли карточку места.
 // Настольная версия этот файл не трогает: tel() вызывается только на телефоне. ───
-import {Renderer} from './render.js';import {CH} from './folk.js';import {TX,HAIR} from './cast.js';import {A,AH,drawAtlas,local,fonts} from './atlas.js';import * as Z from './astc.js';import * as Y from './bayty.js';import {feed,take} from './zaran.js';import {FOTO,QUAD} from './shaders.js';
+import {Renderer} from './render.js';import {CH} from './folk.js';import {TX,HAIR} from './cast.js';import {A,AH,drawAtlas,local,fonts} from './atlas.js';import * as Z from './astc.js';import * as Y from './bayty.js';import {feed,take} from './zaran.js';import {progrev} from './progrev.js';import {FOTO,QUAD} from './shaders.js';
 const P=Renderer.prototype,{min,max,abs,hypot,ceil}=Math,RAW={premultiplyAlpha:'none',colorSpaceConversion:'none'};
 const frames=n=>new Promise(r=>{let i=0;const f=()=>++i>n?r():setTimeout(f,17);f()}),clear=b=>{try{b.transfer?.(0)}catch{}};
 // уменьшенная картинка: сразу при раскрытии, а где браузер так не умеет — через холст
@@ -18,6 +18,10 @@ const Q0={tex:512,as:.5,sh:[2048,2048,1024],lo:512,hd:2,mid:3,sky:2048,leaf:1024
 // куда ведёт каждое место: мир и его часть
 const TO={troi:['m','b'],troin:['m','b'],stop:['m','l'],podp:['m','l'],med:['cen','a'],neva:['cen','a'],isa:['cen','a'],zin:['cen','b'],kupol:['cen','b'],nekz:['m','s'],bel:['fon',''],nab:['fon',''],belo:['fon','']};
 const SAY={ms:['Улица Некрасова','Идём дворами, так быстрее'],ml:['Литейный проспект','Ждём зелёного, он тут длинный'],mb:['Троицкий мост','Мост сведён, я проверил'],cena:['Сенатская площадь','Медный всадник никуда не ускакал'],cenb:['Дом Зингера','На Невском пробка, но мы пешком'],fon:['Мост Белинского','Сворачиваем к Фонтанке'],p:['Едем','Собираем дома по карте']};
+
+const kuda=(G,id)=>TO[id]??(G.MS?.go[id]?['p',G.MS.go[id].id]:['m',G.VEN?.[id]?.zone==='lit'?'l':'s']);
+// слова на заставке: куда едем
+export const slova=(G,id)=>{const n=kuda(G,id);return SAY[n[0]==='p'?'p':n[0]+n[1]]??SAY.p};
 
 export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,first:['m','s'],want:null,n:0};
  let bye=0;
@@ -51,16 +55,16 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  const w0=ui.wait.bind(ui);let ti=null,top=0,lo=0,hi=1;ui.wait=(on,a,b)=>{const k=++wn;if(!on&&T.busy&&T.on&&G.play){warm(()=>k===wn).catch(e=>console.warn('разогрев',e)).then(()=>{if(k===wn){T.busy=false;w0(0);vh=performance.now();tih=vh+4e3;step='гуляем: '+G.zone;sled(step);mark()}});return}const was=T.busy;T.busy=!!on;/* без своих слов прежние не стираем: иначе на мосту Белинского написано «Едем в центр» */if(on&&(a||!was))ti=[a??'Едем в центр',b??'Мосты сведены, пробок нет'];w0(on,...(ti??[]))};
  // первые кадры рисуем ещё под заставкой, на все четыре стороны: видеокарта собирает программы и забирает дома заранее, а не когда вы уже идёте
  let wn=0,vh=0;/* когда вошли */
- // видеокарта собирает программу при первом рисунке, и страница в это время стоит. Поэтому сначала пробные кадры, где рисуется ровно один ещё не виданный вид рисунка:
- // между ними страница живёт, а процент идёт. Что уже собрано, второй раз не ждём
- const pipe=new Set(),D4=['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'];
- const drip=async(ok,shot)=>{const r=R(),gl=r.gl,by=new Map(Object.entries(r.progs).map(([n,q])=>[q.p,n])),S={};let nm='',re=0,left=0,more=0;const own={useProgram:p=>{nm=by.get(p)??'?'},bindFramebuffer:(t,f)=>{re=f===r.fRf?1:0},enable:c=>{S[c]=1},disable:c=>{S[c]=0},blendFunc:(a,b)=>{S.f=a+'.'+b}};
-  for(const k in own){const q=WebGL2RenderingContext.prototype[k];gl[k]=function(...a){own[k](...a);return q.apply(gl,a)}}
-  for(const k of D4){const q=WebGL2RenderingContext.prototype[k];gl[k]=function(...a){const id=/^(st|lf|sg|dy|dg|pp|sky|glow)/.test(nm)?nm+re+(S[gl.BLEND]?S.f:'')+(S[gl.SAMPLE_ALPHA_TO_COVERAGE]?'a':''):nm;if(pipe.has(id))return;if(!left){more=1;return}left=0;pipe.add(id);sled('рисунок '+id);q.apply(gl,a)}}
-  try{for(let i=0;i<40&&ok();i++){left=1;more=0;await shot();ui.progress(.88+.1*min(1,pipe.size/24));await frames(1);if(!more)break}}finally{for(const k of[...Object.keys(own),...D4])delete gl[k];r.sk=[null,null]}};
- const warm=async ok=>{const r=R(),p=G.p,gl=r.gl,t=performance.now(),k=r.q.scale,
+ // пробные кадры: по одному новому рисунку в каждом (progrev.js)
+ const drip=T.drip=progrev(sled);
+ const warm=async ok=>{const r=R(),p=G.p,t=performance.now(),k=r.q.scale,
   // пробные кадры крошечные, а готовности ждём не стоя: страница живёт, процент идёт
-  shot=async(a=0,full)=>{const y=p.yaw;p.yaw=y+a*1.5708;r.q.scale=full?k:.25;try{G.frame(.001)}finally{p.yaw=y;r.q.scale=k}await calm(12e3)};await frames(2);await drip(ok,shot);for(const a of[1,2,3,0]){if(!ok())return;sled('кадр '+(a||'полный'));await shot(a,!a)}while(ok()&&performance.now()-t<3e3&&(fl||r.fh||Object.values(r.skT??{}).some(z=>!z.t))){await frames(3);await shot(0,1)}if(T.soon&&!T.fine){T.fine=1;await Promise.race([T.soon,new Promise(s=>setTimeout(s,1500))])}G.snap=2};
+  draw=(a=0,full)=>{const y=p.yaw;p.yaw=y+a*1.5708;r.q.scale=full?k:.25;try{G.frame(.001)}finally{p.yaw=y;r.q.scale=k}},rest=()=>calm(12e3),shot=(a,full)=>{draw(a,full);return rest()},
+  // сглаживание и тени в углах включаются уже на прогулке (game.js, level), а рисунки у них свои. Собираем и их здесь: на ходу они собирались все в одном кадре, и картинка замирала на две-три секунды
+  all=(a,f)=>{const m=r.q.msaa;return drip.all(r,ok,T.top()<2?[m,m>1?0:4]:[m],()=>draw(a),rest,()=>ui.progress(.88+.1*min(1,drip.pipe.size/28)),f)};
+  await frames(2);for(const a of[0,1,2,3]){if(!ok())return;await all(a,a?0:1)}for(const a of[1,2,3,0]){if(!ok())return;sled('кадр '+(a||'полный'));await shot(a,!a)}while(ok()&&performance.now()-t<3e3&&(fl||r.fh||Object.values(r.skT??{}).some(z=>!z.t))){await frames(3);await shot(0,1)}
+  // руки и люди доехали последними
+  if(ok()){await all(0,1);await shot(0,1)}if(T.soon&&!T.fine){T.fine=1;await Promise.race([T.soon,new Promise(s=>setTimeout(s,1500))])}G.snap=2};
  const go=(a,b,x=0,y=1)=>{lo=top=x;hi=y;ui.wait(1,a,b)};
  ui.progress=v=>{if(!T.busy||!ti)return;{const q=top*10|0;top=max(top,lo+(hi-lo)*min(1,v));if((top*10|0)!==q&&live){step=ti[0]+' '+(top*100|0)+'%';mark()}}const e=document.getElementById('wait')?.lastChild;if(e?.tagName==='SPAN')e.textContent=ti[1]+' · '+(top*100|0)+'%'};
  ui.fail=t=>{live=0;save(0);lost(G,ui,'Не загрузилось',t)};
@@ -171,7 +175,7 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
   for(const f of F)f.d=1e9}
 
  // ── переезды ──
- const need=id=>TO[id]??(G.MS?.go[id]?['p',G.MS.go[id].id]:['m',G.VEN?.[id]?.zone==='lit'?'l':'s']),have=(n,r=R())=>n[0]==='p'?!!r.WS?.['p:'+n[1]]:r.WS?.[n[0]]?.W.part===n[1];
+ const need=id=>kuda(G,id),have=(n,r=R())=>n[0]==='p'?!!r.WS?.['p:'+n[1]]:r.WS?.[n[0]]?.W.part===n[1];
  // всё тяжёлое — долой; от улиц остаются только размеры залов, лампы и пустой список кусков
  function free(){const r=R(),gl=r.gl;for(const k in G.NY?.W??{})G.NY.drop(k);r.wk=null;r.own=null;D.shed();const m=r.WS?.m;if(m){for(const b of m.W.B)gl.deleteBuffer(b);for(const v of m.W.vs)gl.deleteVertexArray(v);if(m.lm)gl.deleteTexture(m.lm);m.lm=null;Object.assign(m.W,{chunks:[],B:[],vs:[],part:'-',by:0})}r.lm=null;gl.flush()}
  async function street(p){const li=D.load('assets/light.webp','blob').then(D.bmp).catch(()=>null),o=await T.load('m',p),r=R();r.world(o.m,'m');if(!await r.light(await li,keep.meta,'m'))console.warn('свет не совпал с геометрией')}
@@ -195,5 +199,5 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  addEventListener('pagehide',()=>{const r=R();if(!r?.gl)return;bye=1;live=0;save(0);r.gl.getExtension('WEBGL_lose_context')?.loseContext();r.cv.width=r.cv.height=1;off()});const back=()=>{if(bye&&!document.hidden)location.reload()};addEventListener('pageshow',e=>{if(e.persisted)back()});document.addEventListener('visibilitychange',back);
  // помечаем, где гуляем: первые пятнадцать секунд — каждую, потом раз в пять
  let sec=0,nk=0;setInterval(()=>{const f=T.n-nk;nk=T.n;if(live&&G.play&&!T.busy&&!document.hidden){sec++;const n=(performance.now()-vh)/1e3|0;if(n>15&&sec%5)return;step='гуляем: '+G.zone+', '+n+' с'+(G.lv<2?', чётко':'');sled(step+' · '+f+' к/с');mark()}},1000);
- T.start=s=>(o,g)=>{T.to=g??'mayak';if(T.on||!boot){live=1;mark();fold();return s(o,g)}snd.start();live=1;save(1);G.play=false;const n=need(g??'mayak'),t=SAY[n[0]==='p'?'p':n[0]+n[1]]??SAY.p;T.half=n[0]!=='m';sled('вход '+(g??'?')+' '+n.join(''));go(t[0],t[1],0,T.half?.5:1);early(n);shut().then(()=>begin(n)).then(k=>{if(!k)return;s(o,g);fold();if(!T.mv)ui.wait(0);setTimeout(()=>{if(live){good++;mark()}},60000)})};
+ T.start=s=>(o,g)=>{T.to=g??'mayak';if(T.on||!boot){live=1;mark();fold();return s(o,g)}snd.start();live=1;save(1);G.play=false;const n=need(g??'mayak'),t=slova(G,g??'mayak');T.half=n[0]!=='m';sled('вход '+(g??'?')+' '+n.join(''));go(t[0],t[1],0,T.half?.5:1);early(n);shut().then(()=>begin(n)).then(k=>{if(!k)return;s(o,g);fold();if(!T.mv)ui.wait(0);setTimeout(()=>{if(live){good++;mark()}},60000)})};
  return T}
