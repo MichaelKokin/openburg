@@ -57,7 +57,7 @@ vec3 nyWin(vec3 r,vec2 p,float w,float h,float s,float lit,float t){float a=h11(
  return r+g*1.15;}
 `;
 const rep=(f,a,b,q)=>{if(!f.includes(a)){console.warn('праздник: в шейдере не нашлось '+q);return f}return f.replace(a,b)};
-function world(f){f=rep(f,'vec3 fog(vec3 c,vec3 p){',LIGHT+'vec3 fog(vec3 c,vec3 p){','дымка');f=rep(f,'else if(M==34){',MATS+'else if(M==34){','металл');f=rep(f,'vec3 E=art*md;','vec3 E=art*md+nyL(vP,N);','свет');f=rep(f,'if(uSnow>.01&&M!=19','if(uSnow>.01&&M<90&&M!=19','снег');f=rep(f,'if(uWet>.01&&up>.85','if(uWet>.01&&M<90&&up>.85','лужи');
+function world(f){f=rep(f,'vec3 fog(vec3 c,vec3 p){',LIGHT+'vec3 fog(vec3 c,vec3 p){','дымка');f=rep(f,'else if(M==34){',MATS+'else if(M==34){','металл');f=rep(f,'vec3 E=art*md;','vec3 E=art*md+nyL(vP,N);','свет');f=rep(f,'if(uSnow>.01&&Ng.y>.45&&sk>.05&&M!=19','if(uSnow>.01&&Ng.y>.45&&sk>.002&&M<90&&M!=19','снег');f=rep(f,'if(uWet>.01&&up>.85','if(uWet>.01&&M<90&&up>.85','лужи');
  // зимой на деревьях одни ветки: в глубине кроны листья тоже опали
  f=rep(f,'vec3 tint=lin(vC.rgb)*4.6;','if(uSnow>.5&&uIn<.5&&(gr>.05||vU.y>1.))discard;vec3 tint=lin(vC.rgb)*4.6;','листва');
  // во дворах-колодцах неба мало, а снег лежит; лицо Маяковского чистое: снег только на темени и плечах

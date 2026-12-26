@@ -1,0 +1,13 @@
+# сборка 3, Сафари, окно с телефон. Первый новогодний вход много раз подряд: раньше срывался в двух заходах из девяти
+mt1 | ids=Парадная&walk=10&reset&ng&zaly
+mt2 | ids=Некрасова&walk=12&reset&ng
+mt3 | ids=Подписные&place=podp&sam&walk=10&reset&ng&zaly
+mt4 | ids=Фаренгейт&place=f451&sam&walk=8&reset&ng&zaly
+mt5 | ids=Медный&walk=8&reset&ng
+mt6 | ids=Зингер&walk=8&reset&ng
+mt7 | ids=Белинского&walk=8&reset&ng
+mt8 | ids=Троицкий&walk=8&reset&ng
+mt9 | ids=Вино&walk=8&reset&ng&zaly
+mt10 | ids=Маяковского&walk=8&reset&ng
+mt11 | ids=Парадная&walk=4&reset&ng&razg
+mt12 | ids=Подписные&walk=10&reset&zaly

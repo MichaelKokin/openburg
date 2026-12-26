@@ -1,0 +1,7 @@
+# сборка 3 в симуляторе айфона: видно сам экран
+it1 | ids=Парадная&walk=8&reset&ng&zaly&lim=300
+it2 | ids=Подписные&place=podp&sam&walk=8&reset&lim=300
+it3 | ids=Некрасова&walk=8&reset&ng&lim=300
+# щипок на карте: как сейчас и с широким жестом (v=1)
+ip1 | kart=1&pl
+ip2 | kart=1&pl&v=1
