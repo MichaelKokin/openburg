@@ -185,8 +185,6 @@ export function initEggs(E){
   L.sort((a,b)=>a[0]-b[0]);for(const[,n]of L.slice(0,9)){n.fc=max(n.fc??0,G.t+4.5);const sm=n.sm;n.sm=1.25;if(n.walk)n.stay=n.stay===1?1:G.t+2.6;const up=!n.walk&&n.hold&&!/^(book|cig|phone|umb|guitar)/.test(n.hold)&&!['bar','dj'].includes(n.role)&&n.k===n.k0;if(up){n.k=n.h2?'sitcheers':'cheers';n.srv=G.t-.25}later(4,()=>{n.sm=sm;if(up)n.k=n.k0})}
   later(.86,()=>{S.shot=L.map(q=>q[1])});later(1.7,()=>{S.busy=0});
   later(2.3,()=>{if(G.t-S.said<14)return;const m=G.inside&&E.V[G.zone]?.man;if(m&&!m.flash&&hypot(m.x-p.x,m.z-p.z)<7){m.flash=1;S.said=G.t;tell(m,BARS[G.zone].shop?fem(m)?'e_ft':'e_fs':fem(m)?'e_fc':'e_fb');return}const c=L.filter(q=>!q[1].vip&&!q[1].name)[0];if(c&&c[0]<5){S.said=G.t;react(c[1].x,c[1].z,.3,['e_f0','e_f1','e_f2','e_f3','e_f4','e_f5'],'c')}})}
- // мыльницу держат выше стакана, крышкой к себе; перед снимком она поднимается к глазам
- function camHold(s){const a=s.people.find(n=>n.arms),q=s.props.find(q=>q.k==='cam');if(!a||!q||G.hand?.id!=='cam')return;const p=G.p,A=G.anim,t=A?A.t/A.d:0,u=A?.k==='foto'?ss(0,.32,t)*ss(1,.7,t):0,l=.045+.065*u,h=.085+.02*u,dx=-cos(p.yaw)*l,dz=-sin(p.yaw)*l,m=q.m;a.x+=dx;a.y+=h;a.z+=dz;q.m=m4(m[12]+dx,m[13]+h,m[14]+dz,a.yaw-.2*(1-u),.24*(1-u)-p.pit*.85,.05*(1-u))}
  // вспышка: свет от камеры, ближним достаётся больше
  const lit=(A,x,y,z,c)=>{const v=[c[0]-x,c[1]-y,c[2]-z],q=v[0]*v[0]+v[1]*v[1]+v[2]*v[2],d=Math.sqrt(q)||1;if(d>10)return A;const k=2/max(.9,q),a=new Float32Array(A.a);for(let i=0;i<3;i++){const j=(i*2+(v[i]>0?0:1))*4,w=k*abs(v[i])/d;a[j]+=w*1.03;a[j+1]+=w;a[j+2]+=w*.96}return{...A,a}};
  function photo(s,draw){const who=S.shot,c=s.cam,keep=[];S.shot=0;const ppl=s.people.filter(n=>!n.arms);for(const n of ppl)if(n.amb){keep.push([n,n.amb]);n.amb=lit(n.amb,n.x,n.y+1.3,n.z,c.p)}
@@ -292,7 +290,7 @@ export function initEggs(E){
   const sp=snd.speak.bind(snd),lip=snd.lip.bind(snd);snd.speak=(id,n)=>{const r=sp(id,n);if(n)n.mum=!r;return r};snd.lip=n=>n.mum?undefined:lip(n);
   G.golubi=(x,z)=>{if(F.seen&&F.b.length&&G.t-F.up>4)scatter(x,z)};// снежок упал рядом
   const f=G.frame;G.frame=(dt,test)=>{if(G.play&&!test){due();flockT(dt);sunT(dt);umbT(dt);varT();carT(dt)}return f(dt,test)};
-  const r=R(),d=r.frame.bind(r);r.frame=s=>{if(G.play){flockD(s);camHold(s);varD(s);carD(s)}S.shot?photo(s,d):d(s)};
+  const r=R(),d=r.frame.bind(r);r.frame=s=>{if(G.play){flockD(s);varD(s);carD(s)}S.shot?photo(s,d):d(s)};
   camInit()}
  return{
   people(){G=window.G;hook();folkIn()},

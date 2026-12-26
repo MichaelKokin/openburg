@@ -1,120 +1,79 @@
-# Гром-камень по фотографии: профиль сбоку, сколы плоскостями, буквы из бронзы. Потом упаковка всадника и камня.
-import bpy,math,sys,base64,json,numpy as np,bmesh,struct
-from mathutils import Vector,noise
-from mathutils.bvhtree import BVHTree
-from shapely.geometry import Polygon,Point
-import shapely
-S='/tmp/neva/'
-H=5.0
-top=[(6.85,-1),(6.8,.35),(6.62,.95),(6.0,1.72),(4.75,2.35),(3.75,2.62),(3.3,2.72),(3.16,3.0),(3.22,3.25),(3.65,3.62),(3.98,4.05),(4.12,4.72),(3.55,5.12),(2.5,5.47),(1.6,5.3),(.55,5.02),(-.6,4.86),(-1.45,4.2),(-2.3,3.35),(-3.2,2.25),(-4.3,1.15),(-5.05,.75),(-5.35,.3),(-5.4,-1)]
-P=Polygon(top);st=.09
-Y=np.arange(-6,7.6,st);Z=np.arange(-.35,6,st);X=np.arange(-4.1,4.2,st)
-ax=np.abs(X)
-dz=np.interp(ax,[0,.75,1.25,1.8,2.4,2.9,3.3,3.8],[0,.05,.38,1.25,2.5,3.6,4.8,7])   # как опускается верх к бокам
-sy=np.interp(ax,[0,1,2,3,3.8],[1,.985,.93,.82,.55])
-YY,ZZ=np.meshgrid(Y,Z,indexing='ij');F=np.zeros((len(X),len(Y),len(Z)),np.float32)
-bd=P.boundary
-for i in range(len(X)):
-    pts=shapely.points(YY/sy[i],np.maximum(ZZ,.0)+dz[i]);d=shapely.distance(bd,pts);ins=shapely.contains(P,pts);F[i]=np.where(ins,-d,d)
-rs=np.random.default_rng(11)
-G=np.stack(np.meshgrid(X,Y,Z,indexing='ij'),-1)
-# крупные волны
-def nz(p,f,o):return noise.noise(Vector((p[0]*f+o,p[1]*f,p[2]*f)))
-near=np.abs(F)<.55;ix=np.argwhere(near);q=G[near];n1=np.array([nz(p,.42,3)*.30+nz(p,1.1,9)*.12+nz(p,3.1,1)*.035 for p in q]);F[near]+=n1
-# сколы
-C0=np.array([0,.6,2.2])
-for n_,d in [((-.93,-.05,.36),2.42),((-.80,-.52,.30),2.75),((-.86,.42,.28),2.95),((.92,.10,.38),2.45),((.80,-.50,.32),2.75),((.84,.45,.30),2.95),((-.55,-.72,.42),3.55),((.5,-.75,.43),3.6),((-.62,.60,.50),4.15),((.60,.62,.50),4.2),((-.45,.88,.15),5.35),((.4,.9,.18),5.4)]:
-    n_=np.array(n_)/np.linalg.norm(n_);w=(G-C0)@n_-d
-    m=np.abs(w)<.7;F=np.maximum(F,w*.9)
-# линия склейки глыб спереди — неглубокая борозда
-yy=G[...,1];zz=G[...,2];seam=np.interp(zz,[0,1.2,2.0,2.45,2.75],[-.4,.25,.75,1.9,3.3]);F+=.09*np.exp(-((yy-seam)/.15)**2)*(zz<2.8)*(np.abs(F)<.4)
-near=np.abs(F)<.3;q=G[near];F[near]+=np.array([nz(p,1.7,5)*.07+nz(p,4.2,2)*.03 for p in q])
-F[:,:,0]=1
-# сетка по полю (surface nets)
-sg=F<0;nx,ny,nz_=F.shape
-cs=np.zeros((nx-1,ny-1,nz_-1),int)
+# Гром-камень по фотографии сбоку-спереди: глыбы из тёсаных плоскостей, гребень с выемкой, стыки. y вперёд, z вверх, x вправо; метры
+import numpy as np,sys
+st=.055
+X=np.arange(-4.0,4.05,st);Y=np.arange(-5.9,7.3,st);Z=np.arange(-.35,5.95,st)
+G=np.stack(np.meshgrid(X,Y,Z,indexing='ij'),-1).astype(np.float32);x,y,z=G[...,0],G[...,1],G[...,2];ax=np.abs(x)
+rs=np.random.default_rng(7)
+def H(i,s):
+    i=i.astype(np.int64);h=(i[...,0]*374761393+i[...,1]*668265263+i[...,2]*2147483647+s*1274126177)&0xffffffff;h=((h^(h>>13))*1274126177)&0xffffffff;return ((h^(h>>16))&0xffffff)/float(0xffffff)
+Q,_=np.linalg.qr(np.random.default_rng(3).normal(size=(3,3)))
+def fac(P,c,s):# кусочно-плоский шум: грани и рёбра, а не волны
+    q=P@Q.T/c+s*7.3;i=np.floor(q);f=q-i;o=np.argsort(-f,-1);g=np.take_along_axis(f,o,-1);v=H(i,s)*(1-g[...,0]);j=i.copy()
+    for k in range(3):
+        np.put_along_axis(j,o[...,k:k+1],np.take_along_axis(j,o[...,k:k+1],-1)+1,-1);v=v+H(j,s)*(g[...,k]-(g[...,k+1] if k<2 else 0))
+    return v*2-1
+def vn(P,c,s):# обычные мягкие волны
+    q=P/c+s*3.1;i=np.floor(q);f=q-i;f=f*f*(3-2*f);v=0
+    for a in(0,1):
+        for b in(0,1):
+            for d in(0,1):v=v+H(i+np.array([a,b,d]),s)*(f[...,0] if a else 1-f[...,0])*(f[...,1] if b else 1-f[...,1])*(f[...,2] if d else 1-f[...,2])
+    return v*2-1
+def pl(n,p):n=np.array(n,float);n/=np.linalg.norm(n);return (x-p[0])*n[0]+(y-p[1])*n[1]+(z-p[2])*n[2]
+def pls(n,p):# та же плоскость слева и справа
+    n=np.array(n,float);n/=np.linalg.norm(n);return (ax-p[0])*n[0]+(y-p[1])*n[1]+(z-p[2])*n[2]
+mx=lambda *a:np.maximum.reduce(a);mn=lambda *a:np.minimum.reduce(a)
+def smax(a,b,k):h=np.maximum(k-np.abs(a-b),0)/k;return np.maximum(a,b)+h*h*k*.25
+# ── главная глыба ──
+prof=[(4.30,3.85),(4.36,4.35),(4.20,4.74),(3.62,5.14),(2.62,5.47),(1.7,5.33),(.6,5.03),(-.62,4.84),(-1.5,4.20),(-2.35,3.30),(-3.25,2.22),(-4.3,1.20),(-5.02,.80),(-5.30,.35)]
+topz=np.interp(y[0,:,0],[p[0] for p in prof][::-1][:-3+13] if 0 else [-5.35,-5.02,-4.3,-3.25,-2.35,-1.5,-.62,.6,1.7,2.62,3.62,4.20,4.36,4.5],[.3,.80,1.20,2.22,3.30,4.20,4.84,5.03,5.33,5.47,5.14,4.74,4.35,3.6])
+sl=np.gradient(topz,Y);nk=1/np.sqrt(1+sl*sl)
+top=(z-topz[None,:,None])*nk[None,:,None]
+crown=np.interp(ax,[0,.7,1.1,1.6,2.4],[0,.04,.22,.75,2.0]).astype(np.float32)          # верх чуть горбом, к бокам падает
+top=top+crown*np.interp(y,[-3.5,-1.5,.0,3,4],[.55,.8,.9,1.,.7])
+flL=pl((-.905,.03,.425),(-1.12,0,5.0));flR=pl((.90,.02,.435),(1.14,0,5.0));fl=mx(flL,flR)
+back=pls((.78,-.54,.30),(2.75,-2.6,.6));back2=pls((.62,-.55,.56),(1.1,-2.0,3.6));tail=pl((0,-.95,.30),(0,-5.22,.35))
+nose=pls((.60,.79,-.06),(.62,4.18,4.4));low=pls((.40,.86,-.32),(1.0,3.75,3.75))
+A=mx(top,fl,back,back2,tail,nose,low)
+yf=4.20-np.maximum(0,ax-.55)*.74;sc=(np.sqrt(((y-yf-.62)/(1.50-.10*x+.16*np.sin(x*2.3+.8)))**2+((z-2.98-.10*x)/(.84+.05*x))**2)-1)*.80     # выемка под гребнем
+A=smax(A,-sc,.05);A=mx(A,y-3.9+np.maximum(0,(z-3.2))*-3)
+# ── передняя глыба: закрывает низ спереди и заходит на бока до середины ──
+seam=np.interp(z,[-.4,0,.6,1.2,1.35,2.0,2.12,2.45,2.75],[-.45,-.35,-.12,.32,.72,.98,1.75,2.3,3.4])
+B=mx(pl((-.10,.44,.895),(0,3.42,2.66)),pls((.42,.52,.745),(1.45,3.42,2.46)),pls((.74,.64,.21),(2.92,4.85,.3)),pl((.12,.97,.20),(0,6.78,.3)),pl((-.35,.55,.76),(-.6,5.6,1.62)),pls((.30,.86,.42),(1.35,6.05,.75)),fl-.07,z-2.78,seam-y)
+# ── задний камень ──
+seamC=np.interp(z,[-.4,.5,1.2,1.7],[-3.55,-3.85,-4.05,-4.25])
+Cc=mx(top-.05,back-.06,back2-.05,tail-.10,y-seamC)
+P=G.reshape(-1,3);core=np.minimum(np.minimum(A,B),Cc);near=np.abs(core)<.45;q=G[near]
+# где надпись и где стоят копыта — тесано глаже
+calm=np.exp(-((q[:,1]-.45)/2.0)**4-((q[:,2]-3.95)/.80)**4)*(np.abs(q[:,0])>.9);calm=np.maximum(calm,np.exp(-((q[:,1]-.1)/1.2)**4)*(q[:,2]>4.4)*.8);k=1-.88*calm
+d1=fac(q,1.25,1)*.105+vn(q,2.6,5)*.07;d2=fac(q,.52,2)*.044;d=((d1+d2)*k).astype(np.float32)
+D=np.zeros_like(core);D[near]=d
+dB=np.zeros_like(core);dB[near]=((fac(q,1.15,11)*.085+fac(q,.50,12)*.042)).astype(np.float32);dC=np.zeros_like(core);dC[near]=((fac(q,.9,21)*.08+fac(q,.42,22)*.03)).astype(np.float32)
+A=A+D;B=B+dB;Cc=Cc+dC
+A_=mx(A,-(np.abs(y-seam)-0)*0+np.minimum(A,0)*0-1e3)
+F=mn(A,B,Cc)
+# щель на стыках: узкая канавка по границе глыб
+def gap(a,b):return np.maximum(np.abs(a-b)*.75-.030,-(np.minimum(a,b)+.10))
+F=np.maximum(F,-gap(A,B)*(1)*np.where((B<.12)&(A<.12),1,-1)*1.0) if 0 else F
+s1=np.abs(y-seam+vn(G,.6,31)*.05);g1=np.where((z<2.62)&(np.abs(x)>1.0),.095-s1,-1);F=np.where(np.abs(F)<.3,np.maximum(F,np.minimum(g1*.85,F+.085)),F)
+s2=np.abs(y-seamC+vn(G,.5,33)*.04);g2=np.where(z<1.9,.085-s2,-1);F=np.where(np.abs(F)<.3,np.maximum(F,np.minimum(g2*.85,F+.07)),F)
+F[:,:,0]=1;F[0]=F[-1]=1;F[:,0]=F[:,-1]=1
+# ── поверхность по полю ──
+sg=F<0;nx,ny,nz=F.shape;cs=np.zeros((nx-1,ny-1,nz-1),np.int8)
 for a in(0,1):
     for b in(0,1):
-        for c in(0,1):cs+=sg[a:nx-1+a,b:ny-1+b,c:nz_-1+c]
-act=(cs>0)&(cs<8);idx=-np.ones(act.shape,int);cells=np.argwhere(act);idx[act]=np.arange(len(cells))
-acc=np.zeros((len(cells),3));cnt=np.zeros(len(cells))
+        for c in(0,1):cs+=sg[a:nx-1+a,b:ny-1+b,c:nz-1+c]
+act=(cs>0)&(cs<8);cells=np.argwhere(act);idx=-np.ones(act.shape,np.int64);idx[act]=np.arange(len(cells));acc=np.zeros((len(cells),3));cnt=np.zeros(len(cells))
 E=[((0,0,0),(1,0,0)),((0,1,0),(1,1,0)),((0,0,1),(1,0,1)),((0,1,1),(1,1,1)),((0,0,0),(0,1,0)),((1,0,0),(1,1,0)),((0,0,1),(0,1,1)),((1,0,1),(1,1,1)),((0,0,0),(0,0,1)),((1,0,0),(1,0,1)),((0,1,0),(0,1,1)),((1,1,0),(1,1,1))]
 for a,b in E:
-    A=cells+a;B=cells+b;fa=F[A[:,0],A[:,1],A[:,2]];fb=F[B[:,0],B[:,1],B[:,2]];m=(fa<0)!=(fb<0);t=np.where(m,fa/np.where(fa==fb,1,fa-fb),0)[:,None];acc+=np.where(m[:,None],A+(B-A)*t,0);cnt+=m
-V=acc/cnt[:,None]*st+[X[0],Y[0],Z[0]];Q=[]
-for ax_ in range(3):
-    o=[0,0,0];o[ax_]=1;A=np.argwhere(sg[:-1 if ax_==0 else None,:-1 if ax_==1 else None,:-1 if ax_==2 else None]!=sg[1 if ax_==0 else 0:,1 if ax_==1 else 0:,1 if ax_==2 else 0:])
-    u,v=[(1,2),(2,0),(0,1)][ax_]
-    for p in A:
-        if p[u]<1 or p[v]<1 or p[u]>=F.shape[u]-1 or p[v]>=F.shape[v]-1:continue
-        c=[]
-        for du,dv in((-1,-1),(0,-1),(0,0),(-1,0)):
-            k=p.copy();k[u]+=du;k[v]+=dv;c.append(idx[tuple(k)])
-        if min(c)<0:continue
-        Q.append(c if sg[tuple(p)] else c[::-1])
-bpy.ops.wm.open_mainfile(filepath=S+'hs/rider1.blend');C=bpy.context;SC=C.scene
-for o in list(bpy.data.objects):
-    if o.name!='bronze':bpy.data.objects.remove(o,do_unlink=True)
-br=bpy.data.objects['bronze']
-def act_(o):
-    bpy.ops.object.select_all(action='DESELECT');o.select_set(True);C.view_layer.objects.active=o
-def dec(o,n):
-    act_(o);m=o.modifiers.new('t','TRIANGULATE');bpy.ops.object.modifier_apply(modifier='t');m=o.modifiers.new('d','DECIMATE');m.ratio=min(1,n/len(o.data.polygons));bpy.ops.object.modifier_apply(modifier='d');print(o.name,len(o.data.polygons),len(o.data.vertices))
-me=bpy.data.meshes.new('rock');me.from_pydata(V.tolist(),[],Q);me.update();ro=bpy.data.objects.new('rock',me);SC.collection.objects.link(ro);act_(ro);m=ro.modifiers.new('sm','SMOOTH');m.factor=.5;m.iterations=2;bpy.ops.object.modifier_apply(modifier='sm');dec(ro,15000)
-tr=BVHTree.FromObject(ro,C.evaluated_depsgraph_get())
-def hz(x,y):r=tr.ray_cast(Vector((x,y,9)),Vector((0,0,-1)));return r[0].z if r[0] else 0
-print('верх камня',[(y,round(hz(0,y),2)) for y in(2.4,1,.6,0,-.6,-1)])
-hv=np.array([v.co[:] for v in br.data.vertices]);lo=hv[hv[:,2]<.12];print('низ коня',lo.min(0).round(2),lo.max(0).round(2))
-ZH=5.0
-KS=1.2
-for v in br.data.vertices:v.co=Vector((v.co.x*KS,v.co.y*KS-.1,v.co.z*KS+ZH-.02))
-# змея лежит на камне
-import random
-cu=bpy.data.curves.new('sn','CURVE');cu.dimensions='3D';cu.bevel_depth=1;cu.bevel_resolution=2;s=cu.splines.new('POLY');N=60;s.points.add(N-1)
-for k in range(N):
-    t=k/(N-1);y=-2.1+t*2.4;x=.7*math.sin(t*8.5)*(1-.25*t)-.1;z=hz(x,y)+.05+(.42*((t-.88)/.12)**1.2 if t>.88 else 0);s.points[k].co=(x,y,z,1);s.points[k].radius=(.015+.08*min(1,t*2.4))*(1 if t<.93 else 1.3 if t<.98 else .6)
-sn=bpy.data.objects.new('snake',cu);SC.collection.objects.link(sn);act_(sn);bpy.ops.object.convert(target='MESH');sn=C.object
-F1=bpy.data.fonts.load(S+'hs/font/CormorantSC-Bold.ttf')
-def text(side,rows):
-    out=[]
-    for body,size,y0,z0,tl in rows:
-        c=bpy.data.curves.new('tx','FONT');c.body=body;c.font=F1;c.size=size;c.extrude=0;c.offset=.004;c.align_x='LEFT';c.resolution_u=2;o=bpy.data.objects.new('tx',c);SC.collection.objects.link(o);act_(o);bpy.ops.object.convert(target='MESH');o=C.object
-        m=o.modifiers.new('t','TRIANGULATE');bpy.ops.object.modifier_apply(modifier='t')
-        bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.subdivide_edges(bm,edges=[e for e in bm.edges if e.calc_length()>.2],cuts=1);r=bmesh.ops.extrude_face_region(bm,geom=bm.faces[:]);up=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]
-        us=set(up)
-        for v in bm.verts:
-            a,b=v.co.x,v.co.y;y=y0-side*a*math.cos(tl)*1;z=z0+b*math.cos(tl)-a*math.sin(tl);yy=y0-a if side>0 else y0+a
-            h_=tr.ray_cast(Vector((-9 if side>0 else 9,yy,z)),Vector((side,0,0)));x=h_[0].x if h_[0] else 0
-            v.co=Vector((x-side*(.055 if v in us else -.02),yy,z))
-        bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:]);bm.to_mesh(o.data);bm.free();out.append(o)
-    return out
-tl=math.radians(8)
-T=text(1,[('PETRO',.50,.62,3.93,tl),('primo',.36,-.86,3.76,tl),('CATHARINA',.50,1.25,3.42,tl),('secunda',.34,-1.05,3.12,tl),('MDCCLXXXII',.33,.45,2.92,tl)])
-T+=text(-1,[('ПЕТРУ',.50,-.95,3.80,-tl),('перьвому',.36,.62,4.0,-tl),('ЕКАТЕРИНА',.50,-1.65,3.2,-tl),('вторая',.34,1.1,3.57,-tl),('лѣта 1782',.33,-.6,2.92,-tl)])
-dec(br,40000)
-act_(sn);
-for o in[br]+T:o.select_set(True)
-bpy.ops.object.select_all(action='DESELECT')
-for o in[sn]+T:o.select_set(True)
-C.view_layer.objects.active=sn;bpy.ops.object.join();sn.name='letters';act_(sn);m=sn.modifiers.new('t','TRIANGULATE');bpy.ops.object.modifier_apply(modifier='t');print('буквы',len(sn.data.polygons))
-bpy.ops.wm.save_as_mainfile(filepath=S+'hs/mon.blend')
-out=b'';info=[]
-for o,ang in((br,180),(ro,38),(sn,30)):
-    me=o.data;me.calc_loop_triangles();P_=np.array([v.co[:] for v in me.vertices]);T_=np.array([t.vertices[:] for t in me.loop_triangles]);fn=np.array([t.normal[:] for t in me.loop_triangles]);ar=np.array([t.area for t in me.loop_triangles])
-    keep=ar>1e-8;T_=T_[keep];fn=fn[keep];ar=ar[keep]
-    vf=[[] for _ in P_]
-    for i,t in enumerate(T_):
-        for k in t:vf[k].append(i)
-    ca=math.cos(math.radians(ang));mp={};PV=[];NV=[];I=[]
-    for i,t in enumerate(T_):
-        for k in t:
-            f=vf[k]
-            if ang<180:f=[j for j in f if fn[j]@fn[i]>ca]
-            n=(fn[f]*ar[f][:,None]).sum(0);n/=np.linalg.norm(n)+1e-9;key=(k,)+tuple((n*24).round().astype(int))
-            if key not in mp:mp[key]=len(PV);PV.append(P_[k]);NV.append(n)
-            I.append(mp[key])
-    PV=np.array(PV);NV=np.array(NV);print(o.name,'вершин',len(PV),'тр',len(T_),PV.min(0).round(2),PV.max(0).round(2));assert len(PV)<65536
-    # y вперёд, z вверх → в игре: −z вперёд, y вверх
-    G_=np.column_stack([PV[:,0],PV[:,2],-PV[:,1]]);GN=np.column_stack([NV[:,0],NV[:,2],-NV[:,1]])
-    a=(G_*3000).round().astype('<i2').tobytes();a+=b'\0'*(-len(a)%4);b=(GN*127).round().astype('i1').tobytes();b+=b'\0'*(-len(b)%4);c=np.array(I,'<u2').tobytes();c+=b'\0'*(-len(c)%4);out+=struct.pack('<II',len(PV),len(I))+a+b+c
-open('../../game/js/rider_data.js','w').write('// Медный всадник и Гром-камень: конь — Poly Haven (CC0), седок — Microsoft Rocketbox (MIT). Собрано tools/rider.py\nexport default "'+base64.b64encode(out).decode()+'";\n');print('размер',len(out)//1024,'КБ')
+    a=np.array(a);b=np.array(b);A1=cells+a;B1=cells+b;fa=F[tuple(A1.T)];fb=F[tuple(B1.T)];m=(fa<0)!=(fb<0);t=np.where(m,fa/np.where(fa==fb,1,fa-fb),0)[:,None];acc+=np.where(m[:,None],A1+(B1-A1)*t,0);cnt+=m
+V=acc/cnt[:,None]*st+[X[0],Y[0],Z[0]];Qd=[]
+for a in range(3):
+    s0=[slice(None)]*3;s1_=[slice(None)]*3;s0[a]=slice(None,-1);s1_[a]=slice(1,None);W=np.argwhere(sg[tuple(s0)]!=sg[tuple(s1_)]);u,v=[(1,2),(2,0),(0,1)][a];W=W[(W[:,u]>0)&(W[:,v]>0)&(W[:,u]<F.shape[u]-1)&(W[:,v]<F.shape[v]-1)];C_=[]
+    for du,dv in((-1,-1),(0,-1),(0,0),(-1,0)):
+        k_=W.copy();k_[:,u]+=du;k_[:,v]+=dv;C_.append(idx[tuple(k_.T)])
+    C_=np.stack(C_,1);ins=sg[tuple(W.T)];C_[~ins]=C_[~ins][:,::-1];Qd.append(C_[(C_>=0).all(1)])
+Qd=np.concatenate(Qd)
+# какой глыбе принадлежит точка: 0 главная, 1 передняя, 2 задняя
+ii=np.clip(((V-[X[0],Y[0],Z[0]])/st).round().astype(int),0,np.array(F.shape)-1).T;a_,b_,c_=A[tuple(ii)],B[tuple(ii)],Cc[tuple(ii)];own=np.argmin(np.stack([a_,b_,c_],1),1)
+sd=np.minimum(np.where((V[:,2]<2.6)&(np.abs(V[:,0])>.95),s1[tuple(ii)],9),np.where(V[:,2]<1.95,s2[tuple(ii)],9))
+np.savez('kamen.npz',V=V,Q=Qd,own=own,sd=sd);print('точек',len(V),'граней',len(Qd),V.min(0).round(2),V.max(0).round(2))

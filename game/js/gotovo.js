@@ -19,4 +19,4 @@ export async function gotovo(url,out,got=fetch){if(typeof DecompressionStream===
  const L=new DataView((await take(4)).buffer).getUint32(0,true),J=JSON.parse(new TextDecoder().decode(await take(L))),all=J.C.length,TA={Uint8Array,Int8Array,Uint16Array,Int16Array,Uint32Array,Int32Array,Float32Array};
  // числовые сетки (где дорога, где тротуар) лежат сразу за описанием в том же порядке
  const back=async x=>{if(!x||typeof x!=='object')return x;if(x.$==='+')return Object.assign(await back(x.a),await back(x.p));if(x.$)return new TA[x.$]((await take(x.n)).buffer);for(const k in x){const v=x[k];if(v&&typeof v==='object')x[k]=await back(v)}return x};const o=await back(J.o);
- for(let i=0;i<all;i++){const c=J.C[i],k=open1(c,await take(size1(c)));k.p=(i+1)/all;out(k)}return o}
+ for(let i=0;i<all;i++){const c=J.C[i],k=open1(c,await take(size1(c)));k.p=(i+1)/all;/* получатель может попросить подождать */await out(k)}return o}
