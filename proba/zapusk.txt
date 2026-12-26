@@ -1,7 +1,6 @@
 # что проверяем: метка | адрес (окошко 402×714 втрое плотнее, как у айфона; mk — обычная компьютерная версия во всё окно; кадры отдаёт сама игра)
-ma | ids=Полторы,oberiu,repin&walk=6&reset
-mb | ids=Некрасова,hroniki&walk=8
-mc | ids=Троицкий&walk=8&ng
-mk1 | ids=Некрасова&walk=8&reset
-mk2 | ids=Медный&walk=8
+mk1 | ids=Некрасова,troi&walk=8&reset
+mk2 | ids=Медный,zin&walk=8
 mk3 | ids=Полторы&walk=6
+ma | ids=Троицкий,nekr&walk=10&reset
+mb | ids=Медный,kupol&walk=8

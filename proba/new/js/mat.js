@@ -49,5 +49,8 @@ export const pow=(x,y)=>{x=+x;y=+y;if(y===0)return 1;if(x!==x||y!==y)return NaN;
  const y1=cut(y);let p2=(y-y1)*t1+y*t2,p1=y1*t1,z=p2+p1,j=hi(z),i=lo(z);if(j>=0x40900000){if(j>0x40900000||i)return s*1/0;if(p2+8.0085662595372944372e-17>z-p1)return s*1/0}else if((j&0x7fffffff)>=0x4090cc00){if((j&0x7fffffff)>0x4090cc00||i)return s*0;if(p2<=z-p1)return s*0}
  i=j&0x7fffffff;k=(i>>20)-0x3ff;n=0;if(i>0x3fe00000){n=j+(0x100000>>(k+1));k=((n&0x7fffffff)>>20)-0x3ff;const t=mk(n&~(0xfffff>>k));n=((n&0xfffff)|0x100000)>>(20-k);if(j<0)n=-n;p1-=t}
  const t=cut(p2+p1),u=t*6.93147182464599609375e-01,v=(p2-(t-p1))*6.93147180559945286227e-01+t*-1.90465429995776804525e-09;z=u+v;const w=v-(z-u),g=z-pe(z*z);z=1-(((z*g)/(g-2)-(w+z*w))-z);j=hi(z)+(n<<20);return s*((j>>20)<=0?z*mk(0x3ff00000+((n+600)<<20))*mk(0x3ff00000-(600<<20)):sethi(z,j))};
-export const hypot=(...v)=>{let m=0,s=0,c=0,nan=0;for(let i=0;i<v.length;i++){const x=abs(+v[i]);v[i]=x;if(x===1/0)m=x;else if(x!==x)nan=1;else if(x>m)m=x}if(m===1/0)return m;if(nan)return NaN;if(!m)return 0;for(let i=0;i<v.length;i++){const n=v[i]/m,k=n*n-c,p=s+k;c=(p-s)-k;s=p}return sqrt(s)*m};
+const many=v=>{let m=0,s=0,c=0,nan=0;for(let i=0;i<v.length;i++){const x=abs(+v[i]);v[i]=x;if(x===1/0)m=x;else if(x!==x)nan=1;else if(x>m)m=x}if(m===1/0)return m;if(nan)return NaN;if(!m)return 0;for(let i=0;i<v.length;i++){const n=v[i]/m,k=n*n-c,p=s+k;c=(p-s)-k;s=p}return sqrt(s)*m};
+// два и три числа — без списков: их в городе десятки миллионов
+export function hypot(x,y,z){const n=arguments.length;if(n!==2&&n!==3)return many([...arguments]);x=abs(x);y=abs(y);let m=x>y?x:y;if(n===2){if(!(m>0&&m<1/0&&x+y<1/0))return many([x,y]);x/=m;y/=m;return sqrt(x*x+y*y)*m}
+ z=abs(z);if(z>m)m=z;if(!(m>0&&m<1/0&&x+y+z<1/0))return many([x,y,z]);x/=m;y/=m;z/=m;x*=x;y*=y;const p=x+y,c=(p-x)-y;return sqrt(p+(z*z-c))*m}
 Object.assign(M,{sin,cos,tan,asin,acos,atan,atan2,exp,log,pow,hypot});
