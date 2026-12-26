@@ -39,6 +39,9 @@ void mat(vec2 u,out vec3 c,out float h,out float q){c=vec3(1);h=.5;q=.8;float n=
 void main(){vec3 c;float h,q;vec2 u=fract(vU);mat(u,c,h,q);if(uPass==0){o=vec4(sqrt(clamp(c/1.5,0.,1.)),h);return;}float e=1./uRes;vec3 t;float a,b,z;mat(fract(u+vec2(e,0)),t,a,z);mat(fract(u+vec2(0,e)),t,b,z);float k=uL==8||uL==9||uL==4||uL==3?14.:uL==13?2.:9.;k*=uRes/1024.;vec2 g=clamp(vec2(h-a,h-b)*k*.5,-.5,.5);o=vec4(g+.5,q,h);}`;
 export const QUAD=`#version 300 es
 out vec2 vU;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);vU=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
+// цветник: плотные головки анютиных глазок по пять сантиметров. p — метры, k — карточка по краю: в ней только целые головки, поэтому край рваный, а не отрезанный.
+// Возвращает высоту над грядкой (меньше нуля — просвет), d — место внутри головки, id — её номер
+const CVET=`float cvet(vec2 p,float k,out vec2 d,out vec2 id){p/=.046;vec2 c=floor(p);float b=-1.;d=vec2(0.);id=c;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=c+vec2(float(i),float(j));float a=h21(g+3.7),e=h21(g*1.31+19.);if(k>.5){float x=mod(g.x,16.);if(x<.5||x>6.5||g.y<-.5||g.y>1.5||(g.y>.5&&a<.4))continue;}vec2 q=p-g-.5-(vec2(a,e)-.5)*.5;float an=atan(q.y,q.x)+a*6.28,r=(.54+.15*fract(a*7.3+e*3.1))*(1.+.07*cos(an*5.)),l=dot(q,q)/(r*r);if(l<1.){float t=fract(a*13.7+e*5.3)*.5+sqrt(1.-l)*.7;if(t>b){b=t;d=q/r;id=g;}}}return b;}`;
 const LEAF=`float leafMask(vec2 u,float s){vec2 tl=floor(u);u=fract(u);s=fract(s+tl.x*.37+tl.y*.61);float m=0.;for(int i=0;i<7;i++){float a=float(i)*2.4+s*6.28;vec2 c=vec2(.5)+.29*sqrt(float(i)/6.)*vec2(cos(a),sin(a)),q=u-c;float b=a+1.+s*9.;q=vec2(q.x*cos(b)+q.y*sin(b),q.y*cos(b)-q.x*sin(b));q.x/=.62-.25*q.y*4.;m=max(m,1.-length(q)/.155);}return m;}`;
 // ── общий свет: небо, лампы, отражения ──
 const ENV=`
@@ -115,7 +118,7 @@ vec3 room(vec3 s,float lit,vec2 u,vec3 d,float shop){s=floor(s*255.+.5)/255.;flo
  // вертел: мясо на вертикальном гриле, за ним красные горелки
  if(kaf>1.5){float tc=2.75*inv.z;vec2 v=(o0+d*tc).xy-vec2(.75,1.12);if(tc<t+.6&&v.y>0.&&v.y<.95){float y=v.y/.95,rr=y<.08?.17:y>.9?.03:mix(.10,.20,smoothstep(.08,.85,y))*(1.+.05*sin(v.y*95.));if(abs(v.x)<.30&&abs(v.x)>.235)on=vec3(.55,.56,.58)*.5;if(abs(v.x)<rr)on=(y<.08||y>.9?vec3(.6,.6,.62)*.6:mix(vec3(.34,.13,.045),vec3(.66,.33,.12),.5+.5*sin(v.y*88.+v.x*20.))*(1.15-1.6*abs(v.x)/.4));else if(abs(v.x)<.235&&y>.1&&y<.88)on=mix(vec3(.10,.03,.02),vec3(3.2,.85,.18),smoothstep(.30,.42,abs(fract(y*4.)-.5)));}}
  vec3 off=c*uSkyA*.09;return mix(off,on*(shop>.5?.62:.95),lit);}
-`+LEAF+GRATE+WALLF+`
+`+LEAF+CVET+GRATE+WALLF+`
 
 // ── фасад: окно каждой клетки, наличники, сандрики, руст, пилястры, карниз. p — метры от середины окна и от пола этажа ──
 float fcD(vec2 p,vec3 w,float ar){float r=w.x*.5,t=p.y-w.z;if(ar>.5){float c=w.z-r;t=p.y>c?length(vec2(p.x,p.y-c))-r:-1.;}return max(max(abs(p.x)-r,w.y-p.y),t);}
@@ -182,7 +185,7 @@ if(M<16||M==32){int T=M==32?16:M;float sc=SC[T];vec2 uv=vU*sc;
 ${GRNDM}if(M==5||M==6)rough*=.85;if(M==14&&vC.a<.9){float pg=fbm(vU*1.3+3.);col*=mix(vec3(.82,.78,.74),vec3(1.16,1.12,1.06),smoothstep(.3,.7,pg));rough=mix(.1,.3,pg);coat=.35;}}
 else if(M==16){if(vC.a>.6&&vC.a<.95){// старая бронза памятников: своего цвета у патины много, металл только блестит. Прозрачность .62–.92 — от впадины к затёртому ребру
  float k=clamp((vC.a-.62)/.3,0.,1.),st=vn(vec2((vP.x+vP.z)*5.3,vP.y*.8))*.55+vn(vec2((vP.x-vP.z)*13.,vP.y*2.1))*.45;col*=(.45+.80*k)*(.74+.52*st);col=mix(col,vec3(.075,.125,.105)*(.5+.8*st),smoothstep(.58,.84,st)*(1.-.7*k)*.6);rough=mix(.66,.40,k);coat=.30+.42*k;cf0=.075;}else{met=.85;rough=.42;col*=.8;}}else if(M==17){met=1.;rough=.26;}else if(M==18){rough=.22;coat=.5;if(vC.a>.5&&vC.a<.7){float nv=min(abs(dot(N,V)),1.);trans=col*(1.1+3.2*nv*nv);col*=.35;rough=.09;coat=1.;}}else if(M==27){met=1.;rough=.12;}
-else if(M==19){em=col*(vC.a*vC.a*14.+vC.a*1.5);if(vU.x>900.){float l=dot(uSkyA,vec3(.3,.6,.1))+1e-4;em=col*mix(vec3(1.),uSkyA/l,.3)*1.8*(1.-exp(-.5*l));col*=.6;rough=.2;/* витраж изнутри: светит небо за ним, ночью он тёмный */}else if(vC.a<.4){float dl=smoothstep(.3,2.5,uSunC.r);em*=1.-.85*dl;col=mix(col,vec3(.05,.06,.075),dl);rough=mix(rough,.2,dl);}else if(uArt<.2&&uIn<.5&&vP.y>2.3&&vC.r>.9&&vC.g>.6&&abs(vP.z)<11.4&&vP.x>-345.&&vP.x<610.){em*=.06;col=vec3(.52,.50,.44);rough=.3;coat=.6;}}
+else if(M==19){em=col*(vC.a*vC.a*14.+vC.a*1.5);if(vU.x>900.){float l=dot(uSkyA,vec3(.3,.6,.1))+1e-4;em=col*mix(vec3(1.),uSkyA/l,.3)*1.8*(1.-exp(-.5*l));col*=.6;rough=.2;/* витраж изнутри: светит небо за ним, ночью он тёмный */}else if(vC.a<.4){float dl=smoothstep(.3,2.5,uSunC.r);em*=1.-.85*dl;col=mix(col,vec3(.05,.06,.075),dl);rough=mix(rough,.2,dl);}else if(uArt<.2&&uIn<.5&&vP.y>2.3&&vC.r>.9&&vC.g>.6&&(abs(vP.z)<11.4&&vP.x>-345.&&vP.x<610.||vP.x>2500.&&vC.g>.65)){em*=.06;col=vec3(.52,.50,.44);rough=.3;coat=.6;}}
 else if(M==20){float shop=step(.95,vC.a),lit=vC.a>.35?1.:0.;vec3 s=vC.rgb;
 #ifdef CHEAP
  em=lit*vec3(1.,.6,.28)*.5;col=vec3(.02);rough=.3;
@@ -194,6 +197,12 @@ else if(M==20){float shop=step(.95,vC.a),lit=vC.a>.35?1.:0.;vec3 s=vC.rgb;
 #endif
 }
 else if(M==21||M==24){vec3 t=texture(uAt,vU).rgb;if(M==24){em=t*vC.a*2.1*(vC.a>.5?mix(1.,.55,.0):.35);col=t*.4;}else col*=t;rough=.55;}
+else if(M==22&&vU.y>6.){// цветник у Суворова: бордовые, малиновые и редкие светлые головки, между ними тёмная листва. Поздней осенью и зимой грядка пустая
+ if(uIn<.5&&(uSnow>.5||uWet>.85))discard;vec2 d,id,p=vU-vec2(0.,8.);float b=cvet(p,step(.5,vC.a),d,id);if(b<0.&&vC.a>.5)discard;
+ float f=max(length(dFdx(p)),length(dFdy(p)))/.046,a=h21(id+5.1),e=h21(id*1.7+2.3),l=dot(d,d),far=smoothstep(.5,1.5,f);
+ vec3 h,m;if(vC.g>vC.r){h=mix(vec3(.020,.030,.011),vec3(.050,.068,.026),a);m=vec3(.028,.040,.015);}
+ else{h=e<.04?vec3(.34,.20,.26):e<.07?vec3(.065,.034,.115):e<.28?vec3(.138,.060,.098):e<.62?vec3(.064,.019,.036):vec3(.034,.0085,.0165);h*=.8+.4*a;h=mix(h,h*vec3(.35,.25,.35),smoothstep(.22,.05,l)*step(.09,e));if(l<.012)h=vec3(.24,.17,.02);m=vec3(.050,.021,.033);}
+ col=b<0.?vec3(.009,.014,.006):h*(.42+.68*sqrt(max(1.-l,0.)));col=mix(col,m,far)*vC.rgb*vC.rgb;N=normalize(N+vec3(d.x,0.,d.y)*(b<0.?0.:.8)*(1.-far));rough=.8;hgt=1.;trans=col*.35;}
 else if(M==22&&vU.x>-.5){// ветка или трава с фотографии: осенью редеет и желтеет, зимой остаются прутья
  vec2 q=vU*vec2(.25,.5);
 #ifdef CHEAP
@@ -349,7 +358,7 @@ export const MATS={3:[22,39,40,41],5:[23],7:[1,5,6,8,11,13,14,16,17,18,19,21,24,
 export const only=(f,k)=>{if(k===1||k===2){f=f.replace(/\bM==(22|23|39|40|41)\b/g,'false');return k===2?f.replace(/discard;/g,'{}'):f}const L=MATS[k];if(!L)return f;f=f.replace(/\bM==(\d+)\b/g,(m,n)=>+n>89||L.includes(+n)?m:'false');if(!L.some(n=>n<16))f=f.replace(/\bM<16\b/g,'false');return k===5?f.replace('int M=vM;','const int M=23;'):f};
 export const WF=(d,k)=>only(WFS(d,k),k===1?0:k);
 // карта теней от солнца
-export const SMF=HEAD+LEAF+GRATE+`in vec2 vU;in vec4 vC;in float vMf;uniform sampler2D uLf;uniform vec2 uSea2;void main(){int vM=int(vMf+.5);if(vM==23||vM==19||vM==31||vM==40)discard;if(vM==39){float c=grate(vU,int(vC.a*255.+.5)&15,length(vec2(dFdx(vU.x),dFdy(vU.x))),length(vec2(dFdx(vU.y),dFdy(vU.y))));if(c<h21(gl_FragCoord.xy*.37))discard;}if(vM==22){if(vU.x>-.5){if(vU.y>1.&&vU.x<2.)discard;vec4 t=texture(uLf,vU*vec2(.25,.5));if(t.a<.48)discard;float gr=smoothstep(.0,.03,t.g-t.r*.92);if(gr>.2&&(uSea2.x>.5||uSea2.y>.85&&h21(floor(vU*46.))<.55))discard;}else if(leafMask(vU,vC.a)<.03)discard;}}`;
+export const SMF=HEAD+LEAF+CVET+GRATE+`in vec2 vU;in vec4 vC;in float vMf;uniform sampler2D uLf;uniform vec2 uSea2;void main(){int vM=int(vMf+.5);if(vM==23||vM==19||vM==31||vM==40)discard;if(vM==39){float c=grate(vU,int(vC.a*255.+.5)&15,length(vec2(dFdx(vU.x),dFdy(vU.x))),length(vec2(dFdx(vU.y),dFdy(vU.y))));if(c<h21(gl_FragCoord.xy*.37))discard;}if(vM==22){if(vU.y>6.){vec2 d,id;if(uSea2.x>.5||uSea2.y>.85||vC.a>.5&&cvet(vU-vec2(0.,8.),1.,d,id)<0.)discard;}else if(vU.x>-.5){if(vU.y>1.&&vU.x<2.)discard;vec4 t=texture(uLf,vU*vec2(.25,.5));if(t.a<.48)discard;float gr=smoothstep(.0,.03,t.g-t.r*.92);if(gr>.2&&(uSea2.x>.5||uSea2.y>.85&&h21(floor(vU*46.))<.55))discard;}else if(leafMask(vU,vC.a)<.03)discard;}}`;
 export const SMP=HEAD+`void main(){}`;
 export const SKYF=HEAD+ENV+`in vec2 vU;out vec4 o;uniform mat4 uIVP;void main(){vec4 a=uIVP*vec4(vU*2.-1.,1.,1.);vec3 d=normalize(a.xyz/a.w-uCam);vec3 c=sky(d,1.);c=mix(c,uFogC,exp(-max(d.y,0.)*14.)*clamp(uFog*60.,0.,.95));if(uNight>.03&&uFog<.006){float s=h21(floor(d.xz/(d.y+.3)*260.));c+=step(.9988,s)*uNight*.4*smoothstep(.3,.7,d.y);}o=vec4(c,1.);}`;
 export const SKYV=`#version 300 es

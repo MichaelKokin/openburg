@@ -29,5 +29,5 @@ addEventListener('load',async()=>{say('открыта · обрывы '+localSto
   else G.travel(go[i],1);
   let pr='';const tm=setInterval(()=>{const a=(document.getElementById('wait')?.innerText||'').replace(/\n/g,' / ');if(a!==pr){pr=a;say('  '+a)}},400);
   await w(300);const ok=await until(()=>window.READY&&G.play&&!document.querySelector('#wait.on'),90000);clearInterval(tm);say((ok?'ВОШЛИ в ':'НЕ ВОШЛИ в ')+go[i]+' за '+((performance.now()-s)/1000).toFixed(1)+' с · '+(ok?'':(document.getElementById('wait')?.innerText||'').replace(/\n/g,' / ')));flush('вход '+go[i]);await w(500);svet();await kadr(i+'-vhod');
-  await fps(4000,go[i]+' стоим');flush('стоим');key('w','KeyW','keydown');await fps(walk*1000,go[i]+' идём');key('w','KeyW','keyup');flush('идём');await kadr(i+'-konec');await w(1500)}
+  await fps(4000,go[i]+' стоим');flush('стоим');key('w','KeyW','keydown');await fps(walk*1000,go[i]+' идём');key('w','KeyW','keyup');flush('идём');await kadr(i+'-konec');if(!i&&U.get('poz')){let k=0;for(const q of U.get('poz').split(';')){const[x,z,yaw,pit]=q.split(',').map(Number);Object.assign(G.p,{x,z,yaw,pit,vx:0,vz:0});G.snap=3;await w(2500);await fps(3000,'точка '+k);await kadr(i+'-tochka'+k++)}}await w(1500)}
  say('ГОТОВО '+MARK)})}

@@ -1,7 +1,7 @@
 // Троицкий мост и панорама Невы. Мост и ограда — по панорамам 2018–2021 годов; дальние берега — силуэты,
 // расставленные по настоящим координатам (x — вдоль моста на север, z<0 — запад, к Стрелке).
 import {M,rng,hex,mixc,lerp,arc} from './mesh.js';import {A} from './atlas.js';import {farRow as row,car,tree,FZ,windowUnit} from './city.js';import {CARS} from './street.js';import {LBOX,LCIRC} from './liteyny.js';
-import {vezd} from './suvorov.js';import {candel} from './fonari.js';import {RZ,PIERS,KAND,MALY,LEAFL,STOLB,road,leaf,fermy,opory,maly,stolb,wires,feet,landS,embank,NEAR} from './razvod_geo.js';const {min,max,abs}=Math;
+import {vezd} from './suvorov.js';import {candel} from './fonari.js';import {RZ,PIERS,KAND,MALY,LEAFL,STOLB,road,leaf,fermy,opory,maly,stolb,wires,feet,landS,NEAR,BANK,bank} from './razvod_geo.js';const {min,max,abs}=Math;
 export const BX=4000,WY=-8.6,BL=291;const PI=Math.PI,sin=Math.sin,cos=Math.cos,GR=0x66765c,GR2=0x7b8a6e;
 const WH=[1,1,1];
 // ─── перила: звено 2.9 м ───
@@ -11,27 +11,20 @@ function panel(m,x,z){m.push().T(x,.16,z);const L=2.9;m.set(M.GLOSS,GR);const r=
  m.set(M.GLOSS,GR2);m.box(-.075,0,-.07,.075,1.16,.07,'xXzZ',3);m.box(-.1,1.16,-.095,.1,1.22,.095,'xXYzZ',3);m.box(-.1,0,-.095,.1,.12,.095,'xXYzZ',3);m.push().T(0,1.22,0);m.lathe([[.05,0],[.08,.06],[.05,.13],[0,.16]],7);m.pop();m.pop()}
 // ─── канделябр на чугунном пьедестале ───
 // ─── ростральный обелиск у южного въезда ───
-function obelisk(m,x,z){const h0=6.92,h1=14;m.push().T(x,0,z);m.set(M.STONE,0xa58f86);m.box(-1.5,0,-1.5,1.5,.6,1.5,'xXYzZ',1);m.box(-1.15,.6,-1.15,1.15,3.3,1.15,'xXzZ',1);m.set(M.STONE,0xb29b90);m.box(-1.3,3.3,-1.3,1.3,3.67,1.3,'xXyYzZ',1);m.box(-1,3.67,-1,1,4,1,'xXYzZ',1);m.set(M.STONE,0xa58f86);m.box(-.86,4,-.86,.86,6.7,.86,'xXzZ',1);m.set(M.STONE,0xb29b90);m.box(-.96,6.7,-.96,.96,h0,.96,'xXyYzZ',1);
- for(const[a,b,c,d]of[[-1,1,1,1],[1,1,1,-1],[1,-1,-1,-1],[-1,-1,-1,1]]){const r0=.65,r1=.43,n=m.n,N=a===c?[a,0,0]:[0,0,b],K=7;for(let k=0;k<=K;k++){const t=k/K,q=r0+(r1-r0)*t,y=h0+(h1-h0)*t;m.v(a*q,y,b*q,...N,.65-q,y);m.v(c*q,y,d*q,...N,.65+q,y)}for(let k=0;k<K;k++){const e=n+k*2;m.tri(e,e+1,e+3);m.tri(e,e+3,e+2)}}
- for(const[a,c]of[[1,0],[-1,0],[0,1],[0,-1]]){m.set(M.COPPER,0x6d5a34);const g=Math.atan2(a,c);m.push().RY(g);m.push().T(0,6.25,.86).RX(1.2);m.lathe([[.34,-.3],[.4,.05],[.28,.45],[.1,.85],[0,.9]],8);m.pop();m.tube([[0,6.5,.95],[0,6.42,1.4],[0,6.62,1.85],[0,7.1,2.08],[0,7.42,2.1]],.055,6);
-  // волюта на углу среднего блока
-  m.push().RY(PI/4);m.tube([[0,5.7,1.2],[0,6.3,1.34],[0,6.85,1.3],[0,7.15,1.1],[0,7.0,.95]],t=>.11-.03*t,6);m.pop();
-  m.push().T(0,7.42,2.1);m.lathe([[.05,-.06],[.15,.03],[.19,.1]],10);m.set(M.EMIT,0xffe9c6,.95);m.sphere(0,.3,0,.23,12);m.set(M.GLOSS,GR2);m.lathe([[.24,.35],[.27,.42],[.18,.55],[.08,.64],[.1,.7],[0,.88]],10);m.pop();m.light(0,7.75,2.1,0xffcf94,24,.23);m.pop()}
- m.push().T(0,h1,0);m.lathe([[.55,0],[.6,.15],[.3,.3],[.36,.6],[.2,.85],[0,1.0]],10);m.set(M.COPPER,0xd6a648);m.sphere(0,1.25,0,.26,10);for(const s of[-1,1]){m.tube([[0,1.3,0],[s*.5,1.75,0],[s*.75,1.25,0]],t=>.14*(1-t*.7),5);m.tube([[0,1.4,0],[s*.13,1.85,0],[s*.26,1.88,0]],.06,5)}m.pop();m.pop()}
 // ─── полотно, пролёты, перила, фонари: размеры и разводное крыло — в razvod_geo.js ───
 function deck(m){const sec=(n,f)=>{m.begin(n,'br');m.push().T(BX,0,0);f();m.pop();m.end()};
- sec('мост полотно',()=>{road(m,-360,RZ.e-.02);road(m,RZ.w1,360);
+ sec('мост полотно',()=>{road(m,-292,RZ.e-.02);road(m,RZ.w1,360);
   // торцы у разводного проёма и швы на опорах
   for(const[x,s]of[[RZ.e-.02,1],[RZ.w1,-1]]){const q=(y0,y1,a,b)=>m.quad([x,y0,s>0?b:a],[0,0,s*(a-b)],[0,y1-y0,0],1.4);m.set(M.METAL,0x4a4e4c);q(-.42,0,-8.3,8.3);m.set(M.STONE,0x9c9086);q(0,.22,-.7,.7);for(const e of[-1,1]){q(-.42,.16,min(e*8.75,e*11.6),max(e*8.75,e*11.6));q(0,.66,min(e*8.3,e*8.75),max(e*8.3,e*8.75))}}
   m.set(M.METAL,0x43474a);for(const[a,b]of PIERS.slice(1))for(const x of[a+.3,b-.3])m.box(x-.12,0,-8.3,x+.12,.012,8.3,'Y',2)});
- leaf(m);fermy(m);opory(m);for(const[x,z]of embank(m))LCIRC.push([BX+x,z,.24]);
+ leaf(m);fermy(m);opory(m);
  for(let c=0;c<7;c++)sec('перила '+c,()=>{for(const z of[-11.45,11.45])for(let i=0;i<20;i++)panel(m,-219.3+(c*20+i)*2.8836,z)});
  sec('мост фонари',()=>{for(const x of KAND)for(const s of[-1,1]){const g=x<-200||x>180;candel(m,x,g?1.44:.16,s*(g?11.8:11.4));if(!g)LCIRC.push([BX+x,s*11.4,.75])}for(const x of MALY)for(const s of[-1,1]){const g=x<-200||x>200;maly(m,x,s*(g?11.6:11.4));if(!g)LCIRC.push([BX+x,s*11.4,.12])}for(const s of[-1,1])LCIRC.push([BX+LEAFL,s*11.4,.12]);
-  for(const x of STOLB)stolb(m,x);for(const z of[-14.2,14.2])obelisk(m,-296,z);wires(m,-360,-332);for(let i=0;i<STOLB.length-1;i++)if(i!==3)wires(m,STOLB[i],STOLB[i+1]);wires(m,STOLB[STOLB.length-1],360);
+  for(const x of STOLB)stolb(m,x);for(let i=0;i<STOLB.length-1;i++)if(i!==1)wires(m,STOLB[i],STOLB[i+1]);wires(m,STOLB[STOLB.length-1],360);
   feet(m,Array.from({length:140},(_,i)=>-217.86+i*2.8836).filter(x=>!KAND.some(k=>abs(k-x)<1.8)));
-  for(let x=-280;x<=280;x+=8)for(const q of[-10.1,-5.5,5.5,10.1])m.probe(x,1.3,q);for(let x=-280;x<=280;x+=20)m.probe(x,1.6,1.95);for(const x of[-300,-312,-328])for(const z of[-34,-20,-9,9,20,34])m.probe(x,1.3,z)});
+  for(let x=-280;x<=280;x+=8)for(const q of[-10.1,-5.5,5.5,10.1])m.probe(x,1.3,q);for(let x=-280;x<=280;x+=20)m.probe(x,1.6,1.95)});
  // граница прохода: гранитные парапеты, тумбы, скамьи
- for(const[a,b,z]of[[-296,-262.4,11.24],[184.4,296,11.24],[178.7,182.2,11],[-219.3,-215.9,11],[-204.5,-201.1,11],[-288.6,-285,10.72],[-282.8,-279.2,10.72]])LBOX.push([BX+a,z,BX+b,13],[BX+a,-13,BX+b,-z])}
+ for(const[a,b,z]of[[-293.4,-262.4,11.24],[184.4,296,11.24],[178.7,182.2,11],[-219.3,-215.9,11],[-204.5,-201.1,11],[-288.6,-285,10.72],[-282.8,-279.2,10.72]])LBOX.push([BX+a,z,BX+b,13],[BX+a,-13,BX+b,-z])}
 // ─── силуэтные дома вдоль берега ───
 // колоннада с фронтоном
 function portico(m,x0,x1,y0,y1,z,n,c=0xf4f0e4){m.set(M.PLASTER,c);for(let i=0;i<n;i++){m.push().T(lerp(x0+1,x1-1,i/(n-1)),y0,z);const h=y1-y0;m.lathe([[h*.055,0],[h*.05,h*.95],[h*.065,h]],7);m.pop()}m.box(x0,y1,z-1.4,x1,y1+(y1-y0)*.14,z+1.2,'xXyYZ',30)}
@@ -128,11 +121,11 @@ function blob(m,R0,x,y,z,r,low,o={}){for(let i=x*x+z*z<520*520?556:244;i--;)R0()
  if(low)return;m.set(M.WOOD,[.40,.36,.31],.5);const t=[(R()-.5)*r*.08,(R()-.5)*r*.08];m.tube(q?[[x,y-.3,z],[x+t[0]*.4,y+r*.3,z+t[1]*.4],[x+t[0],cy,z+t[1]]]:[[x,y-.3,z],[x+t[0],y+r*.8,z+t[1]]],e=>r*(.036-.016*e),q>1?6:4);
  if(q>1)for(let i=0;i<3;i++){const f=f0+i*2.1,h=r*(.30+.1*R());m.tube([[x+t[0]*.4,y+h,z+t[1]*.4],[x+cos(f)*a*.42,cy-b*.25,z+sin(f)*a*.42]],e=>r*(.018-.010*e),4)}}
 // ─── набережная под дальними домами: гранит до воды, парапет и мостовая до самых стен; вода справа от хода a→b ───
-function kay(m,P,w=20){for(let i=0;i<P.length-1;i++){const[a,b]=[P[i],P[i+1]],L=Math.hypot(b[0]-a[0],b[1]-a[1]);m.push().T(a[0],0,a[1]).RY(-Math.atan2(b[1]-a[1],b[0]-a[0]));m.set(M.STONE,0x8f8a85);m.quad([0,WY-1,0],[L,0,0],[0,9.65,0],60);m.set(M.STONE,0xa8a29c);m.box(0,.05,-.3,L,1.05,.3,'yYZ',60);m.set(M.ASPHALT,0x807e7a);m.quad([0,.04,0],[L,0,0],[0,0,-w],150);m.pop()}}
+function kay(m,P,w=20){for(let i=0;i<P.length-1;i++){const[a,b]=[P[i],P[i+1]],L=Math.hypot(b[0]-a[0],b[1]-a[1]);m.push().T(a[0],0,a[1]).RY(-Math.atan2(b[1]-a[1],b[0]-a[0]));m.set(M.STONE,0x8f8a85);m.quad([0,WY-1,0],[L,0,0],[0,9.65,0],60);m.set(M.STONE,0xa8a29c);m.box(0,.05,-.3,L,1.05,.3,'yYZ',60);m.set(M.ASPHALT,0xa2a5a5);m.quad([0,.04,0],[L,0,0],[0,0,-w],150);m.pop()}}
 // ─── южный берег ───
 function south(m,R){m.begin('южный берег','br');m.push().T(BX,0,0);
  // гранитная набережная и вода у стенки
- const S1=[[-300+50*(NEAR-60)/420,NEAR],[-250,480],[-150,960],[-80,1400],[40,1900]],S0=[[-900,-1420],[-705,-937],[-500,-480],[-318,-245],[-307,-151],[-300-7*(NEAR-60)/91,-NEAR]];for(const P of[S0,S1])for(let i=0;i<P.length-1;i++){let[a,b]=[P[i],P[i+1]];if(P===S1)[a,b]=[P[i],P[i+1]];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);m.push().T(a[0],0,a[1]).RY(-Math.atan2(b[1]-a[1],b[0]-a[0]));const s=1;m.set(M.STONE,0x8f8a85);m.quad([L,WY-1,0],[-L,0,0],[0,9.6,0],24);m.quad([0,WY-1,0],[L,0,0],[0,9.6,0],24);m.set(M.STONE,0xa8a29c);m.box(0,.05,-.3,L,1.05,.3,'yYzZ',30);m.pop()}
+ const S1=[[bank(BANK.S,NEAR),NEAR],...BANK.S.filter(p=>p[1]>NEAR)],S0=[...BANK.S.filter(p=>p[1]<-NEAR&&p[1]>-1430),[bank(BANK.S,-NEAR),-NEAR]];for(const P of[S0,S1])for(let i=0;i<P.length-1;i++){let[a,b]=[P[i],P[i+1]];if(P===S1)[a,b]=[P[i],P[i+1]];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);m.push().T(a[0],0,a[1]).RY(-Math.atan2(b[1]-a[1],b[0]-a[0]));const s=1;m.set(M.STONE,0x8f8a85);m.quad([L,WY-1,0],[-L,0,0],[0,9.6,0],24);m.quad([0,WY-1,0],[L,0,0],[0,9.6,0],24);m.set(M.STONE,0xa8a29c);m.box(0,.05,-.3,L,1.05,.3,'yYzZ',30);m.pop()}
  landS(m);
  // Дворцовая набережная: дома, Мраморный, Зимний
  const off=(P,d)=>P.map(([x,z])=>[x-d,z]);row(m,R,[[-532,-470],[-353,-262]],{h:17,dh:6,lit:.34});row(m,R,[[-282,424],[-262,640],[-190,960],[-112,1420]],{h:17,dh:7});
@@ -148,8 +141,8 @@ function south(m,R){m.begin('южный берег','br');m.push().T(BX,0,0);
 const MAK=[[-158,-1361],[56,-1385],[134,-1482],[270,-1541],[300,-1640]];// набережная от Стрелки вдоль Малой Невы
 function west(m,R){m.begin('Стрелка','br');m.push().T(BX,0,0);m.set(M.STONE,0xa19184);
  // берег острова
- m.push().T(-262,WY-1,-1361);m.set(M.STONE,0x9c8d82);m.lathe([[105,0],[104,9]],28,-.2,PI+.2);m.set(M.GRASS,0x6c8a4c);m.lathe([[104,9],[0,9.2]],28,-.2,PI+.2);m.pop();{// мостовая острова кончается у стенки набережной
-  const Q=[[-420,-1921],[-420,-1361],...MAK,[300,-1921]],s=m.n;m.set(M.ASPHALT,0x807e7a);for(const[x,z]of Q)m.v(x,.1,z,0,1,0,x,z);for(let i=1;i<Q.length-1;i++)m.tri(s,s+i,s+i+1)}
+ m.push().T(-262,WY-1,-1361);m.set(M.STONE,0x9c8d82);m.lathe([[105,0],[104,9]],28,-.2,PI+.2);m.set(M.GRASS,0x727f4e);m.lathe([[104,9],[0,9.2]],28,-.2,PI+.2);m.pop();{// мостовая острова кончается у стенки набережной
+  const Q=[[-420,-1921],[-420,-1361],...MAK,[300,-1921]],s=m.n;m.set(M.ASPHALT,0xa2a5a5);for(const[x,z]of Q)m.v(x,.1,z,0,1,0,x,z);for(let i=1;i<Q.length-1;i++)m.tri(s,s+i,s+i+1)}
  // Биржа
  m.push().T(-262,.3,-1420);m.set(M.STONE,0xc9c2b4);m.box(-42,0,-60,42,5,14,'xXYZz',30);m.set(M.PLASTER,0xeae4d6);m.box(-26,5,-50,26,27,-4,'xXzZ',30);portico(m,-36,36,5,22,8,10,0xf6f2e8);m.set(M.ROOF,0x7a837f);m.quad([-37,24.2,9],[37,7,0],[0,0,-62],40);m.quad([0,31.2,9],[37,-7,0],[0,0,-62],40);ped(m,-28,28,26,7,-3.5,0xeae4d6);m.pop();
  // Ростральные колонны
@@ -196,8 +189,8 @@ function north(m,R0){const R=rng(1912);m.begin('северный берег','br
  const RD=[[330.5,11.7],[331,60],[334,140],[341,300],[414,508],[582,808],[782,1188]],E0=IN(SV,6.4);E0[0]=[297.2,11.5];m.set(M.PAVER,0xcdc4b8);polosa(m,E0,IN(RD,-7),[[0,H+.03],[.5,H+.03],[1,H+.03]]);lenta(m,RD,[[M.STONE,GT,1,[[7,H+.05],[6.7,H+.05],[6.7,H-.02]]],[M.ASPHALT,0xaaa7a1,1,[[6.7,H+.02],[0,H+.08],[-6.7,H+.02]]],[M.STONE,GT,1,[[-6.7,H+.02],[-6.7,H+.12],[-7,H+.13]]],[M.PAVER,0xd6cdc1,1,[[-7,H+.12],[-10.4,H+.12]]]],0,RD.length-1,16);lenta(m,RD,[[M.GRASS,TR,1,[[-10.4,H+.12],[-13,H+.14]]]],0,2,30);
  // Троицко-Петровский сквер: газон, красноватые дорожки, круг, стриженые изгороди
  m.set(M.GRASS,TR);polosa(m,[342.6,359.9,360.1,375,390,450,500,546].map(x=>[x,w(x)]),[346,364,364.1,380,400,460,525,588].map(x=>[x,160]),[[0,H+.1],[.03,H+.14],[.3,H+.14],[.6,H+.14],[1,H+.12]]);const DR=(a,b,k)=>{const l=hyp(b[0]-a[0],b[1]-a[1]),x=-(b[1]-a[1])/l*k,z=(b[0]-a[0])/l*k;polosa(m,[[a[0]+x,a[1]+z],[b[0]+x,b[1]+z]],[[a[0]-x,a[1]-z],[b[0]-x,b[1]-z]],[[0,H+.2],[1,H+.2]])},krug=(x,z,r,y)=>{m.push().T(x,y,z);m.lathe([[r,0],[0,.01]],20);m.pop()};
- m.set(M.ASPHALT,[.95,.70,.52]);for(const[a,b,k]of[[[344,85],[572,85],2.4],[[431,14],[431,160],1.9],[[387,14],[387,160],1.7],[[343,18],[431,85],1.7],[[431,85],[520,14],1.7],[[347,156],[431,85],1.7],[[497,85],[540,158],1.7],[[497,85],[556,40],1.7]])DR(a,b,k);krug(497,85,14,.215);krug(431,85,8,.215);m.set(M.PAVER,0xcfc6ba);krug(361,41,11.5,.215);m.set(M.GRASS,0x7c9a50);krug(497,85,9.5,.27);krug(431,85,4.5,.27);
- m.set(M.GRASS,0x44602f);for(const[x0,z0,x1,z1]of[[346,24,348,33],[372,28,374,80],[346,54,348,80],[378,17,384,18.6],[391,17,427,18.6],[435,17,470,18.6],[391,80,426,81.4],[391,89,426,90.4],[436,80,482,81.4],[436,89,482,90.4],[346,92,348,150]])m.box(x0,.1,z0,x1,.95,z1,'xXYzZ',22);
+ m.set(M.ASPHALT,[.95,.70,.52]);for(const[a,b,k]of[[[344,85],[572,85],2.4],[[431,14],[431,160],1.9],[[387,14],[387,160],1.7],[[343,18],[431,85],1.7],[[431,85],[520,14],1.7],[[347,156],[431,85],1.7],[[497,85],[540,158],1.7],[[497,85],[556,40],1.7]])DR(a,b,k);krug(497,85,14,.215);krug(431,85,8,.215);m.set(M.PAVER,0xcfc6ba);krug(361,41,11.5,.215);m.set(M.GRASS,0x808a56);krug(497,85,9.5,.27);krug(431,85,4.5,.27);
+ m.set(M.GRASS,0x4c5a34);for(const[x0,z0,x1,z1]of[[346,24,348,33],[372,28,374,80],[346,54,348,80],[378,17,384,18.6],[391,17,427,18.6],[435,17,470,18.6],[391,80,426,81.4],[391,89,426,90.4],[436,80,482,81.4],[436,89,482,90.4],[346,92,348,150]])m.box(x0,.1,z0,x1,.95,z1,'xXYzZ',22);
  chas(m,361,41);mech(m,752,98);
  // за сквером — дом политкаторжан: светло-серый, плоская крыша, балконы стопкой; рядом ЛенНИИпроект с колоннами
  m.set(M.ASPHALT,0xa3a09a);polosa(m,[[345,160],[440,160],[588,160],[620,160]],[[345,700],[440,700],[588,700],[900,700]],[[0,H+.06],[.05,H+.06],[.4,H],[1,H]]);const PK=0xb9b7b0;dom(m,[[370,188],[384.5,188],[384.5,221],[403,221],[403,254],[370,254]],0,25,6,PK,{st:0,w:3.4});dom(m,[[384.5,192.6],[451,192],[463,195],[458,206],[384.5,208]],0,25,6,PK,{st:0,w:3.4});dom(m,[[449,206],[452,217],[421,269],[412,264]],0,25,6,PK,{st:0,w:3.4});
@@ -228,4 +221,4 @@ export function bridge(m){const R=rng(1903);m.zone='br';
  // вода
  m.begin('Нева','br');m.set(M.WATER,0x2c3f46);for(let x=-900;x<900;x+=300)for(let z=-2100;z<2100;z+=300)m.quad([BX+x,WY,z+300],[300,0,0],[0,0,-300],75);m.end();
  deck(m);fortress(m,R);south(m,R);west(m,R);north(m,R);east(m,R);
- m.begin('мост машины','br');m.end();LBOX.push([BX-296,-8.8,BX-3,-8.25],[BX+3,-8.8,BX+296,-8.25],[BX-296,8.25,BX-3,8.8],[BX+3,8.25,BX+296,8.8]);m.zone='street'}
+ m.begin('мост машины','br');m.end();LBOX.push([BX-294,-8.8,BX-3,-8.25],[BX+3,-8.8,BX+296,-8.25],[BX-294,8.25,BX-3,8.8],[BX+3,8.25,BX+296,8.8]);m.zone='street'}
