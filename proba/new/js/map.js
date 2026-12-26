@@ -151,7 +151,10 @@ export class CityMap{
  show(now){this.t1??=now;if(now-this.t1<2e3){if(!(document.fonts?.check('20px Oranienbaum','Ж')??1))return;if(!this.fk){this.fk=1;this.font();return}if(this.nd||this.mv2)return}this.seen=1;$('marks').classList.add('on')}
  font(){this.fv++;this.hk='';this.fc=null;this.moved=1}
  tick(t){const now=performance.now();this.ruki.step(now);if(this.S.scrollTop>innerHeight)return;this.ease();this.an?.();if(this.dirty){this.dirty=0;this.sloi.ver++;this.moved=1}const hot=this.hot=this.ruki.busy(now)||!!this.an;if(this.nd&&!hot)this.moved=1;const mv=this.moved||this.mv2;if(this.moved){this.moved=0;this.lay()}else if(this.mv2)this.put();if(!this.seen)this.show(now);
-  this.sloi.frame(this.v,this.goal,hot,this.home.s);if(!hot&&!this.sloi.left)this.ahead();if(!mv&&(this.still&&this.last||t-(this.last||0)<.032))return;
+  // Только новое движение двух пальцев. На длинном кадре 140 мс могли уже пройти.
+  const R=this.ruki,pinch=R.P.length===2&&R.G?.zoomed&&R.last!==this.pinchAt;
+  if(pinch)this.pinchAt=R.last;
+  this.sloi.frame(this.v,this.goal,hot,this.home.s,pinch);if(!hot&&!this.sloi.left)this.ahead();if(!mv&&(this.still&&this.last||t-(this.last||0)<.032))return;
   // пока карта едет, верхний холст едет вместе с ней, а рисуется заново раз в несколько кадров
   const o=this.ov,v=this.v,k=o?v.s/o.s:0,F=this.f.style;if(o&&hot&&t-this.last<.07&&k>.8&&k<1.25){F.transform=`translate(${((o.x-v.x)*v.s+innerWidth/2*(1-k)).toFixed(2)}px,${((o.y-v.y)*v.s+innerHeight/2*(1-k)).toFixed(2)}px) scale(${k})`;return}this.last=t;this.ov={...v};if(F.transform!=='none')F.transform='none';this.over(t)}
 }

@@ -1,0 +1,12 @@
+# сборка 4, Сафари, окно с телефон: новогодние места после правки огней, рядом обычные
+mq1 | ids=Парадная&walk=10&reset&ng&zaly&razg
+mq2 | ids=Некрасова&walk=12&reset&ng
+mq3 | ids=Подписные&place=podp&sam&walk=10&reset&ng&zaly
+mq4 | ids=Медный&walk=8&reset&ng
+mq5 | ids=Зингер&walk=8&reset&ng
+mq6 | ids=Вино&walk=8&reset&ng&zaly
+mq7 | ids=Маяковского&walk=8&reset&ng
+mq8 | ids=Некрасова&walk=10&reset
+mq9 | ids=Подписные&walk=10&reset&zaly
+mq10 | ids=Парадная&reset&ng&razb=8
+mq11 | ids=Некрасова&reset&ng&razb=8

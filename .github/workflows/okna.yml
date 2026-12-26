@@ -1,0 +1,36 @@
+name: okna
+# Разовая проверка настольной игры в Windows: Хром, Эдж и Файрфокс. Без секретов. После проверки ветка удаляется. Запуск: правка proba/okna.txt
+on:
+  push:
+    branches: [claude/focused-gates-i8p5wx]
+    paths: ['proba/okna.txt']
+permissions:
+  contents: write
+jobs:
+  okna:
+    strategy:
+      fail-fast: false
+      matrix:
+        b: [chrome, msedge, firefox]
+    name: windows ${{ matrix.b }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Проба
+        run: |
+          cp -R game game2 && cp -R proba/new/. game2/
+          mkdir -p "$RUNNER_TEMP/pw" && cp proba/okna.cjs "$RUNNER_TEMP/pw/" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i --silent playwright
+          if [ "${{ matrix.b }}" = firefox ]; then npx playwright install firefox >/dev/null; fi
+          node okna.cjs "$GITHUB_WORKSPACE/game2" "$RUNNER_TEMP/o" "${{ matrix.b }}" || true
+      - name: Снимки и журнал
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          N="proba/out-okna-${{ matrix.b }}"
+          for i in $(seq 1 12); do git fetch -q --depth 1 origin "$GITHUB_REF_NAME"; git reset -q --hard FETCH_HEAD; rm -rf "$N"; cp -r "$RUNNER_TEMP/o" "$N"; git add -f "$N"; git commit -q -m "Проба в Windows: снимки и журнал [skip ci]"; git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((RANDOM%9+2)); done; exit 1

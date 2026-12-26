@@ -73,7 +73,7 @@ export function initNY(D){const {G,ui,snd,say,m4,store}=D,mob=D.mob();KIT.setMob
   toWorld:D.toWorld,hand:(n,r=1)=>D.toWorld(n,handPt(n.bones,n.g,r,2.4)),fade:f=>ui.fade(f),unstick:D.unstick,give:D.give,stamp:D.stamp,purse:D.purse,floor:K.floor,free:K.free,boy:kuranty};
  // ── разговоры деревом, как у мест ──
  function talk(n,node,auto){let q=node;while(typeof q==='function')q=q(n);D.endTalk();if(!q)return;const[t,a]=Array.isArray(q)?q:[q,null],d=D.speak(n,null,t);const L=(a??[]).map(([r,to,f])=>[r,()=>{f?.();const k=G.tk;if(!k)return;ui.replies(null);if(!to){D.endTalk();return}k.st=3;k.till=G.t+9;A.after(.75,()=>{if(G.tk===k)talk(n,to)})}]);n.fc=G.t+d+3;if(L.length){G.tk={ny:true,n,st:0,till:G.t+d+(auto?9:22),a:L};ui.replies(L.map(r=>r[0]),n.n0)}else if(!auto)ui.said(n,t)}
- N.chat=(n,auto)=>{if(!N.live||!n.nt)return false;if(G.tk&&G.tk.n===n&&G.tk.st<2)return true;n.ni=(n.ni??-1)+1;const L=n.nt;talk(n,L[n.ni%L.length],auto);return true};
+ N.chat=(n,auto)=>{if(!N.live||!n.nt)return false;if(n.quiet>1)return true;if(G.tk&&G.tk.n===n&&G.tk.st<2)return true;n.ni=(n.ni??-1)+1;const L=n.nt;talk(n,L[n.ni%L.length],auto);return true};
  // ── куранты: четыре четверти перебором и бой, всё своими тонами ──
  function kuranty(n=12,v=1){const B=(f,dl,g)=>{for(const[k,a,d]of[[1,1,5.2],[2.005,.55,3.4],[2.76,.42,2.6],[4.1,.22,1.6],[5.43,.16,1.1],[.5,.5,6]])snd.tone(f*k,d,{v:.05*a*g*v,a:.006,dl});snd.noise(.05,{f:2400,q:.8,v:.03*g*v,dl})};let t=0;for(const f of[494,440,392,294,392,440,494,392]){B(f,t,.55);t+=.62}t+=1.1;for(let i=0;i<n;i++)B(165,t+i*2.1,1.25);return t+n*2.1}
  // ── кадр ──

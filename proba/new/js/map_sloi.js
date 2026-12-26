@@ -34,7 +34,14 @@ export class Sloi{
  // весь видимый город сразу: первый показ
  now(v){const b=this.A[0];b.reset(v.s,this.ver);b.i=b.j=0;[b.i,b.j]=b.org(v,this.b);for(const q of this.todo(b,b.see(v,this.W,this.H)))if(q[3])this.tile(b,q[0],q[1]);this.top=b;this.lay(v)}
  // кадр: v — откуда смотрим, goal — куда летим, hot — палец ещё на карте
- frame(v,goal,hot,hs){const{W,H,A,ver}=this,to=goal??v,near=(b,s)=>b.ver===ver&&b.s&&abs(b.s/s-1)<2e-4,k=this.top.s/v.s;if(!W)return;if(!A[0].s&&!A[1].s&&!this.U.done.size)this.now(v);
+ frame(v,goal,hot,hs,pinch){const{W,H,A,ver}=this,to=goal??v,near=(b,s)=>b.ver===ver&&b.s&&abs(b.s/s-1)<2e-4,k=this.top.s/v.s;if(!W)return;if(!A[0].s&&!A[1].s&&!this.U.done.size)this.now(v);
+  // Пока пальцы движутся, под краями есть весь город. Не начинаем заново
+  // плитку промежуточного масштаба, если готовый слой ещё достаточно чёткий.
+  if(pinch&&!goal&&k>=.6&&this.top.ver===ver&&this.U.s&&this.U.ver===ver&&this.U.done.size===this.U.nx*this.U.ny){
+   const b=A.find(b=>b!==this.top);
+   if(k<1&&b.s>this.top.s&&b.ver===ver&&b.all(b.see(v,W,H)))this.top=b;
+   this.lay(v);return
+  }
   // При щипке не чередуем два готовых слоя. Когда верхний уже покрывает
   // экран, оставляем более чёткий до отпускания, в том числе у границы near.
   if(hot&&!goal&&this.top.ver===ver&&k>=.6&&k<=1.7&&this.top.all(this.top.see(v,W,H))){
