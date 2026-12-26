@@ -1,0 +1,40 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-26 18:43:05.024 Df MobileSafari[56898:26c8e] [com.apple.mobilesafari:PageLoading] 0x102ce2260: reset WebContent crash count
+2026-12-26 18:43:09.097 E  MobileSafari[56898:26c8e] [com.apple.UIKit:KeyboardUI] KeyboardBringupLatency took 2.266807 which exceeded the threshold of 0.300000. Attempting to save tailspin using DiagnosticPipeline.
+2026-12-26 18:43:09.146 E  MobileSafari[56898:26c8e] [com.apple.WebKit:Process] 0x10f0f40c0 - [PID=56903] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 18:43:09.146 E  MobileSafari[56898:26c8e] [com.apple.WebKit:Process] 0x10326dc18 - [pageProxyID=29, webPageID=30, PID=56903] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 18:43:09.313 E  MobileSafari[56898:26d0a] [com.apple.TextInputUI:CandidateGeneration] Result accumulator timeout: 0.250000, exceeded.
+2026-12-26 18:43:29.981 E  MobileSafari[56898:26c8e] [com.apple.UIKit:KeyboardUI] KeyboardAutocorrectionLatency took 0.369448 which exceeded the threshold of 0.250000. Attempting to save tailspin using DiagnosticPipeline.
+2026-12-26 18:43:30.156 E  MobileSafari[56898:26ce6] [com.apple.TextInputUI:CandidateGeneration] Result accumulator timeout: 0.250000, exceeded.
+2026-12-26 18:43:43.879 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]: Memory usage info dump at MainFrameLoadCompleted:
+2026-12-26 18:43:43.880 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]:   page_count: 1
+2026-12-26 18:43:43.880 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]:   backforward_cache_page_count: 0
+2026-12-26 18:43:43.880 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]:   document_count: 1
+2026-12-26 18:43:43.880 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]:   javascript_gc_heap_capacity_mb: 29
+2026-12-26 18:43:43.880 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]:   javascript_gc_heap_extra_memory_size_mb: 1
+2026-12-26 18:43:43.886 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]:   internal_mb: 68
+2026-12-26 18:43:43.886 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]:   compressed_mb: 6
+2026-12-26 18:43:43.886 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]:   phys_footprint_mb: 75
+2026-12-26 18:43:43.886 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]:   resident_size_mb: 215
+2026-12-26 18:43:43.886 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]:   virtual_size_mb: 418715
+2026-12-26 18:43:44.248 Df MobileSafari[56898:26c8e] [com.apple.WebKit:PerformanceLogging] 0x102f74a08 - WebProcessPool::prewarmProcess: Prewarming a WebProcess for performance
+2026-12-26 18:43:53.881 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]: PerformanceMonitor::measurePostLoadMemoryUsage: Process was using 82287296 bytes of memory after the page load.
+2026-12-26 18:43:58.883 Df MobileSafari[56898:26d51] [com.apple.WebKit:PerformanceLogging] WebContent[56903]: PerformanceMonitor::measurePostLoadCPUUsage: Process was using 15.1% CPU after the page load.
+2026-12-26 18:45:07.340 Df MobileSafari[58579:282bb] [com.apple.WebKit:PerformanceLogging] 0x10594ca08 - WebProcessPool::prewarmProcess: Prewarming a WebProcess for performance
+2026-12-26 18:45:10.074 Df MobileSafari[58579:282bb] [com.apple.mobilesafari:PageLoading] 0x1055d1180: reset WebContent crash count
+2026-12-26 18:45:11.052 E  MobileSafari[58579:282bb] [com.apple.UIKit:KeyboardUI] KeyboardAutocorrectionLatency took 0.960815 which exceeded the threshold of 0.250000. Attempting to save tailspin using DiagnosticPipeline.
+2026-12-26 18:45:11.052 E  MobileSafari[58579:282bb] [com.apple.UIKit:KeyboardUI] KeyboardBringupLatency took 1.544958 which exceeded the threshold of 0.300000. Attempting to save tailspin using DiagnosticPipeline.
+2026-12-26 18:45:12.985 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]: Memory usage info dump at MainFrameLoadCompleted:
+2026-12-26 18:45:12.985 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]:   page_count: 1
+2026-12-26 18:45:12.985 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]:   backforward_cache_page_count: 0
+2026-12-26 18:45:12.985 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]:   document_count: 1
+2026-12-26 18:45:12.985 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]:   javascript_gc_heap_capacity_mb: 0
+2026-12-26 18:45:12.985 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]:   javascript_gc_heap_extra_memory_size_mb: 0
+2026-12-26 18:45:12.985 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]:   internal_mb: 16
+2026-12-26 18:45:12.985 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]:   compressed_mb: 0
+2026-12-26 18:45:12.986 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]:   phys_footprint_mb: 18
+2026-12-26 18:45:12.986 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]:   resident_size_mb: 175
+2026-12-26 18:45:12.986 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]:   virtual_size_mb: 418665
+2026-12-26 18:45:13.006 Df MobileSafari[58579:282bb] [com.apple.WebKit:PerformanceLogging] 0x10594ca08 - WebProcessPool::prewarmProcess: Prewarming a WebProcess for performance
+2026-12-26 18:45:22.985 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]: PerformanceMonitor::measurePostLoadMemoryUsage: Process was using 61135552 bytes of memory after the page load.
+2026-12-26 18:45:28.036 Df MobileSafari[58579:284cd] [com.apple.WebKit:PerformanceLogging] WebContent[58636]: PerformanceMonitor::measurePostLoadCPUUsage: Process was using 14.9% CPU after the page load.

@@ -1,0 +1,536 @@
+потерянных команд рисования по секундам:
+видеопроцесс закрыт:
+0
+Timestamp               Ty Process[PID:TID]
+2026-12-26 18:23:04.298 Df Safari[2954:3b09] [com.apple.CFNetwork:Default] Task <93445590-A523-4FAA-AAAD-BF780C02AD56>.<1> resuming, timeouts(31536000.0, 604800.0) qos(0x15) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 18:23:04.322 Df Safari[2954:3b15] [com.apple.CFNetwork:Default] Task <95FF4EF4-23E4-4380-A83A-E1E37D9080A9>.<2> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 18:23:04.565 Df Safari[2954:3b04] [com.apple.Safari:AuthenticationSession] Timed out connecting to server. Clearing state.
+2026-12-26 18:23:07.644 Df Safari[2954:3b09] [com.apple.CFNetwork:Default] Task <99CBDFDB-91CF-40DC-A04A-3F3151AA0F07>.<3> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 18:23:07.965 E  Safari[2954:3915] [com.apple.Safari:WebKit2Callbacks] Page (pid: 3076) did become unresponsive
+2026-12-26 18:23:07.965 E  Safari[2954:3915] [com.apple.WebKit:Process] 0x11208c0c0 - [PID=3076] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 18:23:07.965 E  Safari[2954:3915] [com.apple.WebKit:Process] 0x9a80d0818 - [pageProxyID=29, webPageID=30, PID=3076] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 18:23:10.192 E  Safari[2954:3915] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:23:14.314 E  Safari[2954:3915] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:23:14.350 Df Safari[2954:3c54] [com.apple.WebKit:RemoteLayerBuffers] WebContent[3076]: [renderingBackend=22] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 18:23:14.511 Df Safari[2954:3b09] [com.apple.CFNetwork:Default] Task <8CF9C5BD-7AB8-4941-BF81-A61FFB4BD6A3>.<4> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 18:23:14.540 Df Safari[2954:3b14] [com.apple.CFNetwork:Default] Task <E2CC30BF-497E-4084-90C7-FC4ED5AAE3E2>.<5> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 18:23:14.592 E  Safari[2954:3915] [com.apple.WebKit:IPC] WebFrameProxy::getFrameInfo: URL mismatch
+2026-12-26 18:23:15.708 Df Safari[2954:3a8c] [com.apple.CFNetwork:Default] Task <5227F98D-FF3A-48EB-832F-16A7494E3F58>.<6> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 18:23:22.538 Df Safari[2954:3c54] [com.apple.WebKit:Process] WebContent[3076]: GPUProcessConnection::create(137)
+2026-12-26 18:23:22.542 Df Safari[2954:3915] [com.apple.WebKit:ProcessSuspension] 0x112238600 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 18:23:22.779 Df Safari[2954:3915] [com.apple.WebKit:Process] 0x112238600 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 18:23:22.779 Df Safari[2954:3915] [com.apple.WebKit:Process] 0x112238600 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 18:23:22.779 Df Safari[2954:3a43] [com.apple.WebKit:ProcessSuspension] 0x1121a01e0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=3284
+2026-12-26 18:23:22.789 Df Safari[2954:3a43] [com.apple.WebKit:ProcessSuspension] 0x1121a01e0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=3284
+2026-12-26 18:23:22.798 Df com.apple.WebKit.GPU[3284:3f33] (WebKit) 0x12403c0c0 - GPUProcess::GPUProcess:
+2026-12-26 18:23:22.999 Df com.apple.WebKit.GPU[3284:3f33] [com.apple.WebKit:Process] 0x12403c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 18:23:23.028 E  com.apple.WebKit.GPU[3284:3f33] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xa0909c000
+2026-12-26 18:23:23.028 E  com.apple.WebKit.GPU[3284:3f33] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 18:23:23.213 F  com.apple.WebKit.GPU[3284:3f33] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 18:23:23.240 Df com.apple.WebKit.GPU[3284:3f33] [com.apple.WebKit:Process] 0x12403c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 18:23:23.500 E  com.apple.WebKit.GPU[3284:3f33] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xa08df27e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 18:23:23.869 Df Safari[2954:3c54] [com.apple.WebKit:Process] WebContent[3076]: GPUProcessConnection::didInitialize(137)
+2026-12-26 18:23:25.424 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:23:26.056 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:23:26.072 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:23:26.096 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:23:26.126 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:23:26.154 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:23:26.166 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:23:26.188 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:23:26.245 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:23:26.255 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:23:26.269 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:23:26.278 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:23:58.894 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:24:03.942 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:24:07.074 E  com.apple.WebKit.GPU[3284:3f92] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:24:17.388 Df Safari[4573:4e9b] [com.apple.CFNetwork:Default] Task <AB43F2F2-B54A-4913-A47E-21A23BE61A03>.<1> resuming, timeouts(31536000.0, 604800.0) qos(0x15) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 18:24:21.480 E  Safari[4573:4df2] [com.apple.Safari:WebKit2Callbacks] Page (pid: 4648) did become unresponsive
+2026-12-26 18:24:21.481 E  Safari[4573:4df2] [com.apple.WebKit:Process] 0x11509c0c0 - [PID=4648] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 18:24:21.481 E  Safari[4573:4df2] [com.apple.WebKit:Process] 0x9f2585018 - [pageProxyID=29, webPageID=30, PID=4648] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 18:24:23.257 E  Safari[4573:4df2] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:24:23.606 Df Safari[4573:4f2c] [com.apple.WebKit:RemoteLayerBuffers] WebContent[4648]: [renderingBackend=22] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 18:24:23.756 E  Safari[4573:4df2] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:24:23.856 E  Safari[4573:4df2] [com.apple.WebKit:IPC] WebFrameProxy::getFrameInfo: URL mismatch
+2026-12-26 18:24:25.334 Df Safari[4573:4f2c] [com.apple.WebKit:Process] WebContent[4648]: GPUProcessConnection::create(126)
+2026-12-26 18:24:25.336 Df Safari[4573:4df2] [com.apple.WebKit:ProcessSuspension] 0x1152dc200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 18:24:25.558 Df Safari[4573:4df2] [com.apple.WebKit:Process] 0x1152dc200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 18:24:25.558 Df Safari[4573:4df2] [com.apple.WebKit:Process] 0x1152dc200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 18:24:25.559 Df Safari[4573:4eb6] [com.apple.WebKit:ProcessSuspension] 0x1151cc120 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=4744
+2026-12-26 18:24:25.565 Df Safari[4573:4eb6] [com.apple.WebKit:ProcessSuspension] 0x1151cc120 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=4744
+2026-12-26 18:24:25.578 Df com.apple.WebKit.GPU[4744:5066] (WebKit) 0x12503c0c0 - GPUProcess::GPUProcess:
+2026-12-26 18:24:25.613 Df com.apple.WebKit.GPU[4744:5066] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 18:24:25.638 E  com.apple.WebKit.GPU[4744:5066] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xc130940c0
+2026-12-26 18:24:25.638 E  com.apple.WebKit.GPU[4744:5066] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 18:24:25.702 F  com.apple.WebKit.GPU[4744:5066] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 18:24:25.733 Df com.apple.WebKit.GPU[4744:5066] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 18:24:25.788 E  com.apple.WebKit.GPU[4744:5066] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xc12d9a7e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 18:24:25.992 Df Safari[4573:4f2c] [com.apple.WebKit:Process] WebContent[4648]: GPUProcessConnection::didInitialize(126)
+2026-12-26 18:24:27.073 E  com.apple.WebKit.GPU[4744:5087] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:24:27.952 E  com.apple.WebKit.GPU[4744:5087] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:24:28.052 E  com.apple.WebKit.GPU[4744:5087] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:24:28.059 E  com.apple.WebKit.GPU[4744:5087] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:24:28.069 E  com.apple.WebKit.GPU[4744:5087] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:25:00.099 E  Safari[6198:5fa9] [com.apple.Safari:WebKit2Callbacks] Page (pid: 6301) did become unresponsive
+2026-12-26 18:25:00.100 E  Safari[6198:5fa9] [com.apple.WebKit:Process] 0x1150980c0 - [PID=6301] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 18:25:00.100 E  Safari[6198:5fa9] [com.apple.WebKit:Process] 0xbc26bc818 - [pageProxyID=29, webPageID=30, PID=6301] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 18:25:01.310 E  Safari[6198:5fa9] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:25:01.647 Df Safari[6198:6121] [com.apple.WebKit:RemoteLayerBuffers] WebContent[6301]: [renderingBackend=22] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 18:25:02.077 E  Safari[6198:5fa9] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:25:03.175 Df Safari[6198:6121] [com.apple.WebKit:Process] WebContent[6301]: GPUProcessConnection::create(128)
+2026-12-26 18:25:03.182 Df Safari[6198:5fa9] [com.apple.WebKit:ProcessSuspension] 0x1152d8200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 18:25:03.384 Df Safari[6198:5fa9] [com.apple.WebKit:Process] 0x1152d8200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 18:25:03.385 Df Safari[6198:5fa9] [com.apple.WebKit:Process] 0x1152d8200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 18:25:03.385 Df Safari[6198:6112] [com.apple.WebKit:ProcessSuspension] 0x11517c2a0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=6385
+2026-12-26 18:25:03.390 Df Safari[6198:6112] [com.apple.WebKit:ProcessSuspension] 0x11517c2a0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=6385
+2026-12-26 18:25:03.406 Df com.apple.WebKit.GPU[6385:626f] (WebKit) 0x10403c0c0 - GPUProcess::GPUProcess:
+2026-12-26 18:25:03.441 Df com.apple.WebKit.GPU[6385:626f] [com.apple.WebKit:Process] 0x10403c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 18:25:03.469 E  com.apple.WebKit.GPU[6385:626f] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x9110c0000
+2026-12-26 18:25:03.469 E  com.apple.WebKit.GPU[6385:626f] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 18:25:03.529 F  com.apple.WebKit.GPU[6385:626f] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 18:25:03.544 Df com.apple.WebKit.GPU[6385:626f] [com.apple.WebKit:Process] 0x10403c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 18:25:03.599 E  com.apple.WebKit.GPU[6385:626f] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x910dea7e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 18:25:03.757 Df Safari[6198:6121] [com.apple.WebKit:Process] WebContent[6301]: GPUProcessConnection::didInitialize(128)
+2026-12-26 18:25:03.818 E  com.apple.WebKit.GPU[6385:6279] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 18:25:04.143 E  com.apple.WebKit.GPU[6385:6279] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 18:25:04.464 E  com.apple.WebKit.GPU[6385:62aa] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:25:04.496 E  com.apple.WebKit.GPU[6385:627d] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:25:04.524 E  com.apple.WebKit.GPU[6385:627d] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:25:04.570 E  com.apple.WebKit.GPU[6385:627d] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:25:04.574 E  com.apple.WebKit.GPU[6385:627d] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:25:04.592 E  com.apple.WebKit.GPU[6385:627d] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:25:04.600 E  com.apple.WebKit.GPU[6385:627d] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:25:04.717 E  com.apple.WebKit.GPU[6385:627d] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:25:04.719 E  com.apple.WebKit.GPU[6385:627d] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:25:05.316 E  com.apple.WebKit.GPU[6385:62e3] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:25:09.326 Df Safari[6198:6113] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 18:25:41.918 E  Safari[7936:730a] [com.apple.Safari:WebKit2Callbacks] Page (pid: 7977) did become unresponsive
+2026-12-26 18:25:41.918 E  Safari[7936:730a] [com.apple.WebKit:Process] 0x1130980c0 - [PID=7977] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 18:25:41.918 E  Safari[7936:730a] [com.apple.WebKit:Process] 0x8c853d018 - [pageProxyID=29, webPageID=30, PID=7977] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 18:25:43.236 Df Safari[7936:73f5] [com.apple.WebKit:RemoteLayerBuffers] WebContent[7977]: [renderingBackend=22] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 18:25:44.053 Df Safari[7936:73f5] [com.apple.WebKit:Process] WebContent[7977]: GPUProcessConnection::create(127)
+2026-12-26 18:25:44.054 Df Safari[7936:730a] [com.apple.WebKit:ProcessSuspension] 0x1132ec200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 18:25:44.197 Df Safari[7936:730a] [com.apple.WebKit:Process] 0x1132ec200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 18:25:44.197 Df Safari[7936:730a] [com.apple.WebKit:Process] 0x1132ec200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 18:25:44.198 Df Safari[7936:7370] [com.apple.WebKit:ProcessSuspension] 0x1131f4240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=8450
+2026-12-26 18:25:44.201 Df Safari[7936:7370] [com.apple.WebKit:ProcessSuspension] 0x1131f4240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=8450
+2026-12-26 18:25:44.212 Df com.apple.WebKit.GPU[8450:7824] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
+2026-12-26 18:25:44.236 Df com.apple.WebKit.GPU[8450:7824] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 18:25:44.246 E  com.apple.WebKit.GPU[8450:7824] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x955074000
+2026-12-26 18:25:44.246 E  com.apple.WebKit.GPU[8450:7824] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 18:25:44.284 F  com.apple.WebKit.GPU[8450:7824] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 18:25:44.301 Df com.apple.WebKit.GPU[8450:7824] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 18:25:44.345 E  com.apple.WebKit.GPU[8450:7824] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x954dda7e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 18:25:44.520 Df Safari[7936:73f5] [com.apple.WebKit:Process] WebContent[7977]: GPUProcessConnection::didInitialize(127)
+2026-12-26 18:25:45.211 E  com.apple.WebKit.GPU[8450:787d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:25:46.201 E  com.apple.WebKit.GPU[8450:787d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:25:46.218 E  com.apple.WebKit.GPU[8450:787d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:25:46.239 E  com.apple.WebKit.GPU[8450:787d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:25:46.247 E  com.apple.WebKit.GPU[8450:787d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:25:46.266 E  com.apple.WebKit.GPU[8450:787d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:25:46.316 E  com.apple.WebKit.GPU[8450:787d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:25:46.326 E  com.apple.WebKit.GPU[8450:787d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:25:46.333 E  com.apple.WebKit.GPU[8450:787d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:25:46.340 E  com.apple.WebKit.GPU[8450:787d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:25:52.101 Df Safari[7936:738b] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 18:26:16.856 E  Safari[10003:88e5] [com.apple.Safari:WebKit2Callbacks] Page (pid: 10030) did become unresponsive
+2026-12-26 18:26:16.857 E  Safari[10003:88e5] [com.apple.WebKit:Process] 0x1120900c0 - [PID=10030] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 18:26:16.857 E  Safari[10003:88e5] [com.apple.WebKit:Process] 0x8024cd018 - [pageProxyID=29, webPageID=30, PID=10030] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 18:26:18.336 Df Safari[10003:89a1] [com.apple.WebKit:RemoteLayerBuffers] WebContent[10030]: [renderingBackend=22] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 18:26:18.859 Df Safari[10003:89a1] [com.apple.WebKit:Process] WebContent[10030]: GPUProcessConnection::create(127)
+2026-12-26 18:26:18.860 Df Safari[10003:88e5] [com.apple.WebKit:ProcessSuspension] 0x1122fc200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 18:26:19.024 Df Safari[10003:88e5] [com.apple.WebKit:Process] 0x1122fc200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 18:26:19.024 Df Safari[10003:88e5] [com.apple.WebKit:Process] 0x1122fc200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 18:26:19.024 Df Safari[10003:8949] [com.apple.WebKit:ProcessSuspension] 0x1121c0240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=10258
+2026-12-26 18:26:19.029 Df Safari[10003:8949] [com.apple.WebKit:ProcessSuspension] 0x1121c0240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=10258
+2026-12-26 18:26:19.041 Df com.apple.WebKit.GPU[10258:8be8] (WebKit) 0x12203c0c0 - GPUProcess::GPUProcess:
+2026-12-26 18:26:19.069 Df com.apple.WebKit.GPU[10258:8be8] [com.apple.WebKit:Process] 0x12203c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 18:26:19.078 E  com.apple.WebKit.GPU[10258:8be8] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x7350b0000
+2026-12-26 18:26:19.078 E  com.apple.WebKit.GPU[10258:8be8] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 18:26:19.109 F  com.apple.WebKit.GPU[10258:8be8] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 18:26:19.119 Df com.apple.WebKit.GPU[10258:8be8] [com.apple.WebKit:Process] 0x12203c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 18:26:19.149 E  com.apple.WebKit.GPU[10258:8be8] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x734e2a7e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 18:26:19.303 Df Safari[10003:89a1] [com.apple.WebKit:Process] WebContent[10030]: GPUProcessConnection::didInitialize(127)
+2026-12-26 18:26:19.964 E  com.apple.WebKit.GPU[10258:8c17] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:19.980 E  com.apple.WebKit.GPU[10258:8bf3] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:26:19.997 E  com.apple.WebKit.GPU[10258:8bf3] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:26:20.002 E  com.apple.WebKit.GPU[10258:8bf3] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:26:20.010 E  com.apple.WebKit.GPU[10258:8bf3] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:26:20.016 E  com.apple.WebKit.GPU[10258:8bf3] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:26:20.024 E  com.apple.WebKit.GPU[10258:8bf3] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:26:20.785 E  com.apple.WebKit.GPU[10258:8bf4] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 18:26:30.775 Df Safari[10003:894b] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 18:26:51.232 E  Safari[11723:9b99] [com.apple.Safari:WebKit2Callbacks] Page (pid: 11759) did become unresponsive
+2026-12-26 18:26:51.233 E  Safari[11723:9b99] [com.apple.WebKit:Process] 0x1110940c0 - [PID=11759] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 18:26:51.233 E  Safari[11723:9b99] [com.apple.WebKit:Process] 0xa544b9018 - [pageProxyID=29, webPageID=30, PID=11759] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 18:26:52.234 E  Safari[11723:9b99] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:26:52.591 Df Safari[11723:9c57] [com.apple.WebKit:RemoteLayerBuffers] WebContent[11759]: [renderingBackend=22] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 18:26:52.599 E  Safari[11723:9b99] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:26:54.157 Df Safari[11723:9c57] [com.apple.WebKit:Process] WebContent[11759]: GPUProcessConnection::create(128)
+2026-12-26 18:26:54.161 Df Safari[11723:9b99] [com.apple.WebKit:ProcessSuspension] 0x111274600 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 18:26:54.336 Df Safari[11723:9b99] [com.apple.WebKit:Process] 0x111274600 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 18:26:54.337 Df Safari[11723:9b99] [com.apple.WebKit:Process] 0x111274600 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 18:26:54.337 Df Safari[11723:9bf3] [com.apple.WebKit:ProcessSuspension] 0x1111a42a0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=11887
+2026-12-26 18:26:54.339 Df Safari[11723:9bf3] [com.apple.WebKit:ProcessSuspension] 0x1111a42a0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=11887
+2026-12-26 18:26:54.357 Df com.apple.WebKit.GPU[11887:9ddb] (WebKit) 0x12203c0c0 - GPUProcess::GPUProcess:
+2026-12-26 18:26:54.385 Df com.apple.WebKit.GPU[11887:9ddb] [com.apple.WebKit:Process] 0x12203c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 18:26:54.396 E  com.apple.WebKit.GPU[11887:9ddb] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x76d0c80c0
+2026-12-26 18:26:54.396 E  com.apple.WebKit.GPU[11887:9ddb] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 18:26:54.421 F  com.apple.WebKit.GPU[11887:9ddb] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 18:26:54.432 Df com.apple.WebKit.GPU[11887:9ddb] [com.apple.WebKit:Process] 0x12203c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 18:26:54.463 E  com.apple.WebKit.GPU[11887:9ddb] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x76cdbe7e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 18:26:54.582 Df Safari[11723:9c57] [com.apple.WebKit:Process] WebContent[11759]: GPUProcessConnection::didInitialize(128)
+2026-12-26 18:26:55.215 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:56.025 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:56.059 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:56.136 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:56.150 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:56.163 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:56.171 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:58.846 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:59.702 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:59.710 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:59.721 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:59.823 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:59.832 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:26:59.839 E  com.apple.WebKit.GPU[11887:9e07] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:07.250 Df Safari[11723:9bf3] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 18:27:31.190 E  Safari[13779:b0ce] [com.apple.Safari:WebKit2Callbacks] Page (pid: 13795) did become unresponsive
+2026-12-26 18:27:31.190 E  Safari[13779:b0ce] [com.apple.WebKit:Process] 0x1100a00c0 - [PID=13795] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 18:27:31.190 E  Safari[13779:b0ce] [com.apple.WebKit:Process] 0x984470818 - [pageProxyID=29, webPageID=30, PID=13795] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 18:27:32.212 E  Safari[13779:b0ce] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:27:32.489 Df Safari[13779:b182] [com.apple.WebKit:RemoteLayerBuffers] WebContent[13795]: [renderingBackend=22] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 18:27:33.024 Df Safari[13779:b182] [com.apple.WebKit:Process] WebContent[13795]: GPUProcessConnection::create(128)
+2026-12-26 18:27:33.026 Df Safari[13779:b0ce] [com.apple.WebKit:ProcessSuspension] 0x110278600 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 18:27:33.202 Df Safari[13779:b0ce] [com.apple.WebKit:Process] 0x110278600 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 18:27:33.202 Df Safari[13779:b0ce] [com.apple.WebKit:Process] 0x110278600 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 18:27:33.202 Df Safari[13779:b119] [com.apple.WebKit:ProcessSuspension] 0x1101e4240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=13907
+2026-12-26 18:27:33.206 Df Safari[13779:b119] [com.apple.WebKit:ProcessSuspension] 0x1101e4240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=13907
+2026-12-26 18:27:33.218 Df com.apple.WebKit.GPU[13907:b2ce] (WebKit) 0x12503c0c0 - GPUProcess::GPUProcess:
+2026-12-26 18:27:33.254 Df com.apple.WebKit.GPU[13907:b2ce] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 18:27:33.270 E  com.apple.WebKit.GPU[13907:b2ce] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x9bf088000
+2026-12-26 18:27:33.270 E  com.apple.WebKit.GPU[13907:b2ce] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 18:27:33.317 F  com.apple.WebKit.GPU[13907:b2ce] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 18:27:33.337 Df com.apple.WebKit.GPU[13907:b2ce] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 18:27:33.407 E  com.apple.WebKit.GPU[13907:b2ce] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x9bee127e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 18:27:33.603 Df Safari[13779:b182] [com.apple.WebKit:Process] WebContent[13795]: GPUProcessConnection::didInitialize(128)
+2026-12-26 18:27:34.320 E  com.apple.WebKit.GPU[13907:b2f0] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:35.682 E  com.apple.WebKit.GPU[13907:b2f0] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:35.722 E  com.apple.WebKit.GPU[13907:b2f0] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:35.770 E  com.apple.WebKit.GPU[13907:b2f0] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:35.809 E  com.apple.WebKit.GPU[13907:b2f0] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:35.849 E  com.apple.WebKit.GPU[13907:b2f0] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:35.869 E  com.apple.WebKit.GPU[13907:b2f0] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:35.922 E  com.apple.WebKit.GPU[13907:b2f0] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:36.004 E  com.apple.WebKit.GPU[13907:b2f0] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:36.026 E  com.apple.WebKit.GPU[13907:b2f0] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:36.048 E  com.apple.WebKit.GPU[13907:b2f0] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:36.064 E  com.apple.WebKit.GPU[13907:b2f0] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:27:42.146 Df Safari[13779:b110] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 18:28:07.405 E  Safari[15459:c2bb] [com.apple.Safari:WebKit2Callbacks] Page (pid: 15502) did become unresponsive
+2026-12-26 18:28:07.406 E  Safari[15459:c2bb] [com.apple.WebKit:Process] 0x1100980c0 - [PID=15502] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 18:28:07.406 E  Safari[15459:c2bb] [com.apple.WebKit:Process] 0x9304b4818 - [pageProxyID=29, webPageID=30, PID=15502] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 18:28:08.261 E  Safari[15459:c2bb] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:28:08.576 Df Safari[15459:c39a] [com.apple.WebKit:RemoteLayerBuffers] WebContent[15502]: [renderingBackend=22] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 18:28:09.582 Df Safari[15459:c39a] [com.apple.WebKit:Process] WebContent[15502]: GPUProcessConnection::create(131)
+2026-12-26 18:28:09.583 Df Safari[15459:c2bb] [com.apple.WebKit:ProcessSuspension] 0x1102f0200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 18:28:09.762 Df Safari[15459:c2bb] [com.apple.WebKit:Process] 0x1102f0200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 18:28:09.762 Df Safari[15459:c2bb] [com.apple.WebKit:Process] 0x1102f0200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 18:28:09.762 Df Safari[15459:c337] [com.apple.WebKit:ProcessSuspension] 0x1101d4360 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=15671
+2026-12-26 18:28:09.765 Df Safari[15459:c337] [com.apple.WebKit:ProcessSuspension] 0x1101d4360 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=15671
+2026-12-26 18:28:09.779 Df com.apple.WebKit.GPU[15671:c56e] (WebKit) 0x10403c0c0 - GPUProcess::GPUProcess:
+2026-12-26 18:28:09.818 Df com.apple.WebKit.GPU[15671:c56e] [com.apple.WebKit:Process] 0x10403c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 18:28:09.829 E  com.apple.WebKit.GPU[15671:c56e] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x9e70a8000
+2026-12-26 18:28:09.829 E  com.apple.WebKit.GPU[15671:c56e] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 18:28:09.866 F  com.apple.WebKit.GPU[15671:c56e] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 18:28:09.878 Df com.apple.WebKit.GPU[15671:c56e] [com.apple.WebKit:Process] 0x10403c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 18:28:09.924 E  com.apple.WebKit.GPU[15671:c56e] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x9e6e1a7e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 18:28:10.069 Df Safari[15459:c39a] [com.apple.WebKit:Process] WebContent[15502]: GPUProcessConnection::didInitialize(131)
+2026-12-26 18:28:10.802 E  com.apple.WebKit.GPU[15671:c5ab] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:28:11.720 E  com.apple.WebKit.GPU[15671:c5ab] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:28:11.726 E  com.apple.WebKit.GPU[15671:c5ab] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:28:13.304 E  com.apple.WebKit.GPU[15671:c8ba] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 18:28:13.328 E  com.apple.WebKit.GPU[15671:c8ba] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 18:28:15.671 E  com.apple.WebKit.GPU[15671:c56e] [com.apple.libsqlite3:logging-persist] cannot open file at line 51044 of [f0ca7bba1c]
+2026-12-26 18:28:15.671 E  com.apple.WebKit.GPU[15671:c56e] [com.apple.libsqlite3:logging-persist] os_unix.c:51044: (2) open(/private/var/db/DetachedSignatures) - No such file or directory
+2026-12-26 18:28:15.813 E  com.apple.WebKit.GPU[15671:c56e] [com.apple.audioanalytics:carc] Reporter disconnected. { function=sendMessage, reporterID=67306432495618 }
+2026-12-26 18:28:15.875 E  com.apple.WebKit.GPU[15671:c939] [com.apple.runningboard:connection] The sandbox in this process does not allow access to RunningBoard.
+2026-12-26 18:28:15.875 E  com.apple.WebKit.GPU[15671:c939] [com.apple.runningboard:connection] Handshake aborted as the connection has been invalidated
+2026-12-26 18:28:15.879 E  com.apple.WebKit.GPU[15671:c56e] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=NSCocoaErrorDomain Code=4099 "Couldn’t communicate with a helper application." UserInfo={NSLocalizedFailureReason=The connection does not exist}>
+2026-12-26 18:28:15.879 E  com.apple.WebKit.GPU[15671:c56e] [com.apple.coreaudio:AMCP]           HALRBSAssertionGlue.mm:98    Failed to acquire the AudioHAL RBSAssertion for pid: 15671 with code: 4099 - NSCocoaErrorDomain
+2026-12-26 18:28:16.442 E  com.apple.WebKit.GPU[15671:c8ba] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 18:28:16.565 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:17.009 Df Safari[15459:c342] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 18:28:19.750 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:22.594 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:22.822 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:24.938 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:28.942 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:29.073 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:29.128 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:29.136 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:32.218 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:40.389 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:45.902 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:46.945 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:48.998 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:49.005 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:53.617 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:54.164 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:54.289 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:54.289 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:54.356 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:54.461 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:55.412 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:58.446 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:28:59.234 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:01.569 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:01.870 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:01.912 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:02.603 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:07.724 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:11.447 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:17.772 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:18.252 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:20.454 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:22.485 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:22.485 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:22.708 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:26.701 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:28.716 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:29.793 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:31.004 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:31.004 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:31.772 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:33.987 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:46.479 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:46.576 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:47.544 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:47.560 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:50.766 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:53.812 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:53.958 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:54.247 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:29:54.392 E  com.apple.WebKit.GPU[15671:c58c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:30:17.786 E  Safari[20341:f633] [com.apple.Safari:WebKit2Callbacks] Page (pid: 20717) did become unresponsive
+2026-12-26 18:30:17.787 E  Safari[20341:f633] [com.apple.WebKit:Process] 0x1130980c0 - [PID=20717] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 18:30:17.787 E  Safari[20341:f633] [com.apple.WebKit:Process] 0x7b26cc018 - [pageProxyID=29, webPageID=30, PID=20717] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 18:30:19.615 E  Safari[20341:f633] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:30:20.051 Df Safari[20341:fa8a] [com.apple.WebKit:RemoteLayerBuffers] WebContent[20717]: [renderingBackend=22] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 18:30:21.313 Df Safari[20341:fa8a] [com.apple.WebKit:Process] WebContent[20717]: GPUProcessConnection::create(132)
+2026-12-26 18:30:21.316 Df Safari[20341:f633] [com.apple.WebKit:ProcessSuspension] 0x1132d4200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 18:30:21.494 Df Safari[20341:f633] [com.apple.WebKit:Process] 0x1132d4200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 18:30:21.494 Df Safari[20341:f633] [com.apple.WebKit:Process] 0x1132d4200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 18:30:21.495 Df Safari[20341:f91e] [com.apple.WebKit:ProcessSuspension] 0x1131bc240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=20772
+2026-12-26 18:30:21.503 Df Safari[20341:f91e] [com.apple.WebKit:ProcessSuspension] 0x1131bc240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=20772
+2026-12-26 18:30:21.513 Df com.apple.WebKit.GPU[20772:fb90] (WebKit) 0x12603c0c0 - GPUProcess::GPUProcess:
+2026-12-26 18:30:21.547 Df com.apple.WebKit.GPU[20772:fb90] [com.apple.WebKit:Process] 0x12603c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 18:30:21.562 E  com.apple.WebKit.GPU[20772:fb90] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x9c90c4000
+2026-12-26 18:30:21.562 E  com.apple.WebKit.GPU[20772:fb90] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 18:30:21.615 F  com.apple.WebKit.GPU[20772:fb90] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 18:30:21.628 Df com.apple.WebKit.GPU[20772:fb90] [com.apple.WebKit:Process] 0x12603c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 18:30:21.740 E  com.apple.WebKit.GPU[20772:fb90] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x9c8dda7e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 18:30:21.943 Df Safari[20341:fa8a] [com.apple.WebKit:Process] WebContent[20717]: GPUProcessConnection::didInitialize(132)
+2026-12-26 18:30:22.940 E  com.apple.WebKit.GPU[20772:fbbc] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:30:23.936 E  com.apple.WebKit.GPU[20772:fbbc] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:30:24.045 E  com.apple.WebKit.GPU[20772:fbbc] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:30:24.055 E  com.apple.WebKit.GPU[20772:fbbc] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:30:24.067 E  com.apple.WebKit.GPU[20772:fbbc] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:30:24.078 E  com.apple.WebKit.GPU[20772:fbbc] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:30:25.437 E  com.apple.WebKit.GPU[20772:fd7a] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 18:30:25.455 E  com.apple.WebKit.GPU[20772:fd7a] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 18:30:27.828 E  com.apple.WebKit.GPU[20772:fb90] [com.apple.libsqlite3:logging-persist] cannot open file at line 51044 of [f0ca7bba1c]
+2026-12-26 18:30:27.828 E  com.apple.WebKit.GPU[20772:fb90] [com.apple.libsqlite3:logging-persist] os_unix.c:51044: (2) open(/private/var/db/DetachedSignatures) - No such file or directory
+2026-12-26 18:30:27.873 E  com.apple.WebKit.GPU[20772:fb90] [com.apple.audioanalytics:carc] Reporter disconnected. { function=sendMessage, reporterID=89215060672514 }
+2026-12-26 18:30:27.923 E  com.apple.WebKit.GPU[20772:fba0] [com.apple.runningboard:connection] The sandbox in this process does not allow access to RunningBoard.
+2026-12-26 18:30:27.923 E  com.apple.WebKit.GPU[20772:fba0] [com.apple.runningboard:connection] Handshake aborted as the connection has been invalidated
+2026-12-26 18:30:27.924 E  com.apple.WebKit.GPU[20772:fb90] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=NSCocoaErrorDomain Code=4099 "Couldn’t communicate with a helper application." UserInfo={NSLocalizedFailureReason=The connection does not exist}>
+2026-12-26 18:30:27.924 E  com.apple.WebKit.GPU[20772:fb90] [com.apple.coreaudio:AMCP]           HALRBSAssertionGlue.mm:98    Failed to acquire the AudioHAL RBSAssertion for pid: 20772 with code: 4099 - NSCocoaErrorDomain
+2026-12-26 18:30:28.472 E  com.apple.WebKit.GPU[20772:fd7a] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 18:30:31.327 Df Safari[20341:f91e] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 18:30:39.089 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:30:44.576 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:30:45.871 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:30:47.961 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:30:55.659 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:30:56.324 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:30:56.837 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:30:57.398 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:30:57.398 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:31:01.777 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:31:04.626 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:31:08.820 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:31:13.013 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:31:20.358 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:31:23.279 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:31:25.960 Df com.apple.WebKit.GPU[20772:fb90] [com.apple.WebKit:Process] GPUProcess::lowMemoryHandler: critical=0, synchronous=0
+2026-12-26 18:31:33.971 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:31:39.223 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:31:44.529 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:31:48.158 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:31:48.648 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:31:54.844 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:04.215 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:06.293 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:06.311 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:13.083 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:17.774 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:21.973 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:26.172 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:28.241 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:31.369 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:32.440 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:36.592 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:38.247 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:42.804 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:56.016 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:32:58.596 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:02.178 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:03.781 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:05.782 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:06.888 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:07.584 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:11.100 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:14.206 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:16.288 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:33.387 Df Safari[20341:14e47] [com.apple.MobileAsset:V2] Calculated the download timeout to be 0 hrs 15 mins 0 secs (900) for size 65536
+2026-12-26 18:33:56.188 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:56.269 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:56.779 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:57.258 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:57.271 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:58.101 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:59.126 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:33:59.415 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:00.428 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:01.420 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:01.511 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:03.176 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:22.725 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:22.773 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:22.773 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:23.012 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:23.212 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:23.222 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:23.271 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:23.283 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:23.292 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:23.336 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:23.351 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:24.286 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:25.686 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:39.311 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:34:41.329 E  com.apple.WebKit.GPU[20772:fba2] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:00.234 E  Safari[34768:18742] [com.apple.Safari:WebKit2Callbacks] Page (pid: 34906) did become unresponsive
+2026-12-26 18:35:00.235 E  Safari[34768:18742] [com.apple.WebKit:Process] 0x11309c0c0 - [PID=34906] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 18:35:00.235 E  Safari[34768:18742] [com.apple.WebKit:Process] 0xa14458818 - [pageProxyID=29, webPageID=30, PID=34906] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 18:35:00.963 E  Safari[34768:18742] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:35:01.340 E  Safari[34768:18742] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 18:35:01.351 Df Safari[34768:18985] [com.apple.WebKit:RemoteLayerBuffers] WebContent[34906]: [renderingBackend=22] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 18:35:02.788 Df Safari[34768:18985] [com.apple.WebKit:Process] WebContent[34906]: GPUProcessConnection::create(131)
+2026-12-26 18:35:02.789 Df Safari[34768:18742] [com.apple.WebKit:ProcessSuspension] 0x1132e4200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 18:35:02.917 Df Safari[34768:18742] [com.apple.WebKit:Process] 0x1132e4200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 18:35:02.917 Df Safari[34768:18742] [com.apple.WebKit:Process] 0x1132e4200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 18:35:02.917 Df Safari[34768:188f3] [com.apple.WebKit:ProcessSuspension] 0x1131e40c0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=35227
+2026-12-26 18:35:02.919 Df Safari[34768:188f3] [com.apple.WebKit:ProcessSuspension] 0x1131e40c0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=35227
+2026-12-26 18:35:02.932 Df com.apple.WebKit.GPU[35227:18ca4] (WebKit) 0x12503c0c0 - GPUProcess::GPUProcess:
+2026-12-26 18:35:02.962 Df com.apple.WebKit.GPU[35227:18ca4] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 18:35:02.974 E  com.apple.WebKit.GPU[35227:18ca4] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x8af0d0000
+2026-12-26 18:35:02.974 E  com.apple.WebKit.GPU[35227:18ca4] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 18:35:03.023 F  com.apple.WebKit.GPU[35227:18ca4] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 18:35:03.033 Df com.apple.WebKit.GPU[35227:18ca4] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 18:35:03.086 E  com.apple.WebKit.GPU[35227:18ca4] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x8aed767e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 18:35:03.226 Df Safari[34768:18985] [com.apple.WebKit:Process] WebContent[34906]: GPUProcessConnection::didInitialize(131)
+2026-12-26 18:35:03.826 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:04.588 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:04.599 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:04.613 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:04.626 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:04.697 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:04.702 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:06.301 E  com.apple.WebKit.GPU[35227:18f9c] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 18:35:06.320 E  com.apple.WebKit.GPU[35227:18f9c] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 18:35:06.844 Df Safari[34768:18888] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 18:35:08.650 E  com.apple.WebKit.GPU[35227:18ca4] [com.apple.libsqlite3:logging-persist] cannot open file at line 51044 of [f0ca7bba1c]
+2026-12-26 18:35:08.650 E  com.apple.WebKit.GPU[35227:18ca4] [com.apple.libsqlite3:logging-persist] os_unix.c:51044: (2) open(/private/var/db/DetachedSignatures) - No such file or directory
+2026-12-26 18:35:08.691 E  com.apple.WebKit.GPU[35227:18ca4] [com.apple.audioanalytics:carc] Reporter disconnected. { function=sendMessage, reporterID=151298812936194 }
+2026-12-26 18:35:08.738 E  com.apple.WebKit.GPU[35227:18cbf] [com.apple.runningboard:connection] The sandbox in this process does not allow access to RunningBoard.
+2026-12-26 18:35:08.738 E  com.apple.WebKit.GPU[35227:18cbf] [com.apple.runningboard:connection] Handshake aborted as the connection has been invalidated
+2026-12-26 18:35:08.740 E  com.apple.WebKit.GPU[35227:18ca4] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=NSCocoaErrorDomain Code=4099 "Couldn’t communicate with a helper application." UserInfo={NSLocalizedFailureReason=The connection does not exist}>
+2026-12-26 18:35:08.740 E  com.apple.WebKit.GPU[35227:18ca4] [com.apple.coreaudio:AMCP]           HALRBSAssertionGlue.mm:98    Failed to acquire the AudioHAL RBSAssertion for pid: 35227 with code: 4099 - NSCocoaErrorDomain
+2026-12-26 18:35:09.287 E  com.apple.WebKit.GPU[35227:18f9c] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 18:35:11.712 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:11.782 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:14.170 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:14.592 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:14.735 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:14.922 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:14.922 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:15.024 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:15.896 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:17.571 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:17.595 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:23.190 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:23.641 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:23.641 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:23.641 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:23.641 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:23.732 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:26.365 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:26.891 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:29.111 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:29.117 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:29.231 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:30.604 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:30.863 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:31.106 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:31.110 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:31.406 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:31.406 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:31.488 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:32.502 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:32.518 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:32.540 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:32.564 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:32.581 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:32.591 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:32.609 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:32.665 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:32.672 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:32.678 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:32.688 E  com.apple.WebKit.GPU[35227:18d02] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 18:35:32.735 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:32.735 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:33.232 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:34.439 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:34.719 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:34.732 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:34.758 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:34.759 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:34.776 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:34.892 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:34.892 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:35.681 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:35.783 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:35.797 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:35.848 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:35.848 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:35.889 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:36.092 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:36.230 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:36.311 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:36.353 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:36.368 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:37.949 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:39.004 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:40.076 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:42.060 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:42.136 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:43.443 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:46.324 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:48.429 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:51.430 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:51.919 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:52.518 E  com.apple.WebKit.GPU[35227:18cda] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 18:35:52.763 E  com.apple.WebKit.GPU[35227
