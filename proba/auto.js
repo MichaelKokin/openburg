@@ -3,6 +3,7 @@ const say=window.SAY=s=>{try{navigator.sendBeacon('/log',MARK+' '+T()+' '+s)}cat
 if(U.has('coarse'))Object.defineProperty(window,'devicePixelRatio',{get:()=>3,configurable:true});
 if(U.has('coarse')){const o=matchMedia.bind(window);window.matchMedia=q=>/coarse|hover: *none/.test(q)?{matches:true,addEventListener(){},addListener(){},removeEventListener(){}}:o(q)}
 if(U.has('reset'))try{localStorage.clear()}catch{}
+try{localStorage.setItem('nevy.ny',U.has('ng')?'1':'0')}catch{}
 if(U.has('st'))try{localStorage.setItem('nevy.tel4',JSON.stringify({l:+U.get('st'),n:0,on:0,st:'карта'}))}catch{}
 addEventListener('error',e=>say('ОШИБКА '+e.message+' '+(e.filename||'').split('/').pop()+':'+e.lineno));addEventListener('unhandledrejection',e=>say('ОТКАЗ '+(e.reason&&(e.reason.stack||e.reason))));for(const k of['warn','error']){const f=console[k];console[k]=(...a)=>{say(k+' '+a.map(x=>x&&x.stack||String(x)).join(' ').slice(0,500));f.apply(console,a)}}
 setInterval(()=>{try{navigator.sendBeacon('/tik','.')}catch{}},700);/* страница жива: замолчит — сторож в proba.sh запишет, чем занят Сафари */

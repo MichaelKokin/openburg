@@ -1,0 +1,5 @@
+// Место собирается в отдельном потоке: геометрия, комнаты и карта того, где можно ходить.
+import './mat.js';import {make} from './mesto_kit.js';
+const get=u=>fetch(new URL('../places/'+u,import.meta.url)).then(r=>{if(!r.ok)throw new Error(u+': '+r.status);return r.json()});
+onmessage=async e=>{const id=e.data;try{const def=await get(id+'/place.json'),[topo,b,p]=await Promise.all([get(id+'/topo.json'),import('../places/'+id+'/build.js'),def.pics?import('../places/'+id+'/pics.js'):null]);const o=make(def,topo,b.default,p?.default),m=o.m,s={n:m.n,ni:m.ni,pos:m.pos.slice(0,m.n*3),nrm:m.nrm.slice(0,m.n*4),uv:m.uv.slice(0,m.n*2),col:m.col.slice(0,m.n*4),idx:m.idx.slice(0,m.ni),gidx:Uint32Array.from(m.gidx),chunks:m.chunks,lights:m.lights,probes:m.probes};
+ postMessage({m:s,nav:o.nav,rooms:o.rooms,seats:o.seats,marks:o.marks,paths:o.paths,log:o.log,walkQ:o.walkQ,water:o.water,def},[s.pos.buffer,s.nrm.buffer,s.uv.buffer,s.col.buffer,s.idx.buffer,s.gidx.buffer,o.nav.hh.buffer,o.nav.dd.buffer])}catch(x){postMessage({error:String(x?.stack??x)})}close()};

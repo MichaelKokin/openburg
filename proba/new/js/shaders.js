@@ -63,6 +63,8 @@ float litL(vec3 p,vec3 N,vec3 G,vec3 V,float r,vec3 F0,vec3 art,out vec3 sp){vec
 vec3 ldir(vec3 p,vec3 N){vec3 s=N*.02;for(int i=0;i<10;i++){if(i>=uLN)break;vec3 L=uLP[i].xyz-p;float d2=dot(L,L);float n=dot(L,N);if(n<=0.)continue;s+=L*dot(uLC[i],vec3(.33))*n/(d2*d2*sqrt(d2)+.01);}return normalize(s);}
 vec3 fog(vec3 c,vec3 p){float d=distance(p,uCam);float f=1.-exp(-d*uFog*(1.-uIn*.7));vec3 g=uFogC;if(uSea>.5){vec3 e=normalize(p-uCam);g=mix(sky(vec3(e.x,max(e.y,.015),e.z),0.),uFogC,.3);}return mix(c,g,clamp(f,0.,1.));}
 `;
+// снимок стены: три квадрата друг под другом; uK — какой берём, четвёртым каналом всегда идёт нижний, высота
+export const FOTO=HEAD+`uniform sampler2D uS;uniform float uR,uK;out vec4 o;void main(){vec2 p=gl_FragCoord.xy/uR;p.y=clamp(p.y,.5/uR,1.-.5/uR)/3.;o=vec4(texture(uS,p+vec2(0.,uK/3.)).rgb,texture(uS,p+vec2(0.,2./3.)).r);}`;
 export const ENVSRC=ENV;
 // ── неподвижный мир (и предметы с матрицей, если DYN) ──
 // Слово flat здесь запрещено. Сафари (и Хром на Маке) под каждое рисование с flat копирует список треугольников в новую память:

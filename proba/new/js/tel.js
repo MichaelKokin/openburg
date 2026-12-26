@@ -2,8 +2,7 @@
 // Поэтому здесь всё по одному: на видеокарте только та часть города, где вы стоите (kuski.js), прежняя выгружается
 // ДО того, как строится новая; картинки людей и неба мельче, лишние отпускаются; лендинг ничего не грузит, пока не открыли карточку места.
 // Настольная версия этот файл не трогает: tel() вызывается только на телефоне. ───
-import {Renderer} from './render.js';import {CH} from './folk.js';import {TX,HAIR} from './cast.js';import {A,AH,drawAtlas,local,fonts} from './atlas.js';import * as Z from './astc.js';import * as Y from './bayty.js';import {feed,take} from './zaran.js';import {HEAD,QUAD} from './shaders.js';
-const FOTO=HEAD+`uniform sampler2D uS;uniform float uR;out vec4 o;void main(){vec2 p=gl_FragCoord.xy/uR;p.y=clamp(p.y,.5/uR,1.-.5/uR)/3.;o=vec4(texture(uS,p).rgb,texture(uS,p+vec2(0.,2./3.)).r);}`;
+import {Renderer} from './render.js';import {CH} from './folk.js';import {TX,HAIR} from './cast.js';import {A,AH,drawAtlas,local,fonts} from './atlas.js';import * as Z from './astc.js';import * as Y from './bayty.js';import {feed,take} from './zaran.js';import {FOTO,QUAD} from './shaders.js';
 const P=Renderer.prototype,{min,max,abs,hypot,ceil}=Math,RAW={premultiplyAlpha:'none',colorSpaceConversion:'none'};
 const frames=n=>new Promise(r=>{let i=0;const f=()=>++i>n?r():setTimeout(f,17);f()}),clear=b=>{try{b.transfer?.(0)}catch{}};
 // уменьшенная картинка: сразу при раскрытии, а где браузер так не умеет — через холст
@@ -77,11 +76,11 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
   // линия гранита: по ней решаем, близко ли вода
   if(/^берег -?\d/.test(c.name)){const f=new Float32Array(k.vb.buffer??k.vb),L=W.bk??=[];for(let i=0;i+7<f.length;i+=28)if(f[i+1]<-3.5&&f[i+8]<-3.5)L.push(f[i],f[i+2],f[i+7],f[i+9])}
   W.by=(W.by??0)+k.vb.byteLength+k.ib.byteLength;clear(k.vb);clear(k.ib);W.chunks.push(Object.assign(c,{v,gb:b,ge:e,iw:k.w,it:k.w===2?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT}));W.B.push(b,e);W.vs.push(v)}
- T.geo=(w,p)=>new URL('../assets/t/geo_'+w+p+'.bin',import.meta.url).href;
+ T.geo=(w,p)=>new URL('../assets/t/geo_'+(w==='p'?'p_':w)+p+'.bin',import.meta.url).href;
  // ── заранее ── открыли карточку места — его файлы уже едут, и «Гулять» почти не ждёт. Видеокарту и карту города это не трогает
  const held=new Map(),box=new Map();T.get=u=>{const f=box.get(u);box.delete(u);return f?take(f,u):fetch(u)};Z.net.get=T.get;Z.net.calm=()=>calm();
  const hold=(w,p)=>{const k=w+p;if(!held.has(k))try{const W=new Worker(new URL('./part_worker.js',import.meta.url),{type:'module'});W.all=new Promise(s=>{W.got=s});W.onmessage=e=>{if(e.data.got)W.got()};W.onerror=e=>{e.preventDefault?.();held.delete(k);W.got()};W.postMessage({w,p,u:T.geo(w,p),hold:1});held.set(k,W)}catch{}};
- const early=n=>{const[w,p]=n??[],K=new Set(),L=[];if(n){if(w!=='p')K.add(w+p);if(!T.on){K.add('veshi');if(w!=='m')K.add('m-');L.push(Y.can?'assets/t/lyudi.bin':'assets/folk.webp','assets/folk.json','assets/light.json');if(T.can!==false)for(const u of['list','steny_a','steny_b','leaf'])L.push('assets/t/astc/'+u+'.bin')}
+ const early=n=>{const[w,p]=n??[],K=new Set(),L=[];if(n){K.add(w+p);if(!T.on){K.add('veshi');if(w!=='m')K.add('m-');L.push(Y.can?'assets/t/lyudi.bin':'assets/folk.webp','assets/folk.json','assets/light.json');if(T.can!==false)for(const u of['list','steny_a','steny_b','leaf'])L.push('assets/t/astc/'+u+'.bin')}
    if(Y.can)L.push('assets/t/svet_'+(w==='p'?'':w)+p+'.bin');if(w==='cen')L.push('assets/light_c.json');if(w==='fon')L.push('assets/light_f.json');if(w==='p'&&T.can!==false)L.push('assets/t/astc/m_'+p+'.bin')}
   // передумали: дома прошлого места не нужны, а общее пусть доедет
   for(const[k,W]of held)if(!K.has(k)&&!(!T.on&&/^(veshi|m-)$/.test(k))){W.terminate();held.delete(k)}for(const[u,f]of box)if(!L.includes(u)&&/svet_|\/m_/.test(u)){f.stop();box.delete(u)}
@@ -90,7 +89,7 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
   if(n&&!T.on&&T.can!==false){const all=Promise.race([Promise.allSettled([...[...K].map(k=>held.get(k)?.all),...L.map(u=>box.get(u)?.all)]),new Promise(s=>setTimeout(s,4e4))]);let q=all;for(const k of['steny_a1','steny_b1']){const u='assets/t/astc/'+k+'.bin',o=box.get(u);if(!o?.on){o?.stop();box.set(u,feed(u,q))}q=box.get(u).all}}};
  let pk=0;T.peek=id=>{clearTimeout(pk);if(!boot||T.busy||navigator.connection?.saveData)return;const n=id&&need(id);if(n&&T.on&&have(n))return;pk=setTimeout(()=>{if(!T.busy)early(n)},n?400:15e3)};
  const build=(w,p,add)=>new Promise((ok,no)=>{let W=null,t=0,n=0;const end=(f,v,k)=>{clearTimeout(t);if(!k)W?.terminate();W=null;f(v)},wait=()=>{clearTimeout(t);t=setTimeout(()=>end(no,new Error('сборка не отвечает')),90000)},here=()=>{clearTimeout(t);W?.terminate();W=null;if(n||w==='veshi')return no(new Error('сборка оборвалась'));import('./kuski.js').then(k=>k.part(w,p,add)).then(ok,no)};
-  const own=held.get(w+p);held.delete(w+p);try{W=own??new Worker(new URL('./part_worker.js',import.meta.url),{type:'module'});W.onmessage=e=>{const d=e.data;if(d.got){own?.got?.();return}wait();if(d.k){n++;const z=d.k.vb.byteLength+d.k.ib.byteLength;add(d.k);pace(z).then(()=>W?.postMessage({ok:z}))}else if(d.error){console.warn(d.error);here()}else end(ok,d,1)/* отдал всё и закрылся сам */};W.onerror=e=>{e.preventDefault?.();here()};wait();W.postMessage(own?{go:1}:{w,p,u:w==='p'?null:T.geo(w,p)})}catch{here()}});
+  const own=held.get(w+p);held.delete(w+p);try{W=own??new Worker(new URL('./part_worker.js',import.meta.url),{type:'module'});W.onmessage=e=>{const d=e.data;if(d.got){own?.got?.();return}wait();if(d.k){n++;const z=d.k.vb.byteLength+d.k.ib.byteLength;add(d.k);pace(z).then(()=>W?.postMessage({ok:z}))}else if(d.error){console.warn(d.error);here()}else end(ok,d,1)/* отдал всё и закрылся сам */};W.onerror=e=>{e.preventDefault?.();here()};wait();W.postMessage(own?{go:1}:{w,p,u:T.geo(w,p)})}catch{here()}});
  // свет везём байтами (bayty.js), нужную часть; не нашлось файла — load() возьмёт обычную картинку
  T.url=u=>{if(!Y.can)return u;const w={'assets/light.webp':'m','assets/light_c.webp':'cen','assets/light_f.webp':'fon'}[u]??/^places\/(\w+)\/light\.webp$/.exec(u)?.[1];return w?'assets/t/svet_'+w+(w==='m'?T.want?.[0]==='m'?T.want[1]:T.first[1]:w==='cen'?T.want?.[1]??'a':'')+'.bin':u};
  T.load=async(w,p)=>{p??=T.want?.[1]??'';const W={v:null,ni:0,chunks:[],B:[],vs:[],part:p},o=await build(w,p,k=>{put(W,k);ui.progress(.05+.75*(k.p??min(1,W.chunks.length/90)))});
