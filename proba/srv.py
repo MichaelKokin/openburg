@@ -1,5 +1,5 @@
 # раздаёт игру и собирает журнал со временем сервера
-import http.server,sys,os,time,functools
+import http.server,sys,os,time,functools,re
 ROOT,LOG=sys.argv[1],sys.argv[2];H=os.path.dirname(os.path.abspath(__file__));N=[0]
 def log(s):
     with open(LOG,'a') as f:f.write('%.1f %s\n'%(time.time(),s))
@@ -13,7 +13,13 @@ class S(http.server.SimpleHTTPRequestHandler):
             n=''.join(c for c in s.path[6:] if c.isalnum() or c in'-_')[:60];open(os.path.join(os.path.dirname(LOG),n+'.bmp'),'wb').write(b);s.send_response(204);s.send_header('content-length','0');s.end_headers();return
         b=b.decode('utf8','replace');log(b[:9000]);s.send_response(204);s.send_header('content-length','0');s.end_headers()
     def do_GET(s):
-        p=s.path.split('?')[0]
+        # v=N в адресе: та же игра, но файлы из proba/vN подменены. Так в одной пробе идут «с правкой» и «без»
+        p,_,q=s.path.partition('?');s.directory=ROOT;m=re.search(r'(?:^|&)v=(\d+)',q)
+        if m and p=='/':s.send_response(302);s.send_header('location','/v%s/?%s'%(m[1],q));s.send_header('content-length','0');s.end_headers();return
+        m=re.match(r'/v(\d+)(/.*)$',p)
+        if m:
+            p=m[2];s.path=p
+            if os.path.isfile(H+'/v'+m[1]+p):s.directory=H+'/v'+m[1]
         if p=='/okno':  # игра в окошке размером с экран айфона: столько же точек, сколько рисует он
             t=('<!DOCTYPE html><meta charset=utf-8><title>okno</title><body style="margin:0;background:#555"><iframe allow="autoplay" style="border:0;width:402px;height:714px" src="/?%s"></iframe>'%s.path.partition('?')[2].replace('"','')).encode();s.send_response(200);s.send_header('content-type','text/html;charset=utf-8');s.send_header('content-length',str(len(t)));s.end_headers();s.wfile.write(t);return
         if p in('/','/index.html'):

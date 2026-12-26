@@ -138,7 +138,7 @@ async function boot(){let files,wp;if(!TEL){files=grab();wp=build();wp.catch(()=
  try{R=new Renderer(document.getElementById('c'))}catch(e){ui.fail('Браузер не дал включить 3D (WebGL 2). Попробуйте Chrome, Safari или Firefox поновее, на компьютере.');return}
  R.q=mob?{dpr:1.5,lod:5,px:1.1e6,mx:1.95e6}:{dpr:1.5,lod:9,px:4.2e6};gv.mem=store.get(mob?'lvt3':'lv2',mob?VH:0)|0;level(max(VH,min(LV.length-1,gv.mem)),1);if(TEL)TEL.fit(R);else if(Y.APPLE)R.single();R.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!TEL){gone();return}if(TEL.lost()===true)return;lost(G,ui,...LOST,TEL.again)});if(window.TEST_Q)Object.assign(R.q,window.TEST_Q);
  try{files??=grab();
- R.compile();await tick();await R.linked('tex');await R.textures(TEL?.q.tex??1024);await tick();const world=await(wp??build());ui.progress(.45,'Строим улицу');await tick();R.world(world);await tick();R.as=TEL?.q.as??1;if(TEL)await TEL.sheet();else{let c=await Renderer.sheet('list');if(!c){await fonts();c=drawAtlas(document.createElement('canvas'),1)}R.atlas(c,AH)}await tick();
+ R.compile();if(TEL&&G.ny)R.nyInit(G.NY);await tick();await R.linked('tex');await R.textures(TEL?.q.tex??1024);await tick();const world=await(wp??build());ui.progress(.45,'Строим улицу');await tick();R.world(world);await tick();R.as=TEL?.q.as??1;if(TEL)await TEL.sheet();else{let c=await Renderer.sheet('list');if(!c){await fonts();c=drawAtlas(document.createElement('canvas'),1)}R.atlas(c,AH)}await tick();
  const[li,lj,pi,pj]=await files;ui.progress(.8,'Зовём людей');if(!await R.light(li,lj))console.warn('свет не совпал с геометрией');await R.people(pi,pj);R.leaves().catch(e=>console.warn('листва',e));if(TEL)await TEL.props(buildProps);else R.props(buildProps());R.fx();await tick();populate();for(const n of G.npc)if(n.name){R.face(n.tx??n.b,.1);R.face(n.tx??n.h,.1)}R.folkLoad();ui.progress(.92,'Протираем стаканы');await R.ready();G.R=R;ui.ready();G.tex=R.photos('assets/tex/',[0,9,8,1,2,14,15,3,5,6,11,16],TEL?.q.tex??1024);G.tex.then(()=>{snd.talks();setTimeout(()=>{G.texOk=1},1500)});window.READY=true;if(!window.MANUAL){requestAnimationFrame(loop);if(!TEL)teplo()}if(!TEL){const e=store.get('eshe',null);if(e?.[0]&&Date.now()-e[1]<9e4){store.set('eshe',[0,e[1]]);ui.go=e[0];document.getElementById('go').onsubmit({preventDefault(){}})}}}catch(e){console.error(e);ui.fail('Улица не загрузилась: '+(e.message||e)+'. Обновите страницу.')}}
 // ── действия ──
 const say=(n,t,d=4.5)=>{n.say=t;n.sayT=G.t+d};
@@ -424,11 +424,16 @@ function govern(raw){
   return
  }
  gv.stalls=0;gv.ms.push(raw);const N=mob?30:48;if(gv.ms.length<N)return;const a=gv.ms.sort((x,y)=>x-y),ms=a[N*.625|0];gv.ms=[];
- if(ms>19.5){gv.good=0;if(++gv.bad<2&&ms<34)return;
+ // телефон на ступенях 4 и 5 рисует размыто. Наверх зовём уже с 42 кадров: следующая ступень тяжелее на треть и 30 удержит
+ const mut=mob&&G.lv>3;
+ if(ms>(mut?24:19.5)){gv.good=0;if(++gv.bad<2&&ms<34)return;
   // две ступени вниз не помогли: значит, кадры ограничивает сам экран или процессор. Возвращаем красоту
   if(gv.base&&G.lv>=gv.from+2&&ms>gv.base*.93){level(gv.from);gv.base=0;gv.rest=G.t+(gv.n=(gv.n??0)*3+300);return}
-  if(!gv.base){gv.base=ms;gv.from=G.lv}if(G.t-gv.up<16)gv.hold=G.t+240;if(G.lv<DNO)level(G.lv+(ms>34&&G.lv?2:1))}
- else{gv.bad=gv.base=0;if(ms<17.8&&G.lv>(TEL?.top()??0)&&++gv.good>=(mob?G.lv>gv.mem?2:6:26)&&!(gv.hold>G.t)){gv.up=G.t;level(G.lv-1)}}}
+  // телефон: чёткость (ступени 4 и 5) отдаём, только если меньше 30 кадров. При 45–55 оставляем её: мыло заметнее, чем пара кадров
+  if(mob&&G.lv>=3){if(ms>34&&G.lv<DNO){gv.base=ms;gv.from=G.lv;gv.low=G.t+(gv.pau=min(240,(gv.pau??8)*2));level(G.lv+2)}return}
+  if(!gv.base){gv.base=ms;gv.from=G.lv}
+  if(G.t-gv.up<16)gv.hold=G.t+240;if(G.lv<DNO)level(G.lv+(ms>34&&G.lv?2:1))}
+ else{gv.bad=gv.base=0;if((mut||ms<17.8)&&G.lv>(TEL?.top()??0)&&++gv.good>=(mob?G.lv>gv.mem?2:6:26)&&!((mut?gv.low:gv.hold)>G.t)){gv.up=G.t;level(G.lv-1)}}}
 // телефон: новый кадр не ставим, пока видеокарта не разобралась с позапрошлым. Иначе очередь растёт, а с ней встаёт весь айфон
 const FQ=[],late=t=>{const g=R.gl;while(FQ.length){const[f,a]=FQ[0];if(g.clientWaitSync(f,0,0)===g.TIMEOUT_EXPIRED&&t-a<3000)break;g.deleteSync(f);FQ.shift()}return FQ.length>1};
 function loop(ts){requestAnimationFrame(loop);const off=document.hidden||!G.play||TEL?.busy||G.hot;if(TEL&&!off&&late(ts))return;const dt=min(.05,(ts-last)/1000||.016);const raw=ts-last;last=ts;

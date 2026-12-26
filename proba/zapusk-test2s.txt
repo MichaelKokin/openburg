@@ -1,0 +1,7 @@
+# тест 2, айфон-симулятор
+iq1 | ids=Некрасова&walk=20&chit=5&reset&lim=300
+iqn1 | ids=Троицкий&walk=20&chit=5&reset&ng&lim=300
+ip1 | kart=1&pl
+ip2 | kart=1&pl&v=1
+ip3 | kart=1&pl
+ip4 | kart=1&pl&v=1

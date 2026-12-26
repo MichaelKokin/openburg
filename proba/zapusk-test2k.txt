@@ -1,0 +1,15 @@
+# тест 2, компьютер: первая страница на холодной видеокарте, потом пары «без правки — с правкой»
+mk0 | ids=Троицкий&walk=8&reset&vse&lim=150
+# v=4 — сплошное отдельной программой, ближнее первым
+mk1 | ids=Троицкий&walk=12&reset&v=4
+mk2 | ids=Троицкий&walk=12&reset
+mk3 | ids=Некрасова&walk=12&reset&v=4
+mk4 | ids=Некрасова&walk=12&reset
+mk5 | ids=Медный&walk=12&reset&v=4
+mk6 | ids=Медный&walk=12&reset
+mk7 | ids=Подписные&walk=12&reset&v=4
+mk8 | ids=Подписные&walk=12&reset
+# v=2 — город собирают три потока: смотрим, когда включается «Гулять»
+mkp1 | ids=Троицкий&walk=4&reset&v=2
+mkp2 | ids=Троицкий&walk=4&reset
+mkp3 | ids=Троицкий&walk=4&reset&v=2
