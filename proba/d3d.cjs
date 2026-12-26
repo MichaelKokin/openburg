@@ -1,6 +1,6 @@
 // d3d.cjs <куда> <какая часть> <на сколько частей> [proba] — сколько Direct3D собирает каждый вариант шейдера
-const pw=require('playwright');const fs=require('fs'),path=require('path'),http=require('http');const[,,out,ch,na,br]=process.argv;fs.mkdirSync(out,{recursive:true});const{Z}=require('./d3d_var.cjs');
-const LOG=path.join(out,'d3d-'+ch+'.txt'),L=s=>{console.log(s);fs.appendFileSync(LOG,s+'\n')};const moi=Z.filter((_,i)=>i%na==ch);
+const pw=require('playwright');const fs=require('fs'),path=require('path'),http=require('http');const[,,out,ch,na,br]=process.argv;fs.mkdirSync(out,{recursive:true});const V=require('./d3d_var.cjs'),RE=fs.readFileSync(path.join(__dirname,'d3d.txt'),'utf8').trim(),Z=RE==='gruppy'?V.G:V.Z,MERKA=RE==='gruppy'?[['мерка: dy петли','dy',V.P.dy[0],V.petli(V.P.dy[1])]]:[];
+const LOG=path.join(out,'d3d-'+ch+'.txt'),L=s=>{console.log(s);fs.appendFileSync(LOG,s+'\n')};const moi=[...MERKA,...Z.filter((_,i)=>i%na==ch)];
 http.createServer((q,r)=>{r.writeHead(200,{'content-type':'text/html'});r.end('<!doctype html><canvas id=c></canvas>')}).listen(0,async function(){
  const b=await pw.chromium.launch(br==='proba'?{args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}:{channel:'chrome',args:['--ignore-gpu-blocklist','--use-angle=d3d11','--enable-unsafe-swiftshader','--disable-gpu-shader-disk-cache']});
  const p=await b.newPage();await p.goto('http://localhost:'+this.address().port+'/');
