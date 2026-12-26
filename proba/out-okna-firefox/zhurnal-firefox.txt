@@ -1,0 +1,66 @@
+0.9 браузер firefox 162.0.1
+3.6 > [JavaScript Warning: "downloadable font: glyf: empty gid 65 used as component in glyph 97 (font-family: "Oranienbaum" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/oranienbaum/v16/OZpHg_txtzZKMuXLIVrx-0zk5E3Hdg.woff2"]
+3.6 > [JavaScript Warning: "downloadable font: glyf: empty gid 55 used as component in glyph 213 (font-family: "Oranienbaum" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/oranienbaum/v16/OZpHg_txtzZKMuXLIVrx-0zg5E0.woff2"]
+3.9 > [JavaScript Warning: "The execution of microtasks on this page was reordered to avoid unsafe execution." {file: "http://localhost:58995/" line: 0}]
+4.2 карта ожила
+35.7 снимок page.screenshot: Timeout 30000ms exceeded.
+Call log:
+[2m  - taking page screenshot[22m
+
+141.9 видеокарта ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0), or similar
+141.9 > [JavaScript Warning: "WEBGL_debug_renderer_info is deprecated in Firefox and will be removed. Please use RENDERER." {file: "debugger eval code line 377 > eval" line: 1}]
+141.9 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Drawing to a destination rect smaller than the viewport rect. (This warning will only be given once)"]
+147.1 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 24) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyzCg_WMM.woff2"]
+147.1 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 43) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyzCg_WMM.woff2"]
+147.1 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 41) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyyCg_.woff2"]
+147.1 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 75) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyyCg_.woff2"]
+147.1 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 135) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyyCg_.woff2"]
+148.0 > [JavaScript Warning: "WebGL warning: texSubImage: Texture has not been initialized prior to a partial upload, forcing the browser to clear it. This may be slow."]
+148.0 > [JavaScript Warning: "WebGL warning: texSubImage: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+148.0 город готов (READY)
+148.1 программы 0:136338 1:137065 2:137063 3:137061 4:137059 5:137057 6:137057 7:137056 8:137056 9:137057 10:137057 11:137057 12:137057 13:137057 14:137057 15:137057 16:137057 · параллельно false
+148.5 nekr вошли за 0.4
+151.0 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+151.2 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+152.8 > [JavaScript Warning: "WebGL warning: texSubImage: Texture has not been initialized prior to a partial upload, forcing the browser to clear it. This may be slow."]
+152.8 > [JavaScript Warning: "WebGL warning: texSubImage: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+152.8 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+152.8 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Depth texture comparison requests (e.g. `LINEAR`) Filtering, but behavior is implementation-defined, and so on some systems will sometimes behave as `NEAREST`. (warns once)"]
+152.8 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+152.8 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+153.1 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+153.7 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+154.4 > [JavaScript Warning: "WebGL warning: texSubImage: Texture has not been initialized prior to a partial upload, forcing the browser to clear it. This may be slow."]
+154.4 > [JavaScript Warning: "WebGL warning: texSubImage: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+155.4 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+156.1 > [JavaScript Warning: "WebGL warning: texSubImage: Texture has not been initialized prior to a partial upload, forcing the browser to clear it. This may be slow."]
+156.1 > [JavaScript Warning: "WebGL warning: texSubImage: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+161.2 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+162.2 nekr четвёртый кадр через 3.7 с · кадров/с 3.0 · p50 230 p95 1487 макс 1487 · 512×288
+162.7 par вошли за 0.1
+162.9 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+164.0 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+173.7 par четвёртый кадр через 0.9 с · кадров/с 4.8 · p50 213 p95 412 макс 416 · 512×288
+174.3 troi вошли за 0.1
+174.4 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+175.2 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+185.3 troi четвёртый кадр через 1.0 с · кадров/с 4.5 · p50 216 p95 425 макс 438 · 512×288
+186.0 podp вошли за 0.1
+186.3 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+187.2 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+197.0 podp четвёртый кадр через 0.9 с · кадров/с 4.3 · p50 238 p95 455 макс 456 · 512×288
+210.5 med вошли за 13.0
+210.6 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+211.8 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+222.2 med четвёртый кадр через 1.6 с · кадров/с 2.7 · p50 735 p95 758 макс 758 · 512×288
+223.0 Новый год включён
+389.2 > [JavaScript Warning: "WebGL warning: getBufferSubData: Reading from a buffer with usage other than *_READ causes pipeline stalls. Copy through a STREAM_READ buffer."]
+389.2 > [JavaScript Warning: "WebGL warning: getBufferSubData: Reading from a buffer with usage other than *_READ causes pipeline stalls. Copy through a STREAM_READ buffer."]
+389.2 > [JavaScript Warning: "WebGL warning: getBufferSubData: Reading from a buffer with usage other than *_READ causes pipeline stalls. Copy through a STREAM_READ buffer."]
+389.2 > [JavaScript Warning: "WebGL warning: getBufferSubData: Reading from a buffer with usage other than *_READ causes pipeline stalls. Copy through a STREAM_READ buffer."]
+389.2 > [JavaScript Warning: "WebGL warning: getBufferSubData: Reading from a buffer with usage other than *_READ causes pipeline stalls. Copy through a STREAM_READ buffer."]
+389.2 > [JavaScript Warning: "After reporting 32, no further warnings will be reported for this WebGL context."]
+400.5 украсили
+402.6 > [JavaScript Warning: "downloadable font: glyf: empty gid 36 used as component in glyph 146 (font-family: "Oranienbaum" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/oranienbaum/v16/OZpHg_txtzZKMuXLIVrx-0zu5E3Hdg.woff2"]
+416.6 nekr НГ четвёртый кадр через 0.8 с · кадров/с 3.3 · p50 306 p95 606 макс 606 · 512×288
+417.3 программы 0:136338 1:137065 2:137063 3:137061 4:137059 5:137057 6:137057 7:137056 8:137056 9:137057 10:137057 11:137057 12:137057 13:137057 14:137057 15:137057 16:137057 17:165469 18:165466 19:165454 20:165445 21:165440 22:165440 23:165440 24:165440 25:165120 26:165121
