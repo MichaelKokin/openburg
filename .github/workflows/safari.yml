@@ -1,19 +1,35 @@
 name: safari
-# Разовая проверка игры в Сафари айфона (симулятор). Без секретов. После проверки ветка удаляется.
+# Разовая проверка игры в Сафари: компьютер, окно размером с айфон и симулятор айфона. Без секретов. После проверки ветка удаляется.
+# Запуск: правка proba/pusk.txt. В нём по строке на задание: «система часть», где часть — список страниц proba/zapusk-часть.txt
 on:
   push:
     branches: [claude/focused-gates-i8p5wx]
-    paths: ['.github/workflows/safari.yml', 'proba/zapusk.txt']
+    paths: ['proba/pusk.txt']
 permissions:
   contents: write
 jobs:
-  ios:
+  spisok:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.a.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: proba/pusk.txt
+          sparse-checkout-cone-mode: false
+      - id: a
+        run: echo "m=$(grep -vE '^ *(#|$)' proba/pusk.txt | awk '{printf "%s{\"os\":\"%s\",\"part\":\"%s\"}", (NR>1?",":""), $1, $2} BEGIN{printf "["} END{print "]"}')" >> "$GITHUB_OUTPUT"
+  proba:
+    needs: spisok
     strategy:
       fail-fast: false
+      max-parallel: 5
       matrix:
-        os: [macos-26, macos-15]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 55
+        z: ${{ fromJSON(needs.spisok.outputs.m) }}
+    name: ${{ matrix.z.os }} ${{ matrix.z.part }}
+    runs-on: ${{ matrix.z.os }}
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,12 +37,12 @@ jobs:
       - name: Проба
         run: |
           if [ -d proba/new ]; then cp -R game game2 && cp -R proba/new/. game2/; fi
-          bash proba/proba.sh "${{ matrix.os }}" "$([ -d game2 ] && echo game2 || echo game)"
+          bash proba/proba.sh "${{ matrix.z.part }}" "$([ -d game2 ] && echo game2 || echo game)"
       - name: Снимки и журнал
         if: always()
         env:
-          M: ${{ matrix.os }}-komp
+          M: ${{ matrix.z.os }}-${{ matrix.z.part }}
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf /tmp/o && cp -r proba/out /tmp/o
-          for i in 1 2 3 4; do git fetch -q --depth 1 origin "$GITHUB_REF_NAME"; git reset -q --hard FETCH_HEAD; rm -rf "proba/out-$M"; cp -r /tmp/o "proba/out-$M"; git add -f "proba/out-$M"; git commit -q -m "Проба в Сафари: снимки и журнал [skip ci]"; git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done; exit 1
+          for i in $(seq 1 12); do git fetch -q --depth 1 origin "$GITHUB_REF_NAME"; git reset -q --hard FETCH_HEAD; rm -rf "proba/out-$M"; cp -r /tmp/o "proba/out-$M"; git add -f "proba/out-$M"; git commit -q -m "Проба в Сафари: снимки и журнал [skip ci]"; git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((RANDOM%9+2)); done; exit 1

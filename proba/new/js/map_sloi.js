@@ -1,10 +1,8 @@
 // Готовая картинка города. Рисуется плитками в холст с запасом вокруг экрана, а палец двигает холст целиком:
 // в кадре жеста город не перерисовывается. Новые плитки и чёткость после щипка подходят порциями.
 // Снизу лежит весь город помельче: он виден по краям, пока плиток ещё нет.
-import {g2,APPLE} from './bayty.js';
+import {g2} from './bayty.js';
 const {floor,ceil,min,max,round,hypot,abs}=Math;
-// Сафари записывает рисунок плитки, а рисует потом: точку читаем, чтобы время вышло честным и в кадр не набиралось лишних плиток
-const fakt=APPLE?(b,i,j)=>b.g.getImageData((i-b.i)*b.T,(j-b.j)*b.T,1,1):()=>{};
 const OV=10e6;// больше стольких точек холст не заводим (у айфона предел 16,7 млн)
 class Buf{
  constructor(c){this.c=c;this.g=g2(c);this.done=new Set();this.s=0;this.ver=-1;this.nx=this.ny=0}
@@ -40,7 +38,7 @@ export class Sloi{
   let b=A.find(b=>near(b,to.s));
   if(!b){const o=A.find(b=>b!==this.top);/* недоделанный слой почти того же размера доводим, чтобы щипок не начинал всё сначала */if(hot&&!goal&&o.ver===ver&&o.s&&o.s/v.s>.6&&o.s/v.s<1.6)b=o;else if(goal||!hot||k<.6||k>1.7){b=this.top.s?o:this.top;b.reset(to.s,ver);[b.i,b.j]=b.org(to,this.b)}}
   if(b){const at=near(b,to.s)?to:v,r=b.see(at,W,H);if(!b.holds(r)&&r[2]-r[0]<b.nx&&r[3]-r[1]<b.ny){const[i,j]=b.org(at,this.b);if(i!==b.i||j!==b.j)b.move(i,j)}
-   const L=this.todo(b,r),t=performance.now();for(let n=0;n<L.length;n++){if(hot&&!goal&&!L[n][3])break;if(n&&performance.now()-t+this.cost>(hot||goal?3.5:7))break;const q=performance.now();this.tile(b,L[n][0],L[n][1]);fakt(b,L[n][0],L[n][1]);this.cost+=(performance.now()-q-this.cost)*.2}
+   const L=this.todo(b,r),t=performance.now();for(let n=0;n<L.length;n++){if(hot&&!goal&&!L[n][3])break;if(n&&performance.now()-t+this.cost>(hot||goal?3.5:7))break;const q=performance.now();this.tile(b,L[n][0],L[n][1]);this.cost+=(performance.now()-q-this.cost)*.2}
    if(b.all(b.see(v,W,H)))this.top=b;this.left=L.length;
    // мелкий общий вид — когда экран уже чёткий
    if(!hot&&!goal&&!L.length&&this.U.ver!==ver){const U=this.U;U.d=1400/this.J.w/hs;U.c.style.width=1400/U.d+'px';U.c.style.height=U.ny*U.T/U.d+'px';U.reset(hs,ver);U.i=U.j=0}}

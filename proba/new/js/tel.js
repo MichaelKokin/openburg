@@ -135,11 +135,7 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
   store.set('astcHint',zip);
   if(!zip)for(const[u,f]of box)if(u.startsWith('assets/t/astc/')){f.stop();box.delete(u)}
   if(zip){ls=Z.open('list');ls.catch(()=>{})}
-  // программы видеокарты собираем строго по одной. Все шестнадцать разом айфон собирает в несколько потоков, и на это уходит больше памяти, чем на сам город
-  const line=[];let later=0,busy=0,mute=0;const pump=async()=>{if(busy)return;busy=1;const e=gl.getExtension('KHR_parallel_shader_compile');try{while(line.length){const q=line.shift();if(q.p)continue;r.build(q);const t=performance.now();while(e&&!mute&&!gl.isContextLost()&&!gl.getProgramParameter(q.p,e.COMPLETION_STATUS_KHR)){if(performance.now()-t>6e3)mute=r.mute=1;/* не отвечает: дальше спрашиваем напрямую */await new Promise(s=>setTimeout(s,6))}if(!e||mute){gl.getProgramParameter(q.p,gl.LINK_STATUS);await frames(1)}}}finally{busy=0}};
-  r.prog=function(n,v,f){if(!later)return P.prog.call(this,n,v,f);const q=this.progs[n]={p:null,u:null,n,v,f};line.push(q);return q};
-  for(const k of['compile','nyInit'])r[k]=function(...a){later=1;try{return P[k].apply(this,a)}finally{later=0;pump()}};
-  r.ready=async function(){while(busy||line.length)await frames(1);sled('программы готовы');if(!mute)return P.ready.call(this)};
+  r.single(()=>sled('программы готовы'));
   // картинки места (музеи, Репина): готовая полоса листа
   if(zip){r.strip=async(id,P)=>{if(!T.zip)return null;try{const f=await Z.open('m_'+id),L=[];local(id,P);if(f.J.r!==rects(id+':'))throw new Error('картинки места '+id+' устарели: node tools/pack_astc.mjs');for(let d;(d=f.next());)L.push(await d);return{J:f.J,L}}catch(e){console.warn(e.message);await fonts();T.paper();return null}};
   r.stripPut=w=>{const s=w.strip;w.strip=null;if(!T.zip||!s)return false;const n=s.L.length;s.L.forEach((d,i)=>Z.put(gl,s.J,r.tAt,n-1-i,s.J.L[i][0],s.J.L[i][1],d,s.J.y>>n-1-i));return true};

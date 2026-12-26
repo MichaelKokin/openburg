@@ -1,0 +1,10 @@
+# телефон: окно размером с айфон. Все значки карты по очереди через карту, потом бары и дворы переездами
+ma | ids=Троицкий,Некрасова,Стихи,Фаренгейт,Подписные,Парадная,Вино&krug&brod=6&reset&lim=420
+mb | ids=Медный,Сквер,Купол,Белинского,ОБЭРИУ,Полторы,Репина&krug&brod=6&reset&lim=420
+mv | ids=Некрасова,hroniki,redrum,well,kerb,shav,nekz,stop,zin,neva,nab,troin&brod=6&reset&lim=420
+# то же в новогоднем городе
+mna | ids=Троицкий,Некрасова,Стихи,Фаренгейт,Подписные,Парадная,Вино&krug&brod=6&reset&ng&lim=420
+mnb | ids=Медный,Сквер,Купол,Белинского,ОБЭРИУ,Полторы,Репина&krug&brod=6&reset&ng&lim=420
+mnv | ids=Некрасова,hroniki,redrum,well,kerb,shav,nekz,stop,zin,neva,nab,troin&brod=6&reset&ng&lim=420
+# трамвай: снаружи, с сиденья, двадцать секунд езды
+mvag | ids=Подписные&walk=4&reset&vag&lim=170

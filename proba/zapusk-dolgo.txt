@@ -1,0 +1,5 @@
+# десять минут подряд с тремя сменами мест, телефон и компьютер
+md1 | ids=Троицкий,Медный,Некрасова,Подписные&krug&brod=150&reset&lim=840
+mkd1 | ids=Троицкий,Медный,Некрасова,Подписные&krug&brod=150&reset&lim=840
+md2 | ids=Подписные,med,bel,hroniki&brod=150&reset&ng&lim=840
+mkd2 | ids=Подписные,med,bel,hroniki&brod=150&reset&ng&lim=840
