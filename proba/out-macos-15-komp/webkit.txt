@@ -1,491 +1,658 @@
+потерянных команд рисования по секундам:
+видеопроцесс закрыт:
+4
 Timestamp               Ty Process[PID:TID]
-2026-12-26 17:29:14.091 Df Safari[2918:3531] [com.apple.Safari:AuthenticationSession] Timed out connecting to server. Clearing state.
-2026-12-26 17:29:15.257 Df Safari[2918:3527] [com.apple.CFNetwork:Default] Task <5C4E600A-226C-4650-8B29-DAE98EA91DBA>.<1> resuming, timeouts(31536000.0, 604800.0) qos(0x15) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
-2026-12-26 17:29:15.276 Df Safari[2918:3533] [com.apple.CFNetwork:Default] Task <8DE3E249-6750-4B12-BAAF-7FB42EA7B036>.<2> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
-2026-12-26 17:29:16.274 E  Safari[2918:3491] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
-2026-12-26 17:29:26.606 Df Safari[2918:37d3] [com.apple.CFNetwork:Default] Task <6E25BD23-BF61-4AA7-836C-13AB83300646>.<3> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
-2026-12-26 17:29:27.075 Df Safari[2918:37d2] [com.apple.CFNetwork:Default] Task <B77C3BE0-57EB-4E99-B0EF-A01B8F493EA9>.<4> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
-2026-12-26 17:29:27.195 Df Safari[2918:352e] [com.apple.CFNetwork:Default] Task <1AA2D2C7-DE9B-481C-9F80-C4D5FC1AEBC9>.<5> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
-2026-12-26 17:29:27.392 Df Safari[2918:3533] [com.apple.CFNetwork:Default] Task <E165E0C2-84D8-4F84-830A-E3894491F8C8>.<6> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
-2026-12-26 17:29:35.673 E  Safari[2918:3491] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
-2026-12-26 17:29:36.185 E  Safari[2918:3491] [com.apple.WebKit:IPC] WebFrameProxy::getFrameInfo: URL mismatch
-2026-12-26 17:29:45.189 Df com.apple.WebKit.WebContent[2930:352d] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=301] Created rendering backend for pageProxyID=29, webPageID=30
-2026-12-26 17:29:45.196 Df com.apple.WebKit.WebContent[2930:352d] [com.apple.WebKit:Process] GPUProcessConnection::create(306)
-2026-12-26 17:29:45.199 Df Safari[2918:3491] [com.apple.WebKit:ProcessSuspension] 0x117d74200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:29:45.345 Df Safari[2918:3491] [com.apple.WebKit:Process] 0x117d74200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:29:45.345 Df Safari[2918:3491] [com.apple.WebKit:Process] 0x117d74200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:29:45.347 Df Safari[2918:352f] [com.apple.WebKit:ProcessSuspension] 0x117160120 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=3125
-2026-12-26 17:29:45.356 Df Safari[2918:352f] [com.apple.WebKit:ProcessSuspension] 0x117160120 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=3125
-2026-12-26 17:29:45.366 Df com.apple.WebKit.GPU[3125:3a75] (WebKit) 0x12303c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:29:45.495 Df com.apple.WebKit.GPU[3125:3a75] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:29:45.518 E  com.apple.WebKit.GPU[3125:3a75] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xc86150660
-2026-12-26 17:29:45.518 E  com.apple.WebKit.GPU[3125:3a75] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:29:45.607 F  com.apple.WebKit.GPU[3125:3a75] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:29:45.628 Df com.apple.WebKit.GPU[3125:3a75] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:29:45.782 E  com.apple.WebKit.GPU[3125:3a75] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xc861c8140> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:29:45.971 Sd com.apple.WebKit.GPU[3125:0] (WebKit) GPUProcess state
+2026-12-26 17:30:43.103 Df Safari[2183:2706] [com.apple.CFNetwork:Default] Task <0D94C734-D652-4A61-9E1C-0CDBB32760E9>.<1> resuming, timeouts(31536000.0, 604800.0) qos(0x15) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 17:30:43.113 Df Safari[2183:26f4] [com.apple.CFNetwork:Default] Task <B4F9CFC2-869F-46D8-A998-E500B2C26E4B>.<2> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 17:30:44.517 Df Safari[2183:2696] [com.apple.Safari:AuthenticationSession] Timed out connecting to server. Clearing state.
+2026-12-26 17:30:46.183 E  Safari[2183:25c8] [com.apple.Safari:WebKit2Callbacks] Page (pid: 2263) did become unresponsive
+2026-12-26 17:30:46.184 E  Safari[2183:25c8] [com.apple.WebKit:Process] 0x1170940c0 - [PID=2263] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:30:46.184 E  Safari[2183:25c8] [com.apple.WebKit:Process] 0xa61bdc818 - [pageProxyID=29, webPageID=30, PID=2263] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:30:46.517 Df Safari[2183:2694] [com.apple.CFNetwork:Default] Task <58A63BF0-BACC-4CD9-9D04-FD89F37A527A>.<3> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 17:30:47.961 Df Safari[2183:26f4] [com.apple.CFNetwork:Default] Task <806648FA-EB9C-4CD4-AA62-2587FF6FA702>.<4> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 17:30:47.965 Df Safari[2183:2694] [com.apple.CFNetwork:Default] Task <66FD99EA-5BDE-415B-AB1B-D887C4DEAC96>.<5> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 17:30:47.966 Df Safari[2183:26f8] [com.apple.CFNetwork:Default] Task <EDF9EFBC-25A4-4860-8E26-B9CBD94D998C>.<6> resuming, timeouts(31536000.0, 604800.0) qos(0x11) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-26 17:30:49.357 Df com.apple.WebKit.WebContent[2263:26e3] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=228] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:30:49.358 Df com.apple.WebKit.WebContent[2263:26e3] [com.apple.WebKit:Process] GPUProcessConnection::create(233)
+2026-12-26 17:30:49.360 Df Safari[2183:25c8] [com.apple.WebKit:ProcessSuspension] 0x117dac200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:30:49.511 Df Safari[2183:25c8] [com.apple.WebKit:Process] 0x117dac200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:30:49.511 Df Safari[2183:25c8] [com.apple.WebKit:Process] 0x117dac200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:30:49.524 Df com.apple.WebKit.GPU[2540:2ac4] (WebKit) 0x12303c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:30:49.524 Df Safari[2183:2694] [com.apple.WebKit:ProcessSuspension] 0x1171cc240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=2540
+2026-12-26 17:30:49.529 Df Safari[2183:2694] [com.apple.WebKit:ProcessSuspension] 0x1171cc240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=2540
+2026-12-26 17:30:49.658 Df com.apple.WebKit.GPU[2540:2ac4] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:30:49.672 E  com.apple.WebKit.GPU[2540:2ac4] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x62c158000
+2026-12-26 17:30:49.672 E  com.apple.WebKit.GPU[2540:2ac4] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:30:49.728 F  com.apple.WebKit.GPU[2540:2ac4] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:30:49.746 Df com.apple.WebKit.GPU[2540:2ac4] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:30:49.819 E  com.apple.WebKit.GPU[2540:2ac4] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x62c3683e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:30:49.919 Sd com.apple.WebKit.GPU[2540:0] (WebKit) GPUProcess state
 {
     "RemoteRenderingBackend states" =     {
         2 =         {
         };
     };
 }
-2026-12-26 17:29:46.175 E  com.apple.WebKit.GPU[3125:3a76] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-26 17:29:46.175 E  com.apple.WebKit.GPU[3125:3a76] (libCoreFSCache.dylib) Errors found! Invalidating cache...
-2026-12-26 17:29:46.211 Df com.apple.WebKit.WebContent[2930:352d] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(306)
-2026-12-26 17:29:46.279 E  com.apple.WebKit.GPU[3125:3a76] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-26 17:29:46.279 E  com.apple.WebKit.GPU[3125:3a76] (libCoreFSCache.dylib) Errors found! Invalidating cache...
-2026-12-26 17:29:47.728 E  com.apple.WebKit.GPU[3125:3aaf] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:29:47.851 E  com.apple.WebKit.GPU[3125:3a77] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:29:47.870 E  com.apple.WebKit.GPU[3125:3a77] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:29:47.896 E  com.apple.WebKit.GPU[3125:3a77] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:29:47.900 E  com.apple.WebKit.GPU[3125:3a77] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:29:47.910 E  com.apple.WebKit.GPU[3125:3a77] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:29:47.919 E  com.apple.WebKit.GPU[3125:3a77] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:29:47.935 E  com.apple.WebKit.GPU[3125:3a77] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:29:50.775 E  Safari[2918:3491] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
-2026-12-26 17:30:07.009 Df com.apple.WebKit.WebContent[2930:352d] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=301] RemoteImageBufferProxy::ensureBackendCreated - waitForAndDispatchImmediately returned error: Timeout
-2026-12-26 17:30:07.009 Df com.apple.WebKit.WebContent[2930:352d] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=301] RemoteRenderingBackendProxy::didBecomeUnresponsive
-2026-12-26 17:30:07.010 E  Safari[2918:3491] [com.apple.WebKit:Process] 0x1170900c0 - [PID=2930] WebProcessProxy::gpuProcessConnectionDidBecomeUnresponsive
-2026-12-26 17:30:07.010 E  Safari[2918:3491] [com.apple.WebKit:Process] 0x117d74200 - GPUProcessProxy::childConnectionDidBecomeUnresponsive:
-2026-12-26 17:30:07.010 E  Safari[2918:3491] [com.apple.WebKit:Process] 0x117d74200 - GPUProcessProxy::didBecomeUnresponsive: GPUProcess with PID 3125 became unresponsive, terminating it
-2026-12-26 17:30:07.012 E  Safari[2918:3491] [com.apple.WebKit:Process] 0x117d74200 - GPUProcessProxy::gpuProcessExited: reason=Unresponsive
-2026-12-26 17:30:07.012 Df Safari[2918:3491] [com.apple.WebKit:Process] 0xa1733c708 - WebProcessPool::gpuProcessDidExit: PID=3125, reason=Unresponsive
-2026-12-26 17:30:07.012 E  Safari[2918:3491] [com.apple.WebKit:Process] 0x1170900c0 - [PID=2930] WebProcessProxy::gpuProcessExited: reason=Unresponsive
-2026-12-26 17:30:07.012 E  Safari[2918:3491] [com.apple.WebKit:Process] 0x117090680 - [PID=3122] WebProcessProxy::gpuProcessExited: reason=Unresponsive
-2026-12-26 17:30:07.033 Df Safari[2918:3532] [com.apple.WebKit:ProcessSuspension] 0x1171602a0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Background Assertion' for process with PID=3125
-2026-12-26 17:30:07.038 Df Safari[2918:3532] [com.apple.WebKit:ProcessSuspension] 0x1171602a0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Background Assertion' for process with PID=3125
-2026-12-26 17:30:07.038 Df Safari[2918:3491] [com.apple.WebKit:ProcessSuspension] 0x117160120 - ~ProcessAssertion: Releasing process assertion 'GPUProcess Foreground Assertion' for process with PID=3125
-2026-12-26 17:30:07.038 Df Safari[2918:3491] [com.apple.WebKit:ProcessSuspension] 0x1171602a0 - ~ProcessAssertion: Releasing process assertion 'GPUProcess Background Assertion' for process with PID=3125
-2026-12-26 17:30:07.176 Df com.apple.WebKit.WebContent[2930:352d] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=301] RemoteRenderingBackendProxy::connection() - waitForAndDispatchImmediately returned error: AttemptingToWaitOnClosedConnection
-2026-12-26 17:30:07.176 Df com.apple.WebKit.WebContent[2930:352d] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=301] RemoteRenderingBackendProxy::didBecomeUnresponsive
-2026-12-26 17:30:07.178 E  com.apple.WebKit.WebContent[2930:352d] [com.apple.WebKit:Process] 0x127982220 - GPUProcessConnection::didClose
-2026-12-26 17:30:07.208 Df com.apple.WebKit.WebContent[2930:352d] [com.apple.WebKit:Process] GPUProcessConnection::create(692)
-2026-12-26 17:30:07.212 Df Safari[2918:3491] [com.apple.WebKit:ProcessSuspension] 0x117d74200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:30:07.519 Df Safari[2918:3491] [com.apple.WebKit:Process] 0x117d74200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:30:07.519 Df Safari[2918:3491] [com.apple.WebKit:Process] 0x117d74200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:30:07.520 Df Safari[2918:352f] [com.apple.WebKit:ProcessSuspension] 0x117160120 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=3280
-2026-12-26 17:30:07.522 Df Safari[2918:352f] [com.apple.WebKit:ProcessSuspension] 0x117160120 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=3280
-2026-12-26 17:30:07.541 Df com.apple.WebKit.GPU[3280:3d70] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:30:07.583 Df com.apple.WebKit.GPU[3280:3d70] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:30:07.620 E  com.apple.WebKit.GPU[3280:3d70] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xafa18c000
-2026-12-26 17:30:07.620 E  com.apple.WebKit.GPU[3280:3d70] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:30:07.640 Df com.apple.WebKit.GPU[3280:3d70] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:30:07.758 E  com.apple.WebKit.GPU[3280:3d70] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xafa2003e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:30:07.818 F  com.apple.WebKit.GPU[3280:3d70] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:30:07.917 Sd com.apple.WebKit.GPU[3280:0] (WebKit) GPUProcess state
+2026-12-26 17:30:50.070 Df com.apple.WebKit.WebContent[2263:26e3] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(233)
+2026-12-26 17:30:50.805 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:51.966 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:51.991 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:52.065 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:52.135 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:52.167 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:54.835 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:55.156 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:55.616 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:55.686 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:55.741 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:58.709 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:59.643 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:59.657 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:59.672 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:30:59.698 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:31:12.736 Df Safari[2183:26f4] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:31:13.765 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:31:13.789 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:31:16.738 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:31:16.757 E  com.apple.WebKit.GPU[2540:2b16] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:31:32.324 E  Safari[4268:409a] [com.apple.Safari:WebKit2Callbacks] Page (pid: 4301) did become unresponsive
+2026-12-26 17:31:32.325 E  Safari[4268:409a] [com.apple.WebKit:Process] 0x1170940c0 - [PID=4301] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:31:32.325 E  Safari[4268:409a] [com.apple.WebKit:Process] 0x55d494818 - [pageProxyID=29, webPageID=30, PID=4301] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:31:33.853 Df com.apple.WebKit.WebContent[4301:412c] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:31:33.853 Df com.apple.WebKit.WebContent[4301:412c] [com.apple.WebKit:Process] GPUProcessConnection::create(240)
+2026-12-26 17:31:33.854 Df Safari[4268:409a] [com.apple.WebKit:ProcessSuspension] 0x117284200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:31:33.977 Df Safari[4268:409a] [com.apple.WebKit:Process] 0x117284200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:31:33.977 Df Safari[4268:409a] [com.apple.WebKit:Process] 0x117284200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:31:33.977 Df Safari[4268:4135] [com.apple.WebKit:ProcessSuspension] 0x1171c4240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=4595
+2026-12-26 17:31:33.980 Df Safari[4268:4135] [com.apple.WebKit:ProcessSuspension] 0x1171c4240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=4595
+2026-12-26 17:31:33.991 Df com.apple.WebKit.GPU[4595:4480] (WebKit) 0x12303c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:31:34.017 Df com.apple.WebKit.GPU[4595:4480] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:31:34.024 E  com.apple.WebKit.GPU[4595:4480] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x69817c660
+2026-12-26 17:31:34.024 E  com.apple.WebKit.GPU[4595:4480] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:31:34.051 F  com.apple.WebKit.GPU[4595:4480] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:31:34.061 Df com.apple.WebKit.GPU[4595:4480] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:31:34.109 E  com.apple.WebKit.GPU[4595:4480] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x698390040> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:31:34.179 Sd com.apple.WebKit.GPU[4595:0] (WebKit) GPUProcess state
 {
     "RemoteRenderingBackend states" =     {
         2 =         {
         };
     };
 }
-2026-12-26 17:30:07.951 Df com.apple.WebKit.WebContent[2930:352d] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(692)
-2026-12-26 17:30:08.024 E  Safari[2918:3491] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
-2026-12-26 17:30:24.864 Df Safari[3589:434c] [com.apple.CFNetwork:Default] Task <00A02438-4BFC-4C50-B00D-3CB83FB4F3F4>.<1> resuming, timeouts(31536000.0, 604800.0) qos(0x15) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
-2026-12-26 17:30:28.271 E  Safari[3589:41df] [com.apple.Safari:WebKit2Callbacks] Page (pid: 3702) did become unresponsive
-2026-12-26 17:30:28.271 E  Safari[3589:41df] [com.apple.WebKit:Process] 0x1170940c0 - [PID=3702] WebProcessProxy::didBecomeUnresponsive:
-2026-12-26 17:30:28.271 E  Safari[3589:41df] [com.apple.WebKit:Process] 0x76b379018 - [pageProxyID=29, webPageID=30, PID=3702] WebPageProxy::processDidBecomeUnresponsive:
-2026-12-26 17:30:29.384 E  Safari[3589:41df] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
-2026-12-26 17:30:29.625 E  Safari[3589:41df] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
-2026-12-26 17:30:30.461 Df com.apple.WebKit.WebContent[3702:432f] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] Created rendering backend for pageProxyID=29, webPageID=30
-2026-12-26 17:30:30.461 Df com.apple.WebKit.WebContent[3702:432f] [com.apple.WebKit:Process] GPUProcessConnection::create(240)
-2026-12-26 17:30:30.462 Df Safari[3589:41df] [com.apple.WebKit:ProcessSuspension] 0x117270200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:30:30.613 Df Safari[3589:41df] [com.apple.WebKit:Process] 0x117270200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:30:30.614 Df Safari[3589:41df] [com.apple.WebKit:Process] 0x117270200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:30:30.614 Df Safari[3589:4341] [com.apple.WebKit:ProcessSuspension] 0x117194300 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=3807
-2026-12-26 17:30:30.618 Df Safari[3589:4341] [com.apple.WebKit:ProcessSuspension] 0x117194300 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=3807
-2026-12-26 17:30:30.626 Df com.apple.WebKit.GPU[3807:450d] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:30:30.676 Df com.apple.WebKit.GPU[3807:450d] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:30:30.686 E  com.apple.WebKit.GPU[3807:450d] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x9f015c2a0
-2026-12-26 17:30:30.686 E  com.apple.WebKit.GPU[3807:450d] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:30:30.723 F  com.apple.WebKit.GPU[3807:450d] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:30:30.738 Df com.apple.WebKit.GPU[3807:450d] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:30:30.810 E  com.apple.WebKit.GPU[3807:450d] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x9f01c0140> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:30:30.923 Sd com.apple.WebKit.GPU[3807:0] (WebKit) GPUProcess state
+2026-12-26 17:31:34.200 E  com.apple.WebKit.GPU[4595:448b] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 17:31:34.200 E  com.apple.WebKit.GPU[4595:448b] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-26 17:31:34.227 Df com.apple.WebKit.WebContent[4301:412c] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(240)
+2026-12-26 17:31:34.260 E  com.apple.WebKit.GPU[4595:448b] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 17:31:34.260 E  com.apple.WebKit.GPU[4595:448b] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-26 17:31:34.854 E  com.apple.WebKit.GPU[4595:44a4] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:31:34.948 E  com.apple.WebKit.GPU[4595:4488] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:31:34.969 E  com.apple.WebKit.GPU[4595:4488] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:31:34.979 E  com.apple.WebKit.GPU[4595:4488] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:31:34.981 E  com.apple.WebKit.GPU[4595:4488] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:31:34.983 E  com.apple.WebKit.GPU[4595:4488] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:31:34.986 E  com.apple.WebKit.GPU[4595:4488] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:31:39.920 Df Safari[4268:4123] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:31:52.924 Df com.apple.WebKit.WebContent[4301:412c] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] RemoteImageBufferProxy::ensureBackendCreated - waitForAndDispatchImmediately returned error: Timeout
+2026-12-26 17:31:52.924 Df com.apple.WebKit.WebContent[4301:412c] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] RemoteRenderingBackendProxy::didBecomeUnresponsive
+2026-12-26 17:31:52.925 E  Safari[4268:409a] [com.apple.WebKit:Process] 0x1170940c0 - [PID=4301] WebProcessProxy::gpuProcessConnectionDidBecomeUnresponsive
+2026-12-26 17:31:52.926 E  Safari[4268:409a] [com.apple.WebKit:Process] 0x117284200 - GPUProcessProxy::childConnectionDidBecomeUnresponsive:
+2026-12-26 17:31:52.926 E  Safari[4268:409a] [com.apple.WebKit:Process] 0x117284200 - GPUProcessProxy::didBecomeUnresponsive: GPUProcess with PID 4595 became unresponsive, terminating it
+2026-12-26 17:31:52.927 E  Safari[4268:409a] [com.apple.WebKit:Process] 0x117284200 - GPUProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-26 17:31:52.927 Df Safari[4268:409a] [com.apple.WebKit:Process] 0x55d424708 - WebProcessPool::gpuProcessDidExit: PID=4595, reason=Unresponsive
+2026-12-26 17:31:52.927 E  Safari[4268:409a] [com.apple.WebKit:Process] 0x1170940c0 - [PID=4301] WebProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-26 17:31:52.927 E  Safari[4268:409a] [com.apple.WebKit:Process] 0x117094680 - [PID=4577] WebProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-26 17:31:52.932 Df Safari[4268:4130] [com.apple.WebKit:ProcessSuspension] 0x1171c42a0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Background Assertion' for process with PID=4595
+2026-12-26 17:31:52.935 Df Safari[4268:4130] [com.apple.WebKit:ProcessSuspension] 0x1171c42a0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Background Assertion' for process with PID=4595
+2026-12-26 17:31:52.935 Df Safari[4268:409a] [com.apple.WebKit:ProcessSuspension] 0x1171c4240 - ~ProcessAssertion: Releasing process assertion 'GPUProcess Foreground Assertion' for process with PID=4595
+2026-12-26 17:31:52.935 Df Safari[4268:409a] [com.apple.WebKit:ProcessSuspension] 0x1171c42a0 - ~ProcessAssertion: Releasing process assertion 'GPUProcess Background Assertion' for process with PID=4595
+2026-12-26 17:31:53.004 E  com.apple.WebKit.WebContent[4301:412c] [com.apple.WebKit:Process] 0x124c74620 - GPUProcessConnection::didClose
+2026-12-26 17:31:53.004 Df com.apple.WebKit.WebContent[4301:412c] [com.apple.WebKit:Process] GPUProcessConnection::create(564)
+2026-12-26 17:31:53.007 Df Safari[4268:409a] [com.apple.WebKit:ProcessSuspension] 0x117284200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:31:53.157 Df Safari[4268:409a] [com.apple.WebKit:Process] 0x117284200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:31:53.157 Df Safari[4268:409a] [com.apple.WebKit:Process] 0x117284200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:31:53.157 Df Safari[4268:524c] [com.apple.WebKit:ProcessSuspension] 0x1171c4240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=5787
+2026-12-26 17:31:53.159 Df Safari[4268:524c] [com.apple.WebKit:ProcessSuspension] 0x1171c4240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=5787
+2026-12-26 17:31:53.171 Df com.apple.WebKit.GPU[5787:5254] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:31:53.201 Df com.apple.WebKit.GPU[5787:5254] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:31:53.210 E  com.apple.WebKit.GPU[5787:5254] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xae214c000
+2026-12-26 17:31:53.210 E  com.apple.WebKit.GPU[5787:5254] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:31:53.218 Df com.apple.WebKit.GPU[5787:5254] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:31:53.269 E  com.apple.WebKit.GPU[5787:5254] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xae234c120> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:31:53.304 F  com.apple.WebKit.GPU[5787:5254] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:31:53.382 Sd com.apple.WebKit.GPU[5787:0] (WebKit) GPUProcess state
 {
     "RemoteRenderingBackend states" =     {
         2 =         {
         };
     };
 }
-2026-12-26 17:30:31.001 Df com.apple.WebKit.WebContent[3702:432f] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(240)
-2026-12-26 17:30:31.715 E  com.apple.WebKit.GPU[3807:453e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:30:32.820 E  com.apple.WebKit.GPU[3807:453e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:30:32.880 E  com.apple.WebKit.GPU[3807:453e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:30:32.988 E  com.apple.WebKit.GPU[3807:453e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:30:36.744 E  com.apple.WebKit.GPU[3807:453e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:30:37.383 E  com.apple.WebKit.GPU[3807:453e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:30:37.859 E  com.apple.WebKit.GPU[3807:453e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:30:37.865 E  com.apple.WebKit.GPU[3807:453e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:30:41.100 E  com.apple.WebKit.GPU[3807:453e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:30:42.278 E  com.apple.WebKit.GPU[3807:453e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:30:42.398 E  com.apple.WebKit.GPU[3807:453e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:31:04.566 Df Safari[4763:50be] [com.apple.CFNetwork:Default] Task <255EDF7D-C84E-4435-B825-D6EACB3C1BA3>.<1> resuming, timeouts(31536000.0, 604800.0) qos(0x15) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
-2026-12-26 17:31:07.877 E  Safari[4763:4f9a] [com.apple.Safari:WebKit2Callbacks] Page (pid: 4838) did become unresponsive
-2026-12-26 17:31:07.877 E  Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11809c0c0 - [PID=4838] WebProcessProxy::didBecomeUnresponsive:
-2026-12-26 17:31:07.877 E  Safari[4763:4f9a] [com.apple.WebKit:Process] 0x6eb3b1018 - [pageProxyID=29, webPageID=30, PID=4838] WebPageProxy::processDidBecomeUnresponsive:
-2026-12-26 17:31:10.675 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=236] Created rendering backend for pageProxyID=29, webPageID=30
-2026-12-26 17:31:10.680 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:Process] GPUProcessConnection::create(241)
-2026-12-26 17:31:10.683 Df Safari[4763:4f9a] [com.apple.WebKit:ProcessSuspension] 0x11825c200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:31:10.799 Df Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11825c200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:31:10.799 Df Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11825c200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:31:10.799 Df Safari[4763:50c7] [com.apple.WebKit:ProcessSuspension] 0x1181c0240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=4991
-2026-12-26 17:31:10.802 Df Safari[4763:50c7] [com.apple.WebKit:ProcessSuspension] 0x1181c0240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=4991
-2026-12-26 17:31:10.811 Df com.apple.WebKit.GPU[4991:52d7] (WebKit) 0x12503c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:31:10.835 Df com.apple.WebKit.GPU[4991:52d7] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:31:10.842 E  com.apple.WebKit.GPU[4991:52d7] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xbc61802a0
-2026-12-26 17:31:10.842 E  com.apple.WebKit.GPU[4991:52d7] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:31:10.892 F  com.apple.WebKit.GPU[4991:52d7] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:31:10.908 Df com.apple.WebKit.GPU[4991:52d7] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:31:11.064 E  com.apple.WebKit.GPU[4991:52d7] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xbc61f8520> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:31:11.252 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(241)
-2026-12-26 17:31:11.978 E  com.apple.WebKit.GPU[4991:530b] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:31:12.003 E  com.apple.WebKit.GPU[4991:52dc] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:31:12.969 E  com.apple.WebKit.GPU[4991:52da] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:31:15.694 E  com.apple.WebKit.GPU[4991:530b] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:31:32.949 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=236] RemoteImageBufferProxy::ensureBackendCreated - waitForAndDispatchImmediately returned error: Timeout
-2026-12-26 17:31:32.949 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=236] RemoteRenderingBackendProxy::didBecomeUnresponsive
-2026-12-26 17:31:32.952 E  Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11809c0c0 - [PID=4838] WebProcessProxy::gpuProcessConnectionDidBecomeUnresponsive
-2026-12-26 17:31:32.952 E  Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11825c200 - GPUProcessProxy::childConnectionDidBecomeUnresponsive:
-2026-12-26 17:31:32.952 E  Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11825c200 - GPUProcessProxy::didBecomeUnresponsive: GPUProcess with PID 4991 became unresponsive, terminating it
-2026-12-26 17:31:32.956 E  Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11825c200 - GPUProcessProxy::gpuProcessExited: reason=Unresponsive
-2026-12-26 17:31:32.957 Df Safari[4763:4f9a] [com.apple.WebKit:Process] 0x6eb37c708 - WebProcessPool::gpuProcessDidExit: PID=4991, reason=Unresponsive
-2026-12-26 17:31:32.959 E  Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11809c0c0 - [PID=4838] WebProcessProxy::gpuProcessExited: reason=Unresponsive
-2026-12-26 17:31:32.959 E  Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11809c680 - [PID=4966] WebProcessProxy::gpuProcessExited: reason=Unresponsive
-2026-12-26 17:31:32.972 Df Safari[4763:50b5] [com.apple.WebKit:ProcessSuspension] 0x1181c02a0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Background Assertion' for process with PID=4991
-2026-12-26 17:31:32.975 Df Safari[4763:50b5] [com.apple.WebKit:ProcessSuspension] 0x1181c02a0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Background Assertion' for process with PID=4991
-2026-12-26 17:31:32.975 Df Safari[4763:4f9a] [com.apple.WebKit:ProcessSuspension] 0x1181c0240 - ~ProcessAssertion: Releasing process assertion 'GPUProcess Foreground Assertion' for process with PID=4991
-2026-12-26 17:31:32.977 Df Safari[4763:4f9a] [com.apple.WebKit:ProcessSuspension] 0x1181c02a0 - ~ProcessAssertion: Releasing process assertion 'GPUProcess Background Assertion' for process with PID=4991
-2026-12-26 17:31:33.047 E  com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:Process] 0x125c10a80 - GPUProcessConnection::didClose
-2026-12-26 17:31:33.048 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:Process] GPUProcessConnection::create(671)
-2026-12-26 17:31:33.066 Df Safari[4763:4f9a] [com.apple.WebKit:ProcessSuspension] 0x11825c200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:31:33.199 Df Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11825c200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:31:33.199 Df Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11825c200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:31:33.199 Df Safari[4763:50c6] [com.apple.WebKit:ProcessSuspension] 0x1181c0240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=5955
-2026-12-26 17:31:33.202 Df Safari[4763:50c6] [com.apple.WebKit:ProcessSuspension] 0x1181c0240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=5955
-2026-12-26 17:31:33.213 Df com.apple.WebKit.GPU[5955:5cd2] (WebKit) 0x12303c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:31:33.244 Df com.apple.WebKit.GPU[5955:5cd2] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:31:33.260 E  com.apple.WebKit.GPU[5955:5cd2] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x606178000
-2026-12-26 17:31:33.260 E  com.apple.WebKit.GPU[5955:5cd2] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:31:33.271 Df com.apple.WebKit.GPU[5955:5cd2] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:31:33.327 E  com.apple.WebKit.GPU[5955:5cd2] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x6061f8580> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:31:33.381 F  com.apple.WebKit.GPU[5955:5cd2] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:31:33.502 Sd com.apple.WebKit.GPU[5955:0] (WebKit) GPUProcess state
+2026-12-26 17:31:53.963 E  com.apple.WebKit.GPU[5787:52b6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:31:53.978 E  com.apple.WebKit.GPU[5787:5273] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:31:54.003 Df com.apple.WebKit.WebContent[4301:412c] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(564)
+2026-12-26 17:31:54.093 E  com.apple.WebKit.GPU[5787:5278] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:31:57.722 E  com.apple.WebKit.GPU[5787:52b6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:31:57.817 E  com.apple.WebKit.GPU[5787:526f] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:32:23.502 E  com.apple.WebKit.GPU[5787:5273] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:32:23.502 F  com.apple.WebKit.GPU[5787:5273] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:32:23.536 E  com.apple.WebKit.WebContent[4301:412c] [com.apple.WebKit:Process] 0x1244f88c0 - GPUProcessConnection::didClose
+2026-12-26 17:32:23.539 E  com.apple.WebKit.WebContent[4301:523b] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:32:23.539 F  com.apple.WebKit.WebContent[4301:523b] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:32:31.022 E  Safari[7706:6a3c] [com.apple.Safari:WebKit2Callbacks] Page (pid: 7739) did become unresponsive
+2026-12-26 17:32:31.022 E  Safari[7706:6a3c] [com.apple.WebKit:Process] 0x1130a00c0 - [PID=7739] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:32:31.022 E  Safari[7706:6a3c] [com.apple.WebKit:Process] 0x6252ed018 - [pageProxyID=34, webPageID=35, PID=7739] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:32:32.935 Df com.apple.WebKit.WebContent[7739:6abc] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=236] Created rendering backend for pageProxyID=34, webPageID=35
+2026-12-26 17:32:32.936 Df com.apple.WebKit.WebContent[7739:6abc] [com.apple.WebKit:Process] GPUProcessConnection::create(241)
+2026-12-26 17:32:32.937 Df Safari[7706:6a3c] [com.apple.WebKit:ProcessSuspension] 0x113274200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:32:33.074 Df Safari[7706:6a3c] [com.apple.WebKit:Process] 0x113274200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:32:33.074 Df Safari[7706:6a3c] [com.apple.WebKit:Process] 0x113274200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:32:33.075 Df Safari[7706:6ac8] [com.apple.WebKit:ProcessSuspension] 0x1131d8240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=8063
+2026-12-26 17:32:33.081 Df Safari[7706:6ac8] [com.apple.WebKit:ProcessSuspension] 0x1131d8240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=8063
+2026-12-26 17:32:33.092 Df com.apple.WebKit.GPU[8063:6e5a] (WebKit) 0x12303c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:32:33.122 Df com.apple.WebKit.GPU[8063:6e5a] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:32:33.152 E  com.apple.WebKit.GPU[8063:6e5a] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xb2c148660
+2026-12-26 17:32:33.152 E  com.apple.WebKit.GPU[8063:6e5a] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:32:33.196 F  com.apple.WebKit.GPU[8063:6e5a] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:32:33.222 Df com.apple.WebKit.GPU[8063:6e5a] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:32:33.305 E  com.apple.WebKit.GPU[8063:6e5a] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xb2c33c3e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:32:33.514 Df com.apple.WebKit.WebContent[7739:6abc] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(241)
+2026-12-26 17:32:34.236 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:34.967 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:35.186 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:35.209 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:35.219 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:35.342 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:35.350 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:38.376 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:38.800 Df Safari[7706:6ac6] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:32:39.433 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:39.514 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:39.534 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:39.609 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:39.615 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:42.290 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:43.180 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:53.968 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:56.924 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:32:57.405 E  com.apple.WebKit.GPU[8063:6ea6] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:13.853 E  Safari[10240:86f3] [com.apple.Safari:WebKit2Callbacks] Page (pid: 10320) did become unresponsive
+2026-12-26 17:33:13.853 E  Safari[10240:86f3] [com.apple.WebKit:Process] 0x1130980c0 - [PID=10320] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:33:13.853 E  Safari[10240:86f3] [com.apple.WebKit:Process] 0xc3540d018 - [pageProxyID=29, webPageID=30, PID=10320] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:33:15.668 Df com.apple.WebKit.WebContent[10320:87c8] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=225] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:33:15.669 Df com.apple.WebKit.WebContent[10320:87c8] [com.apple.WebKit:Process] GPUProcessConnection::create(230)
+2026-12-26 17:33:15.670 Df Safari[10240:86f3] [com.apple.WebKit:ProcessSuspension] 0x11328c200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:33:15.782 Df Safari[10240:86f3] [com.apple.WebKit:Process] 0x11328c200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:33:15.782 Df Safari[10240:86f3] [com.apple.WebKit:Process] 0x11328c200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:33:15.782 Df Safari[10240:8768] [com.apple.WebKit:ProcessSuspension] 0x1131c42a0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=10691
+2026-12-26 17:33:15.785 Df Safari[10240:8768] [com.apple.WebKit:ProcessSuspension] 0x1131c42a0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=10691
+2026-12-26 17:33:15.797 Df com.apple.WebKit.GPU[10691:8bde] (WebKit) 0x12203c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:33:15.823 Df com.apple.WebKit.GPU[10691:8bde] [com.apple.WebKit:Process] 0x12203c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:33:15.831 E  com.apple.WebKit.GPU[10691:8bde] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x660138000
+2026-12-26 17:33:15.831 E  com.apple.WebKit.GPU[10691:8bde] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:33:15.863 F  com.apple.WebKit.GPU[10691:8bde] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:33:15.876 Df com.apple.WebKit.GPU[10691:8bde] [com.apple.WebKit:Process] 0x12203c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:33:15.928 E  com.apple.WebKit.GPU[10691:8bde] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x66034c040> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:33:16.026 Sd com.apple.WebKit.GPU[10691:0] (WebKit) GPUProcess state
 {
     "RemoteRenderingBackend states" =     {
         2 =         {
         };
     };
 }
-2026-12-26 17:31:33.531 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(671)
-2026-12-26 17:31:43.820 Df com.apple.WebKit.GPU[5955:5cd2] [com.apple.WebKit:Process] GPUProcess::lowMemoryHandler: critical=0, synchronous=0
-2026-12-26 17:31:43.820 Df com.apple.WebKit.GPU[5955:5cd2] [com.apple.WebKit:Process] GPUProcess::tryExitIfUnused: GPUProcess is exiting because we are under memory pressure and the process is no longer useful.
-2026-12-26 17:31:43.820 Df Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11825c200 - GPUProcessProxy::processIsReadyToExit:
-2026-12-26 17:31:43.821 E  Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11825c200 - GPUProcessProxy::gpuProcessExited: reason=IdleExit
-2026-12-26 17:31:43.821 Df Safari[4763:4f9a] [com.apple.WebKit:Process] 0x6eb37c708 - WebProcessPool::gpuProcessDidExit: PID=5955, reason=IdleExit
-2026-12-26 17:31:43.821 E  Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11809c0c0 - [PID=4838] WebProcessProxy::gpuProcessExited: reason=IdleExit
-2026-12-26 17:31:43.825 Df Safari[4763:5086] [com.apple.WebKit:ProcessSuspension] 0x1181c0300 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Background Assertion' for process with PID=5955
-2026-12-26 17:31:43.827 Df Safari[4763:5086] [com.apple.WebKit:ProcessSuspension] 0x1181c0300 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Background Assertion' for process with PID=5955
-2026-12-26 17:31:43.827 Df Safari[4763:4f9a] [com.apple.WebKit:ProcessSuspension] 0x1181c0240 - ~ProcessAssertion: Releasing process assertion 'GPUProcess Foreground Assertion' for process with PID=5955
-2026-12-26 17:31:43.827 Df Safari[4763:4f9a] [com.apple.WebKit:ProcessSuspension] 0x1181c0300 - ~ProcessAssertion: Releasing process assertion 'GPUProcess Background Assertion' for process with PID=5955
-2026-12-26 17:31:43.858 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=236] RemoteImageBufferProxy::ensureBackendCreated - waitForAndDispatchImmediately returned error: AttemptingToWaitOnClosedConnection
-2026-12-26 17:31:43.858 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=236] RemoteRenderingBackendProxy::didBecomeUnresponsive
-2026-12-26 17:31:44.003 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=236] RemoteRenderingBackendProxy::connection() - waitForAndDispatchImmediately returned error: AttemptingToWaitOnClosedConnection
-2026-12-26 17:31:44.003 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=236] RemoteRenderingBackendProxy::didBecomeUnresponsive
-2026-12-26 17:31:44.003 E  com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:Process] 0x12505d5e0 - GPUProcessConnection::didClose
-2026-12-26 17:31:44.037 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:Process] GPUProcessConnection::create(865)
-2026-12-26 17:31:44.045 Df Safari[4763:4f9a] [com.apple.WebKit:ProcessSuspension] 0x11825c200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:31:44.218 Df Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11825c200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:31:44.218 Df Safari[4763:4f9a] [com.apple.WebKit:Process] 0x11825c200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:31:44.218 Df Safari[4763:5086] [com.apple.WebKit:ProcessSuspension] 0x1181c0240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=6564
-2026-12-26 17:31:44.224 Df Safari[4763:5086] [com.apple.WebKit:ProcessSuspension] 0x1181c0240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=6564
-2026-12-26 17:31:44.231 Df com.apple.WebKit.GPU[6564:62be] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:31:44.281 Df com.apple.WebKit.GPU[6564:62be] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:31:44.314 E  com.apple.WebKit.GPU[6564:62be] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x51e17c000
-2026-12-26 17:31:44.314 E  com.apple.WebKit.GPU[6564:62be] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:31:44.327 Df com.apple.WebKit.GPU[6564:62be] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:31:44.435 E  com.apple.WebKit.GPU[6564:62be] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x51e218580> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:31:44.500 F  com.apple.WebKit.GPU[6564:62be] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:31:44.605 Sd com.apple.WebKit.GPU[6564:0] (WebKit) GPUProcess state
+2026-12-26 17:33:16.090 Df com.apple.WebKit.WebContent[10320:87c8] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(230)
+2026-12-26 17:33:16.682 E  com.apple.WebKit.GPU[10691:8c4d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:17.686 E  com.apple.WebKit.GPU[10691:8c4d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:17.767 E  com.apple.WebKit.GPU[10691:8c4d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:17.838 E  com.apple.WebKit.GPU[10691:8c4d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:20.571 E  com.apple.WebKit.GPU[10691:8c4d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:21.430 E  com.apple.WebKit.GPU[10691:8c4d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:21.554 E  com.apple.WebKit.GPU[10691:8c4d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:22.097 Df Safari[10240:87cd] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:33:24.487 E  com.apple.WebKit.GPU[10691:8c4d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:25.401 E  com.apple.WebKit.GPU[10691:8c4d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:25.533 E  com.apple.WebKit.GPU[10691:8c4d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:25.603 E  com.apple.WebKit.GPU[10691:8c4d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:31.543 E  com.apple.WebKit.WebContent[10320:8836] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:33:31.543 E  com.apple.WebKit.WebContent[10320:87c8] [com.apple.WebKit:Process] 0x123b96ae0 - GPUProcessConnection::didClose
+2026-12-26 17:33:39.072 E  Safari[11604:96b5] [com.apple.Safari:WebKit2Callbacks] Page (pid: 11631) did become unresponsive
+2026-12-26 17:33:39.072 E  Safari[11604:96b5] [com.apple.WebKit:Process] 0x1130980c0 - [PID=11631] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:33:39.072 E  Safari[11604:96b5] [com.apple.WebKit:Process] 0x6672bd018 - [pageProxyID=34, webPageID=35, PID=11631] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:33:40.851 Df com.apple.WebKit.WebContent[11631:9735] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] Created rendering backend for pageProxyID=34, webPageID=35
+2026-12-26 17:33:40.851 Df com.apple.WebKit.WebContent[11631:9735] [com.apple.WebKit:Process] GPUProcessConnection::create(240)
+2026-12-26 17:33:40.852 Df Safari[11604:96b5] [com.apple.WebKit:ProcessSuspension] 0x113268200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:33:40.990 Df Safari[11604:96b5] [com.apple.WebKit:Process] 0x113268200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:33:40.990 Df Safari[11604:96b5] [com.apple.WebKit:Process] 0x113268200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:33:40.991 Df Safari[11604:973c] [com.apple.WebKit:ProcessSuspension] 0x1131b82a0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=11835
+2026-12-26 17:33:40.997 Df Safari[11604:973c] [com.apple.WebKit:ProcessSuspension] 0x1131b82a0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=11835
+2026-12-26 17:33:41.006 Df com.apple.WebKit.GPU[11835:99d5] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:33:41.037 Df com.apple.WebKit.GPU[11835:99d5] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:33:41.045 E  com.apple.WebKit.GPU[11835:99d5] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xa0013c000
+2026-12-26 17:33:41.045 E  com.apple.WebKit.GPU[11835:99d5] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:33:41.076 F  com.apple.WebKit.GPU[11835:99d5] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:33:41.093 Df com.apple.WebKit.GPU[11835:99d5] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:33:41.149 E  com.apple.WebKit.GPU[11835:99d5] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xa00308020> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:33:41.311 Df com.apple.WebKit.WebContent[11631:9735] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(240)
+2026-12-26 17:33:42.040 E  com.apple.WebKit.GPU[11835:99f8] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:42.172 E  com.apple.WebKit.GPU[11835:99da] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:33:45.749 E  com.apple.WebKit.GPU[11835:99f8] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:45.891 E  com.apple.WebKit.GPU[11835:99da] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:33:49.501 E  com.apple.WebKit.GPU[11835:99f8] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:33:49.718 E  com.apple.WebKit.GPU[11835:99da] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:33:49.784 Df Safari[11604:970b] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:34:20.051 E  Safari[13353:ab85] [com.apple.Safari:WebKit2Callbacks] Page (pid: 13455) did become unresponsive
+2026-12-26 17:34:20.051 E  Safari[13353:ab85] [com.apple.WebKit:Process] 0x1150980c0 - [PID=13455] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:34:20.051 E  Safari[13353:ab85] [com.apple.WebKit:Process] 0x81d454818 - [pageProxyID=29, webPageID=30, PID=13455] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:34:22.021 Df com.apple.WebKit.WebContent[13455:ac95] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:34:22.021 Df com.apple.WebKit.WebContent[13455:ac95] [com.apple.WebKit:Process] GPUProcessConnection::create(240)
+2026-12-26 17:34:22.023 Df Safari[13353:ab85] [com.apple.WebKit:ProcessSuspension] 0x115270200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:34:22.138 Df Safari[13353:ab85] [com.apple.WebKit:Process] 0x115270200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:34:22.138 Df Safari[13353:ab85] [com.apple.WebKit:Process] 0x115270200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:34:22.138 Df Safari[13353:aca3] [com.apple.WebKit:ProcessSuspension] 0x1151b4240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=13799
+2026-12-26 17:34:22.141 Df Safari[13353:aca3] [com.apple.WebKit:ProcessSuspension] 0x1151b4240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=13799
+2026-12-26 17:34:22.150 Df com.apple.WebKit.GPU[13799:b073] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:34:22.179 Df com.apple.WebKit.GPU[13799:b073] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:34:22.191 E  com.apple.WebKit.GPU[13799:b073] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x6bc150000
+2026-12-26 17:34:22.191 E  com.apple.WebKit.GPU[13799:b073] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:34:22.218 F  com.apple.WebKit.GPU[13799:b073] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:34:22.234 Df com.apple.WebKit.GPU[13799:b073] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:34:22.296 E  com.apple.WebKit.GPU[13799:b073] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x6bc2ec3e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:34:22.453 Df com.apple.WebKit.WebContent[13455:ac95] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(240)
+2026-12-26 17:34:23.146 E  com.apple.WebKit.GPU[13799:b0b7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:23.960 E  com.apple.WebKit.GPU[13799:b0b7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:24.272 E  com.apple.WebKit.GPU[13799:b0b7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:24.285 E  com.apple.WebKit.GPU[13799:b0b7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:24.352 E  com.apple.WebKit.GPU[13799:b0b7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:24.381 E  com.apple.WebKit.GPU[13799:b0b7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:27.058 E  com.apple.WebKit.GPU[13799:b0b7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:28.004 E  com.apple.WebKit.GPU[13799:b0b7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:30.278 Df Safari[13353:aca3] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:34:30.977 E  com.apple.WebKit.GPU[13799:b0b7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:31.799 E  com.apple.WebKit.GPU[13799:b0b7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:31.924 E  com.apple.WebKit.GPU[13799:b0b7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:38.070 E  com.apple.WebKit.WebContent[13455:acf5] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:34:38.070 F  com.apple.WebKit.WebContent[13455:acf5] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:34:45.443 E  Safari[15120:bfe7] [com.apple.Safari:WebKit2Callbacks] Page (pid: 15143) did become unresponsive
+2026-12-26 17:34:45.444 E  Safari[15120:bfe7] [com.apple.WebKit:Process] 0x1170980c0 - [PID=15143] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:34:45.444 E  Safari[15120:bfe7] [com.apple.WebKit:Process] 0xc6b424818 - [pageProxyID=29, webPageID=30, PID=15143] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:34:46.887 Df com.apple.WebKit.WebContent[15143:c036] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=225] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:34:46.887 Df com.apple.WebKit.WebContent[15143:c036] [com.apple.WebKit:Process] GPUProcessConnection::create(230)
+2026-12-26 17:34:46.889 Df Safari[15120:bfe7] [com.apple.WebKit:ProcessSuspension] 0x117280200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:34:47.036 Df Safari[15120:bfe7] [com.apple.WebKit:Process] 0x117280200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:34:47.036 Df Safari[15120:bfe7] [com.apple.WebKit:Process] 0x117280200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:34:47.036 Df Safari[15120:c03c] [com.apple.WebKit:ProcessSuspension] 0x1171f00c0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=15432
+2026-12-26 17:34:47.039 Df Safari[15120:c03c] [com.apple.WebKit:ProcessSuspension] 0x1171f00c0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=15432
+2026-12-26 17:34:47.053 Df com.apple.WebKit.GPU[15432:c36a] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:34:47.082 Df com.apple.WebKit.GPU[15432:c36a] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:34:47.094 E  com.apple.WebKit.GPU[15432:c36a] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x95418c000
+2026-12-26 17:34:47.094 E  com.apple.WebKit.GPU[15432:c36a] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:34:47.122 F  com.apple.WebKit.GPU[15432:c36a] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:34:47.138 Df com.apple.WebKit.GPU[15432:c36a] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:34:47.209 E  com.apple.WebKit.GPU[15432:c36a] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x95439c3e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:34:47.367 Df com.apple.WebKit.WebContent[15143:c036] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(230)
+2026-12-26 17:34:48.037 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:49.007 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:51.360 Df Safari[15120:c03e] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:34:52.016 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:52.673 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:52.966 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:52.990 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:53.016 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:53.149 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:55.886 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:56.566 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:34:56.683 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:35:10.517 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:35:11.042 E  com.apple.WebKit.GPU[15432:c39f] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:35:19.176 E  com.apple.WebKit.WebContent[15143:c079] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:35:19.176 F  com.apple.WebKit.WebContent[15143:c079] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:35:27.130 E  Safari[17164:d798] [com.apple.Safari:WebKit2Callbacks] Page (pid: 17186) did become unresponsive
+2026-12-26 17:35:27.130 E  Safari[17164:d798] [com.apple.WebKit:Process] 0x1170980c0 - [PID=17186] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:35:27.130 E  Safari[17164:d798] [com.apple.WebKit:Process] 0xbf738d018 - [pageProxyID=29, webPageID=30, PID=17186] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:35:29.802 Df com.apple.WebKit.WebContent[17186:d7f0] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:35:29.802 Df com.apple.WebKit.WebContent[17186:d7f0] [com.apple.WebKit:Process] GPUProcessConnection::create(240)
+2026-12-26 17:35:29.806 Df Safari[17164:d798] [com.apple.WebKit:ProcessSuspension] 0x117268200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:35:29.951 Df Safari[17164:d798] [com.apple.WebKit:Process] 0x117268200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:35:29.951 Df Safari[17164:d798] [com.apple.WebKit:Process] 0x117268200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:35:29.951 Df Safari[17164:d7f3] [com.apple.WebKit:ProcessSuspension] 0x1171e40c0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=17494
+2026-12-26 17:35:29.955 Df Safari[17164:d7f3] [com.apple.WebKit:ProcessSuspension] 0x1171e40c0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=17494
+2026-12-26 17:35:29.969 Df com.apple.WebKit.GPU[17494:dba6] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:35:29.993 Df com.apple.WebKit.GPU[17494:dba6] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:35:30.004 E  com.apple.WebKit.GPU[17494:dba6] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x7781b4000
+2026-12-26 17:35:30.004 E  com.apple.WebKit.GPU[17494:dba6] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:35:30.031 F  com.apple.WebKit.GPU[17494:dba6] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:35:30.046 Df com.apple.WebKit.GPU[17494:dba6] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:35:30.119 E  com.apple.WebKit.GPU[17494:dba6] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x778374040> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:35:30.249 Sd com.apple.WebKit.GPU[17494:0] (WebKit) GPUProcess state
 {
     "RemoteRenderingBackend states" =     {
         2 =         {
         };
     };
 }
-2026-12-26 17:31:44.633 Df com.apple.WebKit.WebContent[4838:50ad] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(865)
-2026-12-26 17:31:44.787 Df com.apple.WebKit.GPU[6564:62be] [com.apple.WebKit:Process] GPUProcess::lowMemoryHandler: critical=0, synchronous=0
-2026-12-26 17:31:59.187 Df Safari[7000:6a78] [com.apple.CFNetwork:Default] Task <524DB9C6-FDF0-45F2-821C-470CFCD2246D>.<1> resuming, timeouts(31536000.0, 604800.0) qos(0x15) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
-2026-12-26 17:32:02.429 E  Safari[7000:6854] [com.apple.Safari:WebKit2Callbacks] Page (pid: 7210) did become unresponsive
-2026-12-26 17:32:02.430 E  Safari[7000:6854] [com.apple.WebKit:Process] 0x1150900c0 - [PID=7210] WebProcessProxy::didBecomeUnresponsive:
-2026-12-26 17:32:02.430 E  Safari[7000:6854] [com.apple.WebKit:Process] 0xc15358818 - [pageProxyID=29, webPageID=30, PID=7210] WebPageProxy::processDidBecomeUnresponsive:
-2026-12-26 17:32:05.415 Df com.apple.WebKit.WebContent[7210:6a5c] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=339] Created rendering backend for pageProxyID=29, webPageID=30
-2026-12-26 17:32:05.415 Df com.apple.WebKit.WebContent[7210:6a5c] [com.apple.WebKit:Process] GPUProcessConnection::create(344)
-2026-12-26 17:32:05.417 Df Safari[7000:6854] [com.apple.WebKit:ProcessSuspension] 0x11528c200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:32:05.536 Df Safari[7000:6854] [com.apple.WebKit:Process] 0x11528c200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:32:05.537 Df Safari[7000:6854] [com.apple.WebKit:Process] 0x11528c200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:32:05.537 Df Safari[7000:6a78] [com.apple.WebKit:ProcessSuspension] 0x1151b4240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=7323
-2026-12-26 17:32:05.550 Df Safari[7000:6a78] [com.apple.WebKit:ProcessSuspension] 0x1151b4240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=7323
-2026-12-26 17:32:05.553 Df com.apple.WebKit.GPU[7323:6c54] (WebKit) 0x12303c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:32:05.580 Df com.apple.WebKit.GPU[7323:6c54] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:32:05.589 E  com.apple.WebKit.GPU[7323:6c54] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x8e0158000
-2026-12-26 17:32:05.589 E  com.apple.WebKit.GPU[7323:6c54] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:32:05.617 F  com.apple.WebKit.GPU[7323:6c54] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:32:05.628 Df com.apple.WebKit.GPU[7323:6c54] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:32:05.685 E  com.apple.WebKit.GPU[7323:6c54] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x8e01cc140> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:32:06.460 E  com.apple.WebKit.GPU[7323:6c7a] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:32:06.476 E  com.apple.WebKit.GPU[7323:6c5a] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:32:06.523 Df com.apple.WebKit.WebContent[7210:6a5c] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(344)
-2026-12-26 17:32:17.993 E  com.apple.WebKit.GPU[7323:6c7a] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:32:29.650 Df Safari[7000:6a6f] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
-2026-12-26 17:32:32.808 E  com.apple.WebKit.WebContent[7210:6a9d] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
-2026-12-26 17:32:32.808 F  com.apple.WebKit.WebContent[7210:6a9d] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
-2026-12-26 17:32:32.816 Df com.apple.WebKit.GPU[7323:6c54] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::removeGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:32:32.891 E  com.apple.WebKit.WebContent[7287:6bf6] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
-2026-12-26 17:32:32.891 F  com.apple.WebKit.WebContent[7287:6bf6] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
-2026-12-26 17:32:36.445 Df Safari[9266:8165] [com.apple.CFNetwork:Default] Task <3731B6E4-62D5-4EDA-AC77-450BF6EB441C>.<1> resuming, timeouts(31536000.0, 604800.0) qos(0x15) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
-2026-12-26 17:32:40.234 E  Safari[9266:80f7] [com.apple.Safari:WebKit2Callbacks] Page (pid: 9295) did become unresponsive
-2026-12-26 17:32:40.235 E  Safari[9266:80f7] [com.apple.WebKit:Process] 0x11609c0c0 - [PID=9295] WebProcessProxy::didBecomeUnresponsive:
-2026-12-26 17:32:40.235 E  Safari[9266:80f7] [com.apple.WebKit:Process] 0x5b73c5018 - [pageProxyID=29, webPageID=30, PID=9295] WebPageProxy::processDidBecomeUnresponsive:
-2026-12-26 17:32:41.822 Df com.apple.WebKit.WebContent[9295:8159] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] Created rendering backend for pageProxyID=29, webPageID=30
-2026-12-26 17:32:41.822 Df com.apple.WebKit.WebContent[9295:8159] [com.apple.WebKit:Process] GPUProcessConnection::create(240)
-2026-12-26 17:32:41.824 Df Safari[9266:80f7] [com.apple.WebKit:ProcessSuspension] 0x116258200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:32:41.952 Df Safari[9266:80f7] [com.apple.WebKit:Process] 0x116258200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:32:41.952 Df Safari[9266:80f7] [com.apple.WebKit:Process] 0x116258200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:32:41.952 Df Safari[9266:8163] [com.apple.WebKit:ProcessSuspension] 0x1161e40c0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=9739
-2026-12-26 17:32:41.953 Df Safari[9266:8163] [com.apple.WebKit:ProcessSuspension] 0x1161e40c0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=9739
-2026-12-26 17:32:41.964 Df com.apple.WebKit.GPU[9739:85b3] (WebKit) 0x12603c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:32:41.989 Df com.apple.WebKit.GPU[9739:85b3] [com.apple.WebKit:Process] 0x12603c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:32:42.006 E  com.apple.WebKit.GPU[9739:85b3] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x8801942a0
-2026-12-26 17:32:42.006 E  com.apple.WebKit.GPU[9739:85b3] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:32:42.035 F  com.apple.WebKit.GPU[9739:85b3] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:32:42.047 Df com.apple.WebKit.GPU[9739:85b3] [com.apple.WebKit:Process] 0x12603c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:32:42.113 E  com.apple.WebKit.GPU[9739:85b3] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x880240140> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:32:42.198 Sd com.apple.WebKit.GPU[9739:0] (WebKit) GPUProcess state
+2026-12-26 17:35:30.330 Df com.apple.WebKit.WebContent[17186:d7f0] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(240)
+2026-12-26 17:35:31.081 E  com.apple.WebKit.GPU[17494:dbea] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:35:31.086 E  com.apple.WebKit.GPU[17494:dbac] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:35:31.214 E  com.apple.WebKit.GPU[17494:dbb1] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:35:34.855 E  com.apple.WebKit.GPU[17494:dbea] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:35:35.166 E  com.apple.WebKit.GPU[17494:dbad] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:35:37.095 Df Safari[17164:d7e3] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:35:38.645 E  com.apple.WebKit.GPU[17494:dbea] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:35:38.900 E  com.apple.WebKit.GPU[17494:dbac] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:35:45.440 E  com.apple.WebKit.WebContent[17186:d83f] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:35:45.440 F  com.apple.WebKit.WebContent[17186:d83f] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:35:53.193 E  Safari[18946:ebc5] [com.apple.Safari:WebKit2Callbacks] Page (pid: 18973) did become unresponsive
+2026-12-26 17:35:53.193 E  Safari[18946:ebc5] [com.apple.WebKit:Process] 0x11709c0c0 - [PID=18973] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:35:53.193 E  Safari[18946:ebc5] [com.apple.WebKit:Process] 0x57f424818 - [pageProxyID=29, webPageID=30, PID=18973] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:35:54.799 Df com.apple.WebKit.WebContent[18973:ec21] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=225] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:35:54.799 Df com.apple.WebKit.WebContent[18973:ec21] [com.apple.WebKit:Process] GPUProcessConnection::create(230)
+2026-12-26 17:35:54.800 Df Safari[18946:ebc5] [com.apple.WebKit:ProcessSuspension] 0x117294200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:35:54.924 Df Safari[18946:ebc5] [com.apple.WebKit:Process] 0x117294200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:35:54.924 Df Safari[18946:ebc5] [com.apple.WebKit:Process] 0x117294200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:35:54.926 Df Safari[18946:ec02] [com.apple.WebKit:ProcessSuspension] 0x1171ac2a0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=19296
+2026-12-26 17:35:54.929 Df Safari[18946:ec02] [com.apple.WebKit:ProcessSuspension] 0x1171ac2a0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=19296
+2026-12-26 17:35:54.938 Df com.apple.WebKit.GPU[19296:efc3] (WebKit) 0x12603c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:35:54.961 Df com.apple.WebKit.GPU[19296:efc3] [com.apple.WebKit:Process] 0x12603c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:35:54.970 E  com.apple.WebKit.GPU[19296:efc3] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x726120000
+2026-12-26 17:35:54.970 E  com.apple.WebKit.GPU[19296:efc3] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:35:55.002 F  com.apple.WebKit.GPU[19296:efc3] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:35:55.017 Df com.apple.WebKit.GPU[19296:efc3] [com.apple.WebKit:Process] 0x12603c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:35:55.076 E  com.apple.WebKit.GPU[19296:efc3] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x7262dc3e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:35:55.222 Df com.apple.WebKit.WebContent[18973:ec21] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(230)
+2026-12-26 17:35:55.751 E  com.apple.WebKit.GPU[19296:effd] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:35:56.941 E  com.apple.WebKit.GPU[19296:effd] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:35:57.027 E  com.apple.WebKit.GPU[19296:effd] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:35:59.626 E  com.apple.WebKit.GPU[19296:effd] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:00.027 E  com.apple.WebKit.GPU[19296:effd] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:00.869 E  com.apple.WebKit.GPU[19296:effd] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:00.963 E  com.apple.WebKit.GPU[19296:effd] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:00.970 E  com.apple.WebKit.GPU[19296:effd] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:01.093 Df Safari[18946:ec02] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:36:03.544 E  com.apple.WebKit.GPU[19296:effd] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:04.286 E  com.apple.WebKit.GPU[19296:effd] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:11.381 E  com.apple.WebKit.GPU[19296:efcb] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:36:11.381 F  com.apple.WebKit.GPU[19296:efcb] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:36:11.381 E  com.apple.WebKit.WebContent[18973:f04a] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:36:11.381 F  com.apple.WebKit.WebContent[18973:f04a] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:36:18.686 E  Safari[20112:f9e2] [com.apple.Safari:WebKit2Callbacks] Page (pid: 20222) did become unresponsive
+2026-12-26 17:36:18.686 E  Safari[20112:f9e2] [com.apple.WebKit:Process] 0x1160900c0 - [PID=20222] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:36:18.686 E  Safari[20112:f9e2] [com.apple.WebKit:Process] 0x81d3f4818 - [pageProxyID=29, webPageID=30, PID=20222] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:36:19.747 Df com.apple.WebKit.WebContent[20222:faf9] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:36:19.747 Df com.apple.WebKit.WebContent[20222:faf9] [com.apple.WebKit:Process] GPUProcessConnection::create(240)
+2026-12-26 17:36:19.748 Df Safari[20112:f9e2] [com.apple.WebKit:ProcessSuspension] 0x11626c200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:36:19.852 Df Safari[20112:f9e2] [com.apple.WebKit:Process] 0x11626c200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:36:19.852 Df Safari[20112:f9e2] [com.apple.WebKit:Process] 0x11626c200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:36:19.852 Df Safari[20112:faff] [com.apple.WebKit:ProcessSuspension] 0x1161b8240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=20455
+2026-12-26 17:36:19.857 Df Safari[20112:faff] [com.apple.WebKit:ProcessSuspension] 0x1161b8240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=20455
+2026-12-26 17:36:19.865 Df com.apple.WebKit.GPU[20455:fdbe] (WebKit) 0x12503c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:36:19.888 Df com.apple.WebKit.GPU[20455:fdbe] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:36:19.899 E  com.apple.WebKit.GPU[20455:fdbe] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x560148000
+2026-12-26 17:36:19.899 E  com.apple.WebKit.GPU[20455:fdbe] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:36:19.920 F  com.apple.WebKit.GPU[20455:fdbe] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:36:19.928 Df com.apple.WebKit.GPU[20455:fdbe] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:36:19.963 E  com.apple.WebKit.GPU[20455:fdbe] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x56038c3e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:36:20.135 Df com.apple.WebKit.WebContent[20222:faf9] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(240)
+2026-12-26 17:36:20.752 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:21.596 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:21.905 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:21.944 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:22.024 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:24.520 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:25.172 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:25.208 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:25.225 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:25.243 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:25.256 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:25.267 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:25.287 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:26.046 Df Safari[20112:faeb] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:36:28.486 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:29.239 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:29.449 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:29.570 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:29.593 E  com.apple.WebKit.GPU[20455:fde1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:35.622 Df com.apple.WebKit.GPU[20455:fdbe] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::removeGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:36:42.987 E  Safari[21350:10965] [com.apple.Safari:WebKit2Callbacks] Page (pid: 21440) did become unresponsive
+2026-12-26 17:36:42.987 E  Safari[21350:10965] [com.apple.WebKit:Process] 0x1170940c0 - [PID=21440] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:36:42.987 E  Safari[21350:10965] [com.apple.WebKit:Process] 0x9b5305018 - [pageProxyID=29, webPageID=30, PID=21440] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:36:44.490 Df com.apple.WebKit.WebContent[21440:10a62] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:36:44.490 Df com.apple.WebKit.WebContent[21440:10a62] [com.apple.WebKit:Process] GPUProcessConnection::create(240)
+2026-12-26 17:36:44.491 Df Safari[21350:10965] [com.apple.WebKit:ProcessSuspension] 0x11727c200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:36:44.607 Df Safari[21350:10965] [com.apple.WebKit:Process] 0x11727c200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:36:44.607 Df Safari[21350:10965] [com.apple.WebKit:Process] 0x11727c200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:36:44.607 Df Safari[21350:10a67] [com.apple.WebKit:ProcessSuspension] 0x1171e4240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=21636
+2026-12-26 17:36:44.614 Df Safari[21350:10a67] [com.apple.WebKit:ProcessSuspension] 0x1171e4240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=21636
+2026-12-26 17:36:44.623 Df com.apple.WebKit.GPU[21636:10da9] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:36:44.649 Df com.apple.WebKit.GPU[21636:10da9] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:36:44.656 E  com.apple.WebKit.GPU[21636:10da9] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xa46168000
+2026-12-26 17:36:44.656 E  com.apple.WebKit.GPU[21636:10da9] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:36:44.679 F  com.apple.WebKit.GPU[21636:10da9] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:36:44.690 Df com.apple.WebKit.GPU[21636:10da9] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:36:44.734 E  com.apple.WebKit.GPU[21636:10da9] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xa46370040> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:36:44.875 Df com.apple.WebKit.WebContent[21440:10a62] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(240)
+2026-12-26 17:36:45.602 E  com.apple.WebKit.GPU[21636:10de7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:45.608 E  com.apple.WebKit.GPU[21636:10de9] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:36:46.449 E  com.apple.WebKit.GPU[21636:10de9] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:36:49.260 E  com.apple.WebKit.GPU[21636:10de7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:49.545 E  com.apple.WebKit.GPU[21636:10dc2] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:36:49.997 Df Safari[21350:10a44] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:36:52.857 E  com.apple.WebKit.GPU[21636:10de7] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:36:53.101 E  com.apple.WebKit.GPU[21636:10dc4] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
+2026-12-26 17:37:00.544 E  com.apple.WebKit.GPU[21636:10dc4] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:37:00.544 F  com.apple.WebKit.GPU[21636:10dc4] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:37:00.546 E  com.apple.WebKit.WebContent[21440:10b05] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:37:00.546 F  com.apple.WebKit.WebContent[21440:10b05] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:37:04.873 E  Safari[23344:12030] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 17:37:05.157 E  Safari[23344:12030] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
+2026-12-26 17:37:05.578 Df com.apple.WebKit.WebContent[23423:12100] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=275] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:37:05.579 Df com.apple.WebKit.WebContent[23423:12100] [com.apple.WebKit:Process] GPUProcessConnection::create(280)
+2026-12-26 17:37:05.580 Df Safari[23344:12030] [com.apple.WebKit:ProcessSuspension] 0x1142e0200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:37:05.707 Df Safari[23344:12030] [com.apple.WebKit:Process] 0x1142e0200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:37:05.707 Df Safari[23344:12030] [com.apple.WebKit:Process] 0x1142e0200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:37:05.707 Df Safari[23344:12105] [com.apple.WebKit:ProcessSuspension] 0x1142dc180 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=23448
+2026-12-26 17:37:05.711 Df Safari[23344:12105] [com.apple.WebKit:ProcessSuspension] 0x1142dc180 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=23448
+2026-12-26 17:37:05.719 Df com.apple.WebKit.GPU[23448:12198] (WebKit) 0x12203c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:37:05.744 Df com.apple.WebKit.GPU[23448:12198] [com.apple.WebKit:Process] 0x12203c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:37:05.755 E  com.apple.WebKit.GPU[23448:12198] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x7a01b0000
+2026-12-26 17:37:05.755 E  com.apple.WebKit.GPU[23448:12198] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:37:05.790 F  com.apple.WebKit.GPU[23448:12198] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:37:05.807 Df com.apple.WebKit.GPU[23448:12198] [com.apple.WebKit:Process] 0x12203c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:37:05.903 E  com.apple.WebKit.GPU[23448:12198] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x7a03743e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:37:06.099 Df com.apple.WebKit.WebContent[23423:12100] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(280)
+2026-12-26 17:37:06.809 E  com.apple.WebKit.GPU[23448:121b5] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:07.907 E  com.apple.WebKit.GPU[23448:121b5] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:08.157 E  com.apple.WebKit.GPU[23448:121b5] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:08.274 E  com.apple.WebKit.GPU[23448:121b5] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:10.694 E  com.apple.WebKit.GPU[23448:121b5] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:10.988 E  com.apple.WebKit.GPU[23448:121b5] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:11.399 E  com.apple.WebKit.GPU[23448:121b5] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:11.522 E  com.apple.WebKit.GPU[23448:121b5] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:14.425 E  com.apple.WebKit.GPU[23448:121b5] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:14.726 E  com.apple.WebKit.GPU[23448:121b5] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:15.135 E  com.apple.WebKit.GPU[23448:121b5] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:15.255 E  com.apple.WebKit.GPU[23448:121b5] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:18.182 Df Safari[23344:12112] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:37:29.445 E  Safari[24271:12ba1] [com.apple.Safari:WebKit2Callbacks] Page (pid: 24387) did become unresponsive
+2026-12-26 17:37:29.445 E  Safari[24271:12ba1] [com.apple.WebKit:Process] 0x1170980c0 - [PID=24387] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:37:29.445 E  Safari[24271:12ba1] [com.apple.WebKit:Process] 0x67f361018 - [pageProxyID=29, webPageID=30, PID=24387] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:37:31.047 Df com.apple.WebKit.WebContent[24387:12cce] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=238] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:37:31.047 Df com.apple.WebKit.WebContent[24387:12cce] [com.apple.WebKit:Process] GPUProcessConnection::create(243)
+2026-12-26 17:37:31.048 Df Safari[24271:12ba1] [com.apple.WebKit:ProcessSuspension] 0x11728c200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:37:31.178 Df Safari[24271:12ba1] [com.apple.WebKit:Process] 0x11728c200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:37:31.178 Df Safari[24271:12ba1] [com.apple.WebKit:Process] 0x11728c200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:37:31.178 Df Safari[24271:12cb4] [com.apple.WebKit:ProcessSuspension] 0x1171dc240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=24648
+2026-12-26 17:37:31.181 Df Safari[24271:12cb4] [com.apple.WebKit:ProcessSuspension] 0x1171dc240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=24648
+2026-12-26 17:37:31.190 Df com.apple.WebKit.GPU[24648:1301d] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:37:31.212 Df com.apple.WebKit.GPU[24648:1301d] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:37:31.220 E  com.apple.WebKit.GPU[24648:1301d] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x9ec16c000
+2026-12-26 17:37:31.220 E  com.apple.WebKit.GPU[24648:1301d] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:37:31.251 F  com.apple.WebKit.GPU[24648:1301d] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:37:31.266 Df com.apple.WebKit.GPU[24648:1301d] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:37:31.339 E  com.apple.WebKit.GPU[24648:1301d] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x9ec3bc3e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:37:31.476 Df com.apple.WebKit.WebContent[24387:12cce] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(243)
+2026-12-26 17:37:32.175 E  com.apple.WebKit.GPU[24648:1305c] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:33.154 E  com.apple.WebKit.GPU[24648:1305c] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:33.195 E  com.apple.WebKit.GPU[24648:1305c] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:33.205 E  com.apple.WebKit.GPU[24648:1305c] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:33.326 E  com.apple.WebKit.GPU[24648:1305c] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:35.038 E  com.apple.WebKit.GPU[24648:1320b] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:37:35.067 E  com.apple.WebKit.GPU[24648:1320b] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:37:37.070 Df Safari[24271:12c52] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:37:37.896 E  com.apple.WebKit.GPU[24648:1320b] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:37:59.780 E  com.apple.WebKit.GPU[24648:1305c] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:59.910 E  com.apple.WebKit.GPU[24648:1305c] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:37:59.917 E  com.apple.WebKit.GPU[24648:1305c] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:38:28.302 E  com.apple.WebKit.WebContent[24387:12d15] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:38:28.302 F  com.apple.WebKit.WebContent[24387:12d15] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:38:35.912 E  Safari[28497:158c5] [com.apple.Safari:WebKit2Callbacks] Page (pid: 28543) did become unresponsive
+2026-12-26 17:38:35.912 E  Safari[28497:158c5] [com.apple.WebKit:Process] 0x11709c0c0 - [PID=28543] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:38:35.912 E  Safari[28497:158c5] [com.apple.WebKit:Process] 0x6d9421018 - [pageProxyID=29, webPageID=30, PID=28543] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:38:37.237 Df com.apple.WebKit.WebContent[28543:1595a] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=238] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:38:37.238 Df com.apple.WebKit.WebContent[28543:1595a] [com.apple.WebKit:Process] GPUProcessConnection::create(243)
+2026-12-26 17:38:37.239 Df Safari[28497:158c5] [com.apple.WebKit:ProcessSuspension] 0x117298200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:38:37.363 Df Safari[28497:158c5] [com.apple.WebKit:Process] 0x117298200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:38:37.363 Df Safari[28497:158c5] [com.apple.WebKit:Process] 0x117298200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:38:37.363 Df Safari[28497:1594e] [com.apple.WebKit:ProcessSuspension] 0x1171ec0c0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=28665
+2026-12-26 17:38:37.365 Df Safari[28497:1594e] [com.apple.WebKit:ProcessSuspension] 0x1171ec0c0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=28665
+2026-12-26 17:38:37.376 Df com.apple.WebKit.GPU[28665:15b66] (WebKit) 0x12503c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:38:37.400 Df com.apple.WebKit.GPU[28665:15b66] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:38:37.408 E  com.apple.WebKit.GPU[28665:15b66] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xb6e1882a0
+2026-12-26 17:38:37.408 E  com.apple.WebKit.GPU[28665:15b66] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:38:37.434 F  com.apple.WebKit.GPU[28665:15b66] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:38:37.443 Df com.apple.WebKit.GPU[28665:15b66] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:38:37.493 E  com.apple.WebKit.GPU[28665:15b66] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xb6e34c3e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:38:37.645 Df com.apple.WebKit.WebContent[28543:1595a] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(243)
+2026-12-26 17:38:38.178 E  com.apple.WebKit.GPU[28665:15b9e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:38:38.982 E  com.apple.WebKit.GPU[28665:15b9e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:38:39.109 E  com.apple.WebKit.GPU[28665:15b9e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:38:39.117 E  com.apple.WebKit.GPU[28665:15b9e] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:38:40.968 E  com.apple.WebKit.GPU[28665:15ef7] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:38:40.982 E  com.apple.WebKit.GPU[28665:15ef7] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:38:43.825 E  com.apple.WebKit.GPU[28665:15ef7] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:38:43.846 Df Safari[28497:1595e] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:39:35.502 E  com.apple.WebKit.WebContent[28543:159b0] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:39:35.502 F  com.apple.WebKit.WebContent[28543:159b0] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:39:43.167 E  Safari[32491:1838d] [com.apple.Safari:WebKit2Callbacks] Page (pid: 32537) did become unresponsive
+2026-12-26 17:39:43.168 E  Safari[32491:1838d] [com.apple.WebKit:Process] 0x11509c0c0 - [PID=32537] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:39:43.168 E  Safari[32491:1838d] [com.apple.WebKit:Process] 0x6592d5018 - [pageProxyID=29, webPageID=30, PID=32537] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:39:44.818 Df com.apple.WebKit.WebContent[32537:1842b] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=238] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:39:44.818 Df com.apple.WebKit.WebContent[32537:1842b] [com.apple.WebKit:Process] GPUProcessConnection::create(243)
+2026-12-26 17:39:44.819 Df Safari[32491:1838d] [com.apple.WebKit:ProcessSuspension] 0x115290200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:39:44.961 Df Safari[32491:1838d] [com.apple.WebKit:Process] 0x115290200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:39:44.961 Df Safari[32491:1838d] [com.apple.WebKit:Process] 0x115290200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:39:44.962 Df Safari[32491:18431] [com.apple.WebKit:ProcessSuspension] 0x1151d0240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=32898
+2026-12-26 17:39:44.965 Df Safari[32491:18431] [com.apple.WebKit:ProcessSuspension] 0x1151d0240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=32898
+2026-12-26 17:39:44.977 Df com.apple.WebKit.GPU[32898:187f2] (WebKit) 0x12503c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:39:45.004 Df com.apple.WebKit.GPU[32898:187f2] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:39:45.013 E  com.apple.WebKit.GPU[32898:187f2] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x92c0e8000
+2026-12-26 17:39:45.013 E  com.apple.WebKit.GPU[32898:187f2] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:39:45.043 F  com.apple.WebKit.GPU[32898:187f2] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:39:45.057 Df com.apple.WebKit.GPU[32898:187f2] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:39:45.103 E  com.apple.WebKit.GPU[32898:187f2] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x92c2dc040> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:39:45.186 Sd com.apple.WebKit.GPU[32898:0] (WebKit) GPUProcess state
 {
     "RemoteRenderingBackend states" =     {
         2 =         {
         };
     };
 }
-2026-12-26 17:32:42.247 Df com.apple.WebKit.WebContent[9295:8159] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(240)
-2026-12-26 17:32:42.861 E  com.apple.WebKit.GPU[9739:8613] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:32:42.876 E  com.apple.WebKit.GPU[9739:85cc] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:32:42.996 E  com.apple.WebKit.GPU[9739:85ce] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:32:46.424 E  com.apple.WebKit.GPU[9739:8613] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:32:46.545 E  com.apple.WebKit.GPU[9739:85d8] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:32:48.004 Df Safari[9266:8150] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
-2026-12-26 17:32:49.978 E  com.apple.WebKit.GPU[9739:8613] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:32:50.201 E  com.apple.WebKit.GPU[9739:85cc] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:33:05.002 E  Safari[11073:946c] [com.apple.Safari:WebKit2Callbacks] Page (pid: 11142) did become unresponsive
-2026-12-26 17:33:05.002 E  Safari[11073:946c] [com.apple.WebKit:Process] 0x11409c0c0 - [PID=11142] WebProcessProxy::didBecomeUnresponsive:
-2026-12-26 17:33:05.002 E  Safari[11073:946c] [com.apple.WebKit:Process] 0x7873b1018 - [pageProxyID=29, webPageID=30, PID=11142] WebPageProxy::processDidBecomeUnresponsive:
-2026-12-26 17:33:06.440 Df com.apple.WebKit.WebContent[11142:9522] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] Created rendering backend for pageProxyID=29, webPageID=30
-2026-12-26 17:33:06.440 Df com.apple.WebKit.WebContent[11142:9522] [com.apple.WebKit:Process] GPUProcessConnection::create(240)
-2026-12-26 17:33:06.441 Df Safari[11073:946c] [com.apple.WebKit:ProcessSuspension] 0x1142a4200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:33:06.565 Df Safari[11073:946c] [com.apple.WebKit:Process] 0x1142a4200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:33:06.565 Df Safari[11073:946c] [com.apple.WebKit:Process] 0x1142a4200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:33:06.565 Df Safari[11073:94ed] [com.apple.WebKit:ProcessSuspension] 0x1141b8180 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=11238
-2026-12-26 17:33:06.567 Df Safari[11073:94ed] [com.apple.WebKit:ProcessSuspension] 0x1141b8180 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=11238
-2026-12-26 17:33:06.577 Df com.apple.WebKit.GPU[11238:96b6] (WebKit) 0x12103c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:33:06.597 Df com.apple.WebKit.GPU[11238:96b6] [com.apple.WebKit:Process] 0x12103c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:33:06.609 E  com.apple.WebKit.GPU[11238:96b6] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x910170000
-2026-12-26 17:33:06.609 E  com.apple.WebKit.GPU[11238:96b6] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:33:06.643 F  com.apple.WebKit.GPU[11238:96b6] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:33:06.652 Df com.apple.WebKit.GPU[11238:96b6] [com.apple.WebKit:Process] 0x12103c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:33:06.726 E  com.apple.WebKit.GPU[11238:96b6] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x9101f4140> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:33:06.811 Sd com.apple.WebKit.GPU[11238:0] (WebKit) GPUProcess state
-{
-    "RemoteRenderingBackend states" =     {
-        2 =         {
-        };
-    };
-}
-2026-12-26 17:33:06.868 Df com.apple.WebKit.WebContent[11142:9522] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(240)
-2026-12-26 17:33:07.531 E  com.apple.WebKit.GPU[11238:96df] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:08.468 E  com.apple.WebKit.GPU[11238:96df] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:08.540 E  com.apple.WebKit.GPU[11238:96df] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:11.384 E  com.apple.WebKit.GPU[11238:96df] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:12.373 E  com.apple.WebKit.GPU[11238:96df] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:15.218 E  com.apple.WebKit.GPU[11238:96df] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:15.969 E  com.apple.WebKit.GPU[11238:96df] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:16.091 E  com.apple.WebKit.GPU[11238:96df] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:16.098 E  com.apple.WebKit.GPU[11238:96df] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:22.600 E  com.apple.WebKit.WebContent[11142:9567] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
-2026-12-26 17:33:22.600 F  com.apple.WebKit.WebContent[11142:9567] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
-2026-12-26 17:33:30.082 E  Safari[12665:a61f] [com.apple.Safari:WebKit2Callbacks] Page (pid: 12713) did become unresponsive
-2026-12-26 17:33:30.082 E  Safari[12665:a61f] [com.apple.WebKit:Process] 0x1150980c0 - [PID=12713] WebProcessProxy::didBecomeUnresponsive:
-2026-12-26 17:33:30.082 E  Safari[12665:a61f] [com.apple.WebKit:Process] 0x5272c5018 - [pageProxyID=29, webPageID=30, PID=12713] WebPageProxy::processDidBecomeUnresponsive:
-2026-12-26 17:33:32.006 Df com.apple.WebKit.WebContent[12713:a6ac] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=236] Created rendering backend for pageProxyID=29, webPageID=30
-2026-12-26 17:33:32.006 Df com.apple.WebKit.WebContent[12713:a6ac] [com.apple.WebKit:Process] GPUProcessConnection::create(241)
-2026-12-26 17:33:32.007 Df Safari[12665:a61f] [com.apple.WebKit:ProcessSuspension] 0x1152d0200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:33:32.111 Df Safari[12665:a61f] [com.apple.WebKit:Process] 0x1152d0200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:33:32.111 Df Safari[12665:a61f] [com.apple.WebKit:Process] 0x1152d0200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:33:32.112 Df Safari[12665:a6b8] [com.apple.WebKit:ProcessSuspension] 0x1151f4240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=13086
-2026-12-26 17:33:32.114 Df Safari[12665:a6b8] [com.apple.WebKit:ProcessSuspension] 0x1151f4240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=13086
-2026-12-26 17:33:32.126 Df com.apple.WebKit.GPU[13086:aa78] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:33:32.148 Df com.apple.WebKit.GPU[13086:aa78] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:33:32.161 E  com.apple.WebKit.GPU[13086:aa78] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x7b8120000
-2026-12-26 17:33:32.161 E  com.apple.WebKit.GPU[13086:aa78] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:33:32.192 F  com.apple.WebKit.GPU[13086:aa78] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:33:32.207 Df com.apple.WebKit.GPU[13086:aa78] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:33:32.250 E  com.apple.WebKit.GPU[13086:aa78] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x7b81ac140> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:33:32.326 Sd com.apple.WebKit.GPU[13086:0] (WebKit) GPUProcess state
-{
-    "RemoteRenderingBackend states" =     {
-        2 =         {
-        };
-    };
-}
-2026-12-26 17:33:32.378 Df com.apple.WebKit.WebContent[12713:a6ac] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(241)
-2026-12-26 17:33:32.958 E  com.apple.WebKit.GPU[13086:aab9] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:32.966 E  com.apple.WebKit.GPU[13086:aa82] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:33:33.091 E  com.apple.WebKit.GPU[13086:ab12] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:33:36.532 E  com.apple.WebKit.GPU[13086:aab9] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:36.639 E  com.apple.WebKit.GPU[13086:aa82] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:33:40.118 E  com.apple.WebKit.GPU[13086:aab9] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:40.203 E  com.apple.WebKit.GPU[13086:aa82] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:33:48.139 E  com.apple.WebKit.WebContent[12713:a9a5] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
-2026-12-26 17:33:48.139 F  com.apple.WebKit.WebContent[12713:a9a5] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
-2026-12-26 17:33:55.405 E  Safari[14340:b7a4] [com.apple.Safari:WebKit2Callbacks] Page (pid: 14409) did become unresponsive
-2026-12-26 17:33:55.405 E  Safari[14340:b7a4] [com.apple.WebKit:Process] 0x11709c0c0 - [PID=14409] WebProcessProxy::didBecomeUnresponsive:
-2026-12-26 17:33:55.405 E  Safari[14340:b7a4] [com.apple.WebKit:Process] 0x93f3d9018 - [pageProxyID=29, webPageID=30, PID=14409] WebPageProxy::processDidBecomeUnresponsive:
-2026-12-26 17:33:56.109 E  Safari[14340:b7a4] [com.apple.Safari:PerSitePreferences] Failed to set up all website policies before timeout
-2026-12-26 17:33:56.988 Df com.apple.WebKit.WebContent[14409:b842] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=338] Created rendering backend for pageProxyID=29, webPageID=30
-2026-12-26 17:33:56.989 Df com.apple.WebKit.WebContent[14409:b842] [com.apple.WebKit:Process] GPUProcessConnection::create(343)
-2026-12-26 17:33:56.990 Df Safari[14340:b7a4] [com.apple.WebKit:ProcessSuspension] 0x1172a8200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:33:57.107 Df Safari[14340:b7a4] [com.apple.WebKit:Process] 0x1172a8200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:33:57.107 Df Safari[14340:b7a4] [com.apple.WebKit:Process] 0x1172a8200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:33:57.107 Df Safari[14340:b7fc] [com.apple.WebKit:ProcessSuspension] 0x1171f4240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=14646
-2026-12-26 17:33:57.109 Df Safari[14340:b7fc] [com.apple.WebKit:ProcessSuspension] 0x1171f4240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=14646
-2026-12-26 17:33:57.121 Df com.apple.WebKit.GPU[14646:bafb] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:33:57.146 Df com.apple.WebKit.GPU[14646:bafb] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:33:57.156 E  com.apple.WebKit.GPU[14646:bafb] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x9f014c660
-2026-12-26 17:33:57.156 E  com.apple.WebKit.GPU[14646:bafb] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:33:57.178 F  com.apple.WebKit.GPU[14646:bafb] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:33:57.193 Df com.apple.WebKit.GPU[14646:bafb] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:33:57.244 E  com.apple.WebKit.GPU[14646:bafb] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x9f01c8140> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:33:57.928 E  com.apple.WebKit.GPU[14646:bb28] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:33:57.958 E  com.apple.WebKit.GPU[14646:bb07] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:33:58.004 Df com.apple.WebKit.WebContent[14409:b842] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(343)
-2026-12-26 17:34:09.762 E  com.apple.WebKit.GPU[14646:bb28] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:34:12.500 Df Safari[14340:b84c] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
-2026-12-26 17:34:34.027 E  Safari[16520:cecd] [com.apple.Safari:WebKit2Callbacks] Page (pid: 16825) did become unresponsive
-2026-12-26 17:34:34.027 E  Safari[16520:cecd] [com.apple.WebKit:Process] 0x1150940c0 - [PID=16825] WebProcessProxy::didBecomeUnresponsive:
-2026-12-26 17:34:34.027 E  Safari[16520:cecd] [com.apple.WebKit:Process] 0xa83388818 - [pageProxyID=29, webPageID=30, PID=16825] WebPageProxy::processDidBecomeUnresponsive:
-2026-12-26 17:34:36.241 Df com.apple.WebKit.WebContent[16825:d17c] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] Created rendering backend for pageProxyID=29, webPageID=30
-2026-12-26 17:34:36.241 Df com.apple.WebKit.WebContent[16825:d17c] [com.apple.WebKit:Process] GPUProcessConnection::create(240)
-2026-12-26 17:34:36.242 Df Safari[16520:cecd] [com.apple.WebKit:ProcessSuspension] 0x1152a0200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:34:36.367 Df Safari[16520:cecd] [com.apple.WebKit:Process] 0x1152a0200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:34:36.367 Df Safari[16520:cecd] [com.apple.WebKit:Process] 0x1152a0200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:34:36.367 Df Safari[16520:d184] [com.apple.WebKit:ProcessSuspension] 0x11518c120 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=17030
-2026-12-26 17:34:36.370 Df Safari[16520:d184] [com.apple.WebKit:ProcessSuspension] 0x11518c120 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=17030
-2026-12-26 17:34:36.381 Df com.apple.WebKit.GPU[17030:d401] (WebKit) 0x12503c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:34:36.407 Df com.apple.WebKit.GPU[17030:d401] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:34:36.418 E  com.apple.WebKit.GPU[17030:d401] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xcb0178000
-2026-12-26 17:34:36.418 E  com.apple.WebKit.GPU[17030:d401] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:34:36.488 F  com.apple.WebKit.GPU[17030:d401] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:34:36.501 Df com.apple.WebKit.GPU[17030:d401] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:34:36.566 E  com.apple.WebKit.GPU[17030:d401] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xcb01e8140> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:34:36.712 Df com.apple.WebKit.WebContent[16825:d17c] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(240)
-2026-12-26 17:34:37.347 E  com.apple.WebKit.GPU[17030:d430] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:34:37.360 E  com.apple.WebKit.GPU[17030:d40d] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:34:37.482 E  com.apple.WebKit.GPU[17030:d40f] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:34:40.280 Df Safari[16520:d1ab] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
-2026-12-26 17:34:41.007 E  com.apple.WebKit.GPU[17030:d430] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:34:41.137 E  com.apple.WebKit.GPU[17030:d40c] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:34:44.648 E  com.apple.WebKit.GPU[17030:d430] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:34:44.870 E  com.apple.WebKit.GPU[17030:d40c] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:34:52.634 E  com.apple.WebKit.WebContent[16825:d1c7] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
-2026-12-26 17:34:52.634 F  com.apple.WebKit.WebContent[16825:d1c7] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
-2026-12-26 17:35:00.101 E  Safari[18713:e627] [com.apple.Safari:WebKit2Callbacks] Page (pid: 18754) did become unresponsive
-2026-12-26 17:35:00.102 E  Safari[18713:e627] [com.apple.WebKit:Process] 0x1170980c0 - [PID=18754] WebProcessProxy::didBecomeUnresponsive:
-2026-12-26 17:35:00.102 E  Safari[18713:e627] [com.apple.WebKit:Process] 0x7013c0818 - [pageProxyID=29, webPageID=30, PID=18754] WebPageProxy::processDidBecomeUnresponsive:
-2026-12-26 17:35:01.555 Df com.apple.WebKit.WebContent[18754:e6a1] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=235] Created rendering backend for pageProxyID=29, webPageID=30
-2026-12-26 17:35:01.555 Df com.apple.WebKit.WebContent[18754:e6a1] [com.apple.WebKit:Process] GPUProcessConnection::create(240)
-2026-12-26 17:35:01.556 Df Safari[18713:e627] [com.apple.WebKit:ProcessSuspension] 0x117298200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:35:01.670 Df Safari[18713:e627] [com.apple.WebKit:Process] 0x117298200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:35:01.670 Df Safari[18713:e627] [com.apple.WebKit:Process] 0x117298200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:35:01.671 Df Safari[18713:e685] [com.apple.WebKit:ProcessSuspension] 0x1171e0240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=18873
-2026-12-26 17:35:01.675 Df Safari[18713:e685] [com.apple.WebKit:ProcessSuspension] 0x1171e0240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=18873
-2026-12-26 17:35:01.684 Df com.apple.WebKit.GPU[18873:e880] (WebKit) 0x12703c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:35:01.709 Df com.apple.WebKit.GPU[18873:e880] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:35:01.722 E  com.apple.WebKit.GPU[18873:e880] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xc08160000
-2026-12-26 17:35:01.722 E  com.apple.WebKit.GPU[18873:e880] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:35:01.750 F  com.apple.WebKit.GPU[18873:e880] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:35:01.761 Df com.apple.WebKit.GPU[18873:e880] [com.apple.WebKit:Process] 0x12703c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:35:01.809 E  com.apple.WebKit.GPU[18873:e880] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xc081bc140> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:35:01.889 Sd com.apple.WebKit.GPU[18873:0] (WebKit) GPUProcess state
-{
-    "RemoteRenderingBackend states" =     {
-        2 =         {
-        };
-    };
-}
-2026-12-26 17:35:01.937 Df com.apple.WebKit.WebContent[18754:e6a1] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(240)
-2026-12-26 17:35:02.553 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:03.504 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:03.652 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:06.502 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:06.903 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:07.384 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:07.504 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:10.379 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:10.753 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:10.778 Df Safari[18713:e65d] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
-2026-12-26 17:35:11.246 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:11.257 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:11.274 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:11.287 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:11.303 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:11.360 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:11.368 E  com.apple.WebKit.GPU[18873:e8a1] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:25.143 E  Safari[20036:f523] [com.apple.Safari:WebKit2Callbacks] Page (pid: 20089) did become unresponsive
-2026-12-26 17:35:25.143 E  Safari[20036:f523] [com.apple.WebKit:Process] 0x1130980c0 - [PID=20089] WebProcessProxy::didBecomeUnresponsive:
-2026-12-26 17:35:25.143 E  Safari[20036:f523] [com.apple.WebKit:Process] 0x9ef384818 - [pageProxyID=29, webPageID=30, PID=20089] WebPageProxy::processDidBecomeUnresponsive:
-2026-12-26 17:35:26.933 Df com.apple.WebKit.WebContent[20089:f5d6] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=236] Created rendering backend for pageProxyID=29, webPageID=30
-2026-12-26 17:35:26.933 Df com.apple.WebKit.WebContent[20089:f5d6] [com.apple.WebKit:Process] GPUProcessConnection::create(241)
-2026-12-26 17:35:26.934 Df Safari[20036:f523] [com.apple.WebKit:ProcessSuspension] 0x113258200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:35:27.056 Df Safari[20036:f523] [com.apple.WebKit:Process] 0x113258200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:35:27.056 Df Safari[20036:f523] [com.apple.WebKit:Process] 0x113258200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:35:27.056 Df Safari[20036:f5ca] [com.apple.WebKit:ProcessSuspension] 0x1131c0240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=20343
-2026-12-26 17:35:27.059 Df Safari[20036:f5ca] [com.apple.WebKit:ProcessSuspension] 0x1131c0240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=20343
-2026-12-26 17:35:27.069 Df com.apple.WebKit.GPU[20343:f8af] (WebKit) 0x12303c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:35:27.093 Df com.apple.WebKit.GPU[20343:f8af] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:35:27.100 E  com.apple.WebKit.GPU[20343:f8af] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x5e2134000
-2026-12-26 17:35:27.100 E  com.apple.WebKit.GPU[20343:f8af] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:35:27.135 F  com.apple.WebKit.GPU[20343:f8af] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:35:27.149 Df com.apple.WebKit.GPU[20343:f8af] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:35:27.195 E  com.apple.WebKit.GPU[20343:f8af] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x5e21dc180> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:35:27.373 Df com.apple.WebKit.WebContent[20089:f5d6] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(241)
-2026-12-26 17:35:27.996 E  com.apple.WebKit.GPU[20343:f900] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:28.008 E  com.apple.WebKit.GPU[20343:f8bc] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:35:28.114 E  com.apple.WebKit.GPU[20343:f8c1] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:35:31.556 E  com.apple.WebKit.GPU[20343:f900] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:31.660 E  com.apple.WebKit.GPU[20343:f979] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:35:35.094 E  com.apple.WebKit.GPU[20343:f900] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:35.175 E  com.apple.WebKit.GPU[20343:f979] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:35:42.862 Df Safari[20036:f5de] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
-2026-12-26 17:35:50.469 E  Safari[21793:10804] [com.apple.Safari:WebKit2Callbacks] Page (pid: 21806) did become unresponsive
-2026-12-26 17:35:50.469 E  Safari[21793:10804] [com.apple.WebKit:Process] 0x1180900c0 - [PID=21806] WebProcessProxy::didBecomeUnresponsive:
-2026-12-26 17:35:50.469 E  Safari[21793:10804] [com.apple.WebKit:Process] 0x60f340818 - [pageProxyID=29, webPageID=30, PID=21806] WebPageProxy::processDidBecomeUnresponsive:
-2026-12-26 17:35:52.023 Df com.apple.WebKit.WebContent[21806:1085a] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=338] Created rendering backend for pageProxyID=29, webPageID=30
-2026-12-26 17:35:52.023 Df com.apple.WebKit.WebContent[21806:1085a] [com.apple.WebKit:Process] GPUProcessConnection::create(343)
-2026-12-26 17:35:52.025 Df Safari[21793:10804] [com.apple.WebKit:ProcessSuspension] 0x118268200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
-2026-12-26 17:35:52.131 Df Safari[21793:10804] [com.apple.WebKit:Process] 0x118268200 - GPUProcessProxy::didFinishLaunching:
-2026-12-26 17:35:52.131 Df Safari[21793:10804] [com.apple.WebKit:Process] 0x118268200 - GPUProcessProxy::connectionWillOpen:
-2026-12-26 17:35:52.131 Df Safari[21793:10855] [com.apple.WebKit:ProcessSuspension] 0x1181682a0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=21904
-2026-12-26 17:35:52.133 Df Safari[21793:10855] [com.apple.WebKit:ProcessSuspension] 0x1181682a0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=21904
-2026-12-26 17:35:52.148 Df com.apple.WebKit.GPU[21904:10a0e] (WebKit) 0x13403c0c0 - GPUProcess::GPUProcess:
-2026-12-26 17:35:52.170 Df com.apple.WebKit.GPU[21904:10a0e] [com.apple.WebKit:Process] 0x13403c0c0 - GPUProcess::initializeGPUProcess:
-2026-12-26 17:35:52.178 E  com.apple.WebKit.GPU[21904:10a0e] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x8f81882a0
-2026-12-26 17:35:52.178 E  com.apple.WebKit.GPU[21904:10a0e] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
-2026-12-26 17:35:52.206 F  com.apple.WebKit.GPU[21904:10a0e] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
-2026-12-26 17:35:52.215 Df com.apple.WebKit.GPU[21904:10a0e] [com.apple.WebKit:Process] 0x13403c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
-2026-12-26 17:35:52.265 E  com.apple.WebKit.GPU[21904:10a0e] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x8f8224140> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-2026-12-26 17:35:52.913 E  com.apple.WebKit.GPU[21904:10a4a] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
-2026-12-26 17:35:52.926 E  com.apple.WebKit.GPU[21904:10a0f] (AppleParavirtGPUMetalIOGPUFamily) -[AppleParavirtCommandBuffer getCommandBufferBytes:]: adding another exec
-2026-12-26 17:35:52.989 Df com.apple.WebKit.WebContent[21806:1085a] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(343)
-2026-12-26 17:36:01.370 Df Safari[21793:10851] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
-2026-12-26 17:36:04.474 E  com.apple.WebKit.GPU[21904:10a4a] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:39:45.225 Df com.apple.WebKit.WebContent[32537:1842b] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(243)
+2026-12-26 17:39:45.816 E  com.apple.WebKit.GPU[32898:18822] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:39:46.768 E  com.apple.WebKit.GPU[32898:18822] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:39:47.095 E  com.apple.WebKit.GPU[32898:18822] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:39:47.153 E  com.apple.WebKit.GPU[32898:18822] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:39:47.179 E  com.apple.WebKit.GPU[32898:18822] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:39:47.247 E  com.apple.WebKit.GPU[32898:18822] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:39:47.291 E  com.apple.WebKit.GPU[32898:18822] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:39:47.309 E  com.apple.WebKit.GPU[32898:18822] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:39:47.325 E  com.apple.WebKit.GPU[32898:18822] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:39:47.340 E  com.apple.WebKit.GPU[32898:18822] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:39:48.654 E  com.apple.WebKit.GPU[32898:18822] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:39:48.981 E  com.apple.WebKit.GPU[32898:18978] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:39:48.999 E  com.apple.WebKit.GPU[32898:18978] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:39:51.200 Df Safari[32491:18417] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:39:51.728 E  com.apple.WebKit.GPU[32898:18978] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:40:38.156 E  com.apple.WebKit.WebContent[32537:1842b] [com.apple.WebKit:Process] 0x124b47720 - GPUProcessConnection::didClose
+2026-12-26 17:40:38.162 Df com.apple.WebKit.WebContent[32537:1842b] [com.apple.WebKit:Process] GPUProcessConnection::create(7650)
+2026-12-26 17:40:38.164 E  com.apple.WebKit.WebContent[32537:1847c] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:40:38.164 F  com.apple.WebKit.WebContent[32537:1847c] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:40:45.776 E  Safari[36029:1a92d] [com.apple.Safari:WebKit2Callbacks] Page (pid: 36147) did become unresponsive
+2026-12-26 17:40:45.777 E  Safari[36029:1a92d] [com.apple.WebKit:Process] 0x1150980c0 - [PID=36147] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:40:45.777 E  Safari[36029:1a92d] [com.apple.WebKit:Process] 0x65f3f4818 - [pageProxyID=29, webPageID=30, PID=36147] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:40:47.571 Df com.apple.WebKit.WebContent[36147:1aa53] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=238] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:40:47.571 Df com.apple.WebKit.WebContent[36147:1aa53] [com.apple.WebKit:Process] GPUProcessConnection::create(243)
+2026-12-26 17:40:47.573 Df Safari[36029:1a92d] [com.apple.WebKit:ProcessSuspension] 0x11527c200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:40:47.699 Df Safari[36029:1a92d] [com.apple.WebKit:Process] 0x11527c200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:40:47.699 Df Safari[36029:1a92d] [com.apple.WebKit:Process] 0x11527c200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:40:47.699 Df Safari[36029:1aa5e] [com.apple.WebKit:ProcessSuspension] 0x1151d8240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=36483
+2026-12-26 17:40:47.701 Df Safari[36029:1aa5e] [com.apple.WebKit:ProcessSuspension] 0x1151d8240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=36483
+2026-12-26 17:40:47.713 Df com.apple.WebKit.GPU[36483:1ae12] (WebKit) 0x12503c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:40:47.741 Df com.apple.WebKit.GPU[36483:1ae12] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:40:47.753 E  com.apple.WebKit.GPU[36483:1ae12] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0xaf010c000
+2026-12-26 17:40:47.753 E  com.apple.WebKit.GPU[36483:1ae12] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:40:47.782 F  com.apple.WebKit.GPU[36483:1ae12] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:40:47.796 Df com.apple.WebKit.GPU[36483:1ae12] [com.apple.WebKit:Process] 0x12503c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:40:47.853 E  com.apple.WebKit.GPU[36483:1ae12] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0xaf02b03e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:40:48.008 Df com.apple.WebKit.WebContent[36147:1aa53] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(243)
+2026-12-26 17:40:48.623 E  com.apple.WebKit.GPU[36483:1ae7a] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:40:49.571 E  com.apple.WebKit.GPU[36483:1ae7a] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:40:49.589 E  com.apple.WebKit.GPU[36483:1ae7a] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:40:49.703 E  com.apple.WebKit.GPU[36483:1ae7a] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:40:52.647 E  com.apple.WebKit.GPU[36483:1b247] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:40:52.661 E  com.apple.WebKit.GPU[36483:1b247] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:40:55.506 E  com.apple.WebKit.GPU[36483:1b247] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:40:56.560 Df Safari[36029:1aa2a] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:41:36.273 E  com.apple.WebKit.WebContent[36147:1aaa2] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:41:36.273 F  com.apple.WebKit.WebContent[36147:1aaa2] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:41:43.816 E  Safari[39336:1cc6d] [com.apple.Safari:WebKit2Callbacks] Page (pid: 39360) did become unresponsive
+2026-12-26 17:41:43.817 E  Safari[39336:1cc6d] [com.apple.WebKit:Process] 0x1130980c0 - [PID=39360] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:41:43.817 E  Safari[39336:1cc6d] [com.apple.WebKit:Process] 0x9c74b0818 - [pageProxyID=29, webPageID=30, PID=39360] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:41:45.424 Df com.apple.WebKit.WebContent[39360:1cccd] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=255] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:41:45.424 Df com.apple.WebKit.WebContent[39360:1cccd] [com.apple.WebKit:Process] GPUProcessConnection::create(260)
+2026-12-26 17:41:45.426 Df Safari[39336:1cc6d] [com.apple.WebKit:ProcessSuspension] 0x113254200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:41:45.547 Df Safari[39336:1cc6d] [com.apple.WebKit:Process] 0x113254200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:41:45.547 Df Safari[39336:1cc6d] [com.apple.WebKit:Process] 0x113254200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:41:45.548 Df Safari[39336:1cd00] [com.apple.WebKit:ProcessSuspension] 0x1131a8240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=39751
+2026-12-26 17:41:45.550 Df Safari[39336:1cd00] [com.apple.WebKit:ProcessSuspension] 0x1131a8240 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=39751
+2026-12-26 17:41:45.561 Df com.apple.WebKit.GPU[39751:1d0db] (WebKit) 0x12303c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:41:45.587 Df com.apple.WebKit.GPU[39751:1d0db] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:41:45.599 E  com.apple.WebKit.GPU[39751:1d0db] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x828140660
+2026-12-26 17:41:45.599 E  com.apple.WebKit.GPU[39751:1d0db] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:41:45.635 F  com.apple.WebKit.GPU[39751:1d0db] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:41:45.648 Df com.apple.WebKit.GPU[39751:1d0db] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:41:45.699 E  com.apple.WebKit.GPU[39751:1d0db] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x8282c03e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:41:45.874 Df com.apple.WebKit.WebContent[39360:1cccd] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(260)
+2026-12-26 17:41:46.459 E  com.apple.WebKit.GPU[39751:1d12d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:41:47.320 E  com.apple.WebKit.GPU[39751:1d12d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:41:47.397 E  com.apple.WebKit.GPU[39751:1d12d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:41:47.515 E  com.apple.WebKit.GPU[39751:1d12d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:41:47.768 E  com.apple.WebKit.GPU[39751:1d1cc] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:41:47.781 E  com.apple.WebKit.GPU[39751:1d1cc] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:41:48.004 E  com.apple.WebKit.GPU[39751:1d1cc] [com.apple.Metal:Metal Compiler Warning] Warning: <private>
+2026-12-26 17:41:49.685 Df Safari[39336:1ccb1] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-26 17:42:33.535 E  com.apple.WebKit.WebContent[39360:1d1a3] [com.apple.WebKit:IPC] XPCServiceEventHandler: Received unexpected XPC event type: error
+2026-12-26 17:42:33.535 F  com.apple.WebKit.WebContent[39360:1d1a3] [com.apple.WebKit:IPC] Exiting: Received XPC event type: XPC_ERROR_CONNECTION_INVALID
+2026-12-26 17:42:41.202 E  Safari[42900:1f20d] [com.apple.Safari:WebKit2Callbacks] Page (pid: 42925) did become unresponsive
+2026-12-26 17:42:41.202 E  Safari[42900:1f20d] [com.apple.WebKit:Process] 0x1160940c0 - [PID=42925] WebProcessProxy::didBecomeUnresponsive:
+2026-12-26 17:42:41.202 E  Safari[42900:1f20d] [com.apple.WebKit:Process] 0x5872e4818 - [pageProxyID=29, webPageID=30, PID=42925] WebPageProxy::processDidBecomeUnresponsive:
+2026-12-26 17:42:42.896 Df com.apple.WebKit.WebContent[42925:1f271] [com.apple.WebKit:RemoteLayerBuffers] [renderingBackend=253] Created rendering backend for pageProxyID=29, webPageID=30
+2026-12-26 17:42:42.896 Df com.apple.WebKit.WebContent[42925:1f271] [com.apple.WebKit:Process] GPUProcessConnection::create(258)
+2026-12-26 17:42:42.897 Df Safari[42900:1f20d] [com.apple.WebKit:ProcessSuspension] 0x116268200 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-26 17:42:43.021 Df Safari[42900:1f20d] [com.apple.WebKit:Process] 0x116268200 - GPUProcessProxy::didFinishLaunching:
+2026-12-26 17:42:43.021 Df Safari[42900:1f20d] [com.apple.WebKit:Process] 0x116268200 - GPUProcessProxy::connectionWillOpen:
+2026-12-26 17:42:43.021 Df Safari[42900:1f27f] [com.apple.WebKit:ProcessSuspension] 0x1161cc2a0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=43049
+2026-12-26 17:42:43.024 Df Safari[42900:1f27f] [com.apple.WebKit:ProcessSuspension] 0x1161cc2a0 - ProcessAssertion::acquireSync Successfully took RBS assertion 'GPUProcess Foreground Assertion' for process with PID=43049
+2026-12-26 17:42:43.037 Df com.apple.WebKit.GPU[43049:1f47c] (WebKit) 0x12303c0c0 - GPUProcess::GPUProcess:
+2026-12-26 17:42:43.067 Df com.apple.WebKit.GPU[43049:1f47c] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::initializeGPUProcess:
+2026-12-26 17:42:43.082 E  com.apple.WebKit.GPU[43049:1f47c] [com.apple.TCC:access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x6a0148000
+2026-12-26 17:42:43.082 E  com.apple.WebKit.GPU[43049:1f47c] [com.apple.TCC:access] TCCAccessRequest_block_invoke: Connection invalid
+2026-12-26 17:42:43.142 F  com.apple.WebKit.GPU[43049:1f47c] [com.apple.CarbonCore:sharedcache] checkinWithServer Failed bootstrap_lookup2 for name of coreservicesd, kern_return_t=#1100/0x44c Permission denied name=com.apple.CoreServices.coreservicesd
+2026-12-26 17:42:43.159 Df com.apple.WebKit.GPU[43049:1f47c] [com.apple.WebKit:Process] 0x12303c0c0 - GPUProcess::createGPUConnectionToWebProcess: processIdentifier=2
+2026-12-26 17:42:43.217 E  com.apple.WebKit.GPU[43049:1f47c] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x6a02e83e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-26 17:42:43.427 Df com.apple.WebKit.WebContent[42925:1f271] [com.apple.WebKit:Process] GPUProcessConnection::didInitialize(258)
+2026-12-26 17:42:44.196 E  com.apple.WebKit.GPU[43049:1f4ac] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:42:45.480 E  com.apple.WebKit.GPU[43049:1f4ac] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:42:45.534 E  com.apple.WebKit.GPU[43049:1f4ac] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:42:45.624 E  com.apple.WebKit.GPU[43049:1f4ac] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:42:45.833 E  com.apple.WebKit.GPU[43049:1f574] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:42:45.845 E  com.apple.WebKit.GPU[43049:1f574] [com.apple.SkyLight:default] Invalid display 0x00000000
+2026-12-26 17:42:47.861 E  com.apple.WebKit.GPU[43049:1f4ac] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 17:42:49.218 Df Safari[42900:1f267] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
