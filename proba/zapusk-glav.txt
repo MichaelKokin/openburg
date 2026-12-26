@@ -1,0 +1,17 @@
+# главное одним заданием. Разбор новогоднего кадра на телефоне, потом сборка с правками звука, раскладки и ходьбы
+mr1 | ids=Парадная&walk=2&reset&ng&razb=8
+mr3 | ids=Некрасова&walk=2&reset&ng&razb=8
+mq1 | ids=Парадная&walk=4&reset&ng&razg
+mq2 | ids=Подписные&place=podp&sam&walk=6&reset
+mq3 | ids=Фаренгейт&place=f451&sam&walk=6&reset
+mn1 | ids=Некрасова&walk=14&reset&ng
+mn3 | ids=Парадная&walk=14&chit=5&reset&ng&zaly
+# память: видеокарта готовится, пока открыта карточка (как есть) и без этого (v=10)
+mz1 | ids=Троицкий&walk=8&chit=12&reset
+mz2 | ids=Троицкий&walk=8&chit=12&reset&v=10
+mz3 | ids=Некрасова&walk=8&chit=12&reset&ng
+mz4 | ids=Некрасова&walk=8&chit=12&reset&ng&v=10
+mr2 | ids=Парадная&walk=2&reset&razb=8
+mr4 | ids=Некрасова&walk=2&reset&razb=8
+mr5 | ids=Медный&walk=2&reset&ng&razb=8
+mr6 | ids=Подписные&walk=2&reset&ng&razb=8

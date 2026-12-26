@@ -9,6 +9,9 @@ const BOAT=[[30.405,59.948],[30.3935,59.9535],[30.375,59.9535],[30.3493,59.9515]
 export class CityMap{
  constructor(pick){this.pick=pick;this.S=$('start');this.c=$('map');this.g=g2(this.c);this.f=$('glint');this.fg=g2(this.f);this.on=true;this.v={x:0,y:0,s:1};this.t=0;this.M=[];this.fv=0;this.W0=0;this.at=true;this.sloi=new Sloi($('sloi'),this.c,(g,v,w,h,d,R)=>{this.tv=[v,w,h];this.draw(g,v,w,h,d,R);this.tv=null});this.still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   for(const p of PLACES)this.mark(p);
+  // Ссылки на встроенные места открывают карточку, как места из каталога mesta.js.
+  const id=new URLSearchParams(location.search).get('place'),place=PLACES.find(p=>p.id===id&&!p.soon&&p.go?.length);
+  if(place)this.when(()=>this.sel(place,true));
   this.ruki=new Ruki(this,this.S,this.f,$('marks'),$('sloi'));$('zi').onclick=()=>this.zoomTo(1.5);$('zo').onclick=()=>this.zoomTo(1/1.5);
   const mk=$('marks');mk.addEventListener('focusin',e=>this.near(e.target));mk.addEventListener('scroll',()=>{mk.scrollLeft=mk.scrollTop=0});
   addEventListener('resize',()=>{if(this.on)this.fit(1)});document.fonts?.ready.then(()=>this.font());document.fonts?.addEventListener?.('loadingdone',()=>this.font());new ResizeObserver(()=>{if(!this.on||!this.home)return;if($('book').contains(document.activeElement)){this.rects();this.moved=1}else this.fit(1)}).observe($('book'));this.load()}
@@ -67,7 +70,7 @@ export class CityMap{
  fly(g,D=900,out){g=this.cl({...g},1,1);if(this.still)D=1;const a={...this.v},k=performance.now(),l=log(g.s/a.s);this.goal=g;this.went=0;this.an=()=>{let u=min(1,(performance.now()-k)/D);const e=out?1-(1-u)**3:u*u*(3-2*u),s=a.s*exp(l*e),r=abs(l)<.01?e:(1-a.s/s)/(1-a.s/g.s);this.v=u<1?{x:a.x+(g.x-a.x)*r,y:a.y+(g.y-a.y)*r,s}:{...g};this.cl();this.moved=1;if(u>=1)this.an=this.goal=null}}
  // куда поставить место, чтобы карточка его не закрыла
  aim(p){const m=this.M.find(m=>m.p===p);if(!m?.q)return null;const W=innerWidth,H=innerHeight,s=max(this.v.s,p.soon?this.home.s*1.25:this.home.s*1.7),f=$('go'),low=f.offsetWidth>W*.9,k=this.kk(s/this.home.s);this.cb=low?f.offsetHeight:0;const top=low?H-f.offsetHeight:H,x=low?W/2:max(W*.2,(f.offsetLeft||W)/2),y=top/2+m.h*k*(FT-.5)-(low?14:0),o=m.o??[0,0];return this.cl({x:m.q[0]+(o[0]-x+W/2)/s,y:m.q[1]+(o[1]-y+H/2)/s,s},1,1)}
- sel(p){const c=p&&this.H?.find(c=>c[0].p===p),B=document.body.classList;if(c?.length>1&&p!==this.cur){if(this.busy()){this.off0();this.pick(null)}this.split(c);return}if(!this.busy())this.was={...this.goal??this.v};this.cur=p;B.toggle('sel',!!p);for(const m of this.M)m.b.classList.toggle('on',m.p===p);this.pick(p);this.hk='';this.moved=1;const g=p&&this.aim(p);if(g)this.fly(g)}
+ sel(p,direct=false){const c=!direct&&p&&this.H?.find(c=>c[0].p===p),B=document.body.classList;if(c?.length>1&&p!==this.cur){if(this.busy()){this.off0();this.pick(null)}this.split(c);return}if(!this.busy())this.was={...this.goal??this.v};this.cur=p;B.toggle('sel',!!p);for(const m of this.M)m.b.classList.toggle('on',m.p===p);this.pick(p);this.hk='';this.moved=1;const g=p&&this.aim(p);if(g)this.fly(g)}
  off0(){this.cur=null;this.hk='';this.moved=1;document.body.classList.remove('sel');for(const m of this.M)m.b.classList.remove('on')}
  // стопка раскрывается с одного касания: подлетаем так, чтобы все её места встали веером на свободном куске карты
  split(c){const r=this.plan(c);if(r.off){this.fan={s:r.v.s,lab:r.lab,k:r.k,off:new Map(c.map((m,i)=>[m,r.off[i]]))};this.hk=''}this.fly(r.v)}

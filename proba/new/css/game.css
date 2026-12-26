@@ -159,7 +159,7 @@ nav kbd,#sip kbd{min-width:22px;padding:4px 0;margin-right:7px;font-size:13px;di
 @media(prefers-reduced-motion:reduce){#toast,#start,canvas,.mk>svg,.mk>img{transition:none}#go{animation:none}}
 
 /* книга */
-#read{position:fixed;inset:0;display:grid;place-items:center;background:rgba(6,8,16,.55);padding:16px}#read[hidden]{display:none}
+#read{position:fixed;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:rgba(6,8,16,.55);padding:16px}#read[hidden]{display:none}
 .bookw{width:min(1120px,100%);height:min(780px,100%);display:grid;grid-template-rows:auto 1fr auto;background:#efe5cd;color:#1d1a15;border-radius:6px;box-shadow:0 0 0 7px #3a2a20,0 30px 90px rgba(0,0,0,.6)}
 .bookw header,.bookw footer{display:flex;align-items:center;gap:14px;padding:12px 22px;font-size:15px;color:#5d5241}.bookw header span{flex:1;min-width:0}.bookw footer{justify-content:space-between}.bookw footer span{font-variant-numeric:tabular-nums}
 .bookw button,.bookw select{min-height:44px;padding:0 14px;border:0;border-radius:5px;background:rgba(60,44,24,.1);color:#2d251a;font:600 15px "Golos Text",sans-serif}.bookw button:hover{background:rgba(60,44,24,.2)}.bookw button:disabled{opacity:.35}.bookw select{max-width:44%}
@@ -194,3 +194,28 @@ nav kbd,#sip kbd{min-width:22px;padding:4px 0;margin-right:7px;font-size:13px;di
 @media(prefers-reduced-motion:reduce){#head,#pages,#book,#book:hover{transition:none}}
 /* телефон: каждая плашка — свой маленький слой, а не один лист во весь экран; под заставкой не держим ничего */
 @media(pointer:coarse){#hud>*{will-change:transform}#toast{visibility:hidden;transition:opacity .45s,transform .45s,visibility .45s}#toast.on{visibility:visible}body:has(#wait.on) :is(#hud,#pins,#bubs){visibility:hidden;transition:none}}
+
+/* На телефоне реплика и ответы занимают одно место. Пояс вернётся после разговора. */
+@media(pointer:coarse){
+ #hud{--foot:max(12px,env(safe-area-inset-bottom));--side:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ #hud nav{top:max(12px,env(safe-area-inset-top));left:var(--side);right:var(--side)}
+ body:has(#sborka) #hud nav{top:calc(22px + env(safe-area-inset-top))}
+ #sborka{top:calc(4px + env(safe-area-inset-top))!important}
+ #hud:has(#dlg:not([hidden]))~#sborka,#hud:has(#dlg:not([hidden]))>:is(#hand,#toast,#snap){display:none}
+ #dlg{bottom:var(--foot);width:min(620px,calc(100% - 2 * var(--side)));display:flex;flex-direction:column;align-items:center;max-height:calc(100% - var(--nb,100px) - 10px - var(--foot));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;pointer-events:auto}
+ #dl,#reps{flex:none;max-width:100%;overflow-wrap:anywhere}
+ #reps button{min-height:46px;max-width:100%;white-space:normal;padding:8px 14px}
+ #reps button span{min-width:0}
+ #hand{bottom:var(--foot);width:max-content;max-width:calc(100% - 2 * var(--side));grid-template-columns:minmax(0,1fr)}
+ #hand #belt{max-width:100%}
+ #hand #belt button{min-width:0}
+ #hand #belt svg{max-width:100%}
+ #pr,#tip{bottom:calc(118px + var(--foot))}
+ #tip{left:var(--side);max-width:min(330px,calc(100% - 2 * var(--side)));padding:8px 12px;background:rgba(12,16,28,.78);border-radius:8px}
+ #toast{top:max(17%,calc(var(--nb,100px) + 10px))}
+}
+@media(pointer:coarse) and (max-height:480px){
+ #dl{font-size:15px;padding:7px 12px}
+ #reps{gap:5px}
+ #reps button{font-size:15px;min-height:44px;padding:6px 12px}
+}
