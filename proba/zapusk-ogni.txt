@@ -1,0 +1,4 @@
+# лампы и праздничные огни в шейдере стен: цикл против постоянных номеров
+mo1 | ids=Парадная&walk=2&reset&ng&razb=8&shv=ogni&lim=300
+mo2 | ids=Некрасова&walk=2&reset&ng&razb=8&shv=ogni&lim=300
+mo3 | ids=Некрасова&walk=2&reset&razb=8&shv=ogni&lim=300

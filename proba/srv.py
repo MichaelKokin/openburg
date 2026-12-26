@@ -10,7 +10,7 @@ class S(http.server.SimpleHTTPRequestHandler):
         b=s.rfile.read(int(s.headers.get('content-length',0)))
         if s.path=='/tik':open('/tmp/tik','w').close();s.send_response(204);s.send_header('content-length','0');s.end_headers();return
         if s.path.startswith('/kadr/'):
-            n=''.join(c for c in s.path[6:] if c.isalnum() or c in'-_')[:60];open(os.path.join(os.path.dirname(LOG),n+'.bmp'),'wb').write(b);s.send_response(204);s.send_header('content-length','0');s.end_headers();return
+            n=''.join(c for c in s.path[6:] if c.isalnum() or c in'-_')[:60];open(os.path.join(os.path.dirname(LOG),n+('.txt' if n.endswith('-msl') else '.bmp')),'wb').write(b);s.send_response(204);s.send_header('content-length','0');s.end_headers();return
         b=b.decode('utf8','replace');log(b[:9000]);s.send_response(204);s.send_header('content-length','0');s.end_headers()
     def do_GET(s):
         # v=N в адресе: та же игра, но файлы из proba/vN подменены. Так в одной пробе идут «с правкой» и «без»
