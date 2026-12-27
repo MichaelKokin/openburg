@@ -1,76 +1,69 @@
 1.0 браузер firefox 162.0.1
-3.3 > [JavaScript Warning: "downloadable font: glyf: empty gid 55 used as component in glyph 213 (font-family: "Oranienbaum" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/oranienbaum/v16/OZpHg_txtzZKMuXLIVrx-0zg5E0.woff2"]
-3.3 > [JavaScript Warning: "downloadable font: glyf: empty gid 65 used as component in glyph 97 (font-family: "Oranienbaum" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/oranienbaum/v16/OZpHg_txtzZKMuXLIVrx-0zk5E3Hdg.woff2"]
-3.6 > [JavaScript Warning: "The execution of microtasks on this page was reordered to avoid unsafe execution." {file: "http://localhost:49217/" line: 0}]
-4.0 карта ожила
-14.3 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
-15.8 карточка Улица Некрасова · Включаем фонари… 43%
-18.8 видеокарта ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0), or similar
-18.8 > [JavaScript Warning: "WEBGL_debug_renderer_info is deprecated in Firefox and will be removed. Please use RENDERER." {file: "debugger eval code" line: 2}]
-18.8 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Drawing to a destination rect smaller than the viewport rect. (This warning will only be given once)"]
-19.1 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 41) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyyCg_.woff2"]
-19.1 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 75) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyyCg_.woff2"]
-19.1 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 135) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyyCg_.woff2"]
-19.1 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 24) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyzCg_WMM.woff2"]
-19.1 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 43) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyzCg_WMM.woff2"]
-21.9 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
-22.0 > [JavaScript Warning: "WebGL warning: texSubImage: Texture has not been initialized prior to a partial upload, forcing the browser to clear it. This may be slow."]
-22.0 > [JavaScript Warning: "WebGL warning: texSubImage: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+3.7 > [JavaScript Warning: "downloadable font: glyf: empty gid 65 used as component in glyph 97 (font-family: "Oranienbaum" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/oranienbaum/v16/OZpHg_txtzZKMuXLIVrx-0zk5E3Hdg.woff2"]
+3.7 > [JavaScript Warning: "downloadable font: glyf: empty gid 55 used as component in glyph 213 (font-family: "Oranienbaum" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/oranienbaum/v16/OZpHg_txtzZKMuXLIVrx-0zg5E0.woff2"]
+3.9 > [JavaScript Warning: "The execution of microtasks on this page was reordered to avoid unsafe execution." {file: "http://localhost:49851/" line: 0}]
+4.5 карта ожила
+16.9 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+21.7 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+21.7 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Drawing to a destination rect smaller than the viewport rect. (This warning will only be given once)"]
 25.0 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
-30.6 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
-35.2 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
-37.2 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
-40.5 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
-48.4 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
-50.5 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
-56.1 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
-59.2 город готов (READY)
-59.2 до готовности остановки страницы [[0.4,0.4],[3.6,2.6],[13.9,2.9],[17.2,0.5]] самая долгая 2.9 с · кнопка 0.3 Строим улицу… → 1.7 Включаем фонари… → 16.8 Строим улицу… → 20.2 Зовём людей… → 28.9 Протираем стаканы… → 37.8 В первый раз это долго… → 57.3 [можно] Гулять
-59.2 программы 0:— 1:— 2:— 3:— 4:— 5:— 6:— 7:— 8:— 9:— 10:— 11:— 12:— 13:— 14:— 15:— 16:— 17:— 18:— 19:— 20:— 21:— 22:— 23:— 24:— 25:— 26:— · параллельно false
-59.4 nekr вошли за 0.2
-62.3 > [JavaScript Warning: "WebGL warning: texSubImage: Texture has not been initialized prior to a partial upload, forcing the browser to clear it. This may be slow."]
-62.3 > [JavaScript Warning: "WebGL warning: texSubImage: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-62.3 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-62.3 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Depth texture comparison requests (e.g. `LINEAR`) Filtering, but behavior is implementation-defined, and so on some systems will sometimes behave as `NEAREST`. (warns once)"]
-62.3 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-62.3 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-63.6 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-63.6 > [JavaScript Warning: "WebGL warning: texSubImage: Texture has not been initialized prior to a partial upload, forcing the browser to clear it. This may be slow."]
-63.6 > [JavaScript Warning: "WebGL warning: texSubImage: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-63.6 > [JavaScript Warning: "WebGL warning: texSubImage: Texture has not been initialized prior to a partial upload, forcing the browser to clear it. This may be slow."]
-63.6 > [JavaScript Warning: "WebGL warning: texSubImage: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-68.7 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-71.7 nekr четвёртый кадр через 2.1 с · кадров/с 3.7 · p50 323 p95 478 макс 837 · 512×288
-72.0 nekr остановки страницы [[63.2,0.6],[66.2,0.6],[66.8,0.5],[67.3,0.4]] самая долгая 0.6 с · кнопка 57.5 [можно] Гулять
-72.1 par вошли за 0.2
-72.2 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-73.3 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-84.4 par четвёртый кадр через 1.5 с · кадров/с 3.5 · p50 277 p95 540 макс 547 · 512×288
-85.1 par остановки страницы [[74,0.4],[82.6,0.6]] самая долгая 0.6 с · кнопка 70.2 [можно] Гулять
-85.3 troi вошли за 0.1
-85.4 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-86.3 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-96.2 troi четвёртый кадр через 0.8 с · кадров/с 5.0 · p50 202 p95 395 макс 397 · 512×288
-96.4 troi остановки страницы нет · кнопка 83.3 [можно] Гулять
-96.6 podp вошли за 0.2
-96.8 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-97.8 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-107.7 podp четвёртый кадр через 1.0 с · кадров/с 4.2 · p50 241 p95 468 макс 470 · 512×288
-108.0 podp остановки страницы [[95.9,0.4],[96.3,0.4]] самая долгая 0.4 с · кнопка 94.6 [можно] Гулять
-110.1 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
-110.1 > [JavaScript Warning: "After reporting 32, no further warnings will be reported for this WebGL context."]
-110.1 med вошли за 2.2
-121.6 med четвёртый кадр через 1.4 с · кадров/с 2.3 · p50 752 p95 770 макс 770 · 512×288
-121.8 med остановки страницы нет · кнопка 106.1 [можно] Гулять
-121.8 Новый год включён
-123.5 > [JavaScript Warning: "downloadable font: glyf: empty gid 36 used as component in glyph 146 (font-family: "Oranienbaum" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/oranienbaum/v16/OZpHg_txtzZKMuXLIVrx-0zu5E3Hdg.woff2"]
-181.6 украсили
-197.7 nekr НГ четвёртый кадр через 0.9 с · кадров/с 3.3 · p50 298 p95 607 макс 607 · 512×288
-198.2 праздник остановки страницы [[120.6,0.5],[173.5,0.4],[180,0.8],[181.2,0.6],[182.6,0.4]] самая долгая 0.8 с · кнопка 119.9 [можно] Гулять
-198.2 СБОЙ page.evaluate: q.q is not a function
-@debugger eval code line 377 > eval:1:18
-@debugger eval code line 377 > eval:1:8
-evaluate@debugger eval code:379:16
-@debugger eval code:1:47
-@debugger eval code:1:202
-
+27.6 карточка Улица Некрасова · Строим улицу… 45%
+28.1 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+28.3 видеокарта ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0), or similar
+28.3 > [JavaScript Warning: "WEBGL_debug_renderer_info is deprecated in Firefox and will be removed. Please use RENDERER." {file: "debugger eval code" line: 2}]
+34.3 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+39.2 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+41.5 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+45.2 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+54.2 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+56.6 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+58.8 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 24) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyzCg_WMM.woff2"]
+58.8 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 43) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyzCg_WMM.woff2"]
+58.8 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 41) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyyCg_.woff2"]
+58.8 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 75) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyyCg_.woff2"]
+58.8 > [JavaScript Warning: "downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 135) (font-family: "Marck Script" style:normal weight:400 width:100 src index:0) source: https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuyyCg_.woff2"]
+63.2 > [JavaScript Warning: "WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete."]
+63.3 > [JavaScript Warning: "WebGL warning: texSubImage: Texture has not been initialized prior to a partial upload, forcing the browser to clear it. This may be slow."]
+63.3 > [JavaScript Warning: "WebGL warning: texSubImage: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+68.2 город готов (READY)
+68.2 до готовности остановки страницы [[1.2,0.4],[3.7,3.2],[56.5,0.6],[62.8,0.4]] самая долгая 3.2 с · кнопка 0.3 Строим улицу… → 1.7 Включаем фонари… → 18.4 Строим улицу… → 61.1 Зовём людей… → 63.9 Протираем стаканы… → 65.9 [можно] Гулять
+68.2 программы 0:— 1:— 2:— 3:— 4:— 5:— 6:— 7:— 8:— 9:— 10:— 11:— 12:— 13:— 14:— 15:— 16:— 17:— 18:— 19:— 20:— 21:— 22:— 23:— 24:— 25:— 26:— · параллельно false
+68.3 nekr вошли за 0.1
+71.4 > [JavaScript Warning: "WebGL warning: texSubImage: Texture has not been initialized prior to a partial upload, forcing the browser to clear it. This may be slow."]
+71.4 > [JavaScript Warning: "WebGL warning: texSubImage: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+71.4 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+71.4 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Depth texture comparison requests (e.g. `LINEAR`) Filtering, but behavior is implementation-defined, and so on some systems will sometimes behave as `NEAREST`. (warns once)"]
+71.4 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+71.4 > [JavaScript Warning: "WebGL warning: drawElementsInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+71.8 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+72.1 > [JavaScript Warning: "WebGL warning: texSubImage: Texture has not been initialized prior to a partial upload, forcing the browser to clear it. This may be slow."]
+72.1 > [JavaScript Warning: "WebGL warning: texSubImage: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+72.9 > [JavaScript Warning: "WebGL warning: texSubImage: Texture has not been initialized prior to a partial upload, forcing the browser to clear it. This may be slow."]
+72.9 > [JavaScript Warning: "WebGL warning: texSubImage: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+77.6 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+80.8 nekr четвёртый кадр через 2.2 с · кадров/с 3.8 · p50 209 p95 568 макс 657 · 512×288
+81.4 nekr остановки страницы [[69.1,0.4],[69.9,0.4],[70.6,0.5],[71.7,0.5],[72.5,0.4],[78.5,0.5]] самая долгая 0.5 с · кнопка 66 [можно] Гулять
+81.7 par вошли за 0.3
+81.7 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+83.0 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+93.7 par четвёртый кадр через 1.1 с · кадров/с 2.8 · p50 334 p95 664 макс 664 · 512×288
+93.9 par остановки страницы нет · кнопка 79.4 [можно] Гулять
+94.1 troi вошли за 0.2
+94.6 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+95.6 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+105.2 troi четвёртый кадр через 1.0 с · кадров/с 4.0 · p50 245 p95 476 макс 478 · 512×288
+105.4 troi остановки страницы нет · кнопка 91.7 [можно] Гулять
+105.6 podp вошли за 0.2
+105.8 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+107.0 > [JavaScript Warning: "WebGL warning: drawArraysInstanced: Tex image TEXTURE_2D level 0 is incurring lazy initialization."]
+107.0 > [JavaScript Warning: "After reporting 32, no further warnings will be reported for this WebGL context."]
+117.2 podp четвёртый кадр через 1.4 с · кадров/с 3.7 · p50 291 p95 568 макс 569 · 512×288
+117.7 podp остановки страницы [[104.7,0.5],[105.2,1],[114.9,0.4]] самая долгая 1 с · кнопка 103.3 [можно] Гулять
+120.8 med вошли за 3.1
+132.0 med четвёртый кадр через 1.2 с · кадров/с 1.8 · p50 477 p95 955 макс 955 · 512×288
+133.0 med остановки страницы [[115.5,0.4],[129.7,1]] самая долгая 1 с · кнопка 115.4 [можно] Гулять
+133.0 Новый год включён
+202.7 украсили
+219.3 nekr НГ четвёртый кадр через 1.3 с · кадров/с 2.3 · p50 380 p95 954 макс 954 · 512×288
+220.0 праздник остановки страницы [[131.6,0.6],[192.5,0.5],[199.4,1],[200.7,0.7],[202,0.8],[203.9,0.5],[213.5,0.7]] самая долгая 1 с · кнопка 130.7 [можно] Гулять
+220.1 программы 0:— 1:— 2:— 3:— 4:— 5:— 6:— 7:— 8:— 9:— 10:— 11:— 12:— 13:— 14:— 15:— 16:— 17:— 18:— 19:— 20:— 21:— 22:— 23:— 24:— 25:— 26:— 27:— 28:— 29:— 30:— 31:— 32:— 33:— 34:— 35:— 36:— 37:— 38:— 39:— 40:— 41:— 42:— 43:— 44:— 45:— 46:— 47:—
