@@ -1,0 +1,224 @@
+3.2 браузер chrome 159.0.8154.59
+10.5 карта ожила
+24.6 карточка открыта
+43.6 READY
+43.6 стояла [[0.74,0.63],[1.37,1.35],[26.26,3.5],[29.96,0.3],[31.19,0.45],[33.59,0.53],[37.27,0.68]]
+43.7 кнопка 0.1 Строим улицу… → 2.7 Включаем фонари… → 24.5 Строим улицу… → 34.2 Зовём людей… → 38.1 [можно] Гулять
+49.8 запись 34 МБ
+
+=== CrRendererMain: всё, что дольше 0,2 с
+0.47 +0.26 HTMLDocumentParser::NotifyScriptLoaded {"parser":"0xacc0215d658"}
+  0.47 +0.25 HTMLParserScriptRunner::executeScriptsWaitingForParsing {}
+    0.47 +0.25 HTMLParserScriptRunner ExecuteScript {"data":{"frame":"0xacc0214bf58"}}
+      0.47 +0.25 PendingScript::ExecuteScriptBlock {}
+        0.47 +0.25 AsyncTask Run {}
+          0.47 +0.25 v8.evaluateModule {"data":{"columnNumber":1,"frame":"72A948EFCD43BA82D2218CAC1E965598","lineNumber":1,"scriptId":5,"url":"http://localhost:50051/js/game.js"},"worldId":0}
+0.75 +0.31 RunMicrotasks {"microtask_count":8}
+1.08 +0.29 ProxyMain::BeginMainFrame {"begin_frame_id":67,"main_frame_pipeline":{"main_frame_id":5501954790367017000,"step":"BEGIN_MAIN_FRAME"}}
+  1.08 +0.23 WebFrameWidgetImpl::BeginMainFrame {"frameTime":207175127}
+    1.08 +0.23 Blink.Animate.UpdateTime {"preFCP":false}
+      1.08 +0.23 PageAnimator::serviceScriptedAnimations {}
+        1.08 +0.23 FrameRequestCallbackCollection::ExecuteFrameCallbacks {}
+          1.08 +0.23 FireAnimationFrame {"data":{"frame":"72A948EFCD43BA82D2218CAC1E965598","id":3}}
+            1.08 +0.23 AsyncTask Run {}
+              1.08 +0.23 FunctionCall {"data":{"columnNumber":157,"frame":"72A948EFCD43BA82D2218CAC1E965598","functionName":"loop","isolate":"6640019284381261991","lineNumber":33,"sampleTraceId":7563244975011817,"scriptId":"54","url":"http://localhost:50051/
+1.37 +1.27 LayerTreeHost::~LayerTreeHost {}
+  1.37 +1.27 ProxyMain::Stop {}
+33.60 +0.39 RunMicrotasks {"microtask_count":5}
+37.29 +0.65 TimerBase::run {}
+  37.29 +0.65 TimerFire {"data":{"frame":"72A948EFCD43BA82D2218CAC1E965598","timerId":2520}}
+    37.29 +0.65 AsyncTask Run {}
+      37.29 +0.65 RunMicrotasks {"microtask_count":5}
+
+=== CrGpuMain: всё, что дольше 0,2 с
+0.02 +0.22 Scheduler::RunTask {}
+  0.02 +0.22 GpuChannel::ExecuteDeferredRequest {}
+    0.02 +0.22 BrowserRasterWorker {}
+      0.02 +0.22 CommandBuffer::Flush {}
+        0.02 +0.22 CommandBufferStub::OnAsyncFlush {"put_offset":58}
+          0.02 +0.22 CommandBufferService:PutChanged {"handler":".BrowserRasterWorker-0x18c4012a5100","put_offset":58}
+            0.02 +0.22 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+              0.02 +0.22 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+0.71 +0.21 Scheduler::RunTask {}
+  0.71 +0.21 GpuChannel::ExecuteDeferredRequest {}
+    0.71 +0.21 BrowserRasterWorker {}
+      0.71 +0.21 CommandBuffer::Flush {}
+        0.71 +0.21 CommandBufferStub::OnAsyncFlush {"put_offset":480}
+          0.71 +0.21 CommandBufferService:PutChanged {"handler":".BrowserRasterWorker-0x18c4012a5100","put_offset":480}
+            0.71 +0.20 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+              0.71 +0.20 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+1.01 +0.40 Scheduler::RunTask {}
+  1.01 +0.40 GpuChannel::ExecuteDeferredRequest {}
+    1.01 +0.40 RendererRasterWorker {}
+      1.01 +0.40 CommandBuffer::Flush {}
+        1.01 +0.40 CommandBufferStub::OnAsyncFlush {"put_offset":171}
+          1.01 +0.40 CommandBufferService:PutChanged {"handler":".RendererRasterWorker-0x3b84003bfc00","put_offset":171}
+            1.01 +0.40 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+              1.01 +0.40 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+1.48 +0.23 Scheduler::RunTask {}
+  1.48 +0.23 GpuChannel::ExecuteDeferredRequest {}
+    1.48 +0.23 RendererMainThread {}
+      1.48 +0.23 CommandBuffer::Flush {}
+        1.48 +0.23 CommandBufferStub::OnAsyncFlush {"put_offset":202}
+          1.48 +0.23 CommandBufferService:PutChanged {"handler":".RendererMainThread-0x3b840239c200","put_offset":202}
+            1.49 +0.21 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+              1.49 +0.21 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+1.86 +0.56 Scheduler::RunTask {}
+  1.86 +0.56 GpuChannel::ExecuteDeferredRequest {}
+    1.86 +0.56 RendererCompositor {}
+      1.86 +0.56 CommandBuffer::Flush {}
+        1.86 +0.56 CommandBufferStub::OnAsyncFlush {"put_offset":1}
+          1.86 +0.56 CommandBufferService:PutChanged {"handler":".RendererCompositor-0x3b84003c0600","put_offset":1}
+2.64 +0.23 Scheduler::RunTask {}
+  2.64 +0.23 GpuChannel::ExecuteDeferredRequest {}
+    2.64 +0.23 RendererRasterWorker {}
+      2.64 +0.23 CommandBuffer::Flush {}
+        2.64 +0.23 CommandBufferStub::OnAsyncFlush {"put_offset":351}
+          2.64 +0.23 CommandBufferService:PutChanged {"handler":".RendererRasterWorker-0x3b84003bfc00","put_offset":351}
+            2.64 +0.23 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+              2.64 +0.23 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+5.12 +5.49 Scheduler::RunTask {}
+  5.12 +5.49 GpuChannel::ExecuteDeferredRequest {}
+    5.12 +5.49 RendererMainThread {}
+      5.12 +5.49 CommandBuffer::Flush {}
+        5.12 +5.49 CommandBufferStub::OnAsyncFlush {"put_offset":2054}
+          5.12 +5.49 CommandBufferService:PutChanged {"handler":".RendererMainThread-0x3b840239c200","put_offset":2054}
+            5.12 +5.49 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+              5.12 +5.49 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+10.62 +0.29 Scheduler::RunTask {}
+  10.62 +0.29 SkiaOutputSurfaceImplOnGpu::SwapBuffers {}
+11.18 +12.98 Scheduler::RunTask {}
+  11.18 +12.98 GpuChannel::ExecuteDeferredRequest {}
+    11.18 +12.98 RendererMainThread {}
+      11.18 +12.98 CommandBuffer::Flush {}
+        11.18 +12.98 CommandBufferStub::OnAsyncFlush {"put_offset":2139}
+          11.18 +12.98 CommandBufferService:PutChanged {"handler":".RendererMainThread-0x3b840239c200","put_offset":2139}
+            11.18 +12.98 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+              11.18 +12.98 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+24.96 +0.78 Scheduler::RunTask {}
+  24.96 +0.78 SkiaOutputSurfaceImplOnGpu::SwapBuffers {}
+34.13 +1.90 Scheduler::RunTask {}
+  34.13 +1.90 GpuChannel::ExecuteDeferredRequest {}
+    34.13 +1.90 RendererMainThread {}
+      34.13 +1.90 CommandBuffer::Flush {}
+        34.13 +1.90 CommandBufferStub::OnAsyncFlush {"put_offset":3969}
+          34.13 +1.90 CommandBufferService:PutChanged {"handler":".RendererMainThread-0x3b840239c200","put_offset":3969}
+            34.17 +1.85 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+              34.17 +1.85 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+                34.67 +1.35 GraphiteSharedContext::ForceSubmit {"pending_recordings":2,"time_since_last_submit_ms":962.461}
+36.04 +0.82 Scheduler::RunTask {}
+  36.04 +0.82 GpuChannel::ExecuteDeferredRequest {}
+    36.04 +0.82 WebGL {}
+      36.04 +0.82 CommandBuffer::Flush {}
+        36.04 +0.82 CommandBufferStub::OnAsyncFlush {"put_offset":7713}
+          36.04 +0.82 CommandBufferService:PutChanged {"handler":".WebGL-0x3b84031aba00","put_offset":7713}
+36.87 +0.28 Scheduler::RunTask {}
+  36.87 +0.28 SkiaOutputSurfaceImplOnGpu::SwapBuffers {}
+
+=== VizCompositorThread: всё, что дольше 0,2 с
+30.54 +1.17 DisplayScheduler::OnBeginFrameDeadline {}
+  30.54 +1.17 DisplayScheduler::DrawAndSwap {}
+    30.54 +1.17 Display::DrawAndSwap {}
+      30.54 +1.17 Graphics.Pipeline {"chrome_graphics_pipeline":{"display_trace_id":-5890951797468403000,"step":"STEP_DRAW_AND_SWAP"},"current_task":{"event_offset_from_task_start_time_us":6,"task_start_time_us":236772956}}
+        30.54 +1.17 DirectRenderer::DrawFrame {}
+          30.54 +1.17 DirectRenderer::DrawRenderPass {"NumberOfQuads":45,"id":1}
+36.05 +0.42 DisplayScheduler::OnBeginFrameDeadline {}
+  36.05 +0.42 DisplayScheduler::DrawAndSwap {}
+    36.05 +0.42 Display::DrawAndSwap {}
+      36.05 +0.42 Graphics.Pipeline {"chrome_graphics_pipeline":{"display_trace_id":-5890951797468402000,"step":"STEP_DRAW_AND_SWAP"},"current_task":{"event_offset_from_task_start_time_us":5,"task_start_time_us":242286345}}
+        36.05 +0.42 DirectRenderer::DrawFrame {}
+          36.05 +0.42 DirectRenderer::DrawRenderPass {"NumberOfQuads":45,"id":1}
+
+--- остановка 0.74 +0.63
+отсчётов 934
+   37% lit map.js:34:4
+   20% show map.js:150:5
+   17% load map.js:22:11
+   6% draw map.js:98:5
+   5% see map.js:54:4
+   4% (program) :undefined:undefined
+   4%  map.js:34:372
+   2% (garbage collector) :undefined:undefined
+ путь
+   37% lit < load < (root)
+   20% show < tick < loop < (root)
+   17% load < (root)
+   5% draw < ? < tile < frame < tick < loop < (root)
+   4% (program) < (root)
+   4% ? < lit < load < (root)
+   3% see < fit < load < (root)
+   2% see < fit < ? < (root)
+
+--- остановка 1.37 +1.35
+отсчётов 721
+   92% (program) :undefined:undefined
+   2% one map_veer.js:16:12
+   1% veer map_veer.js:4:20
+   1% draw map.js:98:5
+   1% (garbage collector) :undefined:undefined
+   1% size map.js:131:5
+   0% (idle) :undefined:undefined
+   0% tick map.js:152:5
+ путь
+   92% (program) < (root)
+   2% one < veer < plans < plan < ahead < tick < loop
+   1% veer < plans < plan < ahead < tick < loop < (root)
+   1% draw < ? < tile < frame < tick < loop < (root)
+   1% (garbage collector) < (root)
+   1% size < lay < tick < loop < (root)
+   0% (idle) < (root)
+   0% tick < loop < (root)
+
+--- остановка 26.26 +3.5
+отсчётов 4
+   75% (program) :undefined:undefined
+   25% (idle) :undefined:undefined
+ путь
+   75% (program) < (root)
+   25% (idle) < (root)
+
+--- остановка 31.19 +0.45
+отсчётов 5
+   100% (program) :undefined:undefined
+ путь
+   100% (program) < (root)
+
+--- остановка 33.59 +0.53
+отсчётов 724
+   48% F atlas.js:6:15
+   31% (idle) :undefined:undefined
+   8%  atlas.js:73:63
+   4% grain atlas.js:103:14
+   2% drawAtlas atlas.js:203:25
+   1% tick map.js:152:5
+   1% (program) :undefined:undefined
+   1% speck atlas.js:144:14
+ путь
+   37% F < ? < drawAtlas < boot < (root)
+   31% (idle) < (root)
+   10% ? < drawAtlas < boot < (root)
+   9% F < ? < ? < drawAtlas < boot < (root)
+   4% grain < ? < drawAtlas < boot < (root)
+   2% drawAtlas < boot < (root)
+   1% tick < loop < (root)
+   1% (program) < (root)
+
+--- остановка 37.27 +0.68
+отсчётов 1831
+   41% foam boat_mesh.js:107:11
+   5% done cars.js:28:5
+   4% (garbage collector) :undefined:undefined
+   4% surf nevaeggs.js:7:11
+   4% v mesh.js:29:2
+   2% u16 folk.js:16:10
+   2% lathe mesh.js:63:6
+   2% tube mesh.js:70:5
+ путь
+   41% foam < ? < P < boatProps < buildProps < buildProps < boot
+   5% done < make < car < ? < P < ? < buildProps
+   4% (garbage collector) < (root)
+   4% ? < surf < ? < P < nevaProps < buildProps < buildProps
+   2% u16 < folk < people < boot < (root)
+   2% surf < ? < P < nevaProps < buildProps < buildProps < boot
+   1% ? < P < boatProps < buildProps < buildProps < boot < (root)
+   1% (program) < (root)
