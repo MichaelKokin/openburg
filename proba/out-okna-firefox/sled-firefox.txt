@@ -1,107 +1,91 @@
-0.9 браузер firefox 162.0.1
-3.7 карта ожила
-14.2 карточка открыта
-48.6 READY
-48.6 стояла [[0.42,0.33],[0.83,0.34],[1.18,0.33],[39.92,0.43],[44.44,0.32]]
-48.7 кнопка 0.3 Строим улицу… → 1.6 Включаем фонари… → 14.9 Строим улицу… → 43.1 Зовём людей… → 45.4 Протираем стаканы…
-53.8 профиль 37 МБ
-потоки: Parent Process/GeckoMain 8804 · Parent Process/Renderer 8655 · Parent Process/WinCompositor 8654 · Parent Process/Compositor 8654 · Parent Process/GMPThread 8611 · Parent Process/DOM Worker 8479 · Parent Process/DOM Worker 8309 · Web Content/GeckoMain 161 · WebExtensions/GeckoMain 8776 · Web Content/GeckoMain 8465 · Web Content/DOM Worker 1723 · Utility Process/GeckoMain 8547
+1.1 браузер firefox 162.0.1
+4.0 карта ожила
+11.6 карточка открыта
+36.9 READY
+37.0 стояла [[0.49,0.58],[29.78,0.39]]
+37.0 кнопка 0.4 Строим улицу… → 1.7 Включаем фонари… → 12.4 Строим улицу… → 32 Зовём людей… → 33.6 Протираем стаканы… → 34.9 [можно] Гулять
+41.9 профиль 35 МБ
+потоки: Parent Process/GeckoMain 6690 · Parent Process/Renderer 6527 · Parent Process/WinCompositor 6527 · Parent Process/Compositor 6527 · Parent Process/GMPThread 6466 · Parent Process/DOM Worker 6352 · Parent Process/DOM Worker 6129 · Web Content/GeckoMain 269 · WebExtensions/GeckoMain 6516 · Web Content/GeckoMain 6236 · Web Content/DOM Worker 1353 · Utility Process/GeckoMain 6267
 
 === Parent Process / GeckoMain (наша страница)
-4.0 +1.24 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-5.3 +0.40 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-5.7 +6.82 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-13.0 +2.83 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-15.8 +0.53 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-16.4 +0.39 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-16.8 +1.59 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-18.4 +2.43 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-20.8 +3.71 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-24.5 +6.27 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-30.8 +0.48 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-31.3 +10.41 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-41.9 +0.47 XREMain::XRE_main
-42.4 +0.85 XREMain::XRE_main
-43.6 +0.37 XREMain::XRE_main
-44.0 +2.25 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-46.3 +0.91 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-47.2 +1.08 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-48.3 +0.38 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-[0 с] 16% nsIWindowWatcher.openWindow < openSanityTestWindow (resource://gre/modules/SanityTestChecks.sys.mjs:324:30)[101] < runSanityTest (resource://gre/modules/SanityTestChecks.sys.mjs:402:36)[101] < observe (resource | 8% nsBrowserApp main | 5% XREMain::XRE_main | 3% nsNSSComponent::InitializeNSS < GetServiceByContractID @mozilla.org/psm;1 < LoginManagerCrypto_SDR (resource://gre/modules/crypto-SDR.sys.mjs:11:39)[96] < js::RunScript < GetServiceByContractID @mozilla.org/log
-[2 с] 55% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 6% XREMain::XRE_main | 6% StartupCache::GetBuffer < init (resource:///modules/asrouter/ASRouter.sys.mjs:1206:13)[764] < initialize (resource:///modules/asrouter/ASRouterNewTabHook.sys.mjs:36:19)[490] < js::RunScript < promise callback | 2% Connection::stepStatement INSERT INTO moz_bookmarks (type, position, title, dateAdded, lastModified, guid, parent, syncChangeCounter, syncStatus) VALUES (:item_type, :item_position, :item_title,:date_added, :la
-[4 с] 98% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 1% XREMain::XRE_main | 0% get (resource://gre/modules/PlacesUtils.sys.mjs:2989:10)[171] < js::RunScript < setPageInfo (moz-src:///browser/components/tabbrowser/Tabbrowser.sys.mjs:1746:14)[748] < #setupEventListeners/< (moz-src:///browse | 0% JSActor receive message < JSActor message handler < PWindowGlobal::Msg_RawMessage < XREMain::XRE_main
+4.6 +1.01 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
+5.9 +5.53 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
+11.6 +4.04 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
+16.0 +0.57 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
+16.5 +3.25 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
+19.8 +1.13 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
+21.0 +9.99 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
+31.0 +0.84 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
+32.5 +0.92 XREMain::XRE_main
+34.2 +1.45 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
+35.7 +1.18 nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
+[0 с] 23% nsIWindowWatcher.openWindow < openSanityTestWindow (resource://gre/modules/SanityTestChecks.sys.mjs:324:30)[384] < runSanityTest (resource://gre/modules/SanityTestChecks.sys.mjs:402:36)[384] < observe (resource | 8% nsBrowserApp main | 8% nsNSSComponent::InitializeNSS < GetServiceByContractID @mozilla.org/psm;1 < LoginManagerCrypto_SDR (resource://gre/modules/crypto-SDR.sys.mjs:11:39)[443] < js::RunScript < GetServiceByContractID @mozilla.org/lo | 6% XREMain::XRE_main
+[2 с] 43% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 5% StartupCache::GetBuffer < onStartup (resource://nimbus/lib/ExperimentManager.sys.mjs:323:18)[645] < #init (resource://nimbus/ExperimentAPI.sys.mjs:271:14)[549] < js::RunScript < promise callback | 5% Connection::stepStatement INSERT INTO moz_bookmarks (type, position, title, dateAdded, lastModified, guid, parent, syncChangeCounter, syncStatus) VALUES (:item_type, :item_position, :item_title,:date_added, :la | 4% XREMain::XRE_main
+[4 с] 96% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 3% XREMain::XRE_main | 0% nsIBinaryInputStream.readBytes < onDataAvailable (chrome://juggler/content/NetworkObserver.js:390:18)[558] < js::RunScript < XPCWrappedJS method call < nsHttpChannel::OnDataAvailable | 0% get (resource://gre/modules/PlacesUtils.sys.mjs:2989:10)[157] < js::RunScript < setPageInfo (moz-src:///browser/components/tabbrowser/Tabbrowser.sys.mjs:1746:14)[165] < #setupEventListeners/< (moz-src:///browse
 [6 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-[12 с] 91% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 2% js::GCRuntime::markUntilBudgetExhausted < Major GC < nsJSContext::GarbageCollectNow INTER_SLICE_GC < Incremental GC < XREMain::XRE_main | 2% XREMain::XRE_main | 1% js::GCRuntime::sweepPhase < Major GC < nsJSContext::GarbageCollectNow INTER_SLICE_GC < Incremental GC < XREMain::XRE_main
-[14 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 0% getCurrentState (moz-src:///browser/components/sessionstore/SessionStore.sys.mjs:5820:18)[111] < measure (moz-src:///browser/components/backup/resources/SessionStoreBackupResource.sys.mjs:144:16)[199] < takeMea
-[16 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 0% #saveStateDelayed (moz-src:///browser/components/sessionstore/SessionStore.sys.mjs:7313:20)[111] < #onTabStateUpdate (moz-src:///browser/components/sessionstore/SessionStore.sys.mjs:1457:20)[111] < js::RunScrip | 0% JSActor message handler < PWindowGlobal::Msg_RawMessage < XREMain::XRE_main
-[18 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 0% XPCWrappedJS method call < get IOUtils.profileBeforeChange < write (moz-src:///browser/components/sessionstore/SessionFile.sys.mjs:495:15)[390] < #writeState (moz-src:///browser/components/sessionstore/SessionS
-[20 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 0% ChromeUtils::ImportESModule resource://gre/modules/GMPInstallManager.sys.mjs < ChromeUtils.importESModule < GMPInstallManagerSimpleCheckAndInstall (moz-src:///browser/components/BrowserGlue.sys.mjs:1240:54)[267 | 0% remoteSettingsFunction/remoteSettings.init (resource://services-settings/remote-settings.sys.mjs:746:25)[643] < RemoteSettingsInit (moz-src:///browser/components/BrowserGlue.sys.mjs:1250:34)[267] < js::RunScrip
+[8 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
+[10 с] 91% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 2% CC (Free Snow White) < AsyncFreeSnowWhite::Run < Incremental CC < XREMain::XRE_main | 1% js::GCRuntime::markUntilBudgetExhausted < Major GC < nsJSContext::GarbageCollectNow INTER_SLICE_GC < Incremental GC < XREMain::XRE_main | 1% Incremental CC < XREMain::XRE_main
+[12 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
+[14 с] 98% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 1% js::GCRuntime::markUntilBudgetExhausted < Major GC < nsJSContext::GarbageCollectNow INTER_SLICE_GC < Incremental GC < XREMain::XRE_main | 0% AsyncFreeSnowWhite::Run < Incremental CC < XREMain::XRE_main | 0% CC (Build Graph) < Incremental CC < nsCycleCollector_collectSlice < Incremental CC < XREMain::XRE_main
+[16 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 0% defineLazy (resource://gre/modules/XPCOMUtils.sys.mjs:336:13)[564] < declareLazy (resource://gre/modules/XPCOMUtils.sys.mjs:380:14)[564] < moz-src:///browser/components/sessionstore/SessionSaver.sys.mjs[257] < 
+[18 с] 99% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 1% js::GCRuntime::markUntilBudgetExhausted < Major GC < nsJSContext::GarbageCollectNow INTER_SLICE_GC < Incremental GC < XREMain::XRE_main | 0% js::GCRuntime::sweepPhase < Major GC < nsJSContext::GarbageCollectNow INTER_SLICE_GC < Incremental GC < XREMain::XRE_main
+[20 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 0% ChromeUtils::ImportESModule resource://gre/modules/GMPInstallManager.sys.mjs < ChromeUtils.importESModule < GMPInstallManagerSimpleCheckAndInstall (moz-src:///browser/components/BrowserGlue.sys.mjs:1240:54)[279 | 0% #migrateLegacyEngines (moz-src:///toolkit/components/search/SearchService.sys.mjs:2996:30)[762] < runBackgroundChecks (moz-src:///toolkit/components/search/SearchService.sys.mjs:580:28)[762] < js::RunScript < p
 [22 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-[24 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 0% _emitEvent (chrome://juggler/content/protocol/Dispatcher.js:88:13)[17] < emitEvent (chrome://juggler/content/protocol/Dispatcher.js:122:12)[17] < js::RunScript < runtimeConsole (chrome://juggler/content/protoco
+[24 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
 [26 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
 [28 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-[30 с] 99% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 0% AddMarkerToBuffer < profiler_add_marker < PUtilityProcess::Msg_PreferenceUpdate < nsIPrefBranch.setIntPref < notify/< (resource://gre/modules/UpdateTimerManager.sys.mjs:219:18)[126] | 0% filter (self-hosted:145:21)[33] < recordUserSetPrefs (resource://nimbus/lib/TargetingContextRecorder.sys.mjs:281:28)[430] < recordTargetingContext (resource://nimbus/lib/TargetingContextRecorder.sys.mjs:422:45) | 0% RegExpGlobalReplaceOptFunc (self-hosted:3371:36)[33] < [Symbol.replace] (self-hosted:3009:23)[33] < replaceAll (self-hosted:4249:27)[33] < normalizeAttributeName (resource://nimbus/lib/TargetingContextRecorder.
-[32 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-[34 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-[36 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-[38 с] 100% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main
-[40 с] 89% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 5% XREMain::XRE_main | 3% gfxDWriteFontEntry::ReadCMAP < PContent::Msg_InitializeFamily < XREMain::XRE_main | 2% gfxDWriteFontEntry::ReadCMAP < XREMain::XRE_main
-[42 с] 88% XREMain::XRE_main | 12% gfxDWriteFontEntry::ReadCMAP < XREMain::XRE_main
-[44 с] 99% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 1% XREMain::XRE_main
-[46 с] 99% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 0% Array.prototype.join < onStopRequest (chrome://juggler/content/NetworkObserver.js:436:16)[249] < js::RunScript < XPCWrappedJS method call < nsHttpChannel::OnStopRequest | 0% ChannelWrapper.matches < runChannelListener/< (resource://gre/modules/WebRequest.sys.mjs:882:36)[257] < forEach (self-hosted:2366:20)[33] < runChannelListener (resource://gre/modules/WebRequest.sys.mjs:865:21)[ | 0% causeTypeToString (chrome://juggler/content/NetworkObserver.js:929:27)[249] < _sendOnRequest (chrome://juggler/content/NetworkObserver.js:516:17)[249] < shouldPrepareForIntercept (chrome://juggler/content/Netwo
-[48 с] 52% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 14% TaskController::GetRunnableForMTTask::Wait < SpinEventLoopUntil AsyncShutdown Spinner for profile-before-change < nsIThreadManager.spinEventLoopUntil < observe (resource://gre/modules/AsyncShutdown.sys.mjs:564: | 13% StartupCache::GetBuffer < GetServiceByContractID @mozilla.org/tracking-db-service;1 < PBrowser::Msg___delete__ < SpinEventLoopUntil Wait until SessionStore.#flushAllWindowsAsync finishes. < nsIThreadManager.spi | 6% TaskController::GetRunnableForMTTask::Wait < SpinEventLoopUntil AsyncShutdown Spinner for profile-change-teardown < nsIThreadManager.spinEventLoopUntil < observe (resource://gre/modules/AsyncShutdown.sys.mjs:56
+[30 с] 94% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 3% gfxDWriteFontEntry::ReadCMAP < PContent::Msg_InitializeFamily < XREMain::XRE_main | 2% gfxDWriteFontEntry::ReadCMAP < XREMain::XRE_main | 1% XREMain::XRE_main
+[32 с] 88% XREMain::XRE_main | 12% gfxDWriteFontEntry::ReadCMAP < XREMain::XRE_main | 0% next (self-hosted:354:27)[296] < #updateUrlbarIcon (chrome://browser/content/browser-trustPanel.js:729:20)[141] < #updateToolbarTrackerCount (chrome://browser/content/browser-trustPanel.js:966:29)[141] < onCont | 0% nsObserverService::NotifyObservers http-on-before-connect < XREMain::XRE_main
+[34 с] 91% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 9% XREMain::XRE_main | 0% JSWindowActorParent.sendAsyncMessage < sendMessage (chrome://juggler/content/SimpleChannel.js:41:20)[67] < _onMessageInternal (chrome://juggler/content/SimpleChannel.js:197:27)[67] < js::RunScript < promise cal
+[36 с] 66% nsAppShell::ProcessNextNativeEvent::Wait < XREMain::XRE_main | 10% TaskController::GetRunnableForMTTask::Wait < SpinEventLoopUntil AsyncShutdown Spinner for profile-change-teardown < nsIThreadManager.spinEventLoopUntil < observe (resource://gre/modules/AsyncShutdown.sys.mjs:56 | 9% StartupCache::GetBuffer < GetServiceByContractID @mozilla.org/tracking-db-service;1 < PBrowser::Msg___delete__ < SpinEventLoopUntil Wait until SessionStore.#flushAllWindowsAsync finishes. < nsIThreadManager.spi | 3% TaskController::GetRunnableForMTTask::Wait < SpinEventLoopUntil QuotaManager::Observer::Observe profile-before-change-qm < nsObserverService::NotifyObservers profile-before-change-qm < nsXREDirProvider::DoShutd
 
 === Parent Process / Renderer
-0.8 +0.91 ThreadEventQueue::GetEvent::Wait
-1.7 +0.40 ThreadEventQueue::GetEvent::Wait
-2.1 +0.51 ThreadEventQueue::GetEvent::Wait
-3.4 +0.61 RenderThread::UpdateAndRender
-4.4 +2.91 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-12.8 +3.07 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-16.0 +2.25 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-18.4 +2.04 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-20.6 +3.90 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-24.7 +3.21 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-28.0 +1.51 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-29.7 +2.52 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-32.6 +5.48 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-38.2 +1.62 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-40.0 +0.70 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-40.8 +0.57 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-41.7 +3.06 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-45.2 +0.90 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-46.7 +0.44 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-48.7 +0.52 ThreadEventQueue::GetEvent::Wait
+1.2 +1.97 ThreadEventQueue::GetEvent::Wait
+4.0 +0.50 RenderThread::UpdateAndRender
+4.9 +2.05 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+7.4 +4.02 ThreadEventQueue::GetEvent::Wait
+11.6 +2.22 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+14.0 +1.68 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+15.8 +1.35 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+17.3 +2.53 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+19.9 +2.08 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+22.1 +1.07 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+23.3 +1.75 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+25.4 +3.71 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+29.2 +1.16 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+30.5 +0.51 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+31.1 +0.41 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+31.8 +2.08 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+34.3 +0.64 WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+37.0 +0.37 ThreadEventQueue::GetEvent::Wait
 [0 с] 99% ThreadEventQueue::GetEvent::Wait | 1% RenderThread::UpdateAndRender
-[2 с] 66% ThreadEventQueue::GetEvent::Wait | 34% RenderThread::UpdateAndRender
-[4 с] 79% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 17% RenderThread::UpdateAndRender | 4% WebGLContext::Create < PWebGL::Msg_Initialize | 1% ThreadEventQueue::GetEvent::Wait
-[6 с] 91% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 5% ThreadEventQueue::GetEvent::Wait | 3% RenderThread::UpdateAndRender | 0% nsTimerImpl::Fire
-[12 с] 89% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 7% RenderThread::UpdateAndRender | 3% ThreadEventQueue::GetEvent::Wait | 0% 
-[14 с] 96% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 4% RenderThread::UpdateAndRender | 1% ThreadEventQueue::GetEvent::Wait
-[16 с] 99% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 1% RenderThread::UpdateAndRender | 1% ThreadEventQueue::GetEvent::Wait
-[18 с] 96% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 3% RenderThread::UpdateAndRender | 2% ThreadEventQueue::GetEvent::Wait
-[20 с] 95% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 4% ThreadEventQueue::GetEvent::Wait | 2% RenderThread::UpdateAndRender
-[22 с] 100% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-[24 с] 93% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 5% ThreadEventQueue::GetEvent::Wait | 2% RenderThread::UpdateAndRender | 0% nsTimerImpl::Fire
-[26 с] 95% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 4% ThreadEventQueue::GetEvent::Wait | 1% RenderThread::UpdateAndRender
-[28 с] 95% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 4% ThreadEventQueue::GetEvent::Wait | 1% RenderThread::UpdateAndRender | 0% nsTimerImpl::Fire
-[30 с] 100% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-[32 с] 90% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 8% ThreadEventQueue::GetEvent::Wait | 2% RenderThread::UpdateAndRender | 0% PWebGL::Msg_DispatchCommands
-[34 с] 100% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-[36 с] 100% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-[38 с] 93% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 5% ThreadEventQueue::GetEvent::Wait | 2% RenderThread::UpdateAndRender | 0% PWebGL::Msg_DispatchCommands
-[40 с] 88% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 9% ThreadEventQueue::GetEvent::Wait | 2% RenderThread::UpdateAndRender | 0% 
-[42 с] 100% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
-[44 с] 92% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 5% ThreadEventQueue::GetEvent::Wait | 3% RenderThread::UpdateAndRender | 1% PWebGL::Msg_DispatchCommands
-[46 с] 58% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 34% ThreadEventQueue::GetEvent::Wait | 7% RenderThread::UpdateAndRender | 1% PWebGL::Msg_TexImage
-[48 с] 63% ThreadEventQueue::GetEvent::Wait | 24% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 9% RenderThread::UpdateAndRender | 4% MessageChannel::ErrorNotifyBatchTask
+[2 с] 84% ThreadEventQueue::GetEvent::Wait | 16% RenderThread::UpdateAndRender
+[4 с] 61% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 36% RenderThread::UpdateAndRender | 3% WebGLContext::Create < PWebGL::Msg_Initialize | 0% 
+[6 с] 70% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 15% ThreadEventQueue::GetEvent::Wait | 14% RenderThread::UpdateAndRender | 0% nsTimerImpl::Fire
+[8 с] 100% ThreadEventQueue::GetEvent::Wait
+[10 с] 47% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 46% ThreadEventQueue::GetEvent::Wait | 7% RenderThread::UpdateAndRender
+[12 с] 94% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 4% ThreadEventQueue::GetEvent::Wait | 2% RenderThread::UpdateAndRender
+[14 с] 96% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 3% ThreadEventQueue::GetEvent::Wait | 2% RenderThread::UpdateAndRender
+[16 с] 95% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 4% ThreadEventQueue::GetEvent::Wait | 1% RenderThread::UpdateAndRender
+[18 с] 95% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 4% ThreadEventQueue::GetEvent::Wait | 1% RenderThread::UpdateAndRender
+[20 с] 99% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 1% RenderThread::UpdateAndRender | 0% ThreadEventQueue::GetEvent::Wait
+[22 с] 92% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 7% ThreadEventQueue::GetEvent::Wait | 1% RenderThread::UpdateAndRender | 0% PWebGL::Msg_DispatchCommands
+[24 с] 92% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 8% ThreadEventQueue::GetEvent::Wait | 1% RenderThread::UpdateAndRender
+[26 с] 100% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands
+[28 с] 96% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 3% ThreadEventQueue::GetEvent::Wait | 1% RenderThread::UpdateAndRender | 0% PWebGL::Msg_DispatchCommands
+[30 с] 85% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 13% ThreadEventQueue::GetEvent::Wait | 2% RenderThread::UpdateAndRender | 0% PWebGL::Msg_DispatchCommands
+[32 с] 97% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 2% ThreadEventQueue::GetEvent::Wait | 1% RenderThread::UpdateAndRender
+[34 с] 68% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 25% ThreadEventQueue::GetEvent::Wait | 4% RenderThread::UpdateAndRender | 1% PWebGL::Msg_DispatchCommands
+[36 с] 56% ThreadEventQueue::GetEvent::Wait | 28% WebGLParent::RecvDispatchCommands < PWebGL::Msg_DispatchCommands | 12% RenderThread::UpdateAndRender | 3% MessageChannel::ErrorNotifyBatchTask
 
 === Parent Process / WinCompositor
-0.8 +48.57 MessagePumpForUI::WaitForWork
+0.9 +36.60 MessagePumpForUI::WaitForWork
 [0 с] 100% MessagePumpForUI::WaitForWork
 [2 с] 100% MessagePumpForUI::WaitForWork
 [4 с] 100% MessagePumpForUI::WaitForWork
 [6 с] 100% MessagePumpForUI::WaitForWork
+[8 с] 100% MessagePumpForUI::WaitForWork
+[10 с] 100% MessagePumpForUI::WaitForWork
 [12 с] 100% MessagePumpForUI::WaitForWork
 [14 с] 100% MessagePumpForUI::WaitForWork
 [16 с] 100% MessagePumpForUI::WaitForWork
@@ -115,98 +99,86 @@
 [32 с] 100% MessagePumpForUI::WaitForWork
 [34 с] 100% MessagePumpForUI::WaitForWork
 [36 с] 100% MessagePumpForUI::WaitForWork
-[38 с] 100% MessagePumpForUI::WaitForWork
-[40 с] 100% MessagePumpForUI::WaitForWork
-[42 с] 100% MessagePumpForUI::WaitForWork
-[44 с] 100% MessagePumpForUI::WaitForWork
-[46 с] 100% MessagePumpForUI::WaitForWork
-[48 с] 100% MessagePumpForUI::WaitForWork
 
 === Parent Process / Compositor
-1.8 +1.97 ThreadEventQueue::GetEvent::Wait
-4.0 +8.89 ThreadEventQueue::GetEvent::Wait
-12.9 +2.94 ThreadEventQueue::GetEvent::Wait
-16.2 +2.23 ThreadEventQueue::GetEvent::Wait
-18.4 +6.08 ThreadEventQueue::GetEvent::Wait
-24.7 +3.46 ThreadEventQueue::GetEvent::Wait
-28.2 +11.64 ThreadEventQueue::GetEvent::Wait
-40.1 +1.49 ThreadEventQueue::GetEvent::Wait
-41.6 +3.44 ThreadEventQueue::GetEvent::Wait
-45.1 +3.15 ThreadEventQueue::GetEvent::Wait
-48.2 +0.46 ThreadEventQueue::GetEvent::Wait
-48.7 +0.61 ThreadEventQueue::GetEvent::Wait
-[0 с] 98% ThreadEventQueue::GetEvent::Wait | 1%  | 0% PCompositorBridge::Msg_DidComposite | 0% PWebRenderBridge::Msg_Shutdown
-[2 с] 99% ThreadEventQueue::GetEvent::Wait | 1% 
-[4 с] 100% ThreadEventQueue::GetEvent::Wait | 0% PWebRenderBridge::Msg_SetDisplayList
-[6 с] 100% ThreadEventQueue::GetEvent::Wait
-[12 с] 100% ThreadEventQueue::GetEvent::Wait | 0% nsTimerImpl::Fire
-[14 с] 99% ThreadEventQueue::GetEvent::Wait | 1% 
-[16 с] 99% ThreadEventQueue::GetEvent::Wait | 1%  | 0% nsTimerImpl::Fire
-[18 с] 100% ThreadEventQueue::GetEvent::Wait | 0% PWebRenderBridge::Msg_SetDisplayList
+0.9 +1.56 ThreadEventQueue::GetEvent::Wait
+2.6 +0.67 ThreadEventQueue::GetEvent::Wait
+3.3 +0.43 ThreadEventQueue::GetEvent::Wait
+3.7 +0.48 ThreadEventQueue::GetEvent::Wait
+4.5 +2.50 ThreadEventQueue::GetEvent::Wait
+7.0 +4.54 ThreadEventQueue::GetEvent::Wait
+11.8 +4.23 ThreadEventQueue::GetEvent::Wait
+16.0 +1.41 ThreadEventQueue::GetEvent::Wait
+17.4 +2.37 ThreadEventQueue::GetEvent::Wait
+19.8 +5.47 ThreadEventQueue::GetEvent::Wait
+25.3 +6.47 ThreadEventQueue::GetEvent::Wait
+31.8 +2.41 ThreadEventQueue::GetEvent::Wait
+34.2 +0.79 ThreadEventQueue::GetEvent::Wait
+35.1 +2.40 ThreadEventQueue::GetEvent::Wait
+[0 с] 100% ThreadEventQueue::GetEvent::Wait
+[2 с] 99% ThreadEventQueue::GetEvent::Wait | 1% PWebRenderBridge::Msg_SetDisplayList | 0% 
+[4 с] 98% ThreadEventQueue::GetEvent::Wait | 2% 
+[6 с] 100% ThreadEventQueue::GetEvent::Wait | 0% PWebRenderBridge::Msg_SetDisplayList
+[8 с] 100% ThreadEventQueue::GetEvent::Wait
+[10 с] 99% ThreadEventQueue::GetEvent::Wait | 1%  | 1% nsTimerImpl::Fire
+[12 с] 100% ThreadEventQueue::GetEvent::Wait
+[14 с] 100% ThreadEventQueue::GetEvent::Wait | 0% nsTimerImpl::Fire
+[16 с] 100% ThreadEventQueue::GetEvent::Wait | 0% 
+[18 с] 100% ThreadEventQueue::GetEvent::Wait | 0% PWebRenderBridge::Msg_EmptyTransaction
 [20 с] 100% ThreadEventQueue::GetEvent::Wait
 [22 с] 100% ThreadEventQueue::GetEvent::Wait
-[24 с] 100% ThreadEventQueue::GetEvent::Wait | 0%  | 0% PWebRenderBridge::Msg_EmptyTransaction
+[24 с] 100% ThreadEventQueue::GetEvent::Wait | 0% 
 [26 с] 100% ThreadEventQueue::GetEvent::Wait
-[28 с] 100% ThreadEventQueue::GetEvent::Wait | 0% nsTimerImpl::Fire
-[30 с] 100% ThreadEventQueue::GetEvent::Wait
+[28 с] 100% ThreadEventQueue::GetEvent::Wait
+[30 с] 100% ThreadEventQueue::GetEvent::Wait | 0% PWebRenderBridge::Msg_EmptyTransaction | 0% 
 [32 с] 100% ThreadEventQueue::GetEvent::Wait
-[34 с] 100% ThreadEventQueue::GetEvent::Wait
+[34 с] 99% ThreadEventQueue::GetEvent::Wait | 1% PCompositorBridge::Msg_DidComposite | 0% PWebRenderBridge::Msg_SetDisplayList | 0% PWebRenderBridge::Msg_EmptyTransaction
 [36 с] 100% ThreadEventQueue::GetEvent::Wait
-[38 с] 100% ThreadEventQueue::GetEvent::Wait | 1% 
-[40 с] 100% ThreadEventQueue::GetEvent::Wait | 1% nsTimerImpl::Fire
-[42 с] 100% ThreadEventQueue::GetEvent::Wait
-[44 с] 100% ThreadEventQueue::GetEvent::Wait | 0% AddMarkerToBuffer < profiler_add_marker < PCompositorBridge::Msg_DidComposite
-[46 с] 100% ThreadEventQueue::GetEvent::Wait
-[48 с] 99% ThreadEventQueue::GetEvent::Wait | 1% 
 
 === Web Content / GeckoMain (наша страница)
-1.5 +0.52 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-5.4 +1.94 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-7.5 +5.02 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-12.8 +0.92 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-13.9 +1.92 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-16.2 +0.49 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-16.8 +0.97 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-17.8 +0.53 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-18.4 +2.04 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-20.7 +2.29 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-23.0 +0.76 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-23.7 +0.78 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-24.7 +3.23 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-28.2 +1.03 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-29.7 +1.81 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-31.5 +0.70 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-32.6 +0.88 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-33.5 +2.02 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-35.6 +1.93 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-37.5 +0.65 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-38.3 +1.34 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-39.9 +0.72 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-40.7 +0.59 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-42.3 +2.25 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-45.2 +0.43 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-45.7 +0.43 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-46.7 +0.43 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
-[0 с] 88% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 3% XRE_InitChildProcess | 2% nsBrowserApp main | 2% PContent::Msg_SetXPCOMProcessAttributes < XRE_InitChildProcess
-[2 с] 16% Reflow  < Container Query Styles Update < Styles < PresShell::DoFlushPendingNotifications InterruptibleLayout < Update the rendering Layout, content-visibility and resize observers | 15% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 7% TaskController::ProcessPendingMTTask < XRE_InitChildProcess | 6% Image decoding < DecodePool::SyncRunIfPossible  < XRE_InitChildProcess
-[4 с] 85% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 5% PWebGL::Msg_Initialize < HTMLCanvasElement.getContext < Renderer (js/render.js:40:13)[55] < boot (js/game.js:147:20)[30] < js::RunScript | 2% TaskController::ProcessPendingMTTask < XRE_InitChildProcess | 2% one (js/map_veer.js:17:13)[31] < veer (js/map_veer.js:5:21)[31] < plans (js/map.js:79:8)[87] < next (self-hosted:1227:23)[10] < plan (js/map.js:78:6)[87]
-[6 с] 97% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% XRE_InitChildProcess | 0% CanvasRenderingContext2D.clearRect < reset (js/map_sloi.js:10:7)[99] < js::RunScript < frame (js/map_sloi.js:37:7)[99] < tick (js/map.js:153:6)[87] | 0% Style computation < Style computation < Styles < PresShell::DoFlushPendingNotifications Style < set CanvasRenderingContext2D.font
-[12 с] 91% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% TaskController::ProcessPendingMTTask < XRE_InitChildProcess | 1% CanvasRenderingContext2D.fillRect < fill (js/map.js:99:156)[87] < draw (js/map.js:99:6)[87] < CityMap/this.sloi< (js/map.js:10:246)[87] < tile (js/map_sloi.js:31:6)[99] | 1% gfxDWriteFontEntry::ReadCMAP < Reflow  < Container Query Styles Update < Styles < PresShell::DoFlushPendingNotifications Layout
-[14 с] 96% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% CanvasRenderingContext2D.fillRect < fill (js/map.js:99:156)[87] < draw (js/map.js:99:6)[87] < CityMap/this.sloi< (js/map.js:10:246)[87] < tile (js/map_sloi.js:31:6)[99] | 1% XRE_InitChildProcess | 1% CanvasRenderingContext2D.drawImage < over (js/map.js:107:6)[87] < tick (js/map.js:153:6)[87] < loop (js/map.js:33:157)[87] < js::RunScript
-[16 с] 94% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% grup (js/render.js:93:6)[55] < vnesti (js/render.js:95:14)[55] < js::RunScript < promise callback < nsTimerImpl::Fire | 1% nsTimerImpl::Fire < XRE_InitChildProcess | 1% grup (js/render.js:93:6)[55] < vnesti (js/render.js:95:14)[55] < boot (js/game.js:147:20)[30] < js::RunScript < promise callback
-[18 с] 96% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% CanvasRenderingContext2D.stroke < S (js/map.js:100:87)[87] < draw (js/map.js:99:6)[87] < CityMap/this.sloi< (js/map.js:10:246)[87] < tile (js/map_sloi.js:31:6)[99] | 1% CanvasRenderingContext2D.stroke < draw (js/map.js:99:6)[87] < CityMap/this.sloi< (js/map.js:10:246)[87] < tile (js/map_sloi.js:31:6)[99] < frame (js/map_sloi.js:37:7)[99] | 0% Ion script compilation < hit (js/map.js:137:273)[87] < fanout (js/map.js:137:8)[87] < ready (js/map.js:128:7)[87] < ahead (js/map.js:130:7)[87]
-[20 с] 98% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% XRE_InitChildProcess | 0% CanvasRenderingContext2D.clip < draw (js/map.js:99:6)[87] < CityMap/this.sloi< (js/map.js:10:246)[87] < tile (js/map_sloi.js:31:6)[99] < frame (js/map_sloi.js:37:7)[99] | 0% CanvasRenderingContext2D.stroke < draw (js/map.js:99:6)[87] < CityMap/this.sloi< (js/map.js:10:246)[87] < tile (js/map_sloi.js:31:6)[99] < frame (js/map_sloi.js:37:7)[99]
-[22 с] 99% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% TaskController::ProcessPendingMTTask < XRE_InitChildProcess
-[24 с] 99% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% CanvasRenderingContext2D.clearRect < over (js/map.js:107:6)[87] < tick (js/map.js:153:6)[87] < loop (js/map.js:33:157)[87] < js::RunScript | 0% WebGL2RenderingContext.fenceSync < metka (js/render.js:64:13)[55] < tiho (js/render.js:66:12)[55] < js::RunScript < promise callback | 0% PBackgroundLSSnapshot::Msg_AsyncCheckpoint < XRE_InitChildProcess
-[26 с] 100% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 0% WebGL2RenderingContext.fenceSync < metka (js/render.js:64:13)[55] < tiho (js/render.js:66:12)[55] < js::RunScript < promise callback | 0% CanvasRenderingContext2D.clearRect < over (js/map.js:107:6)[87] < tick (js/map.js:153:6)[87] < loop (js/map.js:33:157)[87] < js::RunScript
-[28 с] 99% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 0% nsTimerImpl::Fire < XRE_InitChildProcess | 0% TaskController::ProcessPendingMTTask < XRE_InitChildProcess | 0% over (js/map.js:107:6)[87] < tick (js/map.js:153:6)[87] < loop (js/map.js:33:157)[87] < js::RunScript < FrameRequestCallback
-[30 с] 100% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 0% TaskController::ProcessPendingMTTask < XRE_InitChildProcess
-[32 с] 97% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% CanvasRenderingContext2D.drawImage < over (js/map.js:107:6)[87] < tick (js/map.js:153:6)[87] < loop (js/map.js:33:157)[87] < js::RunScript | 1% WebGL2RenderingContext.bufferSubData < vnesti/< (js/render.js:95:552)[55] < js::RunScript < tiho (js/render.js:66:12)[55] < js::RunScript | 1% TaskController::ProcessPendingMTTask < XRE_InitChildProcess
-[34 с] 100% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 0% TaskController::ProcessPendingMTTask < XRE_InitChildProcess
-[36 с] 100% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 0% nsTimerImpl::Fire < XRE_InitChildProcess
-[38 с] 98% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% CanvasRenderingContext2D.drawImage < over (js/map.js:107:6)[87] < tick (js/map.js:153:6)[87] < loop (js/map.js:33:157)[87] < js::RunScript | 1% TaskController::ProcessPendingMTTask < XRE_InitChildProcess | 0% WebGL2RenderingContext.bufferSubData < vnesti/< (js/render.js:95:552)[55] < tiho (js/render.js:66:12)[55] < js::RunScript < promise callback
-[40 с] 86% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 3% CanvasRenderingContext2D.fillRect < drawAtlas (js/atlas.js:204:26)[20] < boot (js/game.js:147:20)[30] < js::RunScript < promise callback | 3% PContent::Msg_InitializeFamily < CanvasRenderingContext2D.fillText < F (js/atlas.js:7:16)[20] < sign/< (js/atlas.js:10:58)[20] < drawAtlas (js/atlas.js:204:26)[20] | 1% WebGL2RenderingContext.bufferSubData < vnesti/< (js/render.js:95:552)[55] < tiho (js/render.js:66:12)[55] < js::RunScript < promise callback
-[42 с] 92% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% CanvasRenderingContext2D.fillText < F (js/atlas.js:7:16)[20] < js/atlas.js:82:22[20] < js::RunScript < drawAtlas (js/atlas.js:204:26)[20] | 1% CanvasRenderingContext2D.fillRect < grain (js/atlas.js:104:15)[20] < bw/< (js/atlas.js:108:32)[20] < js::RunScript < drawAtlas (js/atlas.js:204:26)[20] | 1% CanvasRenderingContext2D.fillText < F (js/atlas.js:7:16)[20] < js/atlas.js:179:798[20] < drawAtlas (js/atlas.js:204:26)[20] < boot (js/game.js:147:20)[30]
-[44 с] 95% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 2% WebGL2RenderingContext.texSubImage2D < atlas (js/render.js:82:7)[55] < boot/< (js/game.js:151:522)[30] < js::RunScript < tiho (js/render.js:66:12)[55] | 1% WebRender display list < nsDisplayList::PaintRoot < nsLayoutUtils::PaintFrame < Paint  < Update the rendering Paint | 1% TaskController::ProcessPendingMTTask < XRE_InitChildProcess
-[46 с] 59% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 11% Image decoding < DecodePool::SyncRunIfPossible  < XRE_InitChildProcess | 2% PWebGL::Msg_GetLinkResult < WebGL2RenderingContext.getProgramParameter < names (js/render.js:46:7)[55] < single/pump/< (js/render.js:59:223)[55] < tiho (js/render.js:66:12)[55] | 2% done (js/cars.js:29:6)[25] < make (js/cars.js:293:17)[25] < car (js/cars.js:300:20)[25] < buildProps/</< (js/props.js:81:87)[22] < js::RunScript
-[48 с] 80% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 4% Image decoding < DecodePool::SyncRunIfPossible  < XRE_InitChildProcess | 3% WebRender display list < nsDisplayList::PaintRoot < nsLayoutUtils::PaintFrame < Paint  < Update the rendering Paint | 3% photos (js/render.js:74:14)[55] < js::RunScript < promise callback < XRE_InitChildProcess
+2.1 +0.35 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+2.6 +0.56 Reflow  < Container Query Styles Update < Styles < PresShell::DoFlushPendingNotifications InterruptibleLayout < Update the rendering Layout, content-visibility and resize observers < RefreshDriver tick
+6.2 +0.38 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+6.6 +0.35 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+7.2 +4.24 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+11.6 +0.44 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+12.1 +0.69 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+12.8 +1.06 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+14.0 +0.48 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+15.0 +0.66 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+15.8 +1.37 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+17.2 +1.60 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+18.8 +0.41 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+19.3 +0.54 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+19.8 +1.02 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+21.0 +1.00 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+22.1 +0.66 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+22.8 +0.44 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+23.4 +0.54 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+23.9 +0.86 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+25.4 +0.65 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+26.1 +1.01 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+27.2 +0.90 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+28.4 +0.69 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+29.1 +0.81 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+31.1 +0.41 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+32.4 +1.51 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+34.3 +0.65 TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess
+[0 с] 84% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 4% XRE_InitChildProcess | 2% nsBrowserApp main | 1% GetServiceByContractID @mozilla.org/preferences-service;1 < GetServiceByContractID @mozilla.org/network/idn-service;1 < XRE_InitChildProcess
+[2 с] 29% Reflow  < Container Query Styles Update < Styles < PresShell::DoFlushPendingNotifications InterruptibleLayout < Update the rendering Layout, content-visibility and resize observers | 24% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 7% TaskController::ProcessPendingMTTask < XRE_InitChildProcess | 5% Image decoding < DecodePool::SyncRunIfPossible  < XRE_InitChildProcess
+[4 с] 72% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 5% Reflow  < Container Query Styles Update < Styles < PresShell::DoFlushPendingNotifications Layout < get HTMLElement.offsetWidth | 3% PWebGL::Msg_Initialize < HTMLCanvasElement.getContext < Renderer (js/render.js:40:13)[6] < boot (js/game.js:147:20)[38] < js::RunScript | 2% WebRender display list < nsDisplayList::PaintRoot < nsLayoutUtils::PaintFrame < Paint  < Update the rendering Paint
+[6 с] 89% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 2% PWebGL::Msg_GetInternalformatParameter < WebGL2RenderingContext.getInternalformatParameter < S (js/progrev.js:26:18)[45] < FM (js/progrev.js:26:6)[45] < zaranee/main/f< (js/progrev.js:41:49)[45] | 1% CanvasRenderingContext2D.fillRect < fill (js/map.js:99:156)[34] < draw (js/map.js:99:6)[34] < CityMap/this.sloi< (js/map.js:10:246)[34] < tile (js/map_sloi.js:31:6)[78] | 1% XRE_InitChildProcess
+[10 с] 88% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 2% CanvasRenderingContext2D.fillRect < fill (js/map.js:99:156)[34] < draw (js/map.js:99:6)[34] < CityMap/this.sloi< (js/map.js:10:246)[34] < tile (js/map_sloi.js:31:6)[78] | 2% P (js/map.js:39:21)[34] < kuski (js/map.js:39:7)[34] < draw (js/map.js:99:6)[34] < CityMap/this.sloi< (js/map.js:10:246)[34] < tile (js/map_sloi.js:31:6)[78] | 2% CanvasRenderingContext2D.drawImage < over (js/map.js:107:6)[34] < tick (js/map.js:153:6)[34] < loop (js/map.js:33:157)[34] < js::RunScript
+[12 с] 94% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% CanvasRenderingContext2D.stroke < draw (js/map.js:99:6)[34] < CityMap/this.sloi< (js/map.js:10:246)[34] < tile (js/map_sloi.js:31:6)[78] < frame (js/map_sloi.js:37:7)[78] | 1% CanvasRenderingContext2D.fillRect < fill (js/map.js:99:156)[34] < draw (js/map.js:99:6)[34] < CityMap/this.sloi< (js/map.js:10:246)[34] < tile (js/map_sloi.js:31:6)[78] | 1% TaskController::ProcessPendingMTTask < XRE_InitChildProcess
+[14 с] 92% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% TaskController::ProcessPendingMTTask < XRE_InitChildProcess | 1% [TypedArray].prototype.slice < grup (js/render.js:93:6)[6] < vnesti (js/render.js:95:14)[6] < js::RunScript < promise callback | 1% js::GCRuntime::markUntilBudgetExhausted < Major GC < Worker parent thread runnable < XRE_InitChildProcess
+[16 с] 99% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 0% CanvasRenderingContext2D.drawImage < over (js/map.js:107:6)[34] < tick (js/map.js:153:6)[34] < loop (js/map.js:33:157)[34] < js::RunScript | 0% XRE_InitChildProcess | 0% WebGL2RenderingContext.bufferSubData < vnesti/< (js/render.js:95:552)[6] < js::RunScript < tiho (js/render.js:66:12)[6] < js::RunScript
+[18 с] 99% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 0% setTimeout handler < nsTimerImpl::Fire < XRE_InitChildProcess | 0% metka (js/render.js:64:13)[6] < js::RunScript < promise callback < nsTimerImpl::Fire < XRE_InitChildProcess | 0% XRE_InitChildProcess
+[20 с] 100% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 0% nsTimerImpl::Fire < XRE_InitChildProcess | 0% setTimeout handler < nsTimerImpl::Fire < XRE_InitChildProcess
+[22 с] 98% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% TaskController::ProcessPendingMTTask < XRE_InitChildProcess | 1% nsTimerImpl::Fire < XRE_InitChildProcess | 0% WebGL2RenderingContext.fenceSync < metka (js/render.js:64:13)[6] < tiho (js/render.js:66:12)[6] < js::RunScript < promise callback
+[24 с] 98% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% TaskController::ProcessPendingMTTask < XRE_InitChildProcess | 1% WebGL2RenderingContext.bufferSubData < vnesti/< (js/render.js:95:552)[6] < js::RunScript < tiho (js/render.js:66:12)[6] < js::RunScript | 0% metka (js/render.js:64:13)[6] < js::RunScript < promise callback < nsTimerImpl::Fire < XRE_InitChildProcess
+[26 с] 99% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 0% nsTimerImpl::Fire < XRE_InitChildProcess | 0% one (js/progrev.js:33:17)[45] < js::RunScript < promise callback < nsTimerImpl::Fire < XRE_InitChildProcess | 0% js::SavedStacks::saveCurrentStack < nap (js/progrev.js:23:154)[45] < one (js/progrev.js:33:17)[45] < js::RunScript < promise callback
+[28 с] 99% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 1% setTimeout handler < nsTimerImpl::Fire < XRE_InitChildProcess | 0% nsTimerImpl::Fire < XRE_InitChildProcess | 0% CanvasRenderingContext2D.drawImage < over (js/map.js:107:6)[34] < tick (js/map.js:153:6)[34] < loop (js/map.js:33:157)[34] < js::RunScript
+[30 с] 90% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 3% PContent::Msg_InitializeFamily < CanvasRenderingContext2D.fillText < F (js/atlas.js:7:16)[56] < sign/< (js/atlas.js:10:58)[56] < drawAtlas (js/atlas.js:204:26)[56] | 2% CanvasRenderingContext2D.fillRect < drawAtlas (js/atlas.js:204:26)[56] < boot (js/game.js:147:20)[38] < js::RunScript < promise callback | 1% CanvasRenderingContext2D.drawImage < over (js/map.js:107:6)[34] < tick (js/map.js:153:6)[34] < loop (js/map.js:33:157)[34] < js::RunScript
+[32 с] 85% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 2% WebGL2RenderingContext.texSubImage2D < atlas (js/render.js:82:7)[6] < boot/< (js/game.js:151:522)[38] < js::RunScript < tiho (js/render.js:66:12)[6] | 1% PContent::Msg_InitializeFamily < CanvasRenderingContext2D.fillText < F (js/atlas.js:7:16)[56] < js/atlas.js:42:42[56] < js::RunScript | 1% CanvasRenderingContext2D.fillText < F (js/atlas.js:7:16)[56] < js/atlas.js:53:21[56] < js::RunScript < drawAtlas (js/atlas.js:204:26)[56]
+[34 с] 68% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 9% Image decoding < DecodePool::SyncRunIfPossible  < XRE_InitChildProcess | 2% done (js/cars.js:29:6)[66] < make (js/cars.js:293:17)[66] < car (js/cars.js:300:20)[66] < buildProps/</< (js/props.js:81:87)[24] < js::RunScript | 1% PWebGL::Msg_GetLinkResult < WebGL2RenderingContext.getProgramParameter < names (js/render.js:46:7)[6] < single/pump/< (js/render.js:59:223)[6] < tiho (js/render.js:66:12)[6]
+[36 с] 88% TaskController::GetRunnableForMTTask::Wait < XRE_InitChildProcess | 3% Image decoding < DecodePool::SyncRunIfPossible  < XRE_InitChildProcess | 1% XRE_InitChildProcess | 1% CanvasRenderingContext2D.drawImage < over (js/map.js:107:6)[34] < tick (js/map.js:153:6)[34] < loop (js/map.js:33:157)[34] < js::RunScript
