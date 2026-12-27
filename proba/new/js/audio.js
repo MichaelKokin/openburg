@@ -4,7 +4,7 @@ const LEN={hroniki:62.609,redrum:65.455,vino:63.471,books:58.182,guitar:39.184,c
 export class Sound{
  constructor(){this.on=false;this.buf={};this.src={};this.vol=.8}
  // Вызывать прямо из нажатия. Safari после звонка может дать interrupted.
- resume(){const c=this.ctx;if(!c||!this.vol||c.state==='running'||c.state==='closed')return;
+ resume(){const c=this.ctx;if(!c||!this.vol||c.state==='running')return;if(c.state==='closed'){this.start();return}
   try{c.resume().catch(()=>this.changed?.())}catch{this.changed?.()}}
  start(){if(this.ctx?.state==='closed'){this.hush();this.src={};this.w=this.an=this.out=this.ctx=null}
   if(this.ctx){this.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{const c=this.ctx=new C({latencyHint:'interactive'});this.out=c.createGain();this.out.gain.value=this.vol;const cp=c.createDynamicsCompressor();cp.threshold.value=-10;cp.ratio.value=3;this.out.connect(cp).connect(c.destination);c.onstatechange=()=>this.changed?.();this.resume();const n=c.sampleRate*1.5|0;this.nb=c.createBuffer(1,n,c.sampleRate);const d=this.nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;this.on=true}catch(e){this.out=this.ctx=null}}

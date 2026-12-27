@@ -61,7 +61,7 @@ export function mesta(D){const {G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp}=D,L
  // ── разговоры: реплика, ответы на выбор, продолжение любой длины ──
  // узел: 'строка' | ['строка',[['ответ гостя',узел,что сделать],…]] | функция, которая возвращает узел
  const node=q=>{while(typeof q==='function')q=q();return q==null?null:Array.isArray(q)?{s:q[0],a:q[1]??[]}:typeof q==='string'?{s:q,a:[]}:q};
- function talk(w,n,q,auto,o={}){q=safe(w,node,q);D.endTalk();if(!q)return;const d=q.s?D.speak(n,q.clip??w.vo?.[q.s]??null,q.s):0;if(!n&&q.s)ui.line(o.title??'',q.s);const a=q.a??[];if(!a.length){if(n){n.fc=G.t+d+3;if(n.walk)n.stay=G.t+d+1.2}return}if(n?.walk)n.stay=1;
+ function talk(w,n,q,auto,o={}){q=safe(w,node,q);D.endTalk();if(!q)return;const d=q.s?D.speak(n,q.clip??w.vo?.[q.s]??null,q.s):0;if(!n&&q.s)ui.line(o.title??'',q.s,d);const a=q.a??[];if(!a.length){if(n){n.fc=G.t+d+3;if(n.walk)n.stay=G.t+d+1.2}return}if(n?.walk)n.stay=1;
   G.tk={n,x:o.x,z:o.z,title:o.title,st:0,till:G.t+d+(auto?9:28),w,a:a.map(r=>[typeof r[0]==='function'?r[0]():r[0],()=>{const k=G.tk;r[2]&&safe(w,r[2],n);if(G.tk!==k)return;if(r[1]==null){D.endTalk();if(n)n.fc=G.t+2.5;return}k.st=1;k.at=1e9;k.nx=G.t+.7;k.next=r[1];k.o=o;ui.replies(null)}])};ui.replies(G.tk.a.map(r=>r[0]),n?.n0||undefined)}
  // разговор с человеком места; false — пусть говорит обычными фразами прохожих
  function chat(n,auto){const w=W[n.zone?.slice(2)];if(!w?.zone)return false;if(G.tk&&G.tk.n===n&&G.tk.st<2)return true;const L=n.mt;if(!L){if(!n.mr)return false;D.endTalk();n.fc=G.t+3;n.nod=G.t;return true}n.mk=(n.mk??-1)+1;if(n.once&&n.mk>=L.length){n.nod=G.t;n.fc=G.t+3;return true}talk(w,n,L[n.mk%L.length],auto);return true}

@@ -101,7 +101,7 @@ export function razvod(H){const{G,R:gR,ui,snd,add,say,speak,endTalk,answer,stamp
  const call=(n,id)=>{if(!n)return;if(G.tk||far(n,32))say(n,txt(id),6);else{speak(n,id,txt(id));n.fc=0}};
  const cry=(a,b=a)=>{const k=G.p.x>X(-241)?1:0;[a,b].forEach((id,i)=>{const n=Z.duty[i];if(i===k)call(n,id);else if(n)say(n,txt(id),6)})};
  const oh=(i,ms)=>setTimeout(()=>{const id='rz_u'+i,v=SAY[id][0],n=Z.st==='up'&&Z.crowd.filter(n=>n.rz&&n.g===v[0]&&(n.vo??v)===v&&!far(n,24)).sort((a,b)=>hypot(a.x-G.p.x,a.z-G.p.z)-hypot(b.x-G.p.x,b.z-G.p.z))[0];if(n){n.vo=v;call(n,id)}},ms);
- const tell=(n,id)=>{if(!far(n,4.4))return speak(n,id,txt(id));ui.line('Дежурный',txt(id));return speak(null,id,txt(id))};
+ const tell=(n,id)=>{if(!far(n,4.4))return speak(n,id,txt(id));const d=speak(null,id,txt(id));ui.line('Дежурный',txt(id),d);return d};
  // ── ход разводки ──
  function go(soft){if(Z.st!=='idle')return;Z.n++;Z.led=Z.s1=Z.lead=0;Z.sz=null;Z.go1=1;set('warn');gather();snd.tone(1180,.5,{v:.05,f2:1180,type:'triangle'});ui.toast('01:16',soft??(G.p.x>X(-200)?'Сейчас разведут Троицкий. Крыло у берега Летнего сада':'Сейчас разведут Троицкий'),true)}
  // разом к утру: корабль прошёл, крыло уже опускается
