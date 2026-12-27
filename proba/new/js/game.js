@@ -1,7 +1,7 @@
 // «На берегах не вы» — прогулка: ходьба, бары, люди, предметы, компания
 import {Boats,TROI,FON} from './boat.js';
 import {Renderer,MODES,mixEnv} from './render.js';import {buildProps} from './props.js';import {drawAtlas,fonts,AH} from './atlas.js';import {BOOKS,NERD} from './atlas.js';
-import {V,LX,toW,toL,seen} from './venues.js';import {CARS,YARD,YARD2} from './street.js';import {LBOX,LCIRC} from './liteyny.js';import {SCIRC,SBOX,MESTA,skvY} from './skver.js';import {BX} from './bridge.js';import {polS,mesto,put,glad,STOJ} from './plosh.js';import {CX,CW,SG,BAGS,CHAIRS,VL,stepY,onStair,sgW,sgL,room as crRoom,liftMap,Ground,PATHS,ROADS,NEVP,CANP,NEVR,VC} from './center_def.js';import {animate,handPt,fingerPt,gripM,headM,figure,armsPose,eyeH,GR,NB} from './folk.js';import {look,randomPerson,named,HEADS,BODIES} from './cast.js';import {rng} from './mesh.js';
+import {V,LX,toW,toL,seen} from './venues.js';import {CARS,YARD,YARD2,PARK,URNY} from './street.js';import {LBOX,LCIRC} from './liteyny.js';import {SCIRC,SBOX,MESTA,skvY} from './skver.js';import {BX} from './bridge.js';import {polS,mesto,put,glad,STOJ} from './plosh.js';import {CX,CW,SG,BAGS,CHAIRS,VL,stepY,onStair,sgW,sgL,room as crRoom,liftMap,Ground,PATHS,ROADS,NEVP,CANP,NEVR,VC} from './center_def.js';import {animate,handPt,fingerPt,gripM,headM,figure,armsPose,eyeH,GR,NB} from './folk.js';import {look,randomPerson,named,HEADS,BODIES} from './cast.js';import {rng} from './mesh.js';
 import {BARS,STAMPS,HANDS,POUR,POURSAY,COINSAY,SMELL,SOLO,HOUR} from './data.js';import {CHATS,DOORS,NOTES,REAL,pick as pickChat,VO} from './talk.js';import {Sound} from './audio.js';import {UI} from './ui.js';import {Net} from './net.js';
 import {razvod} from './razvod.js';
 import {fontanka} from './fontanka_game.js';// мост Белинского
@@ -16,7 +16,7 @@ const AREA={street:[[-94,345,-10.75,10.75],[-10.5,11.9,-60,0],[-11.7,12.1,0,60],
 const zoneAt=x=>x<-600?'cen':x>2500?'br':x>600?'lit':'street',OUT=z=>z==='street'||z==='lit'||z==='br'||z==='cen';const WHERE={street:'Улица Некрасова',lit:'Литейный проспект',br:'Троицкий мост',cen:'Сенатская площадь'};let GR2=null;
 const BOX=[...SBOX],CIRC=[...SCIRC];// сквер у памятника; остальное добавим ниже
 const carBoxes=()=>{for(const[x,z]of CARS)BOX.push([x-2.25,z-1,x+2.25,z+1]);BOX.push(...LBOX);CIRC.push(...LCIRC)};
-for(const[x,z,r]of[[101,-9.2,.45],[107.4,-9.3,.45],[92,9.2,.45],[142.8,-9.2,.45],[50.8,-9.2,.45],[-20.6,-9.3,.45],[69.5,-9.3,.45],[281,38.6,.42],[133,20,.3],[135,30,.3],[153,32,.3],[143.5,17,.2],[151,28,.2]])CIRC.push([x,z,r]);
+for(const[x,z,r]of[[101,-9.2,.45],[107.4,-9.3,.45],[92,9.2,.45],[142.8,-9.2,.45],[50.8,-9.2,.45],[-20.6,-9.3,.45],[69.5,-9.3,.45],[281,38.6,.42],[133,20,.3],[135,30,.3],[153,32,.3],[143.5,17,.2],[151,28,.2],...PARK.map(q=>[...q,.24]),...URNY.map(q=>[...q,.3])])CIRC.push([x,z,r]);
 BOX.push([97.9,YARD.z0+.3,99.8,YARD.z0+1.6],[YARD2.x0,YARD2.z0,YARD2.x0+1.6,YARD2.z1-4.4],[YARD2.x0+4.4,YARD2.z0,YARD2.x0+19.85,YARD2.z0+2.6],[YARD2.x0+11.3,YARD2.z0+2.4,YARD2.x0+13.3,YARD2.z0+3.5],[YARD2.x0+10,YARD2.z1-1.2,YARD2.x0+12,YARD2.z1],[YARD2.x1-5.6,YARD2.z1-1.1,YARD2.x1-2.6,YARD2.z1],[YARD2.x1-15.7,YARD2.z1-.8,YARD2.x1-14.5,YARD2.z1],[YARD2.x0+3.8,YARD2.z0+2.8,YARD2.x0+4,YARD2.z0+3.6]);
 // если оказался внутри чего-то твёрдого — ближайшее свободное место
 function unstick(p,r=.26){if(free(p.x,p.z,r,p.y))return true;for(let d=.12;d<4;d+=.12)for(let i=0;i<20;i++){const a=i/20*6.283+d,x=p.x+cos(a)*d,z=p.z+sin(a)*d;if(free(x,z,r,p.y)){p.x=x;p.z=z;return true}}return false}

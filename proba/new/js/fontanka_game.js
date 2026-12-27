@@ -16,15 +16,17 @@ RP.pick=function(vp,s,refl){if(s.zone!=='fon')return pick0.call(this,vp,s,refl);
   else if(ps===1){const e=hypot(max(c[0]-b[0],b[3]-c[0]),max(c[2]-b[2],b[5]-c[2]));if(e<430)continue}
   else{if(d>455)continue;if(d>150&&/^(скам|огр|рельсы|берег бордюр|знаки)/.test(n))continue;if(d>250&&/^(машины|мост решётка|фонари)/.test(n))continue}
   if(!this.vis(fr,b))continue;k.d=d;o.push(k)}return o};
+// зимняя Фонтанка: снег на льду лежит перемётами вдоль реки (светлый склон к фонарям, тёмный от них), кое-где ветер сдул его до серого льда, посередине протоптана тропа
+const LED='float e=vP.x-2001.5-.215*vP.z,c1=vn(p*1.7+3.);op=smoothstep(-.03,.09,1.-2.*vC.a+(c1-.5)*.7);vec2 r=vec2(e*.42,vP.z*.15);float h=vn(r),sl=clamp((h-vn(r+vec2(.26,.06)))*1.7+(c1-vn(p*1.7+vec2(3.34,3.2)))*.8*f1,-.5,.5);ic=mix(vec3(.86,.85,.83)*(.93+.1*k)*(1.+.55*sl),vec3(.46,.51,.56),.6*smoothstep(.41,.27,h*.55+k*.45+(c1-.5)*.1));ic*=1.-.27*min(1.,f1*2.2)*smoothstep(.66,.2,abs(e+2.6+1.1*sin(vP.z*.045)+1.7*sin(vP.z*.013))+(c1-.5)*.55);ic*=uSkyA*1.05+uSkyH*.35+uArt*vec3(.20,.128,.060)*(.55+.75*smoothstep(8.,25.,abs(e)));';
 // снег и лужи знают, где здесь мостовая и что мост горбом
 RP.text=function(f){if(f.includes('// Нева: рябь')){const r=(a,b)=>{if(!f.includes(a))console.warn('вода: не нашлось',a.slice(0,40));f=f.replaceAll(a,b)};/* вод две: полная и телефонная */
   r('float open=step(.12,sk)*(1.-uIn);if(open>.5&&(uSnow','float open=(vP.x>1500.&&vP.x<2500.)?1.-uIn:step(.12,sk)*(1.-uIn);if(open>.5&&(uSnow');r('uSnow>.5&&vC.g>vC.r&&sk>.12','uSnow>.5&&vC.g>vC.r&&(sk>.12||vP.x>1500.&&vP.x<2500.)');
   if(f.includes('if(M==31){')){// в программах без воды этого куска нет
   r('if(M==31){','if(M==31){bool fo=vP.x>1500.&&vP.x<2500.;float dy=fo?smoothstep(1.6,3.,uSunC.b):0.;');r('float fr=.13*pow(2.15,s);','float fr=(fo?.24:.13)*pow(2.15,s);');r('vec3 n=normalize(vec3(-g.x*.2*ch,1.,-g.y*.2*ch));','if(fo)ch*=mix(.62,1.25,dy);vec3 n=normalize(vec3(-g.x*.2*ch,1.,-g.y*.2*ch));');
   r('F=min(F,.86);','F=min(F,.86);if(fo)F*=1.-.38*dy;');r('vec3 deep=vec3(.055,.105,.115)*','vec3 deep=(fo?mix(vec3(.088,.082,.058),vec3(.040,.052,.066),dy):vec3(.055,.105,.115))*');
-  r('ic=ic*(uSkyA*1.25+uSkyH*.35)+sp*.25;','if(fo){op=smoothstep(-.03,.09,1.-2.*vC.a+(vn(p*1.7+3.)-.5)*.7);float e=vP.x-2000.-.215*vP.z,q=smoothstep(8.,25.,abs(e-1.5));ic=vec3(.86,.85,.83)*(.93+.1*k)*(1.-.10*smoothstep(.5,.75,fbm(p*vec2(.06,.021)+3.)));ic*=uSkyA*1.05+uSkyH*.35+uArt*vec3(.20,.128,.060)*(.55+.75*q);}else ic=ic*(uSkyA*1.25+uSkyH*.35)+sp*.25;');
+  r('ic=ic*(uSkyA*1.25+uSkyH*.35)+sp*.25;','if(fo){'+LED+'}else ic=ic*(uSkyA*1.25+uSkyH*.35)+sp*.25;');
   // телефон: на Фонтанке свой лёд, вода только там, где полынья
-  r('c=mix(ic*(uSkyA*1.25+uSkyH*.35),c,op);','if(fo){op=smoothstep(-.03,.09,1.-2.*vC.a+(vn(p*1.7+3.)-.5)*.7);float q=smoothstep(8.,25.,abs(vP.x-2001.5-.215*vP.z));ic=vec3(.86,.85,.83)*(.93+.1*k)*(uSkyA*1.05+uSkyH*.35+uArt*vec3(.20,.128,.060)*(.55+.75*q));}else ic*=uSkyA*1.25+uSkyH*.35;c=mix(ic,c,op);')}}
+  r('c=mix(ic*(uSkyA*1.25+uSkyH*.35),c,op);','if(fo){'+LED+'}else ic*=uSkyA*1.25+uSkyH*.35;c=mix(ic,c,op);')}}
   if(f.includes('vP.x<-600.')){f=f.replaceAll('vP.x<-600.','(vP.x<-600.||(vP.x>1500.&&vP.x<2500.))');const a=f.indexOf('// снег и вода'),b=f.indexOf('vec3 F0=mix(',a);if(a>0&&b>a){const e=f.indexOf('\n',a)+1,B=BR;f=f.slice(0,e)+`float hY=0.;if(vP.x>1500.&&vP.x<2500.){vec2 q=vP.xz-vec2(${(FX+B.c[0]).toFixed(3)},${B.c[1].toFixed(3)});float s=dot(q,vec2(${B.d[0]},${B.d[1]})),t=dot(q,vec2(${B.n[0]},${B.n[1]}));if(abs(t)<10.6&&abs(s)<${B.S.toFixed(2)})hY=${B.H.toFixed(2)}*(1.-s*s/${(B.S*B.S).toFixed(3)});}\n`+f.slice(e,b).replaceAll('vP.y','(vP.y-hY)')+f.slice(b)}}return text0.call(this,f)};
 // ── сам мир ──
 export function fontanka(D){const {G,ui,snd,PN}=D;let gr=null,job=null,cars=[],vh=0,gu=6,lap=0,sig=0;const N={at,go:{bel:1,nab:1,belo:1,nekz:1},get gr(){return gr}};

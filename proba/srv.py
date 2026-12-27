@@ -20,6 +20,9 @@ class S(http.server.SimpleHTTPRequestHandler):
         if m:
             p=m[2];s.path=p
             if os.path.isfile(H+'/v'+m[1]+p):s.directory=H+'/v'+m[1]
+        if p=='/kontrol':  # простая страница без игры: видно ли её на снимке экрана вообще
+            t='<!DOCTYPE html><meta charset=utf-8><title>kontrol</title><body style="margin:0;background:#2b5;font:700 64px sans-serif;color:#fff"><p style="margin:40px">КОНТРОЛЬ: обычный текст</p><button style="margin:40px;font-size:40px">кнопка</button><div style="width:300px;height:200px;margin:40px;background:#d22"></div>'.encode()
+            s.send_response(200);s.send_header('content-type','text/html; charset=utf-8');s.send_header('content-length',str(len(t)));s.end_headers();s.wfile.write(t);return
         if p=='/okno':  # игра в окошке размером с экран айфона: столько же точек, сколько рисует он
             t=('<!DOCTYPE html><meta charset=utf-8><title>okno</title><body style="margin:0;background:#555"><iframe allow="autoplay" style="border:0;width:402px;height:714px" src="/?%s"></iframe>'%s.path.partition('?')[2].replace('"','')).encode();s.send_response(200);s.send_header('content-type','text/html;charset=utf-8');s.send_header('content-length',str(len(t)));s.end_headers();s.wfile.write(t);return
         if p in('/','/index.html'):
