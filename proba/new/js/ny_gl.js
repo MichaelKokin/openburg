@@ -1,6 +1,6 @@
 // ─── Праздничный город: рисовальщик. Свои варианты шейдеров собираются при первом включении; ───
 // пока праздник выключен, ни один из них не работает и обычный кадр не меняется.
-import {Renderer,OD} from './render.js';import * as SH from './shaders.js';import {PV,PF} from './shaders_people.js';import {seen} from './venues.js';
+import {Renderer,OD} from './render.js';import * as SH from './shaders.js';import {PV,PF} from './shaders_people.js';import {seen} from './venues.js';import {four} from './astc.js';
 const {min,max,hypot,sqrt,abs}=Math,RP=Renderer.prototype,NL=10;
 // мигание: целая часть фазы — рисунок (RITM в ny_kit.js), дробная — место в волне. Всё медленно и мягко
 const BLINK=`float nyB(float ph,float t){float k=floor(ph+.0005),f=fract(ph+.0005);if(k<.5)return 1.;if(k<1.5){float s=.5+.5*sin(6.28318*(t*.13-f));return .42+.68*s*s*(3.-2.*s);}if(k<2.5)return .5+.6*pow(.5+.5*sin(t*(.55+f*.8)+f*97.),1.6);if(k<3.5){float s=smoothstep(-.35,.35,sin(t*.8));return .28+.85*(f<.5?s:1.-s);}if(k<4.5)return .82+.16*sin(t*9.+f*50.)*sin(t*5.3+f*31.)+.06*sin(t*23.+f*9.);if(k<5.5)return .3+1.1*fract(sin(floor(t*24.)*12.99+f*78.2)*43758.5);float d=fract(t*.32-f);return .18+1.5*exp(-d*7.);}
@@ -93,7 +93,7 @@ RP.nyWorld=function(m){
   let nx=m.nrm[i*4]/127,ny=m.nrm[i*4+1]/127,nz=m.nrm[i*4+2]/127;const X=nx*nx,Y=ny*ny,Z=nz*nz,s=X+Y+Z||1,fx=nx>0?0:4,fy=ny>0?8:12,fz=nz>0?16:20,q=e=>(X*a[fx+e]+Y*a[fy+e]+Z*a[fz+e])/s,j=i*3,J=(i+2048*H)*3;px[j]=enc(q(0));px[j+1]=enc(q(1));px[j+2]=enc(q(2));px[J]=max(0,min(255,Math.round(Math.pow(max(0,min(1,q(3))),1/2.2)*255)))}}
  // сетку отдаём после: телефон, отдав её видеокарте, сразу забывает свои копии
  if(this.lite)delit(m);const w={...this.upload(m),n:m.n};w.W={v:w.v,ni:w.ni,chunks:w.chunks,B:w.B};
- const gl=this.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGB8,2048,H*2);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,2048,H*2,gl.RGB,gl.UNSIGNED_BYTE,px);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);w.lm=t;w.lh=H;
+ const gl=this.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texStorage2D(gl.TEXTURE_2D,1,this.l4?gl.RGBA8:gl.RGB8,2048,H*2);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,2048,H*2,this.l4?gl.RGBA:gl.RGB,gl.UNSIGNED_BYTE,this.l4?four(px,0,4096*H):px);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);w.lm=t;w.lh=H;
  // ореолы кучками по 24 метра, чтобы не гонять невидимые
  const G=new Map();for(const b of m.bulbs){const k=b[8]+'|'+(b[9]??'')+'|'+Math.floor(b[0]/24)+'|'+Math.floor(b[2]/24);let g=G.get(k);if(!g)G.set(k,g={zone:b[8],room:b[9],a:[],b:[1e9,1e9,1e9,-1e9,-1e9,-1e9]});g.a.push(b[0],b[1],b[2],b[3],b[4],b[5],b[6],b[7]);for(let i=0;i<3;i++){g.b[i]=min(g.b[i],b[i]-b[3]);g.b[i+3]=max(g.b[i+3],b[i]+b[3])}}
  w.glow=[...G.values()].map(g=>({zone:g.zone,room:g.room,b:g.b,s:this.sprites(new Float32Array(g.a))}));w.nl=m.nl.concat(m.lights.map(l=>({p:l.p,c:l.c,R:max(3,sqrt(max(...l.c))*5),ph:0,zone:l.zone,room:l.room})));w.bulbs=m.bulbs.length;return w};

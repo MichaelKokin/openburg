@@ -20,6 +20,8 @@ export function white(gl,k,b=4,N=64){const T=gl.TEXTURE_2D,J={b,s:1,d:1},n=Math.
  // в одной строке по точке на уровень
  gl.bindTexture(T,o);gl.texStorage2D(T,1,gl.RGBA8,n,1);gl.bindFramebuffer(F,f);gl.framebufferTexture2D(F,gl.COLOR_ATTACHMENT0,T,o,0);gl.viewport(0,0,n,1);gl.linkProgram(P);gl.useProgram(P);gl.bindTexture(T,t);gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,n,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
  gl.useProgram(null);gl.bindFramebuffer(F,null);gl.bindTexture(T,null);gl.deleteFramebuffer(f);gl.deleteTexture(o);gl.deleteTexture(t);S.forEach(h=>gl.deleteShader(h));gl.deleteProgram(P);return gl.isContextLost()||px.every(v=>v>250)}
+// Свет лежит по три байта на точку. Метал таких картинок не знает, и Сафари раскладывает их в четыре байта сам, построчно и мимо общей очереди. Симулятор так теряет картинку целиком: стены выходили чёрными. Где способ не обычный, раскладываем сами
+let U4;export const four=(d,at,n)=>{if(!U4||U4.length<n)U4=new Uint32Array(n);for(let i=0;i<n;i++,at+=3)U4[i]=d[at]|d[at+1]<<8|d[at+2]<<16|0xff000000;return new Uint8Array(U4.buffer,0,n*4)};
 // завести картинку на видеокарте: n уровней, полный — w×h
 export function make(gl,J,w,h,n,an=0,k=J.d>1?0:way(gl)){const T=J.d>1?gl.TEXTURE_2D_ARRAY:gl.TEXTURE_2D,f=CODE[J.b]+(J.s?0x20:0),t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(T,t);if(k===1)gl.texParameteri(T,gl.TEXTURE_MAX_LEVEL,n-1);else if(J.d>1)gl.texStorage3D(T,n,f,w,h,J.d);else gl.texStorage2D(T,n,f,w,h);
  gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(T,gl.TEXTURE_MAG_FILTER,gl.LINEAR);if(an){const e=gl.getExtension('EXT_texture_filter_anisotropic');if(e)gl.texParameterf(T,e.TEXTURE_MAX_ANISOTROPY_EXT,an)}return t}

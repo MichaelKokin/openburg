@@ -1,0 +1,5 @@
+# сборка 6, Сафари на компьютере: лампы строкой. Сравнивать с t5k
+mk1 | ids=Некрасова&walk=10&reset&lim=260
+mk2 | ids=Белинского&walk=10&reset&ng&lim=260
+mk3 | ids=Парадная&walk=10&reset&zaly&lim=260
+mk4 | ids=Троицкий&walk=8&reset&lim=260
