@@ -1,0 +1,1676 @@
+== 1798338438 -
+== 1798338463 ia
+== 1798338501 ia
+MobileSafari 4243  30M   0B    12M   0.0 
+backboardd 2515  38M   0B    30M   0.0 
+SimMetalHost 2395  24M   0B    12M   0.0 
+SimMetalHost 2394  41M   256K  31M   0.0 
+SimMetalHost 2393  182M  0B    16M   0.0 
+== 1798338547 ia
+MobileSafari 4243  30M   0B   22M   0.0 
+backboardd 2515  38M   0B   30M   0.0 
+SimMetalHost 2395  24M   0B   12M   0.0 
+SimMetalHost 2394  40M   256K 31M   0.0 
+SimMetalHost 2393  182M  0B   16M   0.0 
+== 1798338552 ia
+== 1798338568 ia
+== 1798338603 ia
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  104M  82M  75M   0.0 
+WebContent 4732  96M   0B   27M   0.0 
+MobileSafari 4727  72M   38M  41M   0.0 
+backboardd 2515  55M   40M  41M   0.0 
+SimMetalHost 2395  12M   0B   9840K 0.0 
+SimMetalHost 2394  87M   42M  39M   0.0 
+SimMetalHost 2393  478M  0B   21M   0.0 
+== 1798338623 ia
+== 1798338645 ia вошли-1
+== 1798338680 ia вошли-3
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  141M  85M   125M  0.0 
+WebContent 4732  237M  0B    157M  0.0 
+MobileSafari 4727  72M   33M   54M   0.0 
+backboardd 2515  55M   33M   47M   0.0 
+SimMetalHost 2395  11M   0B    9664K 0.0 
+SimMetalHost 2394  79M   36M   45M   0.0 
+SimMetalHost 2393  570M  2560K 20M   0.0 
+== 1798338722 ia вошли-5
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  145M  36M  107M  0.0 
+WebContent 4732  283M  0B   87M   0.0 
+MobileSafari 4727  72M   44M  47M   0.0 
+backboardd 2515  55M   41M  41M   0.0 
+SimMetalHost 2395  11M   0B   7296K 0.0 
+SimMetalHost 2394  130M  103M 41M   0.0 
+SimMetalHost 2393  572M  768K 16M   0.0 
+== 1798338737 ia вошли-7
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  143M  187M 107M  0.0 
+WebContent 4732  233M  0B   87M   0.0 
+MobileSafari 4727  72M   156M 47M   0.0 
+backboardd 2515  55M   44M  41M   0.0 
+SimMetalHost 2395  11M   0B   7296K 0.0 
+SimMetalHost 2394  94M   59M  40M   0.0 
+SimMetalHost 2393  590M  0B   16M   0.0 
+== 1798338738 ia вошли-7
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  144M  54M   107M  0.0 
+WebContent 4732  228M  0B    86M   0.0 
+MobileSafari 4727  71M   20M   47M   0.0 
+backboardd 2515  55M   18M   41M   0.0 
+SimMetalHost 2395  11M   0B    7296K 0.0 
+SimMetalHost 2394  91M   33M   40M   0.0 
+SimMetalHost 2393  577M  7168K 16M   0.0 
+== 1798338740 ia вошли-7
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  144M  80M   111M  0.0 
+WebContent 4732  264M  0B    95M   0.0 
+MobileSafari 4727  71M   20M   48M   0.0 
+backboardd 2515  55M   20M   41M   0.0 
+SimMetalHost 2395  11M   0B    7312K 0.0 
+SimMetalHost 2394  100M  20M   40M   0.0 
+SimMetalHost 2393  571M  6784K 16M   0.0 
+== 1798338743 ia вошли-7
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  144M  76M   115M  0.0 
+WebContent 4732  246M  0B    106M  0.0 
+MobileSafari 4727  71M   22M   52M   0.0 
+backboardd 2515  55M   20M   41M   0.0 
+SimMetalHost 2395  11M   0B    7312K 0.0 
+SimMetalHost 2394  95M   25M   40M   0.0 
+SimMetalHost 2393  577M  2688K 16M   0.0 
+== 1798338748 ia вошли-7
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  144M  77M  121M  0.0 
+WebContent 4732  252M  0B   139M  0.0 
+MobileSafari 4727  72M   20M  55M   0.0 
+backboardd 2515  55M   20M  41M   0.0 
+SimMetalHost 2395  11M   0B   9632K 0.0 
+SimMetalHost 2394  91M   25M  42M   0.0 
+SimMetalHost 2393  587M  0B   17M   0.0 
+== 1798338751 ia вошли-7
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  144M  79M   123M  0.0 
+WebContent 4732  273M  0B    178M  0.0 
+MobileSafari 4727  72M   23M   56M   0.0 
+backboardd 2515  55M   23M   42M   0.0 
+SimMetalHost 2395  11M   0B    9632K 0.0 
+SimMetalHost 2394  91M   23M   42M   0.0 
+SimMetalHost 2393  581M  1408K 19M   0.0 
+== 1798338753 ia вошли-7
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  144M  80M  127M  0.0 
+WebContent 4732  273M  0B   208M  0.0 
+MobileSafari 4727  72M   23M  60M   0.0 
+backboardd 2515  55M   23M  42M   0.0 
+SimMetalHost 2395  11M   0B   9632K 0.0 
+SimMetalHost 2394  91M   23M  43M   0.0 
+SimMetalHost 2393  584M  0B   19M   0.0 
+== 1798338756 ia вошли-7
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  144M  80M  126M  0.0 
+WebContent 4732  274M  0B   195M  0.0 
+MobileSafari 4727  72M   23M  58M   0.0 
+backboardd 2515  55M   23M  42M   0.0 
+SimMetalHost 2395  11M   0B   9648K 0.0 
+SimMetalHost 2394  91M   23M  42M   0.0 
+SimMetalHost 2393  580M  0B   19M   0.0 
+== 1798338760 ia вошли-7
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  146M  0B    149M  0.0 
+WebContent 4732  252M  0B    117M  0.0 
+MobileSafari 4727  72M   2496K 54M   0.0 
+backboardd 2515  55M   2496K 42M   0.0 
+SimMetalHost 2395  11M   0B    9648K 0.0 
+SimMetalHost 2394  99M   2496K 42M   0.0 
+SimMetalHost 2393  578M  0B    35M   0.0 
+== 1798338763 ia вошли-7
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  150M  113M 150M  0.0 
+WebContent 4732  254M  0B   116M  0.0 
+MobileSafari 4727  71M   116M 53M   0.0 
+backboardd 2515  56M   116M 41M   0.0 
+SimMetalHost 2395  11M   0B   9632K 0.0 
+SimMetalHost 2394  98M   106M 42M   0.0 
+SimMetalHost 2393  589M  46M  34M   0.0 
+== 1798338764 ia вошли-7
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  150M  123M 154M  0.0 
+WebContent 4732  256M  0B   129M  0.0 
+MobileSafari 4727  72M   117M 58M   0.0 
+backboardd 2515  55M   117M 41M   0.0 
+SimMetalHost 2395  11M   0B   9632K 0.0 
+SimMetalHost 2394  91M   113M 42M   0.0 
+SimMetalHost 2393  581M  0B   34M   0.0 
+== 1798338766 ia вошли-8
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  150M  128M 154M  0.0 
+WebContent 4732  256M  0B   128M  0.0 
+MobileSafari 4727  71M   117M 58M   0.0 
+backboardd 2515  55M   117M 41M   0.0 
+SimMetalHost 2395  11M   0B   9632K 0.0 
+SimMetalHost 2394  97M   107M 42M   0.0 
+SimMetalHost 2393  581M  128K 35M   0.0 
+== 1798338767 ia вошли-8
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  150M  62M  134M  0.0 
+WebContent 4732  269M  0B   121M  0.0 
+MobileSafari 4727  72M   75M  52M   0.0 
+backboardd 2515  56M   87M  41M   0.0 
+SimMetalHost 2395  11M   0B   9632K 0.0 
+SimMetalHost 2394  124M  87M  41M   0.0 
+SimMetalHost 2393  581M  0B   34M   0.0 
+== 1798338770 ia вошли-8
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  137M  82M  104M  0.0 
+WebContent 4732  223M  0B   71M   0.0 
+MobileSafari 4727  71M   31M  52M   0.0 
+backboardd 2515  56M   19M  41M   0.0 
+SimMetalHost 2395  11M   0B   9632K 0.0 
+SimMetalHost 2394  93M   28M  40M   0.0 
+SimMetalHost 2393  603M  0B   22M   0.0 
+== 1798338782 ia вошли-9
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  138M  84M  106M  0.0 
+WebContent 4732  220M  0B   91M   0.0 
+MobileSafari 4727  71M   28M  54M   0.0 
+backboardd 2515  56M   28M  42M   0.0 
+SimMetalHost 2395  11M   0B   9632K 0.0 
+SimMetalHost 2394  91M   18M  41M   0.0 
+SimMetalHost 2393  583M  0B   19M   0.0 
+== 1798338789 ia вошли-9
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  137M  84M   110M  0.0 
+WebContent 4732  233M  0B    101M  0.0 
+MobileSafari 4727  71M   28M   55M   0.0 
+backboardd 2515  56M   28M   42M   0.0 
+SimMetalHost 2395  11M   0B    9632K 0.0 
+SimMetalHost 2394  91M   18M   42M   0.0 
+SimMetalHost 2393  575M  4352K 18M   0.0 
+== 1798338793 ia вошли-9
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  137M  88M  113M  0.0 
+WebContent 4732  237M  0B   113M  0.0 
+MobileSafari 4727  71M   28M  55M   0.0 
+backboardd 2515  56M   28M  42M   0.0 
+SimMetalHost 2395  11M   0B   9632K 0.0 
+SimMetalHost 2394  91M   18M  42M   0.0 
+SimMetalHost 2393  570M  256K 18M   0.0 
+== 1798338797 ia вошли-9
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  137M  88M  114M  0.0 
+WebContent 4732  221M  0B   97M   0.0 
+MobileSafari 4727  71M   30M  56M   0.0 
+backboardd 2515  56M   30M  42M   0.0 
+SimMetalHost 2395  11M   0B   9632K 0.0 
+SimMetalHost 2394  95M   20M  42M   0.0 
+SimMetalHost 2393  583M  0B   18M   0.0 
+== 1798338799 ia вошли-9
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  147M  69M   123M  0.0 
+WebContent 4732  273M  0B    139M  0.0 
+MobileSafari 4727  72M   75M   54M   0.0 
+backboardd 2515  56M   5872K 42M   0.0 
+SimMetalHost 2395  11M   0B    9648K 0.0 
+SimMetalHost 2394  105M  5872K 41M   0.0 
+SimMetalHost 2393  580M  0B    23M   0.0 
+== 1798338805 ia вошли-9
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  143M  126M 125M  0.0 
+WebContent 4732  270M  0B   131M  0.0 
+MobileSafari 4727  72M   121M 54M   0.0 
+backboardd 2515  56M   121M 41M   0.0 
+SimMetalHost 2395  11M   0B   9632K 0.0 
+SimMetalHost 2394  92M   111M 41M   0.0 
+SimMetalHost 2393  577M  0B   23M   0.0 
+== 1798338808 ia вошли-10
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  149M  70M  121M  0.0 
+WebContent 4732  287M  0B   149M  0.0 
+MobileSafari 4727  72M   19M  56M   0.0 
+backboardd 2515  56M   51M  41M   0.0 
+SimMetalHost 2395  11M   0B   9648K 0.0 
+SimMetalHost 2394  104M  41M  41M   0.0 
+SimMetalHost 2393  595M  0B   22M   0.0 
+== 1798338815 ia вошли-10
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  149M  89M  131M  0.0 
+WebContent 4732  294M  0B   164M  0.0 
+MobileSafari 4727  72M   28M  57M   0.0 
+backboardd 2515  56M   29M  42M   0.0 
+SimMetalHost 2395  11M   0B   9632K 0.0 
+SimMetalHost 2394  79M   18M  45M   0.0 
+SimMetalHost 2393  580M  384K 21M   0.0 
+== 1798338820 ia вошли-11
+WebContent 5265  19M   0B   17M   0.0 
+WebKit.GPU 4740  149M  82M  128M  0.0 
+WebContent 4732  250M  0B   151M  0.0 
+MobileSafari 4727  71M   30M  52M   0.0 
+backboardd 2515  56M   30M  42M   0.0 
+SimMetalHost 2395  11M   0B   9648K 0.0 
+SimMetalHost 2394  91M   20M  42M   0.0 
+SimMetalHost 2393  573M  512K 19M   0.0 
+== 1798338835 ia вошли-11
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  148M  82M   127M  0.0 
+WebContent 4732  250M  0B    146M  0.0 
+MobileSafari 4727  71M   30M   52M   0.0 
+backboardd 2515  56M   30M   42M   0.0 
+SimMetalHost 2395  11M   0B    9632K 0.0 
+SimMetalHost 2394  95M   20M   42M   0.0 
+SimMetalHost 2393  573M  2560K 19M   0.0 
+== 1798338837 ia вошли-11
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  149M  44M   124M  0.0 
+WebContent 4732  289M  0B    122M  0.0 
+MobileSafari 4727  71M   2864K 52M   0.0 
+backboardd 2515  56M   2864K 42M   0.0 
+SimMetalHost 2395  11M   0B    9632K 0.0 
+SimMetalHost 2394  79M   20M   42M   0.0 
+SimMetalHost 2393  572M  2560K 18M   0.0 
+== 1798338839 ia вошли-11
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  154M  85M   118M  0.0 
+WebContent 4732  301M  0B    119M  0.0 
+MobileSafari 4727  72M   101M  48M   0.0 
+backboardd 2515  56M   80M   41M   0.0 
+SimMetalHost 2395  11M   0B    9632K 0.0 
+SimMetalHost 2394  91M   88M   42M   0.0 
+SimMetalHost 2393  574M  4736K 18M   0.0 
+== 1798338846 ia вошли-12
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  149M  28M   115M  0.0 
+WebContent 4732  267M  0B    107M  0.0 
+MobileSafari 4727  71M   28M   47M   0.0 
+backboardd 2515  56M   18M   41M   0.0 
+SimMetalHost 2395  11M   0B    9632K 0.0 
+SimMetalHost 2394  87M   20M   41M   0.0 
+SimMetalHost 2393  587M  0B    17M   0.0 
+== 1798338849 ia вошли-13
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  148M  91M   113M  0.0 
+WebContent 4732  252M  0B    107M  0.0 
+MobileSafari 4727  71M   32M   47M   0.0 
+backboardd 2515  56M   32M   41M   0.0 
+SimMetalHost 2395  11M   0B    9632K 0.0 
+SimMetalHost 2394  91M   30M   41M   0.0 
+SimMetalHost 2393  573M  15M   17M   0.0 
+== 1798338851 ia вошли-13
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  149M  90M   111M  0.0 
+WebContent 4732  252M  0B    107M  0.0 
+MobileSafari 4727  71M   30M   47M   0.0 
+backboardd 2515  56M   32M   41M   0.0 
+SimMetalHost 2395  11M   0B    9632K 0.0 
+SimMetalHost 2394  91M   30M   41M   0.0 
+SimMetalHost 2393  573M  15M   17M   0.0 
+== 1798338853 ia вошли-13
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  149M  90M   110M  0.0 
+WebContent 4732  255M  0B    107M  0.0 
+MobileSafari 4727  71M   30M   47M   0.0 
+backboardd 2515  56M   30M   41M   0.0 
+SimMetalHost 2395  11M   0B    9632K 0.0 
+SimMetalHost 2394  100M  20M   41M   0.0 
+SimMetalHost 2393  573M  15M   17M   0.0 
+== 1798338854 ia вошли-13
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  149M  93M   109M  0.0 
+WebContent 4732  253M  0B    107M  0.0 
+MobileSafari 4727  71M   33M   47M   0.0 
+backboardd 2515  56M   33M   41M   0.0 
+SimMetalHost 2395  11M   0B    9632K 0.0 
+SimMetalHost 2394  95M   27M   41M   0.0 
+SimMetalHost 2393  573M  15M   17M   0.0 
+== 1798338855 ia вошли-13
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  149M  83M   108M  0.0 
+WebContent 4732  253M  0B    106M  0.0 
+MobileSafari 4727  71M   33M   47M   0.0 
+backboardd 2515  56M   33M   41M   0.0 
+SimMetalHost 2395  11M   0B    9632K 0.0 
+SimMetalHost 2394  95M   27M   41M   0.0 
+SimMetalHost 2393  574M  13M   17M   0.0 
+== 1798338857 ia вошли-13
+WebContent 5265  19M   0B    17M   0.0 
+WebKit.GPU 4740  149M  85M   106M  0.0 
+WebContent 4732  253M  0B    106M  0.0 
+MobileSafari 4727  71M   33M   47M   0.0 
+backboardd 2515  56M   33M   41M   0.0 
+SimMetalHost 2395  11M   0B    9632K 0.0 
+SimMetalHost 2394  91M   32M   41M   0.0 
+SimMetalHost 2393  578M  13M   17M   0.0 
+== 1798338859 ia вошли-13
+WebContent 5265   19M   0B    17M   0.0 
+WebKit.GPU 4740   149M  85M   106M  0.0 
+WebContent 4732   255M  0B    95M   0.0 
+MobileSafari 4727   71M   29M   47M   0.0 
+backboardd 2515   56M   29M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   95M   23M   41M   0.0 
+SimMetalHost 2393   590M  12M   17M   0.0 
+== 1798338863 ia вошли-13
+WebContent 5265   19M   0B    17M   0.0 
+WebKit.GPU 4740   149M  90M   106M  0.0 
+WebContent 4732   257M  0B    95M   0.0 
+MobileSafari 4727   71M   29M   47M   0.0 
+backboardd 2515   56M   29M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   91M   28M   41M   0.0 
+SimMetalHost 2393   590M  12M   17M   0.0 
+== 1798338864 ia вошли-13
+WebContent 5265   19M   0B    17M   0.0 
+WebKit.GPU 4740   149M  88M   105M  0.0 
+WebContent 4732   256M  0B    95M   0.0 
+MobileSafari 4727   71M   29M   47M   0.0 
+backboardd 2515   56M   29M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   91M   28M   41M   0.0 
+SimMetalHost 2393   588M  14M   17M   0.0 
+== 1798338865 ia вошли-13
+WebContent 5265   19M   0B    17M   0.0 
+WebKit.GPU 4740   149M  89M   105M  0.0 
+WebContent 4732   257M  0B    95M   0.0 
+MobileSafari 4727   71M   29M   47M   0.0 
+backboardd 2515   56M   29M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   91M   28M   41M   0.0 
+SimMetalHost 2393   587M  15M   17M   0.0 
+== 1798338867 ia вошли-13
+WebContent 5265   19M   0B    17M   0.0 
+WebKit.GPU 4740   150M  90M   105M  0.0 
+WebContent 4732   259M  0B    95M   0.0 
+MobileSafari 4727   71M   29M   47M   0.0 
+backboardd 2515   56M   29M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   91M   28M   41M   0.0 
+SimMetalHost 2393   587M  15M   17M   0.0 
+== 1798338869 ia вошли-13
+WebContent 5265   19M   0B    17M   0.0 
+WebKit.GPU 4740   149M  90M   104M  0.0 
+WebContent 4732   259M  0B    95M   0.0 
+MobileSafari 4727   71M   29M   47M   0.0 
+backboardd 2515   56M   29M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   91M   28M   41M   0.0 
+SimMetalHost 2393   590M  12M   17M   0.0 
+== 1798338870 ia конец
+WebContent 5265   19M   0B    17M   0.0 
+WebKit.GPU 4740   149M  90M   104M  0.0 
+WebContent 4732   259M  0B    95M   0.0 
+MobileSafari 4727   71M   29M   47M   0.0 
+backboardd 2515   56M   29M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   95M   23M   41M   0.0 
+SimMetalHost 2393   587M  15M   17M   0.0 
+== 1798338871 ia конец
+WebContent 5265   19M   0B    17M   0.0 
+WebKit.GPU 4740   149M  90M   104M  0.0 
+WebContent 4732   259M  0B    95M   0.0 
+MobileSafari 4727   71M   29M   47M   0.0 
+backboardd 2515   56M   29M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   91M   28M   41M   0.0 
+SimMetalHost 2393   587M  15M   17M   0.0 
+== 1798338872 ia конец
+WebContent 5265   19M   0B    17M   0.0 
+WebKit.GPU 4740   150M  90M   104M  0.0 
+WebContent 4732   260M  0B    95M   0.0 
+MobileSafari 4727   71M   29M   47M   0.0 
+backboardd 2515   56M   29M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   91M   28M   41M   0.0 
+SimMetalHost 2393   587M  15M   17M   0.0 
+== 1798338873 ia конец
+WebContent 5265   19M   0B    17M   0.0 
+WebKit.GPU 4740   150M  90M   104M  0.0 
+WebContent 4732   259M  0B    95M   0.0 
+MobileSafari 4727   71M   29M   47M   0.0 
+backboardd 2515   56M   29M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   91M   28M   41M   0.0 
+SimMetalHost 2393   587M  15M   17M   0.0 
+== 1798338875 ia конец
+WebContent 5265   19M   0B    17M   0.0 
+WebKit.GPU 4740   149M  90M   103M  0.0 
+WebContent 4732   259M  0B    95M   0.0 
+MobileSafari 4727   71M   29M   47M   0.0 
+backboardd 2515   56M   29M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   91M   28M   41M   0.0 
+SimMetalHost 2393   587M  15M   17M   0.0 
+== 1798338876 ia конец
+WebContent 5265   19M   0B    17M   0.0 
+WebKit.GPU 4740   149M  90M   103M  0.0 
+WebContent 4732   259M  0B    95M   0.0 
+MobileSafari 4727   71M   29M   47M   0.0 
+backboardd 2515   56M   29M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   91M   28M   41M   0.0 
+SimMetalHost 2393   587M  15M   17M   0.0 
+== 1798338878 ib
+backboardd 2515   56M   19M   41M   0.0 
+SimMetalHost 2395   11M   0B    9632K 0.0 
+SimMetalHost 2394   91M   28M   41M   0.0 
+SimMetalHost 2393   587M  4352K 17M   0.0 
+== 1798338880 ib
+backboardd 2515   54M   0B    36M   0.0 
+SimMetalHost 2395   43M   2176K 4992K 0.0 
+SimMetalHost 2394   95M   1152K 39M   0.0 
+SimMetalHost 2393   198M  0B    15M   0.0 
+== 1798338882 ib
+backboardd 2515   54M   0B    36M   0.0 
+SimMetalHost 2395   29M   2176K 4992K 0.0 
+SimMetalHost 2394   92M   2688K 39M   0.0 
+SimMetalHost 2393   192M  6016K 15M   0.0 
+== 1798338883 ib
+MobileSafari 11123  31M   400K  0B    0.0 
+backboardd 2515   54M   0B    36M   0.0 
+SimMetalHost 2395   20M   11M   4992K 0.0 
+SimMetalHost 2394   91M   896K  39M   0.0 
+SimMetalHost 2393   189M  8192K 15M   0.0 
+== 1798338885 ib
+WebKit.GPU 11180  18M   18M   0B    0.0 
+WebContent 11146  108M  1968K 0B    0.0 
+MobileSafari 11123  43M   672K  0B    0.0 
+backboardd 2515   54M   0B    35M   0.0 
+SimMetalHost 2395   20M   11M   4992K 0.0 
+SimMetalHost 2394   68M   11M   38M   0.0 
+SimMetalHost 2393   198M  1408K 14M   0.0 
+== 1798338891 ib
+WebContent 11227  20M   16K   0B    0.0 
+WebKit.GPU 11180  20M   45M   0B    0.0 
+WebContent 11146  107M  1968K 0B    0.0 
+MobileSafari 11123  44M   47M   0B    0.0 
+backboardd 2515   54M   102M  35M   0.0 
+SimMetalHost 2395   20M   0B    4992K 0.0 
+SimMetalHost 2394   65M   110M  38M   0.0 
+SimMetalHost 2393   195M  3840K 14M   0.0 
+== 1798338893 ib
+WebContent 11227  20M   0B    0B    0.0 
+WebKit.GPU 11180  67M   99M   0B    0.0 
+WebContent 11146  147M  0B    336K  0.0 
+MobileSafari 11123  44M   100M  2992K 0.0 
+backboardd 2515   54M   100M  35M   0.0 
+SimMetalHost 2395   16M   0B    7968K 0.0 
+SimMetalHost 2394   85M   90M   39M   0.0 
+SimMetalHost 2393   218M  4352K 15M   0.0 
+== 1798338895 ib
+WebContent 11227  20M   0B    0B    0.0 
+WebKit.GPU 11180  46M   20M   0B    0.0 
+WebContent 11146  185M  0B    336K  0.0 
+MobileSafari 11123  44M   19M   2992K 0.0 
+backboardd 2515   54M   20M   35M   0.0 
+SimMetalHost 2395   16M   0B    8672K 0.0 
+SimMetalHost 2394   85M   19M   39M   0.0 
+SimMetalHost 2393   213M  4352K 15M   0.0 
+== 1798338896 ib
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  146M  65M   11M   0.0 
+WebContent 11146  110M  4224K 14M   0.0 
+MobileSafari 11123  43M   48M   8352K 0.0 
+backboardd 2515   54M   38M   36M   0.0 
+SimMetalHost 2395   16M   0B    8672K 0.0 
+SimMetalHost 2394   55M   32M   39M   0.0 
+SimMetalHost 2393   476M  128K  17M   0.0 
+== 1798338899 ib
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  145M  66M  11M   0.0 
+WebContent 11146  106M  0B   14M   0.0 
+MobileSafari 11123  43M   48M  8352K 0.0 
+backboardd 2515   55M   48M  36M   0.0 
+SimMetalHost 2395   16M   0B   8672K 0.0 
+SimMetalHost 2394   61M   35M  36M   0.0 
+SimMetalHost 2393   484M  39M  17M   0.0 
+== 1798338900 ib
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  143M  70M   11M   0.0 
+WebContent 11146  109M  0B    13M   0.0 
+MobileSafari 11123  43M   50M   8352K 0.0 
+backboardd 2515   55M   50M   36M   0.0 
+SimMetalHost 2395   16M   0B    8672K 0.0 
+SimMetalHost 2394   56M   40M   35M   0.0 
+SimMetalHost 2393   506M  27M   17M   0.0 
+== 1798338901 ib
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  144M  60M   11M   0.0 
+WebContent 11146  108M  0B    13M   0.0 
+MobileSafari 11123  43M   40M   8352K 0.0 
+backboardd 2515   55M   40M   36M   0.0 
+SimMetalHost 2395   16M   0B    8672K 0.0 
+SimMetalHost 2394   70M   28M   35M   0.0 
+SimMetalHost 2393   508M  27M   17M   0.0 
+== 1798338901 ib
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  144M  70M   11M   0.0 
+WebContent 11146  107M  0B    13M   0.0 
+MobileSafari 11123  43M   50M   8352K 0.0 
+backboardd 2515   55M   50M   36M   0.0 
+SimMetalHost 2395   16M   0B    8672K 0.0 
+SimMetalHost 2394   70M   38M   35M   0.0 
+SimMetalHost 2393   506M  44M   17M   0.0 
+== 1798338902 ib
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  144M  61M   11M   0.0 
+WebContent 11146  107M  0B    13M   0.0 
+MobileSafari 11123  43M   40M   8352K 0.0 
+backboardd 2515   55M   40M   36M   0.0 
+SimMetalHost 2395   16M   0B    8672K 0.0 
+SimMetalHost 2394   69M   29M   35M   0.0 
+SimMetalHost 2393   491M  44M   17M   0.0 
+== 1798338903 ib
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  148M  34M   13M   0.0 
+WebContent 11146  116M  0B    10M   0.0 
+MobileSafari 11123  43M   18M   8352K 0.0 
+backboardd 2515   55M   18M   36M   0.0 
+SimMetalHost 2395   16M   0B    8672K 0.0 
+SimMetalHost 2394   68M   19M   35M   0.0 
+SimMetalHost 2393   533M  25M   17M   0.0 
+== 1798338905 ib
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  148M  34M   13M   0.0 
+WebContent 11146  126M  0B    8144K 0.0 
+MobileSafari 11123  43M   18M   8352K 0.0 
+backboardd 2515   55M   18M   36M   0.0 
+SimMetalHost 2395   16M   0B    8672K 0.0 
+SimMetalHost 2394   57M   31M   35M   0.0 
+SimMetalHost 2393   527M  31M   17M   0.0 
+== 1798338906 ib вошли-1
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  148M  34M   13M   0.0 
+WebContent 11146  116M  0B    8144K 0.0 
+MobileSafari 11123  43M   18M   8352K 0.0 
+backboardd 2515   55M   18M   36M   0.0 
+SimMetalHost 2395   16M   0B    8672K 0.0 
+SimMetalHost 2394   52M   36M   35M   0.0 
+SimMetalHost 2393   519M  39M   17M   0.0 
+== 1798338906 ib вошли-1
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  148M  57M   13M   0.0 
+WebContent 11146  122M  0B    8256K 0.0 
+MobileSafari 11123  43M   28M   8352K 0.0 
+backboardd 2515   55M   28M   37M   0.0 
+SimMetalHost 2395   16M   0B    8672K 0.0 
+SimMetalHost 2394   52M   36M   35M   0.0 
+SimMetalHost 2393   521M  37M   17M   0.0 
+== 1798338907 ib вошли-1
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  151M  57M   20M   0.0 
+WebContent 11146  132M  0B    8288K 0.0 
+MobileSafari 11123  43M   28M   8352K 0.0 
+backboardd 2515   55M   28M   37M   0.0 
+SimMetalHost 2395   16M   0B    8672K 0.0 
+SimMetalHost 2394   57M   31M   35M   0.0 
+SimMetalHost 2393   522M  36M   17M   0.0 
+== 1798338908 ib вошли-1
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  153M  57M   28M   0.0 
+WebContent 11146  123M  0B    8272K 0.0 
+MobileSafari 11123  43M   28M   8352K 0.0 
+backboardd 2515   55M   28M   37M   0.0 
+SimMetalHost 2395   16M   0B    8672K 0.0 
+SimMetalHost 2394   58M   29M   35M   0.0 
+SimMetalHost 2393   521M  36M   17M   0.0 
+== 1798338910 ib вошли-1
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  154M  57M   28M   0.0 
+WebContent 11146  127M  0B    8272K 0.0 
+MobileSafari 11123  43M   28M   8352K 0.0 
+backboardd 2515   55M   28M   37M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   58M   29M   35M   0.0 
+SimMetalHost 2393   521M  36M   17M   0.0 
+== 1798338911 ib вошли-1
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  156M  59M   30M   0.0 
+WebContent 11146  128M  0B    8144K 0.0 
+MobileSafari 11123  43M   30M   8352K 0.0 
+backboardd 2515   55M   30M   37M   0.0 
+SimMetalHost 2395   16M   0B    10M   0.0 
+SimMetalHost 2394   56M   34M   35M   0.0 
+SimMetalHost 2393   628M  0B    17M   0.0 
+== 1798338912 ib вошли-1
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  159M  56M   32M   0.0 
+WebContent 11146  131M  0B    8624K 0.0 
+MobileSafari 11123  43M   30M   8352K 0.0 
+backboardd 2515   55M   30M   38M   0.0 
+SimMetalHost 2395   16M   0B    10M   0.0 
+SimMetalHost 2394   56M   34M   35M   0.0 
+SimMetalHost 2393   595M  34M   17M   0.0 
+== 1798338913 ib вошли-1
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  160M  54M  33M   0.0 
+WebContent 11146  129M  0B   8928K 0.0 
+MobileSafari 11123  43M   30M  8352K 0.0 
+backboardd 2515   55M   30M  39M   0.0 
+SimMetalHost 2395   16M   0B   10M   0.0 
+SimMetalHost 2394   56M   23M  35M   0.0 
+SimMetalHost 2393   591M  37M  17M   0.0 
+== 1798338914 ib вошли-1
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  161M  20M  33M   0.0 
+WebContent 11146  129M  0B   8944K 0.0 
+MobileSafari 11123  43M   20M  8352K 0.0 
+backboardd 2515   55M   20M  39M   0.0 
+SimMetalHost 2395   16M   0B   10M   0.0 
+SimMetalHost 2394   56M   20M  35M   0.0 
+SimMetalHost 2393   593M  36M  17M   0.0 
+== 1798338915 ib вошли-1
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  163M  20M  33M   0.0 
+WebContent 11146  131M  0B   8944K 0.0 
+MobileSafari 11123  43M   20M  8352K 0.0 
+backboardd 2515   55M   20M  39M   0.0 
+SimMetalHost 2395   16M   0B   10M   0.0 
+SimMetalHost 2394   56M   21M  35M   0.0 
+SimMetalHost 2393   596M  33M  17M   0.0 
+== 1798338916 ib вошли-1
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  163M  22M  33M   0.0 
+WebContent 11146  125M  0B   8912K 0.0 
+MobileSafari 11123  43M   20M  8352K 0.0 
+backboardd 2515   55M   20M  39M   0.0 
+SimMetalHost 2395   16M   0B   10M   0.0 
+SimMetalHost 2394   57M   20M  35M   0.0 
+SimMetalHost 2393   596M  33M  17M   0.0 
+== 1798338917 ib вошли-1
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  164M  23M  33M   0.0 
+WebContent 11146  125M  0B   8896K 0.0 
+MobileSafari 11123  43M   20M  8352K 0.0 
+backboardd 2515   55M   20M  39M   0.0 
+SimMetalHost 2395   16M   0B   10M   0.0 
+SimMetalHost 2394   57M   20M  35M   0.0 
+SimMetalHost 2393   591M  38M  17M   0.0 
+== 1798338918 ib вошли-1
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  164M  23M  33M   0.0 
+WebContent 11146  125M  0B   8880K 0.0 
+MobileSafari 11123  43M   20M  8352K 0.0 
+backboardd 2515   55M   20M  39M   0.0 
+SimMetalHost 2395   16M   0B   10M   0.0 
+SimMetalHost 2394   57M   20M  35M   0.0 
+SimMetalHost 2393   591M  38M  17M   0.0 
+== 1798338918 ib вошли-1
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  185M  25M  47M   0.0 
+WebContent 11146  137M  0B   10M   0.0 
+MobileSafari 11123  43M   20M  8368K 0.0 
+backboardd 2515   55M   20M  39M   0.0 
+SimMetalHost 2395   16M   0B   10M   0.0 
+SimMetalHost 2394   56M   20M  35M   0.0 
+SimMetalHost 2393   591M  38M  17M   0.0 
+== 1798338920 ib вошли-1
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  170M  0B    78M   0.0 
+WebContent 11146  179M  0B    10M   0.0 
+MobileSafari 11123  43M   2496K 8368K 0.0 
+backboardd 2515   55M   2864K 40M   0.0 
+SimMetalHost 2395   16M   0B    10M   0.0 
+SimMetalHost 2394   61M   2864K 35M   0.0 
+SimMetalHost 2393   590M  4656K 27M   0.0 
+== 1798338922 ib вошли-1
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  170M  113M 92M   0.0 
+WebContent 11146  186M  0B   10M   0.0 
+MobileSafari 11123  43M   116M 14M   0.0 
+backboardd 2515   55M   70M  41M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   59M   63M  36M   0.0 
+SimMetalHost 2393   596M  0B   31M   0.0 
+== 1798338923 ib вошли-1
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  170M  113M 92M   0.0 
+WebContent 11146  186M  0B   10M   0.0 
+MobileSafari 11123  43M   116M 14M   0.0 
+backboardd 2515   55M   116M 41M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   59M   108M 36M   0.0 
+SimMetalHost 2393   595M  0B   31M   0.0 
+== 1798338924 ib вошли-1
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  170M  131M  93M   0.0 
+WebContent 11146  186M  0B    10M   0.0 
+MobileSafari 11123  43M   118M  14M   0.0 
+backboardd 2515   55M   118M  41M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   58M   111M  36M   0.0 
+SimMetalHost 2393   592M  3328K 31M   0.0 
+== 1798338925 ib вошли-2
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  174M  131M  104M  0.0 
+WebContent 11146  186M  0B    10M   0.0 
+MobileSafari 11123  43M   118M  14M   0.0 
+backboardd 2515   55M   118M  41M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   66M   108M  36M   0.0 
+SimMetalHost 2393   594M  2304K 52M   0.0 
+== 1798338926 ib вошли-2
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  166M  110M 98M   0.0 
+WebContent 11146  187M  0B   10M   0.0 
+MobileSafari 11123  44M   81M  14M   0.0 
+backboardd 2515   55M   81M  41M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   92M   81M  36M   0.0 
+SimMetalHost 2393   592M  384K 52M   0.0 
+== 1798338927 ib вошли-2
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  170M  53M  98M   0.0 
+WebContent 11146  189M  0B   10M   0.0 
+MobileSafari 11123  44M   66M  14M   0.0 
+backboardd 2515   55M   32M  40M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   88M   35M  36M   0.0 
+SimMetalHost 2393   602M  512K 52M   0.0 
+== 1798338928 ib вошли-2
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  166M  50M  107M  0.0 
+WebContent 11146  159M  0B   12M   0.0 
+MobileSafari 11123  44M   42M  22M   0.0 
+backboardd 2515   55M   42M  41M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   67M   42M  36M   0.0 
+SimMetalHost 2393   592M  256K 49M   0.0 
+== 1798338931 ib вошли-3
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  165M  162M 107M  0.0 
+WebContent 11146  141M  0B   12M   0.0 
+MobileSafari 11123  44M   154M 22M   0.0 
+backboardd 2515   55M   154M 40M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   48M   158M 36M   0.0 
+SimMetalHost 2393   597M  0B   31M   0.0 
+== 1798338933 ib вошли-3
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  166M  44M  105M  0.0 
+WebContent 11146  139M  0B   11M   0.0 
+MobileSafari 11123  44M   18M  22M   0.0 
+backboardd 2515   55M   18M  40M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   56M   29M  36M   0.0 
+SimMetalHost 2393   607M  0B   30M   0.0 
+== 1798338934 ib вошли-3
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  166M  47M  104M  0.0 
+WebContent 11146  138M  0B   11M   0.0 
+MobileSafari 11123  44M   21M  22M   0.0 
+backboardd 2515   55M   21M  40M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   56M   32M  36M   0.0 
+SimMetalHost 2393   597M  12M  30M   0.0 
+== 1798338936 ib вошли-3
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  167M  73M  103M  0.0 
+WebContent 11146  139M  0B   11M   0.0 
+MobileSafari 11123  44M   21M  22M   0.0 
+backboardd 2515   55M   21M  40M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   56M   32M  36M   0.0 
+SimMetalHost 2393   595M  12M  30M   0.0 
+== 1798338937 ib вошли-3
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  168M  76M  102M  0.0 
+WebContent 11146  138M  0B   11M   0.0 
+MobileSafari 11123  44M   25M  22M   0.0 
+backboardd 2515   55M   25M  40M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   56M   35M  36M   0.0 
+SimMetalHost 2393   595M  12M  30M   0.0 
+== 1798338938 ib вошли-3
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  168M  76M   101M  0.0 
+WebContent 11146  138M  0B    11M   0.0 
+MobileSafari 11123  44M   25M   22M   0.0 
+backboardd 2515   55M   25M   40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   57M   35M   36M   0.0 
+SimMetalHost 2393   601M  7552K 30M   0.0 
+== 1798338939 ib вошли-3
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  169M  76M  101M  0.0 
+WebContent 11146  138M  0B   13M   0.0 
+MobileSafari 11123  44M   25M  25M   0.0 
+backboardd 2515   55M   25M  40M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   56M   36M  36M   0.0 
+SimMetalHost 2393   596M  12M  30M   0.0 
+== 1798338941 ib вошли-3
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  169M  76M   101M  0.0 
+WebContent 11146  140M  0B    13M   0.0 
+MobileSafari 11123  44M   25M   25M   0.0 
+backboardd 2515   55M   25M   40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   56M   36M   36M   0.0 
+SimMetalHost 2393   602M  7296K 30M   0.0 
+== 1798338942 ib вошли-3
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  170M  76M   100M  0.0 
+WebContent 11146  143M  0B    13M   0.0 
+MobileSafari 11123  44M   25M   25M   0.0 
+backboardd 2515   55M   25M   40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   56M   35M   36M   0.0 
+SimMetalHost 2393   600M  7808K 30M   0.0 
+== 1798338943 ib вошли-3
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  170M  76M   100M  0.0 
+WebContent 11146  144M  0B    13M   0.0 
+MobileSafari 11123  44M   25M   24M   0.0 
+backboardd 2515   55M   25M   40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   56M   36M   36M   0.0 
+SimMetalHost 2393   603M  7808K 30M   0.0 
+== 1798338944 ib вошли-3
+WebContent 11227  20M   0B    8880K 0.0 
+WebKit.GPU 11180  170M  76M   100M  0.0 
+WebContent 11146  143M  0B    13M   0.0 
+MobileSafari 11123  44M   25M   24M   0.0 
+backboardd 2515   55M   25M   40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   54M   37M   36M   0.0 
+SimMetalHost 2393   603M  7808K 30M   0.0 
+== 1798338945 ib вошли-3
+WebContent 11227  20M   0B   8880K 0.0 
+WebKit.GPU 11180  211M  76M  100M  0.0 
+WebContent 11146  142M  0B   13M   0.0 
+MobileSafari 11123  44M   25M  24M   0.0 
+backboardd 2515   55M   25M  40M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   56M   35M  36M   0.0 
+SimMetalHost 2393   599M  12M  30M   0.0 
+== 1798338946 ib вошли-3
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  221M  0B    112M  0.0 
+WebContent 11146  198M  0B    24M   0.0 
+MobileSafari 11123  44M   3712K 24M   0.0 
+backboardd 2515   55M   3712K 40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   61M   3712K 36M   0.0 
+SimMetalHost 2393   621M  7040K 30M   0.0 
+== 1798338947 ib вошли-3
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  175M  50M   112M  0.0 
+WebContent 11146  204M  0B    24M   0.0 
+MobileSafari 11123  44M   53M   24M   0.0 
+backboardd 2515   55M   3712K 40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   57M   7296K 36M   0.0 
+SimMetalHost 2393   602M  5376K 30M   0.0 
+== 1798338948 ib вошли-3
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  175M  115M  112M  0.0 
+WebContent 11146  204M  0B    24M   0.0 
+MobileSafari 11123  44M   119M  24M   0.0 
+backboardd 2515   55M   119M  40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   54M   115M  36M   0.0 
+SimMetalHost 2393   602M  5376K 30M   0.0 
+== 1798338949 ib вошли-3
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  175M  117M  112M  0.0 
+WebContent 11146  204M  0B    24M   0.0 
+MobileSafari 11123  44M   119M  24M   0.0 
+backboardd 2515   55M   119M  40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   54M   115M  36M   0.0 
+SimMetalHost 2393   599M  7680K 30M   0.0 
+== 1798338950 ib вошли-3
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  175M  124M  112M  0.0 
+WebContent 11146  204M  0B    24M   0.0 
+MobileSafari 11123  44M   120M  24M   0.0 
+backboardd 2515   55M   120M  40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   54M   116M  36M   0.0 
+SimMetalHost 2393   599M  7680K 30M   0.0 
+== 1798338950 ib вошли-3
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  175M  124M  112M  0.0 
+WebContent 11146  205M  0B    24M   0.0 
+MobileSafari 11123  44M   120M  24M   0.0 
+backboardd 2515   55M   120M  40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   54M   116M  36M   0.0 
+SimMetalHost 2393   599M  7680K 30M   0.0 
+== 1798338951 ib вошли-4
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  175M  124M  112M  0.0 
+WebContent 11146  204M  0B    24M   0.0 
+MobileSafari 11123  44M   120M  24M   0.0 
+backboardd 2515   55M   120M  40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   54M   116M  36M   0.0 
+SimMetalHost 2393   599M  2816K 30M   0.0 
+== 1798338952 ib вошли-4
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  176M  18M  113M  0.0 
+WebContent 11146  225M  0B   31M   0.0 
+MobileSafari 11123  44M   67M  24M   0.0 
+backboardd 2515   55M   67M  40M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   87M   67M  36M   0.0 
+SimMetalHost 2393   597M  896K 30M   0.0 
+== 1798338953 ib вошли-4
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  182M  73M   113M  0.0 
+WebContent 11146  226M  0B    31M   0.0 
+MobileSafari 11123  44M   76M   24M   0.0 
+backboardd 2515   55M   67M   40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   80M   57M   39M   0.0 
+SimMetalHost 2393   601M  1280K 31M   0.0 
+== 1798338954 ib вошли-4
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  155M  42M  48M   0.0 
+WebContent 11146  182M  0B   29M   0.0 
+MobileSafari 11123  44M   32M  24M   0.0 
+backboardd 2515   55M   22M  41M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   58M   60M  39M   0.0 
+SimMetalHost 2393   594M  0B   31M   0.0 
+== 1798338956 ib вошли-4
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  156M  54M  47M   0.0 
+WebContent 11146  179M  0B   29M   0.0 
+MobileSafari 11123  44M   18M  24M   0.0 
+backboardd 2515   55M   18M  40M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   66M   28M  39M   0.0 
+SimMetalHost 2393   600M  0B   31M   0.0 
+== 1798338958 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  156M  54M   47M   0.0 
+WebContent 11146  189M  0B    29M   0.0 
+MobileSafari 11123  44M   18M   24M   0.0 
+backboardd 2515   55M   18M   40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   54M   32M   39M   0.0 
+SimMetalHost 2393   599M  1664K 31M   0.0 
+== 1798338959 ib вошли-5
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  156M  85M  47M   0.0 
+WebContent 11146  177M  0B   29M   0.0 
+MobileSafari 11123  44M   29M  24M   0.0 
+backboardd 2515   55M   29M  40M   0.0 
+SimMetalHost 2395   16M   0B   11M   0.0 
+SimMetalHost 2394   54M   32M  39M   0.0 
+SimMetalHost 2393   597M  13M  31M   0.0 
+== 1798338959 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  156M  86M   47M   0.0 
+WebContent 11146  181M  0B    29M   0.0 
+MobileSafari 11123  44M   29M   24M   0.0 
+backboardd 2515   55M   29M   40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   54M   33M   39M   0.0 
+SimMetalHost 2393   597M  3584K 31M   0.0 
+== 1798338960 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  156M  86M   47M   0.0 
+WebContent 11146  180M  0B    29M   0.0 
+MobileSafari 11123  44M   29M   24M   0.0 
+backboardd 2515   55M   29M   40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   56M   31M   39M   0.0 
+SimMetalHost 2393   598M  3072K 31M   0.0 
+== 1798338962 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  156M  77M   48M   0.0 
+WebContent 11146  186M  0B    33M   0.0 
+MobileSafari 11123  44M   19M   24M   0.0 
+backboardd 2515   55M   19M   40M   0.0 
+SimMetalHost 2395   16M   0B    11M   0.0 
+SimMetalHost 2394   56M   32M   39M   0.0 
+SimMetalHost 2393   598M  2688K 31M   0.0 
+== 1798338963 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  157M  82M   48M   0.0 
+WebContent 11146  187M  0B    35M   0.0 
+MobileSafari 11123  44M   24M   23M   0.0 
+backboardd 2515   55M   34M   40M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   37M   39M   0.0 
+SimMetalHost 2393   598M  2816K 31M   0.0 
+== 1798338964 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  157M  83M   48M   0.0 
+WebContent 11146  188M  0B    35M   0.0 
+MobileSafari 11123  44M   24M   23M   0.0 
+backboardd 2515   55M   24M   40M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   30M   39M   0.0 
+SimMetalHost 2393   598M  2944K 31M   0.0 
+== 1798338965 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  157M  83M   48M   0.0 
+WebContent 11146  188M  0B    35M   0.0 
+MobileSafari 11123  44M   23M   23M   0.0 
+backboardd 2515   55M   23M   40M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   26M   39M   0.0 
+SimMetalHost 2393   599M  1920K 31M   0.0 
+== 1798338966 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  157M  78M   48M   0.0 
+WebContent 11146  188M  0B    35M   0.0 
+MobileSafari 11123  44M   31M   23M   0.0 
+backboardd 2515   55M   31M   40M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   25M   39M   0.0 
+SimMetalHost 2393   600M  1920K 31M   0.0 
+== 1798338967 ib вошли-5
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  157M  68M  48M   0.0 
+WebContent 11146  188M  0B   35M   0.0 
+MobileSafari 11123  44M   31M  23M   0.0 
+backboardd 2515   55M   31M  40M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   22M  39M   0.0 
+SimMetalHost 2393   597M  256K 30M   0.0 
+== 1798338968 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  157M  68M   48M   0.0 
+WebContent 11146  190M  0B    35M   0.0 
+MobileSafari 11123  44M   31M   23M   0.0 
+backboardd 2515   55M   31M   40M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   22M   39M   0.0 
+SimMetalHost 2393   596M  1408K 30M   0.0 
+== 1798338969 ib вошли-5
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  157M  71M  48M   0.0 
+WebContent 11146  189M  0B   35M   0.0 
+MobileSafari 11123  44M   34M  23M   0.0 
+backboardd 2515   55M   34M  40M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   25M  39M   0.0 
+SimMetalHost 2393   598M  0B   30M   0.0 
+== 1798338969 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  158M  72M   48M   0.0 
+WebContent 11146  191M  0B    35M   0.0 
+MobileSafari 11123  44M   34M   23M   0.0 
+backboardd 2515   55M   34M   40M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   25M   39M   0.0 
+SimMetalHost 2393   590M  2432K 30M   0.0 
+== 1798338970 ib вошли-5
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  157M  72M  52M   0.0 
+WebContent 11146  202M  0B   35M   0.0 
+MobileSafari 11123  44M   34M  23M   0.0 
+backboardd 2515   55M   34M  40M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   25M  39M   0.0 
+SimMetalHost 2393   598M  0B   30M   0.0 
+== 1798338971 ib вошли-5
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  157M  72M  54M   0.0 
+WebContent 11146  197M  0B   36M   0.0 
+MobileSafari 11123  44M   34M  23M   0.0 
+backboardd 2515   55M   34M  40M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   54M   26M  39M   0.0 
+SimMetalHost 2393   598M  0B   30M   0.0 
+== 1798338972 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  158M  72M   55M   0.0 
+WebContent 11146  202M  0B    43M   0.0 
+MobileSafari 11123  44M   34M   23M   0.0 
+backboardd 2515   55M   34M   40M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   24M   39M   0.0 
+SimMetalHost 2393   595M  2560K 30M   0.0 
+== 1798338973 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  157M  72M   60M   0.0 
+WebContent 11146  211M  0B    46M   0.0 
+MobileSafari 11123  44M   34M   23M   0.0 
+backboardd 2515   55M   34M   41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   24M   39M   0.0 
+SimMetalHost 2393   595M  2560K 30M   0.0 
+== 1798338975 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  158M  72M   60M   0.0 
+WebContent 11146  173M  0B    37M   0.0 
+MobileSafari 11123  44M   34M   23M   0.0 
+backboardd 2515   55M   34M   41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   24M   39M   0.0 
+SimMetalHost 2393   590M  2560K 30M   0.0 
+== 1798338976 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  158M  72M   59M   0.0 
+WebContent 11146  170M  0B    37M   0.0 
+MobileSafari 11123  44M   34M   23M   0.0 
+backboardd 2515   55M   34M   41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   24M   39M   0.0 
+SimMetalHost 2393   590M  2560K 30M   0.0 
+== 1798338977 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  157M  72M   59M   0.0 
+WebContent 11146  172M  0B    37M   0.0 
+MobileSafari 11123  44M   34M   23M   0.0 
+backboardd 2515   55M   34M   41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   54M   26M   39M   0.0 
+SimMetalHost 2393   590M  2560K 30M   0.0 
+== 1798338978 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  158M  72M   59M   0.0 
+WebContent 11146  170M  0B    37M   0.0 
+MobileSafari 11123  44M   34M   23M   0.0 
+backboardd 2515   55M   34M   41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   25M   39M   0.0 
+SimMetalHost 2393   590M  2944K 30M   0.0 
+== 1798338979 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  157M  55M   59M   0.0 
+WebContent 11146  170M  0B    37M   0.0 
+MobileSafari 11123  44M   34M   23M   0.0 
+backboardd 2515   55M   34M   41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   24M   39M   0.0 
+SimMetalHost 2393   590M  2816K 30M   0.0 
+== 1798338981 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  158M  55M   58M   0.0 
+WebContent 11146  170M  0B    37M   0.0 
+MobileSafari 11123  44M   31M   23M   0.0 
+backboardd 2515   55M   31M   41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   54M   24M   39M   0.0 
+SimMetalHost 2393   590M  2432K 30M   0.0 
+== 1798338982 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  158M  53M   59M   0.0 
+WebContent 11146  172M  0B    37M   0.0 
+MobileSafari 11123  44M   33M   23M   0.0 
+backboardd 2515   55M   33M   41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   23M   39M   0.0 
+SimMetalHost 2393   590M  2816K 30M   0.0 
+== 1798338984 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  158M  53M   59M   0.0 
+WebContent 11146  172M  0B    42M   0.0 
+MobileSafari 11123  44M   33M   23M   0.0 
+backboardd 2515   55M   33M   41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   24M   39M   0.0 
+SimMetalHost 2393   590M  2816K 30M   0.0 
+== 1798338985 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  199M  42M   59M   0.0 
+WebContent 11146  173M  0B    41M   0.0 
+MobileSafari 11123  44M   31M   23M   0.0 
+backboardd 2515   55M   31M   41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   22M   39M   0.0 
+SimMetalHost 2393   591M  2816K 30M   0.0 
+== 1798338987 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  158M  48M   67M   0.0 
+WebContent 11146  227M  0B    42M   0.0 
+MobileSafari 11123  44M   53M   23M   0.0 
+backboardd 2515   55M   53M   41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   60M   4816K 39M   0.0 
+SimMetalHost 2393   593M  1152K 32M   0.0 
+== 1798338989 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  163M  114M  67M   0.0 
+WebContent 11146  227M  0B    42M   0.0 
+MobileSafari 11123  44M   119M  23M   0.0 
+backboardd 2515   55M   119M  41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   54M   114M  39M   0.0 
+SimMetalHost 2393   593M  1152K 32M   0.0 
+== 1798338990 ib вошли-5
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  163M  119M  67M   0.0 
+WebContent 11146  227M  0B    42M   0.0 
+MobileSafari 11123  44M   119M  23M   0.0 
+backboardd 2515   55M   119M  41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   54M   114M  39M   0.0 
+SimMetalHost 2393   591M  2688K 32M   0.0 
+== 1798338991 ib вошли-6
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  163M  122M  67M   0.0 
+WebContent 11146  226M  0B    42M   0.0 
+MobileSafari 11123  44M   119M  23M   0.0 
+backboardd 2515   55M   119M  41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   54M   115M  39M   0.0 
+SimMetalHost 2393   591M  2688K 32M   0.0 
+== 1798338992 ib вошли-6
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  163M  73M  66M   0.0 
+WebContent 11146  233M  0B   42M   0.0 
+MobileSafari 11123  44M   78M  23M   0.0 
+backboardd 2515   55M   33M  41M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   75M   25M  39M   0.0 
+SimMetalHost 2393   592M  0B   32M   0.0 
+== 1798338995 ib вошли-6
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  167M  48M  55M   0.0 
+WebContent 11146  199M  0B   42M   0.0 
+MobileSafari 11123  44M   28M  23M   0.0 
+backboardd 2515   55M   28M  40M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   57M   27M  38M   0.0 
+SimMetalHost 2393   603M  0B   31M   0.0 
+== 1798338999 ib вошли-7
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  167M  94M  55M   0.0 
+WebContent 11146  190M  0B   42M   0.0 
+MobileSafari 11123  44M   39M  23M   0.0 
+backboardd 2515   55M   28M  40M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   54M   31M  38M   0.0 
+SimMetalHost 2393   591M  12M  31M   0.0 
+== 1798339001 ib вошли-7
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  167M  93M  52M   0.0 
+WebContent 11146  188M  0B   40M   0.0 
+MobileSafari 11123  44M   38M  23M   0.0 
+backboardd 2515   55M   38M  40M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   29M  38M   0.0 
+SimMetalHost 2393   592M  12M  31M   0.0 
+== 1798339003 ib вошли-7
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  167M  93M  52M   0.0 
+WebContent 11146  189M  0B   40M   0.0 
+MobileSafari 11123  44M   38M  23M   0.0 
+backboardd 2515   55M   38M  40M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   28M  38M   0.0 
+SimMetalHost 2393   590M  12M  31M   0.0 
+== 1798339005 ib вошли-7
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  167M  96M  51M   0.0 
+WebContent 11146  189M  0B   40M   0.0 
+MobileSafari 11123  44M   41M  23M   0.0 
+backboardd 2515   55M   41M  40M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   31M  38M   0.0 
+SimMetalHost 2393   590M  12M  31M   0.0 
+== 1798339007 ib вошли-7
+WebContent 11227  19M   0B   16M   0.0 
+WebKit.GPU 11180  167M  97M  58M   0.0 
+WebContent 11146  191M  0B   40M   0.0 
+MobileSafari 11123  44M   39M  23M   0.0 
+backboardd 2515   55M   38M  40M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   28M  38M   0.0 
+SimMetalHost 2393   590M  12M  31M   0.0 
+== 1798339009 ib вошли-7
+WebContent 11227  19M   0B    16M   0.0 
+WebKit.GPU 11180  167M  87M   70M   0.0 
+WebContent 11146  198M  0B    40M   0.0 
+MobileSafari 11123  44M   29M   23M   0.0 
+backboardd 2515   55M   29M   40M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   54M   32M   38M   0.0 
+SimMetalHost 2393   598M  9600K 31M   0.0 
+== 1798339011 ib вошли-7
+WebContent 11227  19M   0B    17M   0.0 
+WebKit.GPU 11180  172M  368K  77M   0.0 
+WebContent 11146  254M  0B    52M   0.0 
+MobileSafari 11123  44M   2496K 24M   0.0 
+backboardd 2515   55M   0B    40M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   56M   28M   38M   0.0 
+SimMetalHost 2393   595M  12M   31M   0.0 
+== 1798339015 ib вошли-7
+WebContent 11227  19M   0B    17M   0.0 
+WebKit.GPU 11180  172M  125M  77M   0.0 
+WebContent 11146  231M  0B    47M   0.0 
+MobileSafari 11123  44M   118M  24M   0.0 
+backboardd 2515   55M   118M  41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   54M   115M  39M   0.0 
+SimMetalHost 2393   599M  1920K 31M   0.0 
+== 1798339016 ib вошли-7
+WebContent 11227  19M   0B    17M   0.0 
+WebKit.GPU 11180  172M  145M  77M   0.0 
+WebContent 11146  231M  0B    47M   0.0 
+MobileSafari 11123  44M   126M  24M   0.0 
+backboardd 2515   55M   126M  41M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   54M   122M  39M   0.0 
+SimMetalHost 2393   597M  4352K 31M   0.0 
+== 1798339018 ib вошли-8
+WebContent 11227  19M   0B    17M   0.0 
+WebKit.GPU 11180  167M  28M   93M   0.0 
+WebContent 11146  202M  0B    45M   0.0 
+MobileSafari 11123  44M   38M   24M   0.0 
+backboardd 2515   55M   74M   40M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   81M   64M   39M   0.0 
+SimMetalHost 2393   598M  3584K 31M   0.0 
+== 1798339024 ib вошли-8
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  144M  82M  72M   0.0 
+WebContent 11146  204M  0B   49M   0.0 
+MobileSafari 11123  44M   29M  24M   0.0 
+backboardd 2515   55M   18M  41M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   54M   33M  39M   0.0 
+SimMetalHost 2393   583M  0B   31M   0.0 
+== 1798339030 ib вошли-9
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  145M  86M  113M  0.0 
+WebContent 11146  217M  0B   118M  0.0 
+MobileSafari 11123  44M   30M  30M   0.0 
+backboardd 2515   56M   28M  42M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   57M   18M  42M   0.0 
+SimMetalHost 2393   582M  0B   33M   0.0 
+== 1798339039 ib вошли-9
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  150M  124M 133M  0.0 
+WebContent 11146  264M  0B   124M  0.0 
+MobileSafari 11123  44M   119M 27M   0.0 
+backboardd 2515   56M   73M  42M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   69M  42M   0.0 
+SimMetalHost 2393   585M  0B   41M   0.0 
+== 1798339045 ib вошли-9
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  151M  124M 127M  0.0 
+WebContent 11146  255M  0B   95M   0.0 
+MobileSafari 11123  44M   119M 27M   0.0 
+backboardd 2515   56M   119M 42M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   59M   109M 42M   0.0 
+SimMetalHost 2393   583M  0B   41M   0.0 
+== 1798339048 ib вошли-10
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  155M  70M  107M  0.0 
+WebContent 11146  257M  0B   81M   0.0 
+MobileSafari 11123  44M   21M  26M   0.0 
+backboardd 2515   56M   29M  41M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   19M  40M   0.0 
+SimMetalHost 2393   584M  0B   31M   0.0 
+== 1798339060 ib вошли-11
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  155M  84M  124M  0.0 
+WebContent 11146  277M  0B   174M  0.0 
+MobileSafari 11123  44M   32M  31M   0.0 
+backboardd 2515   56M   32M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   22M  41M   0.0 
+SimMetalHost 2393   584M  0B   32M   0.0 
+== 1798339067 ib вошли-11
+WebContent 11227  19M   0B    17M   0.0 
+WebKit.GPU 11180  161M  114M  144M  0.0 
+WebContent 11146  319M  0B    184M  0.0 
+MobileSafari 11123  44M   117M  27M   0.0 
+backboardd 2515   56M   50M   42M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   59M   5440K 41M   0.0 
+SimMetalHost 2393   588M  0B    37M   0.0 
+== 1798339071 ib вошли-11
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  161M  130M 185M  0.0 
+WebContent 11146  321M  0B   189M  0.0 
+MobileSafari 11123  44M   118M 32M   0.0 
+backboardd 2515   56M   118M 42M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   54M   108M 41M   0.0 
+SimMetalHost 2393   586M  0B   44M   0.0 
+== 1798339074 ib вошли-12
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  154M  96M  150M  0.0 
+WebContent 11146  455M  0B   294M  0.0 
+MobileSafari 11123  44M   40M  33M   0.0 
+backboardd 2515   56M   78M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   75M   32M  41M   0.0 
+SimMetalHost 2393   604M  0B   44M   0.0 
+== 1798339081 ib вошли-12
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  154M  96M  152M  0.0 
+WebContent 11146  588M  0B   369M  0.0 
+MobileSafari 11123  44M   40M  33M   0.0 
+backboardd 2515   56M   40M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   54M   31M  42M   0.0 
+SimMetalHost 2393   575M  0B   40M   0.0 
+== 1798339085 ib вошли-12
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  154M  96M  151M  0.0 
+WebContent 11146  788M  0B   462M  0.0 
+MobileSafari 11123  44M   40M  32M   0.0 
+backboardd 2515   56M   40M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   54M   31M  41M   0.0 
+SimMetalHost 2393   575M  0B   40M   0.0 
+== 1798339087 ib вошли-12
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  154M  96M  151M  0.0 
+WebContent 11146  794M  0B   526M  0.0 
+MobileSafari 11123  44M   40M  33M   0.0 
+backboardd 2515   56M   40M  42M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   57M   31M  41M   0.0 
+SimMetalHost 2393   575M  0B   40M   0.0 
+== 1798339089 ib вошли-12
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  226M  96M  212M  0.0 
+WebContent 11146  369M  0B   209M  0.0 
+MobileSafari 11123  44M   40M  33M   0.0 
+backboardd 2515   56M   40M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   54M   30M  41M   0.0 
+SimMetalHost 2393   415M  0B   40M   0.0 
+== 1798339091 ib вошли-12
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  66M  165M  0.0 
+WebContent 11146  273M  0B   125M  0.0 
+MobileSafari 11123  44M   18M  30M   0.0 
+backboardd 2515   56M   18M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   59M   18M  40M   0.0 
+SimMetalHost 2393   593M  0B   43M   0.0 
+== 1798339093 ib вошли-13
+WebContent 11227  19M   0B    17M   0.0 
+WebKit.GPU 11180  216M  67M   171M  0.0 
+WebContent 11146  285M  0B    173M  0.0 
+MobileSafari 11123  44M   18M   30M   0.0 
+backboardd 2515   56M   18M   43M   0.0 
+SimMetalHost 2395   16M   0B    13M   0.0 
+SimMetalHost 2394   52M   22M   40M   0.0 
+SimMetalHost 2393   587M  5376K 31M   0.0 
+== 1798339094 ib вошли-13
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  89M  178M  0.0 
+WebContent 11146  298M  0B   215M  0.0 
+MobileSafari 11123  44M   29M  33M   0.0 
+backboardd 2515   56M   29M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   54M   18M  42M   0.0 
+SimMetalHost 2393   588M  0B   33M   0.0 
+== 1798339095 ib вошли-13
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  89M  177M  0.0 
+WebContent 11146  258M  0B   167M  0.0 
+MobileSafari 11123  44M   29M  31M   0.0 
+backboardd 2515   56M   29M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   18M  41M   0.0 
+SimMetalHost 2393   588M  0B   33M   0.0 
+== 1798339096 ib вошли-13
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  87M  174M  0.0 
+WebContent 11146  252M  0B   170M  0.0 
+MobileSafari 11123  44M   28M  30M   0.0 
+backboardd 2515   56M   28M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   57M   18M  41M   0.0 
+SimMetalHost 2393   588M  0B   33M   0.0 
+== 1798339097 ib вошли-13
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  87M  178M  0.0 
+WebContent 11146  259M  0B   174M  0.0 
+MobileSafari 11123  44M   28M  32M   0.0 
+backboardd 2515   56M   28M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   57M   18M  41M   0.0 
+SimMetalHost 2393   588M  0B   33M   0.0 
+== 1798339098 ib вошли-13
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  91M  179M  0.0 
+WebContent 11146  277M  0B   217M  0.0 
+MobileSafari 11123  44M   29M  33M   0.0 
+backboardd 2515   56M   29M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   19M  41M   0.0 
+SimMetalHost 2393   588M  0B   33M   0.0 
+== 1798339100 ib вошли-13
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  66M  169M  0.0 
+WebContent 11146  252M  0B   169M  0.0 
+MobileSafari 11123  44M   18M  30M   0.0 
+backboardd 2515   56M   27M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   54M   20M  41M   0.0 
+SimMetalHost 2393   590M  0B   33M   0.0 
+== 1798339102 ib вошли-13
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  68M  164M  0.0 
+WebContent 11146  260M  0B   166M  0.0 
+MobileSafari 11123  44M   20M  30M   0.0 
+backboardd 2515   56M   20M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  41M   0.0 
+SimMetalHost 2393   588M  512K 32M   0.0 
+== 1798339105 ib вошли-13
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  68M  165M  0.0 
+WebContent 11146  262M  0B   159M  0.0 
+MobileSafari 11123  44M   20M  30M   0.0 
+backboardd 2515   56M   20M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   22M  41M   0.0 
+SimMetalHost 2393   588M  512K 32M   0.0 
+== 1798339109 ib конец
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  20M  163M  0.0 
+WebContent 11146  268M  0B   161M  0.0 
+MobileSafari 11123  44M   20M  30M   0.0 
+backboardd 2515   56M   20M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  41M   0.0 
+SimMetalHost 2393   588M  128K 33M   0.0 
+== 1798339114 ib конец
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  20M  167M  0.0 
+WebContent 11146  262M  0B   167M  0.0 
+MobileSafari 11123  44M   20M  30M   0.0 
+backboardd 2515   56M   20M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  41M   0.0 
+SimMetalHost 2393   588M  0B   33M   0.0 
+== 1798339116 ib конец
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  20M  175M  0.0 
+WebContent 11146  263M  0B   181M  0.0 
+MobileSafari 11123  44M   20M  31M   0.0 
+backboardd 2515   56M   20M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  41M   0.0 
+SimMetalHost 2393   588M  0B   34M   0.0 
+== 1798339119 ib конец
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  20M  172M  0.0 
+WebContent 11146  263M  0B   181M  0.0 
+MobileSafari 11123  44M   20M  31M   0.0 
+backboardd 2515   56M   20M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  41M   0.0 
+SimMetalHost 2393   588M  0B   34M   0.0 
+== 1798339121 ib конец
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  20M  176M  0.0 
+WebContent 11146  267M  0B   184M  0.0 
+MobileSafari 11123  44M   20M  32M   0.0 
+backboardd 2515   56M   20M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  41M   0.0 
+SimMetalHost 2393   588M  0B   34M   0.0 
+== 1798339123 ib конец
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  20M  179M  0.0 
+WebContent 11146  266M  0B   205M  0.0 
+MobileSafari 11123  44M   20M  32M   0.0 
+backboardd 2515   56M   20M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  41M   0.0 
+SimMetalHost 2393   588M  0B   34M   0.0 
+== 1798339124 ib конец
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  20M  179M  0.0 
+WebContent 11146  264M  0B   191M  0.0 
+MobileSafari 11123  44M   20M  32M   0.0 
+backboardd 2515   56M   20M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  41M   0.0 
+SimMetalHost 2393   588M  0B   34M   0.0 
+== 1798339126 ib конец
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  20M  184M  0.0 
+WebContent 11146  284M  0B   230M  0.0 
+MobileSafari 11123  44M   20M  32M   0.0 
+backboardd 2515   56M   20M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  41M   0.0 
+SimMetalHost 2393   588M  0B   34M   0.0 
+== 1798339127 ib конец
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  20M  184M  0.0 
+WebContent 11146  272M  0B   218M  0.0 
+MobileSafari 11123  44M   20M  33M   0.0 
+backboardd 2515   56M   20M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  41M   0.0 
+SimMetalHost 2393   588M  0B   34M   0.0 
+== 1798339130 ib конец
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  20M  187M  0.0 
+WebContent 11146  300M  0B   236M  0.0 
+MobileSafari 11123  44M   20M  33M   0.0 
+backboardd 2515   56M   20M  43M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  42M   0.0 
+SimMetalHost 2393   588M  0B   34M   0.0 
+== 1798339133 ib конец
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  20M  209M  0.0 
+WebContent 11146  290M  0B   280M  0.0 
+MobileSafari 11123  44M   20M  38M   0.0 
+backboardd 2515   56M   20M  47M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  42M   0.0 
+SimMetalHost 2393   588M  0B   40M   0.0 
+== 1798339137 ib конец
+WebContent 11227  19M   0B   17M   0.0 
+WebKit.GPU 11180  216M  20M  211M  0.0 
+WebContent 11146  290M  0B   287M  0.0 
+MobileSafari 11123  43M   20M  41M   0.0 
+backboardd 2515   56M   20M  48M   0.0 
+SimMetalHost 2395   16M   0B   13M   0.0 
+SimMetalHost 2394   56M   20M  43M   0.0 
+SimMetalHost 2393   588M  0B   41M   0.0 
