@@ -1,5 +1,5 @@
 name: okna
-# Разовая проверка настольной игры в Windows: Хром, Эдж и Файрфокс. Без секретов. После проверки ветка удаляется. Запуск: правка proba/okna.txt
+# Разовая проверка настольной игры в Windows: Хром, Эдж и Файрфокс. Без секретов. После проверки ветка удаляется. Запуск: правка proba/okna.txt (вторая строка — какой сценарий: okna.cjs или okna_sled.cjs)
 on:
   push:
     branches: [claude/focused-gates-i8p5wx]
@@ -25,9 +25,10 @@ jobs:
       - name: Проба
         run: |
           cp -R game game2 && cp -R proba/new/. game2/
-          mkdir -p "$RUNNER_TEMP/pw" && cp proba/okna.cjs "$RUNNER_TEMP/pw/" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i --silent playwright
+          SC=$(sed -n 2p proba/okna.txt | tr -d '\r '); SC=${SC:-okna.cjs}
+          mkdir -p "$RUNNER_TEMP/pw" && cp proba/okna*.cjs "$RUNNER_TEMP/pw/" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i --silent playwright
           if [ "${{ matrix.b }}" = firefox ]; then npx playwright install firefox >/dev/null; fi
-          node okna.cjs "$GITHUB_WORKSPACE/game2" "$RUNNER_TEMP/o" "${{ matrix.b }}" || true
+          node "$SC" "$GITHUB_WORKSPACE/game2" "$RUNNER_TEMP/o" "${{ matrix.b }}" || true
       - name: Снимки и журнал
         if: always()
         run: |
