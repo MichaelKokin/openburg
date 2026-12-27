@@ -7,7 +7,7 @@ import {SK} from './folk.js';import {bitmap} from './bayty.js';
 const {PI,sin,cos,min,max,abs,hypot,atan2,random}=Math,clamp=(x,a,b)=>min(b,max(a,x)),ang=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,rad=d=>d*PI/180;
 const inP=(q,x,z)=>{let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const a=q[i],b=q[j];if(a[1]>z!==b[1]>z&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}return c},edge=(q,x,z)=>{let d=1e9;for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1),0,1);d=min(d,hypot(x-a[0]-dx*t,z-a[1]-dz*t))}return d};
 // ── картинка: дымка до горизонта, зеркало в полу, луже или воде, комнаты видны через проёмы ──
-const RP=Renderer.prototype,pre0=RP.pre,mir0=RP.mir,pick0=RP.pick,prog0=RP.prog,sun0=RP.sunMat,dp0=RP.drawProps,sh0=RP.shadow;
+const RP=Renderer.prototype,pre0=RP.pre,mir0=RP.mir,pick0=RP.pick,text0=RP.text,sun0=RP.sunMat,dp0=RP.drawProps,sh0=RP.shadow;
 RP.pre=function(s){pre0?.call(this,s);this.mst=s.zone.startsWith('p:')&&!!s.ms;if(!this.mst)return;this.sea=1;this.mp=0;const E=this.E={...s.env,fog:s.env.fog*.5+s.env.sf*.5},q=s.ms.day,d=q?min(1,E.sun[0]/3):0;
  // днём глаз привыкает к тени (place.json, "day"): ev — докуда поднимать выдержку на улице, sky — во сколько раз двор и небо светлее, когда смотришь на них из дома с лампами
  if(d<.01){this.dsk=0;return}E.ev=[E.ev[0],E.ev[1]+max(0,(q.ev??0)-E.ev[1])*d];const t=s.inside?q.sky??1:1;this.dsk=s.snap||!this.dsk?t:this.dsk+(t-this.dsk)*min(1,(s.dt??.016)*1.8);const k=1+(this.dsk-1)*d;if(k>1.001)for(const n of['a','h','z','g','grd','ss','sr'])if(E[n])E[n]=E[n].map(v=>v*k)};
@@ -15,7 +15,7 @@ RP.mir=function(s){mir0?.call(this,s);if(!this.mst)return;this.py=s.inside?s.flo
 RP.sunMat=function(H,Z,st,i){return this.mst&&H===620?sun0.call(this,170,420,18,i):sun0.call(this,H,Z,st,i)};
 RP.pick=function(vp,s,refl){if(!this.mst)return pick0.call(this,vp,s,refl);const q=s.ms,o=[];if(!refl&&!this.mp++)return o;/* первый проход — даль: у места её нет */const fr=this.frustum(vp),c=this.cp;
  for(const k of this.W.chunks){const b=k.b,d=hypot(max(b[0]-c[0],0,c[0]-b[3]),max(b[2]-c[2],0,c[2]-b[5]));if(k.room){if(q.room?!q.see.has(k.room):d>46||!q.vis.has(k.room))continue}else if(q.room&&!q.out)continue;if(refl&&(d>(s.inside?26:80)||/^(земля|вода)/.test(k.name)))continue;if(!this.vis(fr,b))continue;k.d=d;o.push(k)}return o};
-RP.prog=function(n,v,f){return prog0.call(this,n,v,f.replaceAll('vP.x<-600.','(vP.x<-600.||vP.x>5000.)'))};
+RP.text=function(f){return text0.call(this,f.replaceAll('vP.x<-600.','(vP.x<-600.||vP.x>5000.)'))};
 // свои предметы места лежат отдельно от общих
 const own=(r,f)=>{const q=r.own,P=r.P,pr=r.pr;r.P=q.P;r.pr=q.pr;try{f()}finally{r.P=P;r.pr=pr}};
 RP.drawProps=function(n,vp,s,rf,g){dp0.call(this,n,vp,s,rf,g);if(this.mst&&this.own)own(this,()=>dp0.call(this,n,vp,s,rf,g))};

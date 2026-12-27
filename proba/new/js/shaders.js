@@ -370,8 +370,13 @@ c=fog(c,vP);if(bad(c))c=fog(lin(vC.rgb)*art,vP);o=vec4(c,leafA);}`;
 // 1 — черновая для отражений; 2 — сплошное, без вырезов; 3 — вырезанное (листва, решётки, вывески; список в kuski.js), 4 — всё вместе; 5 — одни стёкла; 7 — вещи.
 // Новый материал впишите сюда: tools/pack_geo.mjs проверяет, что в сборках нет чужих
 export const MATS={3:[22,39,40,41,90,92,97],5:[23],7:[1,5,6,8,11,13,14,16,17,18,19,21,24,27,28,29,30,42,43]};
-export const only=(f,k)=>{if(k===1||k===2){f=f.replace(/\bM==(22|23|39|40|41|90|92|97)\b/g,'false');return k===2?f.replace(/discard;/g,'{}'):f}const L=MATS[k];if(!L)return f;f=f.replace(/\bM==(\d+)\b/g,(m,n)=>k===7&&+n>89||L.includes(+n)?m:'false');if(!L.some(n=>n<16))f=f.replace(/\bM<16\b/g,'false');return k===5?f.replace('int M=vM;','const int M=23;'):f};
+export const only=(f,k)=>{if(k===1||k===2){f=f.replace(/\bM==(22|23|39|40|41|90|92|97)\b/g,'false');return k===2?f.replace(/discard;/g,'{}'):f}const L=Array.isArray(k)?k:MATS[k];if(!L)return f;f=f.replace(/\bM==(\d+)\b/g,(m,n)=>k===7&&+n>89||L.includes(+n)?m:'false');if(!L.some(n=>n<16))f=f.replace(/\bM<16\b/g,'false');return k===5?f.replace('int M=vM;','const int M=23;'):f};
 export const WF=(d,k)=>only(WFS(d,k),k===1?0:k);
+// Windows: там шейдеры собирает Direct3D. Он вклеивает каждую функцию во все места, где её зовут, и время растёт куда быстрее текста: общий шейдер стен собирался минуту-полторы, и страница на первом входе вставала, а один материал собирается за секунду.
+// Поэтому материалы поделены на группы, и у каждой группы своя программа. Рисуют они то же самое, теми же формулами
+export const GR=[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],[16,17,18,19,21,24,25,26,27,28,29,30,33,34,94,96],[37],[38,20],[35,36],[22,39,40,41,90,92,97],[31,32,42,43,91,95]],GI=new Uint8Array(128).fill(1),VYR=5;/* VYR — группа с вырезами: листва, решётки, провода */GR.forEach((l,i)=>l.forEach(n=>{GI[n]=i}));
+// цикл с известным числом шагов Direct3D разворачивает целиком. Прячем число от него: uPv всегда ноль
+export const petli=f=>f.replace(/(precision highp sampler2DArray;)/,'$1uniform int uPv;').replace(/for\(int (\w)=(-?\d+);\1(<=?)(\d+);\1\+\+\)(?!s\+=texture\(t)/g,'for(int $1=$2;$1$3$4+uPv;$1++)');
 // карта теней от солнца
 export const SMF=HEAD+LEAF+CVET+GRATE+`in vec2 vU;in vec4 vC;in float vMf;uniform sampler2D uLf;uniform vec2 uSea2;void main(){int vM=int(vMf+.5);if(vM==23||vM==19||vM==31||vM==40)discard;if(vM==39){float c=grate(vU,int(vC.a*255.+.5)&15,length(vec2(dFdx(vU.x),dFdy(vU.x))),length(vec2(dFdx(vU.y),dFdy(vU.y))));if(c<h21(gl_FragCoord.xy*.37))discard;}if(vM==22){if(vU.y>6.){vec2 d,id;if(uSea2.x>.5||uSea2.y>.85||vC.a>.5&&cvet(vU-vec2(0.,8.),1.,d,id)<0.)discard;}else if(vU.x>-.5){if(vU.y>1.&&vU.x<2.)discard;vec4 t=texture(uLf,vU*vec2(.25,.5));if(t.a<.48)discard;float gr=smoothstep(.0,.03,t.g-t.r*.92);if(gr>.2&&(uSea2.x>.5||uSea2.y>.85&&h21(floor(vU*46.))<.55))discard;}else if(leafMask(vU,vC.a)<.03)discard;}}`;
 export const SMP=HEAD+`void main(){}`;
@@ -380,7 +385,7 @@ export const SKYV=`#version 300 es
 out vec2 vU;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);vU=p;gl_Position=vec4(p*2.-1.,1.,1.);}`;
 // ── свечение ламп, дождь, снег, тени под ногами, дым ──
 export const GLOWV=HEAD+`layout(location=0)in vec4 aA;layout(location=1)in vec4 aB;uniform mat4 uVP;uniform vec3 uCam,uRt,uUp;uniform float uT;uniform int uMode;uniform vec2 uVel;uniform vec4 uSal;uniform float uSy;out vec2 vU;out vec4 vC;
-void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vU=q;vC=aB;vec3 p=aA.xyz;if(uMode==0){float d=distance(p,uCam);p+=normalize(uCam-p)*min(.35,d*.3);p+=(uRt*q.x+uUp*q.y)*aA.w;}
+void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vU=q;vC=aB;vec3 p=aA.xyz;if(uMode==0){float d=distance(p,uCam);p+=normalize(uCam-p)*min(aA.w>.6?.56:.35,d*.3);/* уличный фонарь шире лампы: иначе его шапка и ушки торчат из света тёмными пятнами */p+=(uRt*q.x+uUp*q.y)*aA.w;}
 else if(uMode==1||uMode==2){vec3 b=vec3(26.,13.,26.);float sp=uMode==1?11.:1.25;vec3 w=aA.xyz*b;w.y-=uT*sp*(.8+.4*aA.w);w.xz+=uMode==2?vec2(sin(uT*.9+aA.w*40.),cos(uT*.7+aA.w*31.))*.35+uT*.25:vec2(uT*.7,0.);p=uCam+mod(w-uCam+b*.5,b)-b*.5;vec3 r=normalize(cross(p-uCam,vec3(0,1,0))+1e-4);if(uMode==1)p+=r*q.x*.0045+vec3(.03,.42,0.)*q.y*.5;else p+=(uRt*q.x+uUp*q.y)*(.012+.014*aA.w);vC.a=smoothstep(.4,1.6,distance(p,uCam));if(abs(p.x-uSal.x)<uSal.z&&abs(p.z-uSal.y)<uSal.w&&p.y<uSy)vC.a=0.;/* в вагоне и в зале за дверью сухо */}
 else if(uMode==3){p+=vec3(q.x,0.,q.y)*aA.w;}else{p+=(uRt*q.x+uUp*q.y)*aA.w;}
 gl_Position=uVP*vec4(p-uCam,1.);}`;

@@ -1,0 +1,10 @@
+# сборка 5, окно с телефон: мост Белинского и Репина после правок мест, первые кадры на узком экране; v13 — без правок мест
+mu1 | ids=Белинского&walk=10&reset&ng
+mu2 | ids=Белинского&walk=10&reset
+mu3 | ids=Репина&walk=8&reset&ng
+mu4 | ids=Троицкий&walk=8&reset
+mu5 | ids=Медный&walk=8&reset
+mu6 | ids=Подписные&walk=8&reset&zaly
+mu7 | ids=Белинского&reset&ng&razb=8
+mu8 | ids=Белинского&reset&ng&razb=8&v=13
+mu9 | ids=Парадная&walk=8&reset&ng&zaly&razg
