@@ -2,7 +2,7 @@
 // Опоры: карточки мест Google, зимние снимки. Дом Зингера — холодная бахрома по карнизу, клинья света между окнами, сетка на углу;
 // Исаакиевская — высокая ель с холодным светом и снежинкой; у Казанского — ель и гирлянды на деревьях.
 import {CX,CW,SG,sgW} from './center_def.js';import {BX,WY} from './bridge.js';import {BANK,bank,lineY,PIERS,MALY,KAND} from './razvod_geo.js';import {STEN,LAV,NIZ,KRAJ,sdv} from './plosh.js';import {LX} from './venues.js';import {FX,FW,WEST,EAST,BR,brW,arch} from './fontanka_def.js';
-import {E as IS} from './isaac_data.js';import {RND,ci,ic} from './isaac_def.js';import {dr} from './center_def.js';import {handPt as HP} from './folk.js';
+import {E as IS} from './isaac_data.js';import {RND,ci,ic} from './isaac_def.js';import {dr} from './center_def.js';import {hw,ark} from './zinger_niz.js';import {handPt as HP} from './folk.js';
 import * as Q from './ny_kit.js';import {Salut,podsvetka,tochki} from './ny_salut.js';
 const fw=(s,t)=>{const q=brW(s,t);return[FX+q[0],q[1]]};
 const {PI,sin,cos,min,max,abs,hypot,atan2,sqrt,random,round,floor}=Math,TP=PI*2,{M,N:MT,rng,lerp,shum,along,RITM,lampa,oreol,svet,nit}=Q;
@@ -93,7 +93,7 @@ const ELI=[RND[0]+5.5,RND[1]-6];
 // ─── Дом Зингера и Невский ───
 const fr=m=>{m.T(CX+SG.o[0],0,SG.o[1]);const u=SG.u,v=SG.v;m.mul([u[0],0,-v[0],0,1,0,u[1],0,-v[1]]);return m};
 // оси простенков и окон — как у фасада в center.js: шесть осей на Невский, двенадцать на канал
-const ZN=k=>29.45-27.39/6*k,ZK=k=>1.23+51.96/12*k,NU=v=>-.77+1.17*(v-2.06)/27.39;
+const ZN=k=>29.45-26.05/5*k,ZK=k=>1.23+51.96/12*k,NU=v=>-.77+1.17*(v-2.06)/27.39;
 function zinger(m,K){m.zone='cen';const F=(name,f)=>{K.begin(m,name);m.push();fr(m);f();m.pop()},H=23.2,o=.82,N=(v,d=0)=>[NU(v)-d,-v];
  // бахрома по карнизу: Невский, скруглённый угол, канал
  const li=(t,j)=>1.45*[1,.35,.7,.28,.86,.5][j%6];
@@ -101,13 +101,14 @@ function zinger(m,K){m.zone='cen';const F=(name,f)=>{K.begin(m,name);m.push();fr
  F('Зингер бахрома К',()=>{zanaves(m,[[NU(2)-o,H,-2],[-.9,H,.3],[1.2,H,o],[53,H,o]],li,{gap:.34,step:.18,r:.014,g:.14});for(let i=0;i<8;i++)svet(m,4+i*6.5,H-1.6,2.4,HOL[0],1.1,8)});
  // клинья света на простенках: широкие сверху, к низу одна нить
  const klin=(p,d,top,hh)=>{const n=7,W=1.3;zanaves(m,[[p[0]-d[0]*W/2,top,p[1]-d[1]*W/2],[p[0]+d[0]*W/2,top,p[1]+d[1]*W/2]],t=>hh*(1-Math.pow(abs(t*2-1),.8)*.86),{gap:W/(n-1),step:.24,r:.013,g:.13,cable:0,b:RITM.kapel})};
- F('Зингер клинья Н',()=>{for(let k=1;k<6;k++)klin(N(ZN(k),.62),[0,-1],20.8,11)});F('Зингер клинья К',()=>{for(let k=1;k<12;k++)klin([ZK(k),.62],[1,0],20.8,11)});
+ F('Зингер клинья Н',()=>{for(let k=1;k<5;k++)klin(N(ZN(k),.62),[0,-1],20.8,11)});F('Зингер клинья К',()=>{for(let k=1;k<12;k++)klin([ZK(k),.62],[1,0],20.8,11)});
  // угол: сеть до вывески
  F('Зингер угол',()=>{zanaves(m,[[-1.45,20.9,-2.3],[-1.05,20.9,-.75],[-.2,20.9,.28],[1.35,20.9,.68]],(t,j)=>10.8-(j%2)*1.6,{gap:.36,step:.26,r:.014,g:.14,cable:0,b:RITM.kapel});svet(m,-2.2,15,1.6,HOL[0],2.4,12);svet(m,-2.2,8,1.6,HOL[0],1.8,10)});
  // витрины первого этажа: дуга из лампочек вокруг проёма, понизу еловая гирлянда, наверху венок
- const ar=(p,d,w=1.78)=>{const P=[];for(let i=0;i<=26;i++){const t=i/26,q=t<.3?[-1,lerp(.75,3.0,t/.3)]:t>.7?[1,lerp(3.0,.75,(t-.7)/.3)]:[-cos((t-.3)/.4*PI),3.0+1.12*sin((t-.3)/.4*PI)];P.push([p[0]+d[0]*q[0]*w,q[1],p[1]+d[1]*q[0]*w])}niti(m,P,{c:HOL,step:.13,r:.011,g:.09,b:RITM.volna,wl:7})};
- F('Зингер арки Н',()=>{for(let k=0;k<6;k++){const v=ZN(k+.5);ar(N(v,.30),[0,-1]);svet(m,NU(v)-1.9,2.6,-v,TEP[0],.8,5)}});F('Зингер арки К',()=>{for(let k=0;k<12;k++)ar([ZK(k+.5),.30],[1,0])});
- F('Зингер хвоя',()=>{for(let k=0;k<6;k++){const v=ZN(k+.5),u=NU(v)-.36;K.hvoya(m,[[u,.98,-v-1.55],[u-.03,.86,-v],[u,.98,-v+1.55]],{r:.08,lights:1,toys:1,l:.25,seed:k+3});K.wreath(m,u-.05,3.72,-v,.30,{ry:-PI/2,lights:.7,seed:k})}});
+ const ar=(p,d,W)=>{const r=hw(W),P=[],n=30;for(let i=0;i<=n;i++){const t=i/n,q=t<.32?[-r-.07,lerp(1.0,5.5,t/.32)]:t>.68?[r+.07,lerp(5.5,1.0,(t-.68)/.32)]:ark(r,PI*(1-(t-.32)/.36),.07);P.push([p[0]+d[0]*q[0],q[1],p[1]+d[1]*q[0]])}niti(m,P,{c:HOL,step:.13,r:.011,g:.09,b:RITM.volna,wl:7})};
+ F('Зингер арки Н',()=>{for(let k=0;k<5;k++){const v=ZN(k+.5);ar(N(v,.27),[0,-1],26.05/5);svet(m,NU(v)-1.9,2.6,-v,TEP[0],.8,5)}});F('Зингер арки К',()=>{for(let k=0;k<12;k++)ar([ZK(k+.5),.27],[1,0],51.96/12)});
+ // у двери венок выше, над раковиной, а хвои на подоконнике нет
+ F('Зингер хвоя',()=>{for(let k=0;k<5;k++){const v=ZN(k+.5),u=NU(v)-.18,d=k===2;if(!d)K.hvoya(m,[[u,1.03,-v-1.5],[u-.03,.93,-v],[u,1.03,-v+1.5]],{r:.08,lights:1,toys:1,l:.25,seed:k+3});K.wreath(m,u-.05,d?5.9:5.15,-v,.42,{ry:-PI/2,lights:.7,seed:k})}});
  F('снег Зингер карниз',()=>{m.cur.snow=1;const L=(d,y,w,h,sd)=>polosa(m,[[NU(29.3)-d,y,-29.3],[NU(2)-d,y,-2],[-.4-d*.7,y,d*.7-.6],[1.2,y,d],[53,y,d]],w,h,{seed:sd,step:.7,golo:0});L(.62,H+.57,.5,.14,71);L(.28,H+1.51,.42,.13,72)});
  // купол: тёплые нити по рёбрам
  F('Зингер купол',()=>{const[u,v]=SG.dome;for(let k=0;k<6;k++){const g=(45+60*k)*PI/180;for(const e of[-.11,.11]){const P=[];for(let i=0;i<=14;i++){const y=.4+i/14*7.4,r=dr(y)+.16;P.push([u+cos(g+e)*r,SG.fl+y,-v+sin(g+e)*r])}niti(m,P,{c:TEP,step:.16,r:.012,g:.11,b:RITM.volna,wl:9})}}})}

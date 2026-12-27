@@ -132,9 +132,9 @@ vec3 room(vec3 s,float lit,vec2 u,vec3 d,float shop){s=floor(s*255.+.5)/255.;flo
 `+LEAF+CVET+GRATE+WALLF+`
 
 // ── фасад: окно каждой клетки, наличники, сандрики, руст, пилястры, карниз. p — метры от середины окна и от пола этажа ──
-float fcD(vec2 p,vec3 w,float ar){float r=w.x*.5,t=p.y-w.z;if(ar>.5){float c=w.z-r;t=p.y>c?length(vec2(p.x,p.y-c))-r:-1.;}return max(max(abs(p.x)-r,w.y-p.y),t);}
+float fcD(vec2 p,vec3 w,float ar){float r=w.x*.5,t=p.y-w.z;if(ar>.5){float c=w.z-r*ar;t=p.y>c?length(vec2(p.x,(p.y-c)/ar))-r:-1.;}return max(max(abs(p.x)-r,w.y-p.y),t);}
 vec3 fcW(int st,int k,int n,float H,out float ar){ar=0.;
- if(st==5){if(k==0)return vec3(2.5,.55,3.95);if(k==1){ar=1.;return vec3(2.4,.45,3.15);}if(k==4){ar=1.;return vec3(2.15,.45,3.1);}if(k==5)return vec3(2.9,.7,2.5);return vec3(2.2,.5,2.75);}
+ if(st==5){if(k==0)return vec3(9.,.9,4.5);if(k==1){ar=.7;return vec3(9.,-.4,2.5);}if(k==4){ar=1.;return vec3(2.15,.45,3.1);}if(k==5)return vec3(2.9,.7,2.5);return vec3(3.,.5,2.7);}
  if(k==0){if(st==0)return vec3(1.05,1.2,2.8);if(st==2||st==4||st==6){ar=1.;return vec3(st==6?1.5:1.65,.75,3.4);}return vec3(1.35,.85,3.15);}
  if(k==n-1&&n>2)return vec3(1.02,.8,min(H-.6,2.35));return vec3(k==1?1.24:1.14,.68,min(H-.62,k==1?3.0:2.75));}
 float fcH(vec2 p,float W,float H,int k,int n,int st,vec3 w,float ar,float X,float bl){float h=0.,ax=abs(p.x),r=w.x*.5;
@@ -272,14 +272,14 @@ else if(M==36){// рифлёный пол: мелкие квадратные ш�
 }
 else if(M==34){met=1.;rough=.2;col*=.92+.16*vn(vU*.7);}
 ${WALLM}else if(M==35){int q=int(vC.a*255.+.5);int st=q>>4,n=q&15;vec3 T=normalize(vec3(-Ng.z,0.,Ng.x));vec2 mp=vec2(dot(vP,T),vP.y);float rx=dot(vR,T);vec2 gu=vec2(dFdx(vU.x),dFdy(vU.x)),gv=vec2(dFdx(vU.y),dFdy(vU.y)),gx=vec2(dFdx(rx),dFdy(rx)),gy=vec2(dFdx(mp.y),dFdy(mp.y));
- float uu=dot(gu,gu),bl=uu<1e-11?1.:0.;float W=bl>.5?3.1:clamp(abs(dot(gx,gu)/uu),.8,9.),H=clamp(dot(gy,gv)/max(dot(gv,gv),1e-12),.4,6.);int k=int(floor(vU.y));vec2 p=vec2((fract(vU.x)-.5)*W,(vU.y-float(k))*H);float X=mp.x,fw=max(length(gx),length(gy)),ar;vec3 w=fcW(st,k,n,H,ar);w.x=min(w.x,W-.7);if(k>=n||k<0)bl=max(bl,.9);if(W<1.75&&bl<.5)bl=1.;
- float sd=dot(floor(vC.rgb*255.+.5),vec3(.913,.377,.531))+floor(Ng.x*3.+.5)*5.;vec2 ce=vec2(floor(vU.x),float(k));float d=bl>.5?9.:fcD(p,w,ar);if(st==5&&k==5&&bl<.5)d=max(d,.15-abs(abs(p.x)-.5));float win=smoothstep(fw*.6,-fw*.6,d);
+ float uu=dot(gu,gu),bl=uu<1e-11?1.:0.;float W=bl>.5?3.1:clamp(abs(dot(gx,gu)/uu),.8,9.),H=clamp(dot(gy,gv)/max(dot(gv,gv),1e-12),.4,6.);int k=int(floor(vU.y));vec2 p=vec2((fract(vU.x)-.5)*W,(vU.y-float(k))*H);float X=mp.x,fw=max(length(gx),length(gy)),ar;vec3 w=fcW(st,k,n,H,ar);bool vz=st==5&&k<2;w.x=min(w.x,vz?min(W*.66,3.15):W-.7);if(k>=n||k<0)bl=max(bl,.9);if(W<1.75&&bl<.5)bl=1.;
+ float sd=dot(floor(vC.rgb*255.+.5),vec3(.913,.377,.531))+floor(Ng.x*3.+.5)*5.;vec2 ce=vec2(floor(vU.x),vz?0.:float(k));float d=bl>.5?9.:fcD(p,w,ar);if(st==5&&k==5&&bl<.5)d=max(d,.15-abs(abs(p.x)-.5));float win=smoothstep(fw*.6,-fw*.6,d);
  vec3 wc=col,tr=mix(col,vec3(.80,.78,.72),st==1||st==6||st==7?.72:st==2?.4:.55);
 #ifdef CHEAP
  col=mix(wc*.9,vec3(.03,.035,.045),win);float li=step(.56,h21(ce+sd));em=win*li*vec3(1.,.6,.3)*.35;rough=.6;if(k>=n)col=tr;coat=0.;
 #else
  float nr=smoothstep(.16,.05,fw),h=0.;vec3 Vt=vec3(dot(V,T),V.y,max(dot(V,Ng),.08));
- if(st==5){float dn=k<2?1.:0.;wc=mix(col,vec3(.062,.038,.033),dn);tr=mix(wc*1.05,vec3(.16,.13,.10),0.);}
+ if(st==5){float dn=k<2?1.:0.;wc=mix(col,vec3(.044,.039,.042),dn);tr=mix(wc*1.05,vec3(.16,.13,.10),0.);}
  if(st==4&&k>0&&k<n){vec3 b=texture(uTA,vec3(mp*.96,2.)).rgb;wc=mix(wc,b*b*1.5*vec3(1.15,.92,.8),.85);}
  {vec4 a=texture(uTA,vec3(mp*(st==5?.62:.4),st==5?1.:0.));vec3 t=a.rgb*a.rgb*(st==5?(k<2?3.1:2.15):1.55);if(st==5)t=mix(vec3(dot(t,vec3(.4,.4,.2))),t,.35);float g=fbm(mp*.21),g2=fbm(vec2(mp.x*1.4,mp.y*.16)+4.);t*=(.80+.4*g)*mix(1.,.80,smoothstep(.52,.76,g2)*.8);wc*=t;tr*=mix(vec3(1.),t,.7);
   if(dist<30.){vec2 nn=(texture(uTB,vec3(mp*(st==5?.62:.4),st==5?1.:0.)).xy-.5)*2.;N=normalize(Ng+(T*nn.x+vec3(0,1,0)*nn.y)*.9/(1.+dist*.05));}}
@@ -288,12 +288,12 @@ ${WALLM}else if(M==35){int q=int(vC.a*255.+.5);int st=q>>4,n=q&15;vec3 T=normali
   vec3 Lt=vec3(dot(uSunD,T),uSunD.y,dot(uSunD,Ng));if(uSunC.r>.002&&Lt.z>.02){vec2 st2=Lt.xy/Lt.z;float sh=0.;for(int i=1;i<=4;i++){float z=float(i)*.05;float o=fcH(p+st2*z,W,H,k,n,st,w,ar,X+st2.x*z,bl);sh=max(sh,smoothstep(.0,.03,o-h-z+.01));}fsh=1.-.85*sh*nr;}
   float hc=fcH(p+vec2(0.,.10),W,H,k,n,st,w,ar,X,bl);hgt=1.-clamp((hc-h)*5.,0.,.75)*nr;}
  else hgt=.8;
- float tm=smoothstep(.045,.052,h)*(st==5?0.:1.);if(k>=n)tm=1.;if(st==6&&k==0)tm*=.35;col=mix(wc,tr,tm);if(k<1)col*=mix(vec3(.62,.58,.54),vec3(1.),smoothstep(-.1,1.,p.y+.35*fbm(mp*vec2(1.1,.8))));rough=.84;if(!(bl>.5)&&p.y<w.y-.13&&abs(p.x)<w.x*.5+.2)col*=1.-.22*fbm(vec2(mp.x*5.,mp.y*.7))*smoothstep(1.1,.0,w.y-p.y);
- if(win>.003){float dp=.2;vec2 p2=p-Vt.xy/Vt.z*dp*nr,vis=clamp(1.-dp*abs(Vt.xy)/Vt.z/vec2(w.x,max(w.z-w.y,.3)),0.,1.);/* вдали — средняя доля стекла, не закрытая откосом: под острым углом окно не блестит */float d2=fcD(p2,w,ar),jb=mix(1.-vis.x*vis.y,smoothstep(-fw*.5,fw*.5,d2),nr);vec3 fc=st==5?vec3(.21,.105,.035):h11(sd*1.7)<.55?vec3(.72,.71,.68):vec3(.17,.075,.035);float a2=fw*.7+.004,fr=smoothstep(-.085-a2,-.085+a2,d2);float ty=mix(w.y,w.z,ar>.5?.60:.68);fr=max(fr,smoothstep(.038+a2,.038-a2,abs(p2.x)));fr=max(fr,smoothstep(.04+a2,.04-a2,abs(p2.y-ty)));if(st==5&&w.x>1.)fr=max(fr,smoothstep(.03+a2,.03-a2,abs(abs(p2.x)-w.x*.27))*step(k==5?9.:0.,1.)*.9);
-  float r1=h21(ce+sd),r2=h21(ce*1.7+sd+3.),r3=h21(ce*2.3+sd+7.);float shop=k==0&&(st==5||st==2||st==4)&&r1>.35?1.:0.;float li=shop>.5?1.:step(.56,r1);vec3 ro=vec3(0.);
-  if(fw<.09){vec3 dr=normalize(vec3(-Vt.x,-Vt.y,-Vt.z));ro=room(vec3(r2,r3,fract(r1*7.77)),li,vec2(p2.x,p2.y-w.y),dr,shop);if(shop<.5&&r2<.6){float e=w.x*(.2+.2*r3);float ks=smoothstep(e,e+.03,abs(p2.x)+.02*sin(p2.y*3.+r1*9.));float fo=.6+.4*sin(p2.x*46.+sin(p2.y*2.)*1.5);vec3 cc=r3<.3?vec3(.75,.68,.55):r3<.5?vec3(.55,.2,.14):vec3(.8,.8,.76);ro=mix(ro,cc*fo*(li*.45*vec3(1.,.66,.34)+uSkyA*sk*.3),ks);}}else ro=li*vec3(1.,.62,.32)*(shop>.5?.6:.35)+uSkyA*sk*.02;
+ float tm=smoothstep(.045,.052,h)*(st==5?0.:1.);if(k>=n)tm=1.;if(st==6&&k==0)tm*=.35;col=mix(wc,tr,tm);if(st==5&&(k==2||k==3)&&bl<.5&&abs(p.x)<w.x*.5&&abs(p.y-3.02)<.16)col=vec3(.42,.32,.15)*(.75+.35*vn(vec2(mp.x*2.,mp.y*7.)));if(k<1)col*=mix(vec3(.62,.58,.54),vec3(1.),smoothstep(-.1,1.,p.y+.35*fbm(mp*vec2(1.1,.8))));rough=.84;if(!(bl>.5)&&p.y<w.y-.13&&abs(p.x)<w.x*.5+.2)col*=1.-.22*fbm(vec2(mp.x*5.,mp.y*.7))*smoothstep(1.1,.0,w.y-p.y);
+ if(win>.003){float dp=.2;vec2 p2=p-Vt.xy/Vt.z*dp*nr,vis=clamp(1.-dp*abs(Vt.xy)/Vt.z/vec2(w.x,max(w.z-w.y,.3)),0.,1.);/* вдали — средняя доля стекла, не закрытая откосом: под острым углом окно не блестит */float d2=fcD(p2,w,ar),jb=mix(1.-vis.x*vis.y,smoothstep(-fw*.5,fw*.5,d2),nr);vec3 fc=vz?vec3(.030,.018,.010):st==5?vec3(.070,.025,.008):h11(sd*1.7)<.55?vec3(.72,.71,.68):vec3(.17,.075,.035);float a2=fw*.7+.004,fr=smoothstep(-.085-a2,-.085+a2,d2);float ty=mix(w.y,w.z,ar>.5?.60:.68);if(st!=5||k>3)fr=max(fr,max(smoothstep(.038+a2,.038-a2,abs(p2.x)),smoothstep(.04+a2,.04-a2,abs(p2.y-ty))));if(st==5&&k>1&&w.x>1.)fr=max(fr,smoothstep(.03+a2,.03-a2,abs(abs(p2.x)-w.x*(k<4?.215:.27)))*step(k==5?9.:0.,1.)*.9);
+  float r1=h21(ce+sd),r2=h21(ce*1.7+sd+3.),r3=h21(ce*2.3+sd+7.);float shop=(vz||k==0&&(st==2||st==4))&&r1>.35?1.:0.;float li=shop>.5?1.:step(.56,r1);vec3 ro=vec3(0.);
+  if(fw<.09){vec3 dr=normalize(vec3(-Vt.x,-Vt.y,-Vt.z));ro=room(vec3(r2,r3,fract(r1*7.77)),li,vec2(p2.x,p2.y-w.y),dr,shop);if(shop<.5&&r2<.6&&!vz){float e=w.x*(.2+.2*r3);float ks=smoothstep(e,e+.03,abs(p2.x)+.02*sin(p2.y*3.+r1*9.));float fo=.6+.4*sin(p2.x*46.+sin(p2.y*2.)*1.5);vec3 cc=r3<.3?vec3(.75,.68,.55):r3<.5?vec3(.55,.2,.14):vec3(.8,.8,.76);ro=mix(ro,cc*fo*(li*.45*vec3(1.,.66,.34)+uSkyA*sk*.3),ks);}}else ro=li*vec3(1.,.62,.32)*(shop>.5?.6:.35)+uSkyA*sk*.02;
   if(st==5&&(k==3||k==4)){// бронзовые балконные решётки
-   float y=p.y-w.y;if(y<.72){float g=max(max(step(.62,y),step(y,.09)),smoothstep(.25,.1,abs(length(vec2(fract(p.x/.36)-.5,(y-.36)/.62)*vec2(1.1,1.4))-.36)));fr=max(fr,g*nr+.4*(1.-nr));fc=mix(fc,vec3(.13,.085,.03),step(y,.72));jb*=1.-g;}}
+   float y=p.y-w.y;if(y<.72){float g=max(max(step(.62,y),step(y,.09)),smoothstep(.25,.1,abs(length(vec2(fract(p.x/.36)-.5,(y-.36)/.62)*vec2(1.1,1.4))-.36)));fr=max(fr,g*nr+.4*(1.-nr));fc=mix(fc,vec3(.060,.040,.020),step(y,.72));jb*=1.-g;}}
   vec3 jc=mix(tr,wc,.4)*.55;vec3 wcol=mix(mix(vec3(.008,.011,.013),fc,fr),jc,jb);col=mix(col,wcol,win);em=ro*(1.-fr)*(1.-jb)*win;coat=(1.-fr)*(1.-jb)*win;rough=mix(rough,mix(.05,.5,max(fr,jb)),win);N=normalize(mix(N,Ng,win));hgt=mix(hgt,1.-.45*jb,win);fsh=mix(fsh,1.,win*.7);}
 #endif
 }
