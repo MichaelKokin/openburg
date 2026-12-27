@@ -1,0 +1,82 @@
+##### ina WebContent 3915
+proba/proba.sh: line 4:  9245 Hangup: 1               perl -e 'alarm shift; exec @ARGV' "$@" < /dev/null
+##### ina WebKit.GPU 3918
+proba/proba.sh: line 4:  9336 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$@" < /dev/null
+##### ina WebContent 4196
+======================================================================
+com.apple.WebKit.WebContent [4196]: 64-bit    Footprint: 16 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+3949 KB        0 B          0 B        885    __DATA_CONST
+3280 KB        0 B          0 B          9    WebKit malloc
+2044 KB      16 KB          0 B        858    __DATA
+1992 KB        0 B          0 B          1    page table
+1280 KB        0 B          0 B         10    dyld private memory
+1144 KB        0 B          0 B       1289    unused dyld shared cache area
+ 896 KB        0 B          0 B          1    MALLOC_NANO
+ 432 KB        0 B          0 B          5    JS JIT generated code
+ 368 KB        0 B          0 B          3    MALLOC_SMALL
+ 288 KB        0 B          0 B          3    MALLOC_TINY
+ 240 KB        0 B          0 B         12    stack
+ 192 KB        0 B          0 B          3    MALLOC_LARGE
+ 112 KB        0 B          0 B         11    MALLOC metadata
+ 107 KB        0 B          0 B         14    __DATA_DIRTY
+  84 KB        0 B          0 B          3    __TPRO_CONST
+  48 KB        0 B          0 B          6    untagged (VM_ALLOCATE)
+  32 KB        0 B          0 B          1    Activity Tracing
+  16 KB        0 B          0 B        129    JS VM Gigacage
+  16 KB        0 B          0 B          1    os_alloc_once
+    0 B     384 KB          0 B        897    __TEXT
+    0 B      16 KB          0 B          3    mapped file
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          9    __LINKEDIT
+    ---        ---          ---        ---    ---
+  16 MB     416 KB          0 B       4156    TOTAL
+
+Auxiliary data:
+    phys_footprint: 18 MB
+    phys_footprint_peak: 18 MB
+
+##### inb WebContent 16595
+proba/proba.sh: line 4: 26463 Hangup: 1               perl -e 'alarm shift; exec @ARGV' "$@" < /dev/null
+##### inb WebKit.GPU 16630
+proba/proba.sh: line 4: 26898 Hangup: 1               perl -e 'alarm shift; exec @ARGV' "$@" < /dev/null
+##### inb WebContent 16691
+======================================================================
+com.apple.WebKit.WebContent [16691]: 64-bit    Footprint: 18 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+4062 KB        0 B          0 B        886    __DATA_CONST
+2848 KB        0 B          0 B         11    WebKit malloc
+2160 KB        0 B          0 B          1    MALLOC_NANO
+2140 KB      16 KB          0 B        858    __DATA
+1992 KB        0 B          0 B          1    page table
+1504 KB        0 B          0 B         11    dyld private memory
+1159 KB        0 B          0 B       1291    unused dyld shared cache area
+ 448 KB        0 B          0 B          3    MALLOC_SMALL
+ 432 KB        0 B          0 B          5    JS JIT generated code
+ 336 KB        0 B          0 B          3    MALLOC_TINY
+ 320 KB        0 B          0 B          4    MALLOC_LARGE
+ 192 KB        0 B          0 B         10    stack
+ 112 KB        0 B          0 B         11    MALLOC metadata
+ 107 KB        0 B          0 B         14    __DATA_DIRTY
+  84 KB        0 B          0 B          3    __TPRO_CONST
+  48 KB        0 B          0 B          6    untagged (VM_ALLOCATE)
+  32 KB        0 B          0 B          1    Activity Tracing
+  16 KB        0 B          0 B        129    JS VM Gigacage
+  16 KB        0 B          0 B          1    os_alloc_once
+    0 B     416 KB          0 B        898    __TEXT
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          9    __LINKEDIT
+    0 B        0 B          0 B          9    mapped file
+    ---        ---          ---        ---    ---
+  18 MB     432 KB          0 B       4168    TOTAL
+
+Auxiliary data:
+    phys_footprint: 19 MB
+    phys_footprint_peak: 22 MB
+
