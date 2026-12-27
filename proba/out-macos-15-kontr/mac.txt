@@ -1,0 +1,8 @@
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+Apple M1 (Virtual)
+7516192768
+3
+xcode /Applications/Xcode_26.3.0.app
+    iPhone 16 Pro (8D480244-9FA9-4171-AC1D-AF5BB496C7F2) (Shutdown) 
