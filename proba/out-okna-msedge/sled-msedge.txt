@@ -1,0 +1,158 @@
+0.6 браузер msedge 159.0.4402.55
+5.9 карта ожила
+9.4 карточка открыта
+53.8 READY
+53.8 стояла [[0.16,0.37],[0.6,0.54],[1.25,0.5],[2.52,0.37],[14.33,6.17],[41.04,0.77],[49.25,0.7]]
+53.8 кнопка 0.1 Строим улицу… → 1.7 Включаем фонари… → 39.3 Строим улицу… → 41.8 Зовём людей… → 50 [можно] Гулять
+70.9 запись 101 МБ
+
+=== CrRendererMain: всё, что дольше 0,2 с
+0.17 +0.34 ProxyMain::BeginMainFrame {"begin_frame_id":104,"main_frame_pipeline":{"main_frame_id":2368018523846855700,"step":"BEGIN_MAIN_FRAME"}}
+  0.17 +0.34 WebFrameWidgetImpl::UpdateLifecycle {}
+    0.17 +0.34 LocalFrameView::RunStyleAndLayoutLifecyclePhases {}
+      0.17 +0.34 LocalFrameView::UpdateStyleAndLayout {}
+        0.18 +0.33 Blink.Layout.UpdateTime {"preFCP":true}
+          0.18 +0.33 LocalFrameView::layout {"endData":{"layoutRoots":[{"depth":1,"nodeId":2,"nodeName":"#document","quads":[[0,0,1280,0,1280,720,0,720]]}]}}
+            0.18 +0.33 Layout {"beginData":{"dirtyObjects":95,"frame":"7AD030F352D2ADB59944AA16D882767A","partialLayout":false,"totalObjects":95}}
+              0.18 +0.33 LocalFrameView::performLayout {"contentsHeightBeforeLayout":0}
+0.62 +0.49 HTMLDocumentParser::NotifyScriptLoaded {"parser":"0x733402161b50"}
+  0.62 +0.48 HTMLParserScriptRunner::executeScriptsWaitingForParsing {}
+    0.62 +0.48 HTMLParserScriptRunner ExecuteScript {"data":{"frame":"0x73340214fa08"}}
+      0.62 +0.48 PendingScript::ExecuteScriptBlock {}
+        0.62 +0.48 AsyncTask Run {}
+          0.62 +0.48 v8.evaluateModule {"data":{"columnNumber":1,"frame":"7AD030F352D2ADB59944AA16D882767A","lineNumber":1,"scriptId":5,"url":"http://localhost:50042/js/game.js"},"worldId":0}
+            0.81 +0.29 GpuChannelHost::CreateViewCommandBuffer {}
+              0.81 +0.29 CommandBufferProxyImpl::Initialize {}
+1.25 +0.40 RunMicrotasks {"microtask_count":8}
+2.61 +0.28 ProxyMain::BeginMainFrame {"begin_frame_id":255,"main_frame_pipeline":{"main_frame_id":2368018523846853000,"step":"BEGIN_MAIN_FRAME"}}
+  2.61 +0.22 WebFrameWidgetImpl::BeginMainFrame {"frameTime":173816248}
+    2.61 +0.22 Blink.Animate.UpdateTime {"preFCP":false}
+      2.61 +0.22 PageAnimator::serviceScriptedAnimations {}
+        2.61 +0.22 FrameRequestCallbackCollection::ExecuteFrameCallbacks {}
+          2.61 +0.22 FireAnimationFrame {"data":{"frame":"7AD030F352D2ADB59944AA16D882767A","id":10}}
+            2.61 +0.22 AsyncTask Run {}
+              2.61 +0.22 FunctionCall {"data":{"columnNumber":157,"frame":"7AD030F352D2ADB59944AA16D882767A","functionName":"loop","isolate":"12728732417004514833","lineNumber":33,"sampleTraceId":8132319104713104,"scriptId":"54","url":"http://localhost:50042
+41.04 +0.47 RunMicrotasks {"microtask_count":6}
+49.26 +0.69 TimerBase::run {}
+  49.26 +0.69 TimerFire {"data":{"frame":"7AD030F352D2ADB59944AA16D882767A","timerId":3043}}
+    49.26 +0.69 AsyncTask Run {}
+      49.26 +0.69 RunMicrotasks {"microtask_count":5}
+
+=== CrGpuMain: всё, что дольше 0,2 с
+0.74 +0.36 Scheduler::RunTask {}
+  0.74 +0.36 GpuChannel::ExecuteDeferredRequest {}
+    0.74 +0.36 RendererRasterWorker {}
+      0.74 +0.36 CommandBuffer::Flush {}
+        0.74 +0.36 CommandBufferStub::OnAsyncFlush {"put_offset":171}
+          0.74 +0.36 CommandBufferService:PutChanged {"handler":".RendererRasterWorker-0x28ac00661400","put_offset":171}
+            0.74 +0.35 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+              0.74 +0.35 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+1.92 +0.36 Scheduler::RunTask {}
+  1.92 +0.36 GpuChannel::ExecuteDeferredRequest {}
+    1.92 +0.36 RendererRasterWorker {}
+      1.92 +0.36 CommandBuffer::Flush {}
+        1.92 +0.36 CommandBufferStub::OnAsyncFlush {"put_offset":442}
+          1.92 +0.36 CommandBufferService:PutChanged {"handler":".RendererRasterWorker-0x28ac00661400","put_offset":442}
+            1.92 +0.36 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+              1.92 +0.36 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+2.66 +0.35 Scheduler::RunTask {}
+  2.66 +0.35 GpuChannel::ExecuteDeferredRequest {}
+    2.66 +0.35 RendererRasterWorker {}
+      2.66 +0.35 CommandBuffer::Flush {}
+        2.66 +0.35 CommandBufferStub::OnAsyncFlush {"put_offset":745}
+          2.66 +0.35 CommandBufferService:PutChanged {"handler":".RendererRasterWorker-0x28ac00661400","put_offset":745}
+            2.66 +0.35 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+              2.66 +0.35 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+41.69 +6.19 Scheduler::RunTask {}
+  41.69 +6.19 GpuChannel::ExecuteDeferredRequest {}
+    41.69 +6.19 RendererMainThread {}
+      41.69 +6.19 CommandBuffer::Flush {}
+        41.69 +6.19 CommandBufferStub::OnAsyncFlush {"put_offset":22497}
+          41.69 +6.19 CommandBufferService:PutChanged {"handler":".RendererMainThread-0x28ac01b9b800","put_offset":22497}
+            41.75 +6.13 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+              41.75 +6.13 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+                46.34 +1.54 GraphiteSharedContext::ForceSubmit {"pending_recordings":2,"time_since_last_submit_ms":5310.313}
+47.92 +0.72 Scheduler::RunTask {}
+  47.92 +0.72 GpuChannel::ExecuteDeferredRequest {}
+    47.92 +0.72 WebGL {}
+      47.92 +0.72 CommandBuffer::Flush {}
+        47.92 +0.72 CommandBufferStub::OnAsyncFlush {"put_offset":7624}
+          47.92 +0.72 CommandBufferService:PutChanged {"handler":".WebGL-0x28ac02c57e00","put_offset":7624}
+48.69 +0.34 Scheduler::RunTask {}
+  48.69 +0.34 SkiaOutputSurfaceImplOnGpu::SwapBuffers {}
+
+=== VizCompositorThread: всё, что дольше 0,2 с
+
+--- остановка 0.6 +0.54
+отсчётов 740
+   67% sneg ny_ui.js:10:14
+   10% fit kniga.js:51:12
+   9% CityMap map.js:9:12
+   5% (program) :undefined:undefined
+   3% (idle) :undefined:undefined
+   1% (garbage collector) :undefined:undefined
+   0%  game.js:0:0
+   0% mark map.js:17:5
+ путь
+   67% sneg < show < nyKnopka < ? < (root)
+   10% fit < put < hint < Kniga < UI < ? < (root)
+   9% CityMap < UI < ? < (root)
+   5% (program) < (root)
+   3% (idle) < (root)
+   2% ? < (root)
+   1% (garbage collector) < (root)
+   0% mark < CityMap < UI < ? < (root)
+
+--- остановка 1.25 +0.5
+отсчётов 1261
+   34% see map.js:54:4
+   29% lit map.js:34:4
+   11% load map.js:22:11
+   6% draw map.js:98:5
+   5% (program) :undefined:undefined
+   4% fit map.js:40:4
+   3%  map.js:34:372
+   2% cl map.js:66:3
+ путь
+   32% see < fit < load < (root)
+   29% lit < load < (root)
+   11% load < (root)
+   5% (program) < (root)
+   4% draw < ? < tile < frame < tick < loop < (root)
+   3% ? < lit < load < (root)
+   2% fit < load < (root)
+   2% draw < ? < tile < now < load < (root)
+
+--- остановка 14.33 +6.17
+отсчётов 1378
+   95% (program) :undefined:undefined
+   5% (idle) :undefined:undefined
+ путь
+   95% (program) < (root)
+   5% (idle) < (root)
+
+--- остановка 41.04 +0.77
+отсчётов 1873
+   41% foam boat_mesh.js:107:11
+   30% (idle) :undefined:undefined
+   4% (program) :undefined:undefined
+   3% light render.js:113:6
+   2% v mesh.js:29:2
+   2% (garbage collector) :undefined:undefined
+   1% tube mesh.js:70:5
+   1% lathe mesh.js:63:6
+ путь
+   41% foam < ? < P < boatProps < buildProps < buildProps < boot
+   30% (idle) < (root)
+   4% (program) < (root)
+   3% light < boot < (root)
+   2% (garbage collector) < (root)
+   1% ? < P < boatProps < buildProps < buildProps < boot < (root)
+   1% ? < N < cloth < ? < P < boatProps < buildProps
+   1% ? < P < buildProps < buildProps < boot < (root)
+
+--- остановка 49.25 +0.7
+отсчётов 0
+
+ путь
+
