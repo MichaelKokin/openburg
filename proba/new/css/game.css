@@ -235,6 +235,8 @@ nav kbd,#sip kbd{min-width:22px;padding:4px 0;margin-right:7px;font-size:13px;di
  #hud.h-hour>#toast{top:max(17%,calc(var(--nb,52px) + 66px))}
 }
 @media(pointer:coarse) and (max-height:480px){#hud.h-verse>#left{visibility:hidden}}
+/* лёжа надпись посреди экрана и стихи вместе не помещаются: пока надпись видна, строку слышно, но не видно */
+@media(max-height:480px){#hud.h-verse.h-toast>#verse{visibility:hidden}}
 /* стихи стоят над кнопкой действия, а она поднята на нижний отступ экрана */
 @media(pointer:coarse) and (min-height:481px){#verse{bottom:max(calc(184px + var(--foot)),25vh)}}
 @media(pointer:coarse) and (max-height:600px){#hud.h-dlg>#left{visibility:hidden}}
