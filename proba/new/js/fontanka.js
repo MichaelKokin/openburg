@@ -10,7 +10,7 @@ const SP=[[[-115,-140],[-31,-12],[-28,0]],[[-51,-140],[20,-31],[24,-11]],[[-25,1
 const pd=(x,z)=>{let d=1e9;for(const l of SP)d=Math.min(d,lineD([x,z],l));return d};
 const walk=(x,z)=>inPoly(E.walk,x,z),nearW=(x,z)=>walk(x,z)||pd(x,z)<17;
 const side=(L,z)=>{for(let i=0;i<L.length-1;i++)if(z<=L[i+1][1]||i===L.length-2){const a=L[i],b=L[i+1],t=(z-a[1])/(b[1]-a[1]);return a[0]+(b[0]-a[0])*t}};
-const river=(x,z)=>x>side(WEST,z)&&x<side(EAST,z);
+const deep=(x,z)=>Math.min(x-side(WEST,z),side(EAST,z)-x);// метры от берега вглубь реки, на суше меньше нуля
 const put=(x,z,r)=>FCIRC.push([x,z,r]);
 // ── как выглядят дома у дорожек: по фотографиям; [точка внутри, вид(стена)] ──
 const WH=0xefe8d8,SG=['kofe','cv24','bulka','apteka','parik','prod','stolov','vino','antik','atelye'];let sg=0;const nextSign=()=>SG[sg++%SG.length];
@@ -98,9 +98,9 @@ function shores(m){m.begin('Нева','fon');m.set(M.WATER,0x35322b);for(let x=-
   const h=c?hyp(c[0]-b[0],c[1]-b[1]):0;if(h>.02){const ux=(c[0]-b[0])/h,uz=(c[1]-b[1])/h,w=tx*uz-tz*ux;if(Math.abs(w)>.03){const k=w>0?-.07:.07,q=[b[0]-tz*k,b[1]+tx*k],r=[b[0]-uz*k,b[1]+ux*k],[e,f]=k>0?[q,r]:[r,q];m.quad([e[0],-.15,e[1]],[f[0]-e[0],0,f[1]-e[1]],[0,.165,0],2.6);const j=m.n;for(const v of[b,e,f])m.v(v[0],.015,v[1],0,1,0,v[0],v[1]);(e[0]-b[0])*(f[1]-b[1])-(e[1]-b[1])*(f[0]-b[0])<0?m.tri(j,j+1,j+2):m.tri(j,j+2,j+1)}}}m.pop();m.end()}
  // стенка: крупный гранит, тёмная полоса у воды; решётка своя к северу и к югу от моста
  let nq=0;for(const[f,P]of W){if(P.length<2)continue;const c=along(P);for(let t0=0;t0<c.L-.05;){const t1=c.L-t0<90?c.L:t0+70,A0=c.at(t0),mid=c.at((t0+t1)/2),dd=Math.min(pd(A0[0],A0[1]),pd(mid[0],mid[1])),R=rng(nq*31+7);m.begin('берег '+(nq++),'fon');m.push().T(FX,0,0);
-   const sx=river(mid[0]-mid[3]*1.2,mid[1]+mid[2]*1.2)?1:river(mid[0]+mid[3]*1.2,mid[1]-mid[2]*1.2)?-1:0;// с какой стороны вода
+   const w1=deep(mid[0]-mid[3]*1.2,mid[1]+mid[2]*1.2),w2=deep(mid[0]+mid[3]*1.2,mid[1]-mid[2]*1.2),sx=w1>0||w2>0?w1>w2?1:-1:0;// с какой стороны вода: где глубже в реку. Берега в fontanka_def.js грубые, стенка бывает внутри них целиком
    const step=dd<45?1.3:dd<130?8:24;let t=t0,j=0;while(t<t1-.01){const t2=Math.min(t1,t+step),a=c.at(t+.001),b=c.at(t2-.001),l=hyp(b[0]-a[0],b[1]-a[1]);if(l>.02){const tx=(b[0]-a[0])/l,tz=(b[1]-a[1])/l,o=(k,q)=>[q[0]-tz*k,q[1]+tx*k];
-     for(const s of sx?[sx]:[1,-1]){const a1=o(s*.02,a),b1=o(s*.02,b),[p0,p1]=s>0?[a1,b1]:[b1,a1],nx=-tz*s,nz=tx*s;if(dd<45&&f===0){m.set(M.STONE,0x4c463f);wallQ(m,p1,p0,FW-1,.02,0,l,0,3,nx,nz);for(let r=0;r<6;r++){const y0=FW-.55+r*.66,y1=Math.min(.02,y0+.645),v=.86+R()*.24,wet=r===0?.5:r===1?.72:1,q=.012,sh=(r%2)*.0;m.set(M.STONE,hex(0x9d9085).map((e,i)=>e*v*wet*(1+(R()-.5)*.05*(1-i))));const e=s*(.05+R()*.012),A1=o(e,a),B1=o(e,b),[g0,g1]=s>0?[A1,B1]:[B1,A1];const ux=(g1[0]-g0[0])/l*q,uz=(g1[1]-g0[1])/l*q;if(y1>y0)wallQ(m,[g1[0]-ux,g1[1]-uz],[g0[0]+ux,g0[1]+uz],y0,y1,0,l,y0,y1,nx,nz)}}
+     for(const s of sx?[sx]:[1,-1]){const g=.01,a1=o(s*.02,[a[0]-tx*g,a[1]-tz*g]),b1=o(s*.02,[b[0]+tx*g,b[1]+tz*g]),/* плиты внахлёст: встык между ними светилась вода */[p0,p1]=s>0?[a1,b1]:[b1,a1],nx=-tz*s,nz=tx*s;if(dd<45&&f===0){m.set(M.STONE,0x4c463f);wallQ(m,p1,p0,FW-1,.02,0,l,0,3,nx,nz);for(let r=0;r<6;r++){const y0=FW-.55+r*.66,y1=Math.min(.02,y0+.645),v=.86+R()*.24,wet=r===0?.5:r===1?.72:1,q=.012,sh=(r%2)*.0;m.set(M.STONE,hex(0x9d9085).map((e,i)=>e*v*wet*(1+(R()-.5)*.05*(1-i))));const e=s*(.05+R()*.012),A1=o(e,a),B1=o(e,b),[g0,g1]=s>0?[A1,B1]:[B1,A1];const ux=(g1[0]-g0[0])/l*q,uz=(g1[1]-g0[1])/l*q;if(y1>y0)wallQ(m,[g1[0]-ux,g1[1]-uz],[g0[0]+ux,g0[1]+uz],y0,y1,0,l,y0,y1,nx,nz)}}
       else{m.set(M.STONE,0x8b8076);const[bs,bt]=brL((a[0]+b[0])/2,(a[1]+b[1])/2),un=f===2&&Math.abs(bs)<32&&Math.abs(bt)<10.3;for(const[u,w]of[[FW-1,FW+.12],[FW+.12,-1.7],[-1.7,-.35],[-.35,.05]])if(!un||w<0)wallQ(m,p1,p0,u,w,0,l,u-FW,w-FW,nx,nz)}}}
      t=t2;j++}
    if(f===0&&sx)rail(m,c,t0,t1,-sx,dd,R);if(f===2&&dd>40){for(t=t0;t<t1;t+=6){const a=c.at(t),b=c.at(Math.min(t1,t+6)),l=hyp(b[0]-a[0],b[1]-a[1]);if(l<.05)continue;m.set(M.STONE,0x9a938b);m.push().T(a[0],0,a[1]).RY(-Math.atan2(b[1]-a[1],b[0]-a[0]));m.box(0,0,-.2,l,.9,.2,'YzZ',14);m.pop()}}
@@ -118,8 +118,12 @@ function rail(m,c,t0,t1,s,dd,R){const z=mid=>mid[1]<2,off=.42;const P=t=>{const 
 // ── спуск к воде у Шереметевского дворца: две лестницы и площадка ──
 function descent(m){m.begin('берег спуск','fon');const A0=DESC.a,B0=DESC.b,l=DESC.l,yaw=-Math.atan2(B0[1]-A0[1],B0[0]-A0[0]);m.push().T(FX+A0[0],0,A0[1]).RY(yaw);const w=DESC.w,R=rng(44),Y=DESC.y,r=DESC.run,n=19,st=(x,h,v)=>{m.set(M.STONE,hex(0xa3978b).map(e=>e*(.9+R()*.16)))};
  // суша со стороны −z (восток), вода со стороны +z
+ // Торцы спуска. Гранит набережной обрывается за 0,95 и 0,31 м до ступеней (координаты вдоль DESC).
+ m.set(M.STONE,0x938679);m.box(-1.04,FW-.4,0,0,-.01,w,'xXYZ',5);m.box(l,FW-.4,0,l+.35,-.01,w,'xXYZ',5);
+ // за кладкой сплошная тёмная стенка: сквозь швы в полтора сантиметра было видно воду
+ m.set(M.STONE,0x4c463f);m.quad([0,FW-1,-.03],[l,0,0],[0,.99-FW,0],3);
  m.set(M.STONE,0x938679);for(let y=FW-.6,j=0;y<-.02;y+=.6,j++)for(let x=-(j%2)*.6;x<l;x+=1.25){const a=Math.max(0,x),b=Math.min(l,x+1.23);if(b-a<.1)continue;st();m.quad([a,y,0],[b-a,0,0],[0,Math.min(.585,-y),0],3)}
- for(let i=0;i<n;i++){const y1=lerp(0,Y,(i+1)/n),x0=r*i/n,x1=r*(i+1)/n;for(const e of[0,1]){st();const a=e?l-x1:x0,b=e?l-x0:x1;m.box(a,FW-.8,0,b,y1+(i===n-1?0:0),w,'Y',2);e?m.quad([a,y1,0],[0,0,w],[0,-Y/n,0],3):m.quad([b,y1-(-Y/n),w],[0,0,-w],[0,-Y/n,0],3);m.quad([a,FW-.8,w],[b-a,0,0],[0,y1-FW+.8,0],3)}}
+ for(let i=0;i<n;i++){const y1=lerp(0,Y,(i+1)/n),x0=r*i/n,x1=r*(i+1)/n;for(const e of[0,1]){st();const a=e?l-x1:x0,b=e?l-x0:x1;m.box(a,FW-.8,0,b,y1+(i===n-1?0:0),w,'Y',2);e?m.quad([a,y1+Y/n,0],[0,0,w],[0,-Y/n,0],3):m.quad([b,y1-(-Y/n),w],[0,0,-w],[0,-Y/n,0],3);m.quad([a,FW-.8,w],[b-a,0,0],[0,y1-FW+.8,0],3)}}
  for(let x=r;x<l-r-.05;x+=1.5)for(let q=0;q<3;q++){const b=Math.min(l-r,x+1.49);st();m.quad([x,Y,q*w/3+w/3-.008],[b-x,0,0],[0,0,-w/3+.008],2)}st();m.quad([r,FW-.8,w],[l-2*r,0,0],[0,Y-FW+.8,0],3);
  for(const x of[r+1,l/2,l-r-1]){m.set(M.METAL,0x1b1d1f);m.push().T(x,Y,w-.35);m.lathe([[.13,0],[.1,.3],[.17,.38],[.12,.48],[0,.5]],9);m.pop()}
  for(const e of[0,l]){m.set(M.STONE,0xa89c90);m.box(e-.3,0,-.3,e+.3,1.15,.3,'xXzZ',9);frus(m,[[e-.36,-.36],[e-.36,.36],[e+.36,.36],[e+.36,-.36]],[[e-.12,-.12],[e-.12,.12],[e+.12,.12],[e+.12,-.12]],1.15,1.38)}

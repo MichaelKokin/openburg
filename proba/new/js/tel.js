@@ -140,7 +140,7 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  T.paper=()=>{const r=R();if(r.tAt)r.gl.deleteTexture(r.tAt);T.zip=0;r.as=q.as;const s=q.as,h=1024,c=document.createElement('canvas');drawAtlas(c,s,0,h);P.atlas.call(r,c,AH*s);for(let y=h;y<ceil(A.$h*s);y+=h){drawAtlas(c,s,y,h);P.atlasPut.call(r,c,0,y)}P.atlasDone.call(r);c.width=c.height=0};
  // ── рисовальщик под телефон ──
  let keep=null;// лампы и зонды улиц одни на все части: на них держатся огни разводки
- T.fit=r=>{const gl=r.gl;Object.assign(r.q,{sh:q.sh,hd:3.4,kb:1});r.lite=1;let W=null;const zip=T.can=Z.can(gl);
+ T.fit=r=>{const gl=r.gl;Object.assign(r.q,{sh:q.sh,hd:3.4,kb:1});r.lite=1;let W=null;const zip=T.can=Z.can(gl);if(Z.way(gl))sled(zip?'картинки вторым способом':'сжатые картинки не читаются');
   store.set('astcHint',zip);
   if(!zip)for(const[u,f]of box)if(u.startsWith('assets/t/astc/')){f.stop();box.delete(u)}
   if(zip){ls=Z.open('list');ls.catch(()=>{})}
@@ -149,7 +149,9 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
   if(zr?.gl===gl){const was=zr.progs,add=r.prog;zr=null;r.prog=(n,v,f)=>was[n]?.p?r.progs[n]=was[n]:add(n,v,f)}
   // картинки места (музеи, Репина): готовая полоса листа
   if(zip){r.strip=async(id,P)=>{if(!T.zip)return null;try{const f=await Z.open('m_'+id),L=[];local(id,P);if(f.J.r!==rects(id+':'))throw new Error('картинки места '+id+' устарели: node tools/pack_astc.mjs');for(let d;(d=f.next());)L.push(await d);return{J:f.J,L}}catch(e){console.warn(e.message);await fonts();T.paper();return null}};
-  r.stripPut=w=>{const s=w.strip;w.strip=null;if(!T.zip||!s)return false;const n=s.L.length;s.L.forEach((d,i)=>Z.put(gl,s.J,r.tAt,n-1-i,s.J.L[i][0],s.J.L[i][1],d,s.J.y>>n-1-i));return true};
+  // второй способ (astc.js, way) полосу внутрь готового листа не положит: собираем лист целиком ещё раз, уже с ней
+   const list=async s=>{const f=await Z.open('list'),J=f.J,n=J.L.length,m=s.L.length,D=[];for(let d;(d=f.next());)D.push(await d);for(let v=0;v<m;v++)D[n-1-v].set(s.L[m-1-v],(s.J.y>>v)/J.b*ceil(J.L[n-1-v][0]/J.b)*16);const t=Z.make(gl,J,J.w,J.h,n,8);for(const k of['TEXTURE_WRAP_S','TEXTURE_WRAP_T'])gl.texParameteri(gl.TEXTURE_2D,gl[k],gl.CLAMP_TO_EDGE);D.forEach((d,i)=>Z.put(gl,J,t,n-1-i,J.L[i][0],J.L[i][1],d));gl.deleteTexture(r.tAt);r.tAt=t;r.sk=[null,null]};
+   r.stripPut=w=>{const s=w.strip;w.strip=null;if(!T.zip||!s)return false;if(Z.way(gl)){list(s).catch(e=>console.warn('лист заново',e));return true}const n=s.L.length;s.L.forEach((d,i)=>Z.put(gl,s.J,r.tAt,n-1-i,s.J.L[i][0],s.J.L[i][1],d,s.J.y>>n-1-i));return true};
   // стены: сперва все уровни, кроме самого подробного, — сразу настоящие; полный кладём, когда уже гуляем
   const wl=['steny_a','steny_b'].map(u=>Z.open(u));wl.forEach(q=>q.catch(()=>{}));W=null;
   r.textures=async function(R){sled('стены');try{const F=await Promise.all(wl);W=[];for(const f of F){const J=f.J,n=J.L.length,c=J.c??1,D=[];for(let i=0;i<n-c;i++)D.push(await f.next());const t=Z.make(gl,J,J.w>>c,J.h>>c,n-c,8);D.forEach((d,i)=>Z.put(gl,J,t,n-c-1-i,J.L[i][0],J.L[i][1],d));await calm();W.push({J,D,n,c,t})}}catch(e){console.warn(e.message);W=null;P.textures.call(this,R);return}

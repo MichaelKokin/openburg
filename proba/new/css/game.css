@@ -50,7 +50,7 @@ h1,h2{font-family:Oranienbaum,Georgia,serif;font-weight:400;margin:0;line-height
 #book:focus-within,#book:hover{rotate:0deg}:is(.sel,.fan) #book{opacity:0;pointer-events:none;visibility:hidden}
 #kn{--lh:36px;padding-bottom:36px;margin-top:clamp(26px,5vh,54px);background:repeating-linear-gradient(transparent 0 35px,#c9d0df 35px 36px),#f3f3f0;padding-top:36px}
 #kn .mh p{margin:22px 0 0;max-width:23em;font-size:clamp(17px,1.35vw,20px);line-height:1.42;letter-spacing:-.006em;text-wrap:pretty}#kn .mh p+p{margin-top:.8em}
-#kns{max-width:760px}#kns .say-r{padding:8px 8px 8px 24px;border-width:2px;border-radius:34px;box-shadow:0 6px 22px rgba(20,28,60,.12)}#kns textarea{height:44px;padding:9px 0 8px;font-size:19px;line-height:27px}#kns button{width:48px;height:48px}#kns button svg{width:25px;height:25px}#kns .say-n input{height:46px;border-radius:23px;padding:0 20px}
+#kns{max-width:760px}.kn-a{margin:16px 0 0;font-size:16px;line-height:1.4}.kn-a a{color:inherit;text-decoration:underline;text-underline-offset:.17em}.kn-a a:hover{color:var(--red)}#kns .say-r{padding:8px 8px 8px 24px;border-width:2px;border-radius:34px;box-shadow:0 6px 22px rgba(20,28,60,.12)}#kns textarea{height:44px;padding:9px 0 8px;font-size:19px;line-height:27px}#kns button{width:48px;height:48px}#kns button svg{width:25px;height:25px}#kns .say-n input{height:46px;border-radius:23px;padding:0 20px}
 .kn-l{columns:2 300px;column-gap:clamp(28px,3.4vw,60px);margin-top:36px}.kn-l .rec{--z:27px;break-inside:avoid;padding-bottom:36px}.kn-l .h1{--z:31px}.kn-l .h2{--z:24px}.kn-l .h3{--z:30px}
 .kn-d h3{margin:26px 0 0;font:500 19px/1.2 Suisse,"Helvetica Neue",Helvetica,Arial,sans-serif}.kn-d article{margin-top:10px;padding:12px 14px;background:#fff;border-left:4px solid var(--red);font-size:16px}.kn-d p{margin:0 0 6px;white-space:pre-line;overflow-wrap:anywhere}.kn-d footer{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:#5d5755}.kn-d mark{padding:0 7px;border-radius:4px;background:#ffd98a;color:#3a2a10}.kn-d a{color:var(--red)}.kn-d div{display:flex;gap:8px;margin-top:10px}.kn-d .on{background:var(--red);border-color:var(--red);color:#fff}.kn-d .on:hover{background:#97290c}
 #zoom{position:absolute;right:var(--sl);bottom:calc(var(--peek) + 14px);display:grid;gap:6px;transition:opacity .4s}.sel #zoom{opacity:0;pointer-events:none}#top:has(.say.on) #zoom{opacity:0;pointer-events:none}#zoom button{width:44px;height:44px;border:0;border-radius:6px;background:rgba(18,26,54,.8);font-size:22px;line-height:1}#zoom button:hover{background:#0f1730}
@@ -170,10 +170,12 @@ nav kbd,#sip kbd{min-width:22px;padding:4px 0;margin-right:7px;font-size:13px;di
 @media(max-width:700px){#read{padding:7px}#rv{margin:2px 20px}#rt{font-size:18px}.bookw header{flex-wrap:wrap;padding:10px 14px}.bookw select{order:3;max-width:100%;width:100%}#rt p.epi{margin-left:14%}.shelfs{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){#rt{transition:none}}
 .bookw kbd{background:none;color:inherit;opacity:.6;min-width:0;padding:0;margin-left:4px;box-shadow:none}.shelfs .rdy{font-weight:600;color:var(--en)}
-/* пока идёт разговор, кнопка действия не мешает ответам */
-#hud:has(#dlg:not([hidden]))>#pr{display:none}
+/* классы h-* ставит hud() в ui.js: одно место решает, что видно, и на берегу, и на катере */
+/* пока идёт разговор, кнопка действия не мешает ответам; к объявлению без ответов она остаётся, а текст встаёт над ней */
+#hud.h-dlg:not(.h-both)>#pr{display:none}
+#hud.h-both>#dlg{bottom:192px}#hud.h-both>#pr.up{bottom:128px}
 /* подсказка уступает место кнопке и разговору; длинная кнопка не рвётся */
-#hud:has(#dlg:not([hidden]))>#tip,#hud:has(#pr:not([hidden]))>#tip{display:none}
+#hud.h-dlg>#tip,#hud.h-pr>#tip{display:none}
 #pr{width:max-content;max-width:calc(100vw - 24px)}#prt{white-space:nowrap}
 @media(max-width:480px){#pr{font-size:16px}}
 
@@ -193,7 +195,7 @@ nav kbd,#sip kbd{min-width:22px;padding:4px 0;margin-right:7px;font-size:13px;di
 #book{--lh:24px;top:10px;width:264px;padding:0 8px 8px 34px;rotate:none!important}#book::before,#book::after{display:none}#bkb{padding:8px 0 2px}#bkb b{font-size:25px;line-height:22px}#bkl .rec{margin-bottom:6px}#bkl .rec~.rec,#bkl footer{display:none}#bkl .rec p{-webkit-line-clamp:2}#zoom{bottom:calc(var(--peek) + 8px);display:flex}#bks textarea{max-height:84px}}
 @media(prefers-reduced-motion:reduce){#head,#pages,#book,#book:hover{transition:none}}
 /* телефон: каждая плашка — свой маленький слой, а не один лист во весь экран; под заставкой не держим ничего */
-@media(pointer:coarse){#hud>*{will-change:transform}#toast{visibility:hidden;transition:opacity .45s,transform .45s,visibility .45s}#toast.on{visibility:visible}body:has(#wait.on) :is(#hud,#pins,#bubs){visibility:hidden;transition:none}}
+@media(pointer:coarse){#hud>*{will-change:transform}#toast{visibility:hidden;transition:opacity .45s,transform .45s,visibility .45s}#toast.on{visibility:visible}body.waiting :is(#hud,#pins,#bubs){visibility:hidden;transition:none}}
 
 /* На телефоне реплика и ответы занимают одно место. Пояс вернётся после разговора. */
 @media(pointer:coarse){
@@ -201,7 +203,7 @@ nav kbd,#sip kbd{min-width:22px;padding:4px 0;margin-right:7px;font-size:13px;di
  #hud nav{top:max(12px,env(safe-area-inset-top));left:var(--side);right:var(--side)}
  body:has(#sborka) #hud nav{top:calc(22px + env(safe-area-inset-top))}
  #sborka{top:calc(4px + env(safe-area-inset-top))!important}
- #hud:has(#dlg:not([hidden]))~#sborka,#hud:has(#dlg:not([hidden]))>:is(#hand,#toast,#snap){display:none}
+ #hud.h-dlg~#sborka,#hud.h-dlg>:is(#toast,#snap),#hud.h-dlg:not(.h-both)>#hand{display:none}
  #dlg{bottom:var(--foot);width:min(620px,calc(100% - 2 * var(--side)));display:flex;flex-direction:column;align-items:center;max-height:calc(100% - var(--nb,100px) - 10px - var(--foot));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;pointer-events:auto}
  #dl,#reps{flex:none;max-width:100%;overflow-wrap:anywhere}
  #reps button{min-height:46px;max-width:100%;white-space:normal;padding:8px 14px}
@@ -211,6 +213,8 @@ nav kbd,#sip kbd{min-width:22px;padding:4px 0;margin-right:7px;font-size:13px;di
  #hand #belt button{min-width:0}
  #hand #belt svg{max-width:100%}
  #pr,#tip{bottom:calc(118px + var(--foot))}
+ #hud.h-both>#pr,#hud.h-both>#pr.up{bottom:calc(118px + var(--foot))}
+ #hud.h-both>#dlg{bottom:calc(180px + var(--foot));max-height:calc(100% - var(--nb,100px) - 190px - var(--foot))}
  #tip{left:var(--side);max-width:min(330px,calc(100% - 2 * var(--side)));padding:8px 12px;background:rgba(12,16,28,.78);border-radius:8px}
  #toast{top:max(17%,calc(var(--nb,100px) + 10px))}
 }
@@ -222,9 +226,31 @@ nav kbd,#sip kbd{min-width:22px;padding:4px 0;margin-right:7px;font-size:13px;di
 /* показания слева уступают титру и часам, текст реплики не ловит палец, пока его не надо прокручивать */
 @media(pointer:coarse){
  #dlg.fit{pointer-events:none;touch-action:none}
+ #panel{padding-bottom:max(20px,env(safe-area-inset-bottom))}
  #hour{top:calc(var(--nb,52px) + 12px)}
- #hud:has(#toast.on)>#left{visibility:hidden}
- #hud:has(#hour:not([hidden]))>#left{top:calc(var(--nb,52px) + 64px)}
- #hud:has(#hour:not([hidden]))>#toast{top:max(17%,calc(var(--nb,52px) + 66px))}
+ #hud.h-toast>#left{visibility:hidden}
+ #hud.h-hour>#left{top:calc(var(--nb,52px) + 64px)}
+ #hud.h-hour>#toast{top:max(17%,calc(var(--nb,52px) + 66px))}
 }
-@media(pointer:coarse) and (max-height:480px){#hud:has(#verse:not([hidden]))>#left{visibility:hidden}}
+@media(pointer:coarse) and (max-height:480px){#hud.h-verse>#left{visibility:hidden}}
+/* стихи стоят над кнопкой действия, а она поднята на нижний отступ экрана */
+@media(pointer:coarse) and (min-height:481px){#verse{bottom:max(calc(184px + var(--foot)),25vh)}}
+@media(pointer:coarse) and (max-height:600px){#hud.h-dlg>#left{visibility:hidden}}
+/* лёжа текст, кнопка и пояс друг над другом не помещаются: текст встаёт на место пояса, кнопка остаётся где была */
+@media(pointer:coarse) and (max-height:480px){#hud.h-both>#hand{display:none}#hud.h-both>#dlg{bottom:var(--foot);max-height:108px}}
+@media(pointer:coarse) and (max-height:480px) and (min-width:760px){#verse.st{left:max(clamp(24px,5vw,96px),calc(var(--side) + 6px))}}
+@media(pointer:coarse) and (max-height:400px){#hud:is(.h-hour,.h-pr)>#left{visibility:hidden}}
+/* самый низкий экран: пока звучат стихи, пояс уступает им место */
+@media(pointer:coarse) and (max-height:340px){#hud.h-verse>#hand{display:none}#hud.h-verse>#pr{bottom:var(--foot)}#verse{bottom:calc(60px + var(--foot))}#vl{font-size:20px}}
+/* Горизонтальный телефон. На карте --sl уже участвует в расчёте свободного места. */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:480px){
+ #start{--sl:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ #left{left:max(14px,var(--side))}
+ #hour{left:max(22px,var(--side))}
+ #hud.h-dlg>#left,#hud.h-tip:not(.h-pr)>#left{visibility:hidden}
+ /* Снимок между меню и поясом с запасом под поворот рамки. */
+ #hud #snap{right:calc(var(--side) + 6px);bottom:calc(var(--foot) + 116px);padding:4px 4px 12px;max-width:clamp(68px,calc((100dvh - var(--nb,52px) - var(--foot) - 146px) * 1.4),196px)}
+ #panel{max-width:calc(100% - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right)))}
+ @media (max-width:760px){#go .x{right:max(14px,env(safe-area-inset-right))}}
+ @media (min-width:761px){#go{right:max(3vw,env(safe-area-inset-right));max-height:calc(100% - 2 * max(12px,env(safe-area-inset-bottom)))}}
+}
