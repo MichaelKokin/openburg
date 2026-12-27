@@ -1,158 +1,196 @@
-0.6 браузер msedge 159.0.4402.55
-5.9 карта ожила
-9.4 карточка открыта
-53.8 READY
-53.8 стояла [[0.16,0.37],[0.6,0.54],[1.25,0.5],[2.52,0.37],[14.33,6.17],[41.04,0.77],[49.25,0.7]]
-53.8 кнопка 0.1 Строим улицу… → 1.7 Включаем фонари… → 39.3 Строим улицу… → 41.8 Зовём людей… → 50 [можно] Гулять
-70.9 запись 101 МБ
+0.5 браузер msedge 159.0.4402.55
+5.8 карта ожила
+13.3 карточка открыта
+26.8 READY
+26.8 стояла [[0.98,0.7],[15.9,2.48],[18.38,0.31],[19.26,0.39],[20.64,0.31],[23,0.35]]
+26.9 кнопка 0.1 Строим улицу… → 1 Включаем фонари… → 15.3 Строим улицу… → 21 Зовём людей… → 23.4 [можно] Гулять
+33.5 запись 112 МБ
+
+=== нити процесса видеокарты, дольше 0,4 с
+0.91 +0.83 [CrGpuMain 5032] ThreadController active {}
+3.56 +11.47 [ThreadPoolForegroundWorker 1268] WorkerThread active {}
+3.56 +16.94 [ThreadPoolForegroundWorker 1976] WorkerThread active {}
+3.57 +2.64 [ThreadPoolForegroundWorker 1268] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD1;\n    float2 v0 : TEXCOORD0;\n};\n\n#pragma warning( disable: 3081 3556 3557 3571 )\nfloat2 vec2_ctor(float x0, float x1)\n{\n    return float2(x0, x1);\n}
+3.58 +16.62 [ThreadPoolForegroundWorker 1944] WorkerThread active {}
+4.05 +11.14 [CrGpuMain 5032] ThreadController active {}
+4.06 +5.72 [CrGpuMain 5032] bool __cdecl skgpu::graphite::CommandBuffer::addRenderPass(const RenderPassDesc &, sk_sp<Texture>, sk_sp<Texture>, sk_sp<Texture>, const Texture *, SkIRect, SkIPoint, SkISize, const DrawPassList &) {}
+4.30 +3.05 [ThreadPoolForegroundWorker 1944] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD8;\n    float4 gl_FragCoord : TEXCOORD9;\n    float4 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n   
+4.33 +2.18 [ThreadPoolForegroundWorker 1976] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD8;\n    float4 gl_FragCoord : TEXCOORD9;\n    float4 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n   
+6.23 +2.04 [ThreadPoolForegroundWorker 1268] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD8;\n    float4 gl_FragCoord : TEXCOORD9;\n    float4 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n   
+6.52 +4.08 [ThreadPoolForegroundWorker 1976] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD8;\n    float4 gl_FragCoord : TEXCOORD9;\n    float4 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n   
+7.37 +3.16 [ThreadPoolForegroundWorker 1944] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD8;\n    float4 gl_FragCoord : TEXCOORD9;\n    float4 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n   
+8.29 +1.48 [ThreadPoolForegroundWorker 1268] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD8;\n    float4 gl_FragCoord : TEXCOORD9;\n    float4 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n   
+9.80 +2.46 [ThreadPoolForegroundWorker 1268] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD8;\n    float4 gl_FragCoord : TEXCOORD9;\n    float4 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n   
+9.80 +5.19 [CrGpuMain 5032] bool __cdecl skgpu::graphite::CommandBuffer::addRenderPass(const RenderPassDesc &, sk_sp<Texture>, sk_sp<Texture>, sk_sp<Texture>, const Texture *, SkIRect, SkIPoint, SkISize, const DrawPassList &) {}
+10.62 +9.87 [ThreadPoolForegroundWorker 1976] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD8;\n    float4 gl_FragCoord : TEXCOORD9;\n    float4 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n   
+10.70 +1.63 [ThreadPoolForegroundWorker 1944] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD6;\n    float4 gl_FragCoord : TEXCOORD7;\n    float4 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n   
+12.27 +0.62 [ThreadPoolForegroundWorker 1268] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD6;\n    float4 gl_FragCoord : TEXCOORD7;\n    float4 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n   
+12.34 +0.55 [ThreadPoolForegroundWorker 1944] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD6;\n    float4 gl_FragCoord : TEXCOORD7;\n    float4 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n   
+12.91 +7.28 [ThreadPoolForegroundWorker 1944] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD6;\n    float4 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n    float2 v4 : TEXCOORD4;\n    float v5 
+13.15 +0.80 [ThreadPoolForegroundWorker 1268] D3DCompile {"source":"struct PS_INPUT\n{\n    float4 dx_Position : SV_Position;\n    float4 gl_Position : TEXCOORD7;\n    float3 v0 : TEXCOORD0;\n    float3 v1 : TEXCOORD1;\n    float3 v2 : TEXCOORD2;\n    float3 v3 : TEXCOORD3;\n    float3 v4 : TEXCOORD4;\n    float3 v5
+15.29 +0.60 [CrGpuMain 5032] ThreadController active {}
+15.90 +3.67 [CrGpuMain 5032] CommandBufferService:PutChanged {"handler":".WebGL-0x5a2402dc6c00","put_offset":5243}
+17.13 +2.45 [VizCompositorThread 1068] Edge_RunTask {"Callback Location":"ScheduleCleanUpAllResources@gpu\\command_buffer\\service\\graphite_cache_controller.cc:110","Event Name":"ThreadControllerImpl::RunTask"}
+20.95 +1.97 [CrGpuMain 5032] ThreadController active {}
+21.03 +1.23 [CrGpuMain 5032] RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+21.27 +0.99 [CrGpuMain 5032] Queue::Submit {}
+
+--- внутри остановки 15.9 +2.48
+15.35 +4.31 ThreadController active {}
+15.90 +2.48 ThreadControllerImpl::RunTask {"chrome_task_annotator":{"delay_policy":"PRECISE","task_delay_us":3998},"src_file":"third_party/blink/renderer/core/scheduler/dom_timer.cc","src_func":"DOMTimer","src_line":374}
+15.90 +2.48 Edge_RunTask {"Callback Location":"DOMTimer@third_party\\blink\\renderer\\core\\scheduler\\dom_timer.cc:374","Event Name":"ThreadControllerImpl::RunTask"}
+15.90 +2.48 TimerBase::run {}
+15.90 +2.48 TimerFire {"data":{"frame":"FBA5F33DBBDE04563E4A1D0EFFDF18F3","timerId":1459}}
+15.90 +2.48 AsyncTask Run {}
+15.90 +2.48 RunMicrotasks {"microtask_count":1}
 
 === CrRendererMain: всё, что дольше 0,2 с
-0.17 +0.34 ProxyMain::BeginMainFrame {"begin_frame_id":104,"main_frame_pipeline":{"main_frame_id":2368018523846855700,"step":"BEGIN_MAIN_FRAME"}}
-  0.17 +0.34 WebFrameWidgetImpl::UpdateLifecycle {}
-    0.17 +0.34 LocalFrameView::RunStyleAndLayoutLifecyclePhases {}
-      0.17 +0.34 LocalFrameView::UpdateStyleAndLayout {}
-        0.18 +0.33 Blink.Layout.UpdateTime {"preFCP":true}
-          0.18 +0.33 LocalFrameView::layout {"endData":{"layoutRoots":[{"depth":1,"nodeId":2,"nodeName":"#document","quads":[[0,0,1280,0,1280,720,0,720]]}]}}
-            0.18 +0.33 Layout {"beginData":{"dirtyObjects":95,"frame":"7AD030F352D2ADB59944AA16D882767A","partialLayout":false,"totalObjects":95}}
-              0.18 +0.33 LocalFrameView::performLayout {"contentsHeightBeforeLayout":0}
-0.62 +0.49 HTMLDocumentParser::NotifyScriptLoaded {"parser":"0x733402161b50"}
-  0.62 +0.48 HTMLParserScriptRunner::executeScriptsWaitingForParsing {}
-    0.62 +0.48 HTMLParserScriptRunner ExecuteScript {"data":{"frame":"0x73340214fa08"}}
-      0.62 +0.48 PendingScript::ExecuteScriptBlock {}
-        0.62 +0.48 AsyncTask Run {}
-          0.62 +0.48 v8.evaluateModule {"data":{"columnNumber":1,"frame":"7AD030F352D2ADB59944AA16D882767A","lineNumber":1,"scriptId":5,"url":"http://localhost:50042/js/game.js"},"worldId":0}
-            0.81 +0.29 GpuChannelHost::CreateViewCommandBuffer {}
-              0.81 +0.29 CommandBufferProxyImpl::Initialize {}
-1.25 +0.40 RunMicrotasks {"microtask_count":8}
-2.61 +0.28 ProxyMain::BeginMainFrame {"begin_frame_id":255,"main_frame_pipeline":{"main_frame_id":2368018523846853000,"step":"BEGIN_MAIN_FRAME"}}
-  2.61 +0.22 WebFrameWidgetImpl::BeginMainFrame {"frameTime":173816248}
-    2.61 +0.22 Blink.Animate.UpdateTime {"preFCP":false}
-      2.61 +0.22 PageAnimator::serviceScriptedAnimations {}
-        2.61 +0.22 FrameRequestCallbackCollection::ExecuteFrameCallbacks {}
-          2.61 +0.22 FireAnimationFrame {"data":{"frame":"7AD030F352D2ADB59944AA16D882767A","id":10}}
-            2.61 +0.22 AsyncTask Run {}
-              2.61 +0.22 FunctionCall {"data":{"columnNumber":157,"frame":"7AD030F352D2ADB59944AA16D882767A","functionName":"loop","isolate":"12728732417004514833","lineNumber":33,"sampleTraceId":8132319104713104,"scriptId":"54","url":"http://localhost:50042
-41.04 +0.47 RunMicrotasks {"microtask_count":6}
-49.26 +0.69 TimerBase::run {}
-  49.26 +0.69 TimerFire {"data":{"frame":"7AD030F352D2ADB59944AA16D882767A","timerId":3043}}
-    49.26 +0.69 AsyncTask Run {}
-      49.26 +0.69 RunMicrotasks {"microtask_count":5}
+0.25 +0.73 ThreadController active {}
+  0.40 +0.21 ThreadControllerImpl::RunTask {"src_file":"third_party/blink/renderer/core/script/html_parser_script_runner.cc","src_func":"PendingScriptFinished","src_line":281}
+    0.40 +0.21 Edge_RunTask {"Callback Location":"PendingScriptFinished@third_party\\blink\\renderer\\core\\script\\html_parser_script_runner.cc:281","Event Name":"ThreadControllerImpl::RunTask"}
+      0.40 +0.21 HTMLDocumentParser::NotifyScriptLoaded {"parser":"0x53402161b50"}
+  0.63 +0.21 BlinkScheduler_PerformMicrotaskCheckpoint {}
+    0.63 +0.21 RunMicrotasks {"microtask_count":8}
+0.99 +0.71 ThreadController active {}
+  1.02 +0.62 ThreadControllerImpl::RunTask {"chrome_task_annotator":{"delay_policy":"FLEXIBLE_NO_SOONER","task_delay_us":1000000},"src_file":"third_party/blink/renderer/platform/widget/widget_base.cc","src_func":"Shutdown","src_line":372}
+    1.02 +0.62 Edge_RunTask {"Callback Location":"Shutdown@third_party\\blink\\renderer\\platform\\widget\\widget_base.cc:372","Event Name":"ThreadControllerImpl::RunTask"}
+      1.02 +0.62 LayerTreeHost::~LayerTreeHost {}
+        1.02 +0.62 ProxyMain::Stop {}
+          1.02 +0.61 ScopedAllowBaseSyncPrimitivesOutsideBlockingScope {"file_name":"cc/base/completion_event.h","function_name":"Wait","line_number":49,"source_location_iid":40}
+            1.02 +0.61 ScopedBlockingCallWithBaseSyncPrimitives {"source_location":{"file_name":"cc\\base\\completion_event.h","function_name":"Wait"}}
+15.35 +4.31 ThreadController active {}
+  15.90 +2.48 ThreadControllerImpl::RunTask {"chrome_task_annotator":{"delay_policy":"PRECISE","task_delay_us":3998},"src_file":"third_party/blink/renderer/core/scheduler/dom_timer.cc","src_func":"DOMTimer","src_line":374}
+    15.90 +2.48 Edge_RunTask {"Callback Location":"DOMTimer@third_party\\blink\\renderer\\core\\scheduler\\dom_timer.cc:374","Event Name":"ThreadControllerImpl::RunTask"}
+      15.90 +2.48 TimerBase::run {}
+        15.90 +2.48 TimerFire {"data":{"frame":"FBA5F33DBBDE04563E4A1D0EFFDF18F3","timerId":1459}}
+          15.90 +2.48 AsyncTask Run {}
+            15.90 +2.48 RunMicrotasks {"microtask_count":1}
+  19.01 +0.25 BlinkScheduler_PerformMicrotaskCheckpoint {}
+  19.27 +0.32 ThreadControllerImpl::RunTask {"src_file":"v8/src/heap/cppgc-internal/sweeper.cc","src_func":"static Handle cppgc::internal::Sweeper::SweeperImpl::IncrementalSweepTask::Post(SweeperImpl &, const std::shared_ptr<cppgc::TaskRunner> &, cppgc::TaskPriori
+20.67 +0.29 ThreadController active {}
+23.02 +0.36 ThreadController active {}
+  23.02 +0.33 ThreadControllerImpl::RunTask {"chrome_task_annotator":{"delay_policy":"PRECISE","task_delay_us":15999},"src_file":"third_party/blink/renderer/core/scheduler/dom_timer.cc","src_func":"DOMTimer","src_line":374}
+    23.02 +0.33 Edge_RunTask {"Callback Location":"DOMTimer@third_party\\blink\\renderer\\core\\scheduler\\dom_timer.cc:374","Event Name":"ThreadControllerImpl::RunTask"}
+      23.02 +0.33 TimerBase::run {}
+        23.02 +0.33 TimerFire {"data":{"frame":"FBA5F33DBBDE04563E4A1D0EFFDF18F3","timerId":1725}}
+          23.02 +0.33 AsyncTask Run {}
+            23.02 +0.33 RunMicrotasks {"microtask_count":5}
 
 === CrGpuMain: всё, что дольше 0,2 с
-0.74 +0.36 Scheduler::RunTask {}
-  0.74 +0.36 GpuChannel::ExecuteDeferredRequest {}
-    0.74 +0.36 RendererRasterWorker {}
-      0.74 +0.36 CommandBuffer::Flush {}
-        0.74 +0.36 CommandBufferStub::OnAsyncFlush {"put_offset":171}
-          0.74 +0.36 CommandBufferService:PutChanged {"handler":".RendererRasterWorker-0x28ac00661400","put_offset":171}
-            0.74 +0.35 RasterDecoderImpl::DoEndRasterCHROMIUM {}
-              0.74 +0.35 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
-1.92 +0.36 Scheduler::RunTask {}
-  1.92 +0.36 GpuChannel::ExecuteDeferredRequest {}
-    1.92 +0.36 RendererRasterWorker {}
-      1.92 +0.36 CommandBuffer::Flush {}
-        1.92 +0.36 CommandBufferStub::OnAsyncFlush {"put_offset":442}
-          1.92 +0.36 CommandBufferService:PutChanged {"handler":".RendererRasterWorker-0x28ac00661400","put_offset":442}
-            1.92 +0.36 RasterDecoderImpl::DoEndRasterCHROMIUM {}
-              1.92 +0.36 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
-2.66 +0.35 Scheduler::RunTask {}
-  2.66 +0.35 GpuChannel::ExecuteDeferredRequest {}
-    2.66 +0.35 RendererRasterWorker {}
-      2.66 +0.35 CommandBuffer::Flush {}
-        2.66 +0.35 CommandBufferStub::OnAsyncFlush {"put_offset":745}
-          2.66 +0.35 CommandBufferService:PutChanged {"handler":".RendererRasterWorker-0x28ac00661400","put_offset":745}
-            2.66 +0.35 RasterDecoderImpl::DoEndRasterCHROMIUM {}
-              2.66 +0.35 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
-41.69 +6.19 Scheduler::RunTask {}
-  41.69 +6.19 GpuChannel::ExecuteDeferredRequest {}
-    41.69 +6.19 RendererMainThread {}
-      41.69 +6.19 CommandBuffer::Flush {}
-        41.69 +6.19 CommandBufferStub::OnAsyncFlush {"put_offset":22497}
-          41.69 +6.19 CommandBufferService:PutChanged {"handler":".RendererMainThread-0x28ac01b9b800","put_offset":22497}
-            41.75 +6.13 RasterDecoderImpl::DoEndRasterCHROMIUM {}
-              41.75 +6.13 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
-                46.34 +1.54 GraphiteSharedContext::ForceSubmit {"pending_recordings":2,"time_since_last_submit_ms":5310.313}
-47.92 +0.72 Scheduler::RunTask {}
-  47.92 +0.72 GpuChannel::ExecuteDeferredRequest {}
-    47.92 +0.72 WebGL {}
-      47.92 +0.72 CommandBuffer::Flush {}
-        47.92 +0.72 CommandBufferStub::OnAsyncFlush {"put_offset":7624}
-          47.92 +0.72 CommandBufferService:PutChanged {"handler":".WebGL-0x28ac02c57e00","put_offset":7624}
-48.69 +0.34 Scheduler::RunTask {}
-  48.69 +0.34 SkiaOutputSurfaceImplOnGpu::SwapBuffers {}
+0.40 +0.22 ThreadController active {}
+0.91 +0.83 ThreadController active {}
+  1.22 +0.35 ThreadControllerImpl::RunTask {"src_file":"gpu/command_buffer/service/scheduler.cc","src_func":"RunNextTask","src_line":654}
+    1.22 +0.35 Edge_RunTask {"Callback Location":"RunNextTask@gpu\\command_buffer\\service\\scheduler.cc:654","Event Name":"ThreadControllerImpl::RunTask"}
+      1.22 +0.35 Scheduler::RunTask {}
+        1.22 +0.35 SkiaOutputSurfaceImplOnGpu::SwapBuffers {}
+          1.22 +0.35 SubmitToGPU {}
+            1.22 +0.35 Queue::Submit {}
+2.63 +0.23 ThreadController active {}
+2.96 +0.25 ThreadController active {}
+4.05 +11.14 ThreadController active {}
+  4.06 +5.72 ThreadControllerImpl::RunTask {"src_file":"gpu/command_buffer/service/scheduler.cc","src_func":"RunNextTask","src_line":654}
+    4.06 +5.72 Edge_RunTask {"Callback Location":"RunNextTask@gpu\\command_buffer\\service\\scheduler.cc:654","Event Name":"ThreadControllerImpl::RunTask"}
+      4.06 +5.72 Scheduler::RunTask {}
+        4.06 +5.72 GpuChannel::ExecuteDeferredRequest {}
+          4.06 +5.72 RendererRasterWorker {}
+            4.06 +5.72 CommandBuffer::Flush {}
+              4.06 +5.72 CommandBufferStub::OnAsyncFlush {"put_offset":8252}
+                4.06 +5.72 CommandBufferService:PutChanged {"handler":".RendererRasterWorker-0x5a2400685400","put_offset":8252}
+                  4.06 +5.72 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+                    4.06 +5.72 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+                      4.06 +5.72 AddRecording {}
+                        4.06 +5.72 Status __cdecl skgpu::graphite::TaskList::addCommands(Context *, CommandBuffer *, Task::ReplayTargetData) {"# tasks":1}
+                          4.06 +5.72 Status __cdecl skgpu::graphite::TaskList::addCommands(Context *, CommandBuffer *, Task::ReplayTargetData) {"# tasks":1}
+                            4.06 +5.72 bool __cdecl skgpu::graphite::CommandBuffer::addRenderPass(const RenderPassDesc &, sk_sp<Texture>, sk_sp<Texture>, sk_sp<Texture>, const Texture *, SkIRect, SkIPoint, SkISize, const DrawPassList &) {}
+  9.80 +5.24 ThreadControllerImpl::RunTask {"src_file":"gpu/command_buffer/service/scheduler.cc","src_func":"RunNextTask","src_line":654}
+    9.80 +5.24 Edge_RunTask {"Callback Location":"RunNextTask@gpu\\command_buffer\\service\\scheduler.cc:654","Event Name":"ThreadControllerImpl::RunTask"}
+      9.80 +5.24 Scheduler::RunTask {}
+        9.80 +5.24 GpuChannel::ExecuteDeferredRequest {}
+          9.80 +5.24 RendererRasterWorker {}
+            9.80 +5.24 CommandBuffer::Flush {}
+              9.80 +5.24 CommandBufferStub::OnAsyncFlush {"put_offset":8455}
+                9.80 +5.24 CommandBufferService:PutChanged {"handler":".RendererRasterWorker-0x5a2400685400","put_offset":8455}
+                  9.80 +5.24 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+                    9.80 +5.24 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+                      9.80 +5.23 AddRecording {}
+                        9.80 +5.23 Status __cdecl skgpu::graphite::TaskList::addCommands(Context *, CommandBuffer *, Task::ReplayTargetData) {"# tasks":8}
+                          9.80 +5.19 Status __cdecl skgpu::graphite::TaskList::addCommands(Context *, CommandBuffer *, Task::ReplayTargetData) {"# tasks":2}
+                            9.80 +5.19 bool __cdecl skgpu::graphite::CommandBuffer::addRenderPass(const RenderPassDesc &, sk_sp<Texture>, sk_sp<Texture>, sk_sp<Texture>, const Texture *, SkIRect, SkIPoint, SkISize, const DrawPassList &) {}
+15.29 +0.60 ThreadController active {}
+  15.33 +0.40 ThreadControllerImpl::RunTask {"src_file":"gpu/command_buffer/service/scheduler.cc","src_func":"TryScheduleSequence","src_line":439}
+    15.33 +0.40 Edge_RunTask {"Callback Location":"TryScheduleSequence@gpu\\command_buffer\\service\\scheduler.cc:439","Event Name":"ThreadControllerImpl::RunTask"}
+      15.33 +0.40 Scheduler::RunTask {}
+        15.33 +0.40 SkiaOutputSurfaceImplOnGpu::SwapBuffers {}
+          15.33 +0.39 Graphics.Pipeline {"chrome_graphics_pipeline":{"display_trace_id":3973705076767422500,"step":"STEP_BUFFER_SWAP_POST_SUBMIT"},"current_task":{"event_offset_from_task_start_time_us":471,"task_start_time_us":234110011}}
+            15.33 +0.39 SkiaOutputDevice->ScheduleOverlays() {"num_overlays":1}
+              15.33 +0.39 DXGISwapChainImageBacking::Present {"dirty_rect":"118,342 115x74","has_alpha":false}
+15.90 +3.68 ThreadController active {}
+  15.90 +3.67 ThreadControllerImpl::RunTask {"src_file":"gpu/command_buffer/service/scheduler.cc","src_func":"RunNextTask","src_line":654}
+    15.90 +3.67 Edge_RunTask {"Callback Location":"RunNextTask@gpu\\command_buffer\\service\\scheduler.cc:654","Event Name":"ThreadControllerImpl::RunTask"}
+      15.90 +3.67 Scheduler::RunTask {}
+        15.90 +3.67 GpuChannel::ExecuteDeferredRequest {}
+          15.90 +3.67 WebGL {}
+            15.90 +3.67 CommandBuffer::Flush {}
+              15.90 +3.67 CommandBufferStub::OnAsyncFlush {"put_offset":5243}
+                15.90 +3.67 CommandBufferService:PutChanged {"handler":".WebGL-0x5a2402dc6c00","put_offset":5243}
+20.95 +1.97 ThreadController active {}
+  20.95 +1.31 ThreadControllerImpl::RunTask {"src_file":"gpu/command_buffer/service/scheduler.cc","src_func":"TryScheduleSequence","src_line":439}
+    20.95 +1.31 Edge_RunTask {"Callback Location":"TryScheduleSequence@gpu\\command_buffer\\service\\scheduler.cc:439","Event Name":"ThreadControllerImpl::RunTask"}
+      20.95 +1.31 Scheduler::RunTask {}
+        20.95 +1.31 GpuChannel::ExecuteDeferredRequest {}
+          20.95 +1.31 RendererMainThread {}
+            20.95 +1.31 CommandBuffer::Flush {}
+              20.95 +1.31 CommandBufferStub::OnAsyncFlush {"put_offset":3401}
+                20.95 +1.31 CommandBufferService:PutChanged {"handler":".RendererMainThread-0x5a240244e000","put_offset":3401}
+                  21.03 +1.24 RasterDecoderImpl::DoEndRasterCHROMIUM {}
+                    21.03 +1.23 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush {}
+                      21.06 +0.21 AddRecording {}
+                        21.06 +0.21 Status __cdecl skgpu::graphite::TaskList::addCommands(Context *, CommandBuffer *, Task::ReplayTargetData) {"# tasks":13}
+                          21.06 +0.20 Status __cdecl skgpu::graphite::TaskList::addCommands(Context *, CommandBuffer *, Task::ReplayTargetData) {"# tasks":2}
+                            21.06 +0.20 bool __cdecl skgpu::graphite::CommandBuffer::addRenderPass(const RenderPassDesc &, sk_sp<Texture>, sk_sp<Texture>, sk_sp<Texture>, const Texture *, SkIRect, SkIPoint, SkISize, const DrawPassList &) {}
+                      21.27 +0.99 GraphiteSharedContext::ForceSubmit {"pending_recordings":1,"time_since_last_submit_ms":558.187}
+                        21.27 +0.99 SubmitToGPU {}
+                          21.27 +0.99 Queue::Submit {}
+  22.27 +0.40 ThreadControllerImpl::RunTask {"src_file":"gpu/command_buffer/service/scheduler.cc","src_func":"RunNextTask","src_line":654}
+    22.27 +0.40 Edge_RunTask {"Callback Location":"RunNextTask@gpu\\command_buffer\\service\\scheduler.cc:654","Event Name":"ThreadControllerImpl::RunTask"}
+      22.27 +0.40 Scheduler::RunTask {}
+        22.27 +0.40 GpuChannel::ExecuteDeferredRequest {}
+          22.27 +0.40 WebGL {}
+            22.27 +0.40 CommandBuffer::Flush {}
+              22.27 +0.40 CommandBufferStub::OnAsyncFlush {"put_offset":7045}
+                22.27 +0.40 CommandBufferService:PutChanged {"handler":".WebGL-0x5a2402dc6c00","put_offset":7045}
+  22.69 +0.23 ThreadControllerImpl::RunTask {"src_file":"gpu/command_buffer/service/scheduler.cc","src_func":"RunNextTask","src_line":654}
+    22.69 +0.23 Edge_RunTask {"Callback Location":"RunNextTask@gpu\\command_buffer\\service\\scheduler.cc:654","Event Name":"ThreadControllerImpl::RunTask"}
+      22.69 +0.23 Scheduler::RunTask {}
+        22.69 +0.23 SkiaOutputSurfaceImplOnGpu::SwapBuffers {}
+          22.69 +0.22 SubmitToGPU {}
+            22.69 +0.22 Queue::Submit {}
 
 === VizCompositorThread: всё, что дольше 0,2 с
+17.13 +2.45 ThreadController active {}
+  17.13 +2.45 ThreadControllerImpl::RunTask {"chrome_task_annotator":{"delay_policy":"FLEXIBLE_NO_SOONER","task_delay_us":1000000},"src_file":"gpu/command_buffer/service/graphite_cache_controller.cc","src_func":"ScheduleCleanUpAllResources","src_line":110}
+    17.13 +2.45 Edge_RunTask {"Callback Location":"ScheduleCleanUpAllResources@gpu\\command_buffer\\service\\graphite_cache_controller.cc:110","Event Name":"ThreadControllerImpl::RunTask"}
 
---- остановка 0.6 +0.54
-отсчётов 740
-   67% sneg ny_ui.js:10:14
-   10% fit kniga.js:51:12
-   9% CityMap map.js:9:12
-   5% (program) :undefined:undefined
+--- остановка 0.98 +0.7
+отсчётов 419
+   90% (program) :undefined:undefined
+   6% one map_veer.js:16:12
    3% (idle) :undefined:undefined
-   1% (garbage collector) :undefined:undefined
-   0%  game.js:0:0
-   0% mark map.js:17:5
+   0% load game.js:106:11
+   0% progress ui.js:29:9
+   0% reader bayty.js:5:20
+   0% draw map.js:98:5
  путь
-   67% sneg < show < nyKnopka < ? < (root)
-   10% fit < put < hint < Kniga < UI < ? < (root)
-   9% CityMap < UI < ? < (root)
-   5% (program) < (root)
+   90% (program) < (root)
+   6% one < veer < plans < plan < ahead < tick < loop
    3% (idle) < (root)
-   2% ? < (root)
-   1% (garbage collector) < (root)
-   0% mark < CityMap < UI < ? < (root)
+   0% load < (root)
+   0% progress < prog < ? < load < (root)
+   0% reader < rows < whole < ? < (root)
+   0% draw < ? < tile < frame < tick < loop < (root)
 
---- остановка 1.25 +0.5
-отсчётов 1261
-   34% see map.js:54:4
-   29% lit map.js:34:4
-   11% load map.js:22:11
-   6% draw map.js:98:5
-   5% (program) :undefined:undefined
-   4% fit map.js:40:4
-   3%  map.js:34:372
-   2% cl map.js:66:3
+--- остановка 15.9 +2.48
+отсчётов 8
+   100% (program) :undefined:undefined
  путь
-   32% see < fit < load < (root)
-   29% lit < load < (root)
-   11% load < (root)
-   5% (program) < (root)
-   4% draw < ? < tile < frame < tick < loop < (root)
-   3% ? < lit < load < (root)
-   2% fit < load < (root)
-   2% draw < ? < tile < now < load < (root)
-
---- остановка 14.33 +6.17
-отсчётов 1378
-   95% (program) :undefined:undefined
-   5% (idle) :undefined:undefined
- путь
-   95% (program) < (root)
-   5% (idle) < (root)
-
---- остановка 41.04 +0.77
-отсчётов 1873
-   41% foam boat_mesh.js:107:11
-   30% (idle) :undefined:undefined
-   4% (program) :undefined:undefined
-   3% light render.js:113:6
-   2% v mesh.js:29:2
-   2% (garbage collector) :undefined:undefined
-   1% tube mesh.js:70:5
-   1% lathe mesh.js:63:6
- путь
-   41% foam < ? < P < boatProps < buildProps < buildProps < boot
-   30% (idle) < (root)
-   4% (program) < (root)
-   3% light < boot < (root)
-   2% (garbage collector) < (root)
-   1% ? < P < boatProps < buildProps < buildProps < boot < (root)
-   1% ? < N < cloth < ? < P < boatProps < buildProps
-   1% ? < P < buildProps < buildProps < boot < (root)
-
---- остановка 49.25 +0.7
-отсчётов 0
-
- путь
-
+   100% (program) < (root)
