@@ -308,7 +308,7 @@ if(M==31){float d=dist;vec2 p=vP.xz;float f1=1./(1.+d*.05),f2=1./(1.+d*.006);vec
  float ch=.7+.6*vn(p*.011+uT*.01);vec3 n=normalize(vec3(-g.x*.2*ch,1.,-g.y*.2*ch));vec3 R=reflect(-V,n);R.y=max(abs(R.y),.02);float nv=clamp(dot(n,V),.02,1.);float F=.02+.98*pow(1.-nv,5.);F=min(F,.86);
  vec3 rc=sky(normalize(R),0.);if(uRf>.5){vec2 s=gl_FragCoord.xy*uRS;vec2 of=vec2(n.x*.32,abs(n.z)*.18+n.x*.05)/(1.+d*.0025);vec3 q=vec3(0.);for(int i=0;i<6;i++)q+=textureLod(uRefl,clamp(s+of+vec2(0.,-.004+float(i)*.011/(1.+d*.002)),vec2(.002),vec2(.998)),1.4).rgb;rc=mix(rc,q/6.,.82);}
  vec3 deep=vec3(.055,.105,.115)*(uSkyA*.75+uSkyH*.12)+vec3(.004,.006,.007);vec3 sp=specL(vP,n,V,.24,vec3(.02),vec3(1.))*.55;if(uSunC.r>.002){vec3 H=normalize(uSunD+V);sp+=min(uSunC*D(max(dot(n,H),0.),.055)*(.02+.98*pow(1.-clamp(dot(V,H),0.,1.),5.))*.3,vec3(9.));}vec3 c=mix(deep,rc,F)+sp;
- if(uSnow>.01){float k=fbm(p*.045)*.7+fbm(p*.31)*.3;float cr=smoothstep(.022,.0,abs(vn(p*.06)-.5))*.7+smoothstep(.02,.0,abs(vn(p*.17+9.)-.5))*.4;float op=smoothstep(.60,.64,fbm(p*.011+7.));vec3 ic=mix(vec3(.26,.33,.40),vec3(.80,.85,.92),smoothstep(.36,.56,k))*(1.-cr*.5);ic=ic*(uSkyA*1.25+uSkyH*.35)+sp*.25;c=mix(ic,c,op);}
+ if(uSnow>.01){float k=fbm(p*.045)*.7+fbm(p*.31)*.3;float cr=smoothstep(.022,.0,abs(vn(p*.06)-.5))*.7+smoothstep(.02,.0,abs(vn(p*.17+9.)-.5))*.4;/* полыньи: край рваный, у воды лёд тонкий и тёмный. Прозрачность вершины открывает воду там, где надо (ny_center.js, voda) */float ot=max((fbm(p*.011+7.)-.62)*9.,1.-2.*vC.a)+(vn(p*.31+4.)-.5)*.6+(vn(p*1.7+3.)-.5)*.5*f1+(vn(p*6.3)-.5)*.2*f1*f1,op=smoothstep(-.03,.09,ot);vec3 ic=mix(vec3(.26,.33,.40),vec3(.80,.85,.92),smoothstep(.36,.56,k))*(1.-cr*.5)*(1.-.5*smoothstep(-.8,0.,ot));ic=ic*(uSkyA*1.25+uSkyH*.35)+sp*.25;c=mix(ic,c,op);}
  o=vec4(fog(c,vP),1.);return;}
 #endif
 #ifdef LITE
@@ -318,7 +318,7 @@ if(M==31){vec2 p=vP.xz;float f1=1./(1.+dist*.05),f2=1./(1.+dist*.006);vec2 g=vec
  if(uSunC.r>.002){vec3 H=normalize(uSunD+V);sp=min(uSunC*D(max(dot(n,H),0.),.055)*(.02+.98*pow(1.-clamp(dot(V,H),0.,1.),5.))*.3,vec3(9.));}
  for(int i=0;i<4;i++){if(i>=uLN)break;vec3 l=uLP[i].xyz-vP;float d2=dot(l,l);vec3 H=normalize(l/sqrt(d2)+V);sp+=uLC[i]*pow(max(dot(n,H),0.),90.)*1.6/(d2+20.);}
  vec3 rc=sky(R,0.);if(uRf>.5){vec2 s=gl_FragCoord.xy*uRS+vec2(n.x*.32,abs(n.z)*.18+n.x*.05)/(1.+dist*.0025);float y=.02/(1.+dist*.002);rc=mix(rc,(textureLod(uRefl,clamp(s,vec2(.002),vec2(.998)),1.6).rgb+textureLod(uRefl,clamp(s+vec2(0.,y),vec2(.002),vec2(.998)),1.6).rgb+textureLod(uRefl,clamp(s+vec2(0.,y*2.),vec2(.002),vec2(.998)),1.6).rgb)*.3333,.82);}
- vec3 c=mix(deep,rc,F)+sp;if(uSnow>.01){float k=vn(p*.045)*.6+vn(p*.31)*.4,op=smoothstep(.60,.64,vn(p*.017+7.));vec3 ic=mix(vec3(.26,.33,.40),vec3(.80,.85,.92),smoothstep(.36,.56,k));c=mix(ic*(uSkyA*1.25+uSkyH*.35),c,op);}
+ vec3 c=mix(deep,rc,F)+sp;if(uSnow>.01){float a2=vn(p*.31),k=vn(p*.045)*.6+a2*.4,ot=max((vn(p*.017+7.)-.62)*9.,1.-2.*vC.a)+(a2-.5)*.6+(vn(p*1.7+3.)-.5)*.5*f1,op=smoothstep(-.03,.09,ot);vec3 ic=mix(vec3(.26,.33,.40),vec3(.80,.85,.92),smoothstep(.36,.56,k))*(1.-.5*smoothstep(-.8,0.,ot));c=mix(ic*(uSkyA*1.25+uSkyH*.35),c,op);}
  o=vec4(fog(c,vP),1.);return;}
 #endif
 // снег и вода
