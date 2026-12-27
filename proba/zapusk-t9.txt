@@ -1,0 +1,5 @@
+# дальнее золото: с крыши Зингера виден купол Исаакия, с Сенатской — шпили. Окно с телефон, окно компьютера и симулятор айфона
+mta | ids=Купол,Медный,Сквер&krug&brod=4&zaly&reset&lim=500
+mtb | ids=Купол,Медный&krug&brod=4&zaly&reset&ng&lim=500
+mka | ids=Купол,Медный,Сквер&krug&brod=4&zaly&reset&lim=500
+ia | ids=Купол,Медный&krug&brod=4&zaly&reset&lim=600

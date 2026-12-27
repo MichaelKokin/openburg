@@ -364,6 +364,10 @@ if(mr){float nv=clamp(dot(N,V),0.,1.),f5=pow(1.-nv,4.);vec2 q=gl_FragCoord.xy*uR
 {float g=mr?coat:met>.5?1.:max(coat,smoothstep(.6,.1,rough));if(g>.02&&M!=22&&M!=39){vec3 R=reflect(-V,N);float iv=smoothstep(.02,.2,sk)*(uIn>.5?.5:1.)*SALON;vec3 am=(art+S*.4)*.8,e=envIn(R,am);if(iv>.01){vec3 eo=envOut(vP,R,sk);if(M==16&&coat>.1)eo=dull(eo,R);e=mix(e,eo*clamp(sk*3.+.1,0.,1.),iv);}/* металл не чистое зеркало: часть света рассеяна, как на компьютере */if(met>.5)e=mix((art+S*.4)*.7,e,(1.-rough)*(1.-rough));vec3 f0=coat>.1?vec3(cf0):F0,F=f0+(1.-f0)*pow(1.-clamp(dot(N,V),0.,1.),5.);if(coat>.1)c=c*(1.-F*g)+lsp*coat*.6;c+=e*F*g;if((M==16&&coat>.1||met>.5)&&sv>0.){/* солнце на бронзе и золоте */vec3 H=normalize(uSunD+V);float nl=max(dot(N,uSunD),0.);c+=min(uSunC*F0*D(max(dot(N,H),0.),rough*rough)*nl*.25/(max(nl,dot(N,V))*.8+.2),vec3(6.))*sv;}}}
 #endif
 #endif
+#ifdef CHEAP
+// у металла нет своего цвета, только то, что в нём отражается. Этой программой рисуются отражения в воде и всё дальше 700 м: без строки ниже купол Исаакия с крыши Зингера и шпиль Петропавловки с Сенатской были чёрными
+if(met>.5){vec3 R=reflect(-V,N),H=normalize(uSunD+V);float q=(1.-rough)*(1.-rough)*smoothstep(.02,.2,sk)*(1.-uIn),nl=max(dot(N,uSunD),0.);c+=(F0+(1.-F0)*pow(1.-clamp(dot(N,V),0.,1.),5.))*mix((art+S*.4)*.7,mix(uGrd*.6+uSkyH*.12,sky(R,0.),smoothstep(-.13,.05,R.y)),q);if(sv>0.)c+=min(uSunC*F0*D(max(dot(N,H),0.),rough*rough)*nl*.25/(max(nl,dot(N,V))*.8+.2),vec3(6.))*sv;}
+#endif
 c=fog(c,vP);if(bad(c))c=fog(lin(vC.rgb)*art,vP);o=vec4(c,leafA);}`;
 // телефон. Видеочип Apple сам не красит то, что закрыто, но только если программа ничего не вырезает.
 // Поэтому у каждой группы рисунка своя программа, и в ней только её материалы: короткая собирается в разы быстрее.
