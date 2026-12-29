@@ -235,7 +235,9 @@ function nikolay(){const s=2.05,T=([x,y,z])=>[x-.62*s*.5,y,z],P=new Part();horse
 export const S={magi:[magi,[-19.4,-.05,-.05,19.4,7.4,1.75],.062,4200,[.12,.3,.6]],valens:[valens,[-19.6,-.05,-.05,19.6,7.4,1.75],.062,3700,[.12,.3,.6]],rise:[rise,[-19.6,-.05,-.05,19.6,7.4,1.75],.062,3700,[.12,.3,.6]],bless:[bless,[-19.6,-.05,-.05,19.6,7.4,1.75],.065,2400,[.12,.3,.6]],
  torch:[torch,[-5.6,-.05,-3.2,5.6,6.4,3.2],.055,640,[.1,.25,.5]],apoA:[apoA,[-1.4,-.05,-1.1,1.5,4.6,1.2],.04,330,[.06,.15,.3]],apoB:[apoB,[-1.4,-.05,-1.1,1.6,4.8,1.2],.04,330,[.06,.15,.3]],evan:[evan,[-1.7,-.05,-1.5,2.9,4.4,1.7],.042,420,[.06,.15,.3]],galA:[galA,[-1.2,-.05,-1.4,1.2,3.6,.9],.036,165,[.05,.12,.25]],galB:[galB,[-1.2,-.05,-1.4,1.2,3.6,.9],.036,165,[.05,.12,.25]],
  door:[door,[-2.3,.8,-.03,2.3,10.75,.75],.0165,5600,[.03,.07,.15]],doorL:[door,[-2.3,.8,-.03,2.3,10.75,.75],.022,1500,[.03,.07,.15]],nisA:[nisA,[-2.4,0,-.03,2.4,2.8,1.1],.03,620,[.05,.12,.25]],nisB:[nisB,[-2.4,0,-.03,2.4,2.8,1.1],.03,620,[.05,.12,.25]],lion:[lion,[-.75,-.1,-1.25,.95,2.05,1.35],.0165,1300,[.03,.08,.18]],niko:[nikolay,[-2.4,-.2,-1.5,3.6,6.9,1.5],.05,1500,[.08,.2,.4]]};
-const[,,cmd,dir,only]=process.argv,want=k=>!only||only.split(',').includes(k);
+export{Part,man,scene,pt,L3,ad,min,max,hypot,sin,cos,PI,cl};
+// запущен сам, а не взят соседним скриптом (kazan_sculpt.mjs)
+const[,,cmd,dir,only]=process.argv[1]?.endsWith('isaac_sculpt.mjs')?process.argv:[],want=k=>!only||only.split(',').includes(k);
 if(cmd==='sculpt')for(const k in S){if(!want(k))continue;const[F,b,h]=S[k],f=F(),t=performance.now(),g=polygonize(f,b,h);let I=g.I;// грани, лежащие на стене, не нужны
  if(/magi|valens|rise|bless|door|nis/.test(k)){const zc=(k.startsWith('door')?.015:.02)+h*.6,o=[];for(let i=0;i<I.length;i+=3)if(!(g.P[I[i]*3+2]<zc&&g.P[I[i+1]*3+2]<zc&&g.P[I[i+2]*3+2]<zc))o.push(I[i],I[i+1],I[i+2]);I=new Uint32Array(o)}
  const map=new Int32Array(g.n).fill(-1),P=[];let n=0;for(let i=0;i<I.length;i++){let j=map[I[i]];if(j<0){j=map[I[i]]=n++;P.push(g.P[I[i]*3],g.P[I[i]*3+1],g.P[I[i]*3+2])}I[i]=j}

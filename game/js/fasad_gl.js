@@ -11,6 +11,7 @@ float grate(vec2 u,int k,float fx,float fy){float f=max(fx,fy),c=0.;if(k<3)c=max
  else if(k==3){float r=length(u),a=atan(u.y,u.x)/PI*9.;c=bx((fract(a+.5)-.5)/9.*PI*r,.007,f)*step(.15,r);c=max(c,max(bx(r-.15,.008,f),bx(r-.62,.007,f)));}
  else if(k==4){vec2 q=vec2(u.x+u.y*.62,u.x-u.y*.62);c=max(bx(per(q.x,.19)*.85,.0065,f),bx(per(q.y,.19)*.85,.0065,f));}
  else if(k==5)c=max(bx(per(u.x,.115),.0105,fx),bx(per(u.y-.12,.9),.016,fy));
+ else if(k==6){float X=per(u.x,.235),r=length(vec2(X,max(abs(u.y-.42)-.15,0.)));c=max(bx(r-.062,.015,f),bx(u.y-.715,.03,fy));if(u.y>.63)c=max(c,bx(X,.024,fx));if(u.y<.2)c=max(c,bx(X,mix(.062,.03,smoothstep(.02,.11,u.y))+.016*smoothstep(.12,.18,u.y),fx));}/* канал Грибоедова: овалы на ножках */
  else c=max(bx(per(u.x,.05),.003,fx),bx(per(u.y,.05),.003,fy));
  return c;}
 `;

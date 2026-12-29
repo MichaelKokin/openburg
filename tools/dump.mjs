@@ -11,4 +11,4 @@ const L=m.lights,zs=[...new Set(L.map(l=>l.zone).concat(m.probes.map(p=>p[3])))]
 const lb=new Float32Array(L.length*8);L.forEach((l,i)=>lb.set([...l.p,...l.c,l.r,l.g],i*8));const pb=new Float32Array(m.probes.length*3);m.probes.forEach((p,i)=>pb.set(p.slice(0,3),i*3));
 const h=new Uint32Array([n,m.ni/3,L.length,m.probes.length]);const nr=new Float32Array(n*3);for(let i=0;i<n*3;i++)nr[i]=m.nrm[(i/3|0)*4+i%3]/127;
 writeFileSync(out,Buffer.concat([h,m.pos.slice(0,n*3),nr,buf,m.idx.slice(0,m.ni),lb,pb].map(a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)).concat([Buffer.from(kind)])));
-writeFileSync(out+'.n0',String(m.chunks[m.chunks.length-1].v0));console.log('вершин',n,'треуг',m.ni/3,'ламп',L.length,'зондов',m.probes.length);
+writeFileSync(process.argv[4]??out+'.n0',String(m.chunks[m.chunks.length-1].v0));console.log('вершин',n,'треуг',m.ni/3,'ламп',L.length,'зондов',m.probes.length);

@@ -29,8 +29,7 @@
 <link rel="artifact-thumbnail" href="assets/cover.jpg">
 <meta name="claude:search" content="Прогулка по Петербургу в браузере для тех, кто по нему скучает. На карте города места, куда можно зайти: барная улица Некрасова 2018–2019 годов, стихи под памятником Маяковскому, два книжных, парадная с витражом, винный бар во дворе, мост Белинского, Медный всадник, купол Зингера, Троицкий мост, улица Репина, музеи «Полторы комнаты» и ОБЭРИУ. Внутри 3D от первого лица: выбрать, что в руке, заказать у бармена, послушать диджея, выпить кофе у окна, сесть на поребрик, позвать друзей. Под картой манифест и книга жалоб и пожеланий, куда можно написать, чего не хватает. Walking simulator, St Petersburg map, bar crawl, guest book.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&family=Golos+Text:wght@400;600;700&family=Marck+Script&family=Neucha&family=Oranienbaum&family=Oswald:wght@400;700&family=PT+Mono&family=PT+Serif:ital@0;1&family=Pacifico&family=Rubik+Mono+One&family=Russo+One&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="preload" href="assets/berega.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/game.css">
 <link rel="stylesheet" href="css/ny.css">
@@ -68,6 +67,7 @@
       <div class="load"><i id="bar"></i></div>
     </div>
     <p id="st" role="status"></p>
+    <small class="map-source">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps Foundation</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a></small>
   </form>
  </div>
  <div id="pages">
@@ -82,16 +82,17 @@
     </div>
   </article>
   <section id="kn" aria-labelledby="knh">
-    <div class="mh"><h2 id="knh">Книга жалоб и&nbsp;пожеланий</h2><p>Чего здесь не&nbsp;хватает? Двор, бар, человек, кот. Жалобы тоже принимаются.</p><p>Можно и&nbsp;самому: добавьте место <a data-gh="CONTRIBUTING.md">пулл&#8209;реквестом на&nbsp;гитхабе</a>. Мы&nbsp;с&nbsp;агентом рассмотрим и&nbsp;добавим, если&nbsp;всё ок.</p></div>
+    <div class="mh"><h2 id="knh">Книга жалоб и&nbsp;пожеланий</h2><p>Чего здесь не&nbsp;хватает? Двор, бар, человек, кот. Жалобы тоже принимаются.</p><p><a data-gh="CONTRIBUTING.md">Добавьте любимое место</a> с&nbsp;помощью своего ИИ&#8209;агента. Мы&nbsp;с&nbsp;агентом рассмотрим заявку в&nbsp;течение трёх дней и&nbsp;добавим место, если&nbsp;всё ок.</p></div>
     <div class="kn-r"><form class="say" id="kns"></form><div class="kn-d"></div><div class="kn-l"></div></div>
   </section>
-  <footer><button id="up" type="button">К карте</button><p id="cred"><a lang="ru" href="https://michaelkokin.com/" target="_blank" rel="noopener">Сделал Миша Кокин</a><a lang="en" href="https://michaelkokin.com/?lang=en" target="_blank" rel="noopener">Made by Michael Kokin</a><a data-gh hidden>GitHub</a></p></footer>
+  <footer><button id="up" type="button">К карте</button><p id="cred"><a lang="ru" href="https://michaelkokin.com/" target="_blank" rel="noopener">Сделал Миша Кокин</a><a lang="en" href="https://michaelkokin.com/?lang=en" target="_blank" rel="noopener">Made by Michael Kokin</a><a data-gh hidden>GitHub</a></p>
+  <small class="map-source">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps Foundation</a> · <a href="js/kanal_data.js" download>Дорожки сквера</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a></small></footer>
  </div>
 </div></main>
 
 <div id="hud">
   <nav>
-    <button id="bcity">Город</button><button id="bmap"><kbd>M</kbd>Места</button><button id="bw"><kbd>N</kbd><span id="bwt">Время</span></button><button id="bsay"><kbd>T</kbd>Сказать</button><button id="bs">Звук</button>
+    <button id="bcity">Город</button><button id="bmap"><kbd>M</kbd>Места</button><button id="bw"><kbd>N</kbd><span id="bwt">Время</span></button><button id="bfast" type="button" aria-pressed="false" hidden>Быстрый шаг</button><button id="bsay"><kbd>T</kbd>Сказать</button><button id="bs">Звук</button>
     <claude-people></claude-people><claude-share></claude-share>
   </nav>
   <div id="left"><div id="prom" hidden><b id="pv"></b><span id="ph"></span></div><div id="coin" hidden></div><div id="onl" hidden></div></div>

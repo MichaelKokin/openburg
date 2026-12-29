@@ -3,11 +3,19 @@ import {BARS} from './data.js';import {V,toW} from './venues.js';
 const LEN={hroniki:62.609,redrum:65.455,vino:63.471,books:58.182,guitar:39.184,crowd:24,city:30,rain:16};
 export class Sound{
  constructor(){this.on=false;this.buf={};this.src={};this.vol=.8}
- start(){if(this.ctx){this.ctx.resume?.().catch(()=>{});return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{const c=this.ctx=new C({latencyHint:'interactive'});this.out=c.createGain();this.out.gain.value=this.vol;const cp=c.createDynamicsCompressor();cp.threshold.value=-10;cp.ratio.value=3;this.out.connect(cp).connect(c.destination);c.resume?.().catch(()=>{});const n=c.sampleRate*1.5|0;this.nb=c.createBuffer(1,n,c.sampleRate);const d=this.nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;this.on=true}catch(e){this.ctx=null}}
- mute(m){this.vol=m?0:.8;if(this.out)this.out.gain.setTargetAtTime(this.vol,this.ctx.currentTime,.05)}
+ // Вызывать прямо из нажатия. Safari после звонка может дать interrupted.
+ resume(){const c=this.ctx;if(!c||!this.vol||c.state==='running')return;if(c.state==='closed'){this.start();return}
+  try{c.resume().catch(()=>this.changed?.())}catch{this.changed?.()}}
+ start(){if(this.ctx?.state==='closed'){this.hush();this.src={};this.w=this.an=this.out=this.ctx=null}
+  if(this.ctx){this.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{const c=this.ctx=new C({latencyHint:'interactive'});this.out=c.createGain();this.out.gain.value=this.vol;const cp=c.createDynamicsCompressor();cp.threshold.value=-10;cp.ratio.value=3;this.out.connect(cp).connect(c.destination);c.onstatechange=()=>this.changed?.();this.resume();const n=c.sampleRate*1.5|0;this.nb=c.createBuffer(1,n,c.sampleRate);const d=this.nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;this.on=true}catch(e){this.out=this.ctx=null}}
+ mute(m){this.vol=m?0:.8;
+  if(!m){for(const k in this.src)if(this.src[k].err)delete this.src[k];this.start()}
+  if(this.out)this.out.gain.setTargetAtTime(this.vol,this.ctx.currentTime,.05);
+  this.changed?.()}
  dec(a){return this.ctx.decodeAudioData(a)}
  // дорожка грузится, только когда к ней подошли
- track(k){let s=this.src[k];if(s)return s;s=this.src[k]={g:null,t0:0};const c=this.ctx;(async()=>{try{const r=await fetch('assets/'+k+'.mp3');const b=await this.dec(await r.arrayBuffer());const q=c.createBufferSource();q.buffer=b;q.loop=true;const L=LEN[k];if(b.duration>=L+.03){q.loopStart=.03;q.loopEnd=.03+L}s.f=c.createBiquadFilter();s.f.type='lowpass';s.f.frequency.value=600;s.g=c.createGain();s.g.gain.value=0;s.p=c.createStereoPanner?c.createStereoPanner():c.createGain();q.connect(s.f).connect(s.g).connect(s.p).connect(this.out);q.start(0,.03);s.n=q;s.t0=c.currentTime-.03}catch(e){s.err=1}})();return s}
+ track(k){let s=this.src[k];if(s)return s;s=this.src[k]={g:null,t0:0};const c=this.ctx;(async()=>{try{s.abort=new AbortController();const r=await fetch('assets/'+k+'.mp3',{signal:s.abort.signal});if(!r.ok)throw Error('audio '+r.status);const a=await r.arrayBuffer();if(s.err||this.ctx!==c)return;
+  const b=await this.dec(a);if(s.err||this.ctx!==c||this.src[k]!==s)return;const q=c.createBufferSource();q.buffer=b;q.loop=true;const L=LEN[k];if(b.duration>=L+.03){q.loopStart=.03;q.loopEnd=.03+L}s.f=c.createBiquadFilter();s.f.type='lowpass';s.f.frequency.value=600;s.g=c.createGain();s.g.gain.value=0;s.p=c.createStereoPanner?c.createStereoPanner():c.createGain();q.connect(s.f).connect(s.g).connect(s.p).connect(this.out);q.start(0,.03);s.n=q;s.t0=c.currentTime-.03;if(this.src.city?.err)this.changed?.()}catch(e){s.err=1;s.g=null;this.changed?.()}})();return s}
  set(k,g,f=18000,pan=0){if(!this.ctx)return;if(g<(this.low?.02:.004)&&!this.src[k])return;const s=this.track(k);if(!s.g)return;const t=this.ctx.currentTime;if(this.low?.(k,s,g,t))return;s.g.gain.setTargetAtTime(g,t,.18);s.f.frequency.setTargetAtTime(f,t,.15);s.p.pan?.setTargetAtTime(Math.max(-1,Math.min(1,pan)),t,.12)}
  beat(z){const B=BARS[z];if(!B||!B.dj)return 0;const s=this.src[B.trk];const t=s?.g?this.ctx.currentTime-s.t0:performance.now()/1000;const p=(t*B.bpm/60)%1;return Math.exp(-p*4.5)}
  noise(d,o={}){if(!this.ctx||!this.vol)return;const c=this.ctx,t=c.currentTime+(o.dl??0),q=c.createBufferSource();q.buffer=this.nb;const f=c.createBiquadFilter();f.type=o.type??'bandpass';f.frequency.setValueAtTime(o.f??800,t);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t+d);f.Q.value=o.q??1;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.v??.2,t+(o.a??.004));g.gain.exponentialRampToValueAtTime(.0005,t+d);q.connect(f).connect(g).connect(this.out);q.start(t,Math.random());q.stop(t+d+.05)}
@@ -23,11 +31,25 @@ export class Sound{
  bell(){for(let i=0;i<9;i++){this.tone(1480,.06,{v:.05,dl:i*.045,type:'square'});this.tone(2210,.05,{v:.03,dl:i*.045})}}
  clap(){for(let i=0;i<46;i++)this.noise(.05,{f:1100+Math.random()*900,q:1.2,v:.03+Math.random()*.05,dl:Math.random()*3+Math.random()*.3})}
  // чтение стихов: звук идёт от чтеца, время титров берётся из записи
- voice(k,ready){const s={ok:!!this.ctx};if(!s.ok){ready();return s}const c=this.ctx;let q=null,g=null,p=null,t0=0,dead=0;(async()=>{try{const b=await this.dec(await(await fetch('assets/'+k+'.mp3')).arrayBuffer());if(dead)return;q=c.createBufferSource();q.buffer=b;g=c.createGain();g.gain.value=.9;p=c.createStereoPanner?c.createStereoPanner():c.createGain();this.an??=c.createAnalyser();this.an.fftSize=512;q.connect(this.an);q.connect(g).connect(p).connect(this.out);t0=c.currentTime+.6;q.start(t0);s.pos=()=>c.currentTime-t0;ready()}catch{s.ok=false;ready()}})();s.stop=()=>{dead=1;try{q?.stop()}catch{}};s.at=(d,pan)=>{if(!g)return;const t=c.currentTime;g.gain.setTargetAtTime(1.15/(1+(d/7)**2),t,.12);p.pan?.setTargetAtTime(pan*.5,t,.12)};return s}
+ voice(k,ready){
+  const s={ok:!!this.ctx};if(!s.ok){ready();return s}
+  const c=this.ctx,request=new AbortController();let q=null,g=null,p=null,t0=0,dead=0;
+  (async()=>{try{
+   const data=await(await fetch('assets/'+k+'.mp3',{signal:request.signal})).arrayBuffer();if(dead)return;
+   const b=await this.dec(data);if(dead)return;
+   q=c.createBufferSource();q.buffer=b;g=c.createGain();g.gain.value=.9;p=c.createStereoPanner?c.createStereoPanner():c.createGain();this.an??=c.createAnalyser();this.an.fftSize=512;q.connect(this.an);q.connect(g).connect(p).connect(this.out);
+   t0=c.currentTime+.6;q.start(t0);s.pos=()=>c.currentTime-t0;ready()
+  }catch{if(!dead){s.ok=false;ready()}}})();
+  s.stop=()=>{dead=1;request.abort();try{q?.stop();q?.disconnect()}catch{}};
+  s.at=(d,pan)=>{if(!g)return;const t=c.currentTime;g.gain.setTargetAtTime(1.15/(1+(d/7)**2),t,.12);p.pan?.setTargetAtTime(pan*.5,t,.12)};return s
+ }
  level(an=this.an){if(!an)return .5;const a=this.lv??=new Float32Array(512);an.getFloatTimeDomainData(a);let e=0;for(let i=0;i<512;i+=2)e+=a[i]*a[i];return Math.min(1,Math.sqrt(e/256)*3.4)}
  // реплики прохожих: все записи подряд в одном файле, оглавление [начало, байты, секунды] рядом; раскрываем по одной
- async talks(){if(this.tl)return;this.tl=1;try{const j=await(await fetch('assets/voice/chat.json')).json();const b=await(await fetch('assets/voice/chat.mp3')).arrayBuffer();this.tj=j;this.tb=b}catch{this.tl=0}}
- speak(id,n){const e=this.tp?.[id]??this.tj?.[id];if(!e||!this.ctx)return;this.hush();if(!this.vol)return{d:e[2]};const c=this.ctx,s=this.sp={n,dead:0,to:c.currentTime+e[2]+1};c.decodeAudioData((e[3]??this.tb).slice(e[0],e[0]+e[1])).then(b=>{if(s.dead)return;const q=s.q=c.createBufferSource(),g=s.g=c.createGain(),p=s.p=c.createStereoPanner?c.createStereoPanner():c.createGain(),a=s.an=c.createAnalyser();a.fftSize=512;q.buffer=b;q.connect(a);g.gain.value=n?1:.9;let o=q;if(!n){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=2300;q.connect(f);o=f}o.connect(g).connect(p).connect(this.out);q.start();s.to=c.currentTime+b.duration}).catch(()=>{});return{d:e[2]}}
+ async talks(){if(this.tl)return;this.tl=1;this.tn=performance.now();try{const o={signal:AbortSignal.timeout?.(9e4)},j=await(await fetch('assets/voice/chat.json',o)).json(),r=await fetch('assets/voice/chat.mp3',o);if(!r.ok)throw Error('voice '+r.status);const b=await r.arrayBuffer();this.tj=j;this.tb=b}catch{this.tl=0}}
+ speak(id,n){/* голоса не доехали с первого раза — просим ещё */if(this.tn&&!this.tl&&performance.now()-this.tn>1e4)this.talks();const e=this.tp?.[id]??this.tj?.[id];if(!e||!this.ctx)return;this.hush();if(!this.vol)return{d:e[2]};const c=this.ctx,s=this.sp={n,dead:0,to:c.currentTime+e[2]+1};const done=()=>{if(this.sp===s)this.sp=null};
+  c.decodeAudioData((e[3]??this.tb).slice(e[0],e[0]+e[1])).then(b=>{if(this.sp!==s||s.dead)return;const q=s.q=c.createBufferSource(),g=s.g=c.createGain(),p=s.p=c.createStereoPanner?c.createStereoPanner():c.createGain(),a=s.an=c.createAnalyser();a.fftSize=512;q.buffer=b;q.connect(a);g.gain.value=n?1:.9;let o=q;if(!n){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=2300;q.connect(f);o=f}o.connect(g).connect(p).connect(this.out);q.onended=done;q.start();s.to=c.currentTime+b.duration}).catch(done);return{d:e[2]}}
+ // Ждём и декодирование, и конец звука. При выключенном звуке и прерывании Safari ответ идёт сразу.
+ speaking(n){const s=this.sp;return !!(s&&this.vol&&this.ctx?.state==='running'&&(n===undefined||s.n===n)&&this.ctx.currentTime<s.to)}
  hush(){const s=this.sp;if(s){s.dead=1;try{s.q?.stop()}catch{}this.sp=null}}
  lip(n){const s=this.sp;if(!s||s.n!==n||!s.an)return this.tb&&this.vol?0:undefined;return this.level(s.an)}
  // трамвайный звонок, чайки, полуденная пушка

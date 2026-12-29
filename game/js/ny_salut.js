@@ -2,7 +2,7 @@
 // Всё считается по формулам от времени: у каждой звезды есть направление, скорость и торможение, состояния не копим.
 // Рисуем сами (две маленькие программы: «sal» — звёзды и дым, «salo» — отсвет на льду), звук тоже свой, без записей.
 // Вспышки не чаще трёх в секунду: все разрывы раскладывает flash(), ближе .36 с друг к другу они не встают.
-import {HEAD} from './shaders.js';import {OD} from './render.js';
+import {HEAD} from './shaders.js';import {OD} from './render.js';import {four} from './astc.js';
 const {PI,sin,cos,min,max,abs,hypot,exp,atan2,sqrt,floor,random}=Math,rnd=(a,b)=>a+(b-a)*random(),one=a=>a[random()*a.length|0],cl=(x,a=0,b=1)=>min(b,max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const GAP=.36;
 // ── цвета: сразу яркие, линейные ──
@@ -106,4 +106,4 @@ export function podsvetka(R,wk,rules){const w=R.WS[wk];if(!w?.lm)return null;con
   const y0=L>>11,y1=(L+n-1)>>11,H=y1-y0+1,px=new Uint8Array(2048*H*4);gl.readPixels(0,y0,2048,H,gl.RGBA,gl.UNSIGNED_BYTE,px);const a=new Uint8Array(2048*H*3);for(let i=0,j=0;i<px.length;i+=4){a[j++]=px[i];a[j++]=px[i+1];a[j++]=px[i+2]}const b=a.slice();let any=0;for(let i=0;i<n;i++){const e=r[1](P[i*3],P[i*3+1],P[i*3+2],Q[i*4]/127,Q[i*4+1]/127,Q[i*4+2]/127);if(!e)continue;any=1;const k=((L+i)-(y0<<11))*3;for(let j=0;j<3;j++)b[k+j]=min(255,Math.round((((b[k+j]/255)**2.2*8+e[j])/8)**(1/2.2)*255))}
   if(any)old.push([y0,H,L,L+n,a,b])}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(f);
  // соседние куски могут делить строку карты: пишем только свои точки
- const put=i=>{if(R.WS[wk]!==w)return;gl.bindTexture(gl.TEXTURE_2D,w.lm);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);for(const q of old){const[y0,H,v0,v1]=q,s=q[i];for(let y=0;y<H;y++){const a=max(v0,(y0+y)<<11),b=min(v1,(y0+y+1)<<11),x=a&2047;gl.texSubImage2D(gl.TEXTURE_2D,0,x,y0+y,b-a,1,gl.RGB,gl.UNSIGNED_BYTE,s,(y*2048+x)*3)}}gl.pixelStorei(gl.UNPACK_ALIGNMENT,4)};put(5);return{w,off:()=>put(4)}}
+ const put=i=>{if(R.WS[wk]!==w)return;gl.bindTexture(gl.TEXTURE_2D,w.lm);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);for(const q of old){const[y0,H,v0,v1]=q,s=q[i];for(let y=0;y<H;y++){const a=max(v0,(y0+y)<<11),b=min(v1,(y0+y+1)<<11),x=a&2047;const j=(y*2048+x)*3;if(R.l4)gl.texSubImage2D(gl.TEXTURE_2D,0,x,y0+y,b-a,1,gl.RGBA,gl.UNSIGNED_BYTE,four(s,j,b-a));else gl.texSubImage2D(gl.TEXTURE_2D,0,x,y0+y,b-a,1,gl.RGB,gl.UNSIGNED_BYTE,s,j)}}gl.pixelStorei(gl.UNPACK_ALIGNMENT,4)};put(5);return{w,off:()=>put(4)}}

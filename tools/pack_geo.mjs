@@ -26,13 +26,58 @@ async function veshi(out){const{buildProps}=await import('../game/js/props.js'),
 async function one(id){globalThis.fetch=async u=>new Response(fs.readFileSync(fileURLToPath(u)));const[w,p]=ALL[id],C=[],B=[];let v=0,raw=0;const o=await(w==='veshi'?veshi:q=>part(w,p,q))(k=>{mats(k);const q=squeeze(k);C.push(q.c);B.push(q.b);v+=k.vb.byteLength/28;raw+=k.vb.byteLength+k.ib.byteLength});
  const A=[];const flat=x=>{if(ArrayBuffer.isView(x)){A.push(Buffer.from(x.buffer,x.byteOffset,x.byteLength));return{$:x.constructor.name,n:x.byteLength}}if(Array.isArray(x)){const a=x.map(flat),K=Object.keys(x).filter(k=>!/^\d+$/.test(k));if(!K.length)return a;const p={};for(const k of K)p[k]=flat(x[k]);return{$:'+',a,p}}if(x&&typeof x==='object'){if(x.constructor!==Object)throw new Error('не упаковать '+x.constructor.name);const r={};for(const k in x)if(x[k]!==undefined)r[k]=flat(x[k]);return r}if(typeof x==='function'||typeof x==='number'&&!Number.isFinite(x))throw new Error('не упаковать '+x);return x};
  const J=JSON.stringify({o:flat(o),C});
- const j=Buffer.from(J),l=Buffer.alloc(4);l.writeUInt32LE(j.length);const z=zlib.gzipSync(Buffer.concat([l,j,...A,...B]),{level:9});return{id,z,C:C.length,v,raw,j:j.length,a:A.reduce((a,b)=>a+b.length,0),o}}
+ const j=Buffer.from(J),l=Buffer.alloc(4);l.writeUInt32LE(j.length);const bytes=Buffer.concat([l,j,...A,...B]);
+ // Повторная сборка. Сравниваем все байты, включая сетки прохода. При совпадении не сжимаем заново.
+ const file=T+'geo_'+id+'.bin';
+ let z;
+ if(fs.existsSync(file)){
+  const prev=fs.readFileSync(file);
+  try{if(zlib.gunzipSync(prev,{maxOutputLength:bytes.length}).equals(bytes))z=prev}
+  catch(e){if(!['Z_DATA_ERROR','Z_BUF_ERROR','ERR_BUFFER_TOO_LARGE'].includes(e.code))throw e}
+ }
+ const same=!!z;
+ if(!z)z=zlib.gzipSync(bytes,{level:9});
+ return{id,z,same,C:C.length,v,raw,j:j.length,a:A.reduce((a,b)=>a+b.length,0),o}}
 // от каких файлов зависит сборка: всё, что тянет за собой kuski.js
 const GOROD=['mat.js','world.js','venues.js','street.js','liteyny.js','center.js','fontanka.js','gotovo.js','props.js'];
 function src(L){const S=new Set(),J=R+'/game/js/',go=f=>{if(S.has(f)||!fs.existsSync(J+f))return;S.add(f);for(const m of fs.readFileSync(J+f,'utf8').matchAll(/(?:from|import\()\s*'\.\/([\w.]+\.js)'/g))go(m[1])};L.forEach(go);return[...S].sort()}
 const sum=(L,D='')=>{const h=crypto.createHash('sha1');for(const f of src(L))h.update(f+'\0').update(fs.readFileSync(R+'/game/js/'+f));for(const f of D?['place.json','topo.json','build.js','pics.js']:['../../js/kuski.js']){const q=R+'/game/places/'+(D||'x')+'/'+f;if(fs.existsSync(q)||!D)h.update(f+'\0').update(fs.readFileSync(D?q:R+'/game/js/kuski.js'))}return h.digest('hex').slice(0,12)};
 const sums=()=>({s:sum(GOROD),...Object.fromEntries(PL.map(p=>['p_'+p,sum(['mat.js','mesto_kit.js','gotovo.js'],p)]))});
-if(!isMainThread){const r=await one(workerData);const f=T+'geo_'+r.id+'.bin';fs.writeFileSync(f,r.z);/* и сразу читаем тем же путём, что телефон */globalThis.fetch=async()=>new Response(r.z);let n=0;const o=await gotovo(f,()=>n++),same=(a,b,p)=>{if(b===undefined)return a===undefined;if(b&&typeof b==='object'){assert.equal(a?.constructor,b.constructor,p);const K=Object.keys(b);for(const k of K)same(a[k],b[k],p+'.'+k)}else assert(Object.is(a,b)||a===b,p+' '+a+' '+b)};same(o,r.o,'o');assert.equal(n,r.C);parentPort.postMessage({...r,o:0,z:r.z.length})}
+if(!isMainThread){const r=await one(workerData);const f=T+'geo_'+r.id+'.bin';/* и сразу читаем тем же путём, что телефон */globalThis.fetch=async()=>new Response(r.z);let n=0;const o=await gotovo(f,()=>n++),same=(a,b,p)=>{if(b===undefined)return a===undefined;if(b&&typeof b==='object'){assert.equal(a?.constructor,b.constructor,p);const K=Object.keys(b);for(const k of K)same(a[k],b[k],p+'.'+k)}else assert(Object.is(a,b)||a===b,p+' '+a+' '+b)};same(o,r.o,'o');assert.equal(n,r.C);if(!r.same)fs.writeFileSync(f,r.z);else console.log(r.id,'без изменений');parentPort.postMessage({...r,o:0,z:r.z.length})}
 else{const a=process.argv.slice(2),M=T+'geo.json';if(a[0]==='проверка'){const j=JSON.parse(fs.readFileSync(M)),n=sums(),bad=Object.keys(n).filter(k=>n[k]!==j[k]);console.log(bad.length?'ГОТОВАЯ СБОРКА УСТАРЕЛА ('+bad.map(k=>k==='s'?'город':k.slice(2)).join(', ')+'): node tools/pack_geo.mjs':'готовая сборка свежая');process.exit(bad.length?1:0)}
- const L=(a.length?a.map(key):Object.keys(ALL)).slice(),was=fs.existsSync(M)?JSON.parse(fs.readFileSync(M)):{},done=new Set(L),n=sums();const run=async()=>{while(L.length){const id=L.shift();await new Promise((ok,no)=>{const w=new Worker(new URL(import.meta.url),{workerData:id});w.on('message',r=>{console.log(r.id.padEnd(5),r.C,'кусков ·',(r.v/1e6).toFixed(2),'млн точек · сырое',(r.raw/2**20).toFixed(1),'→',(r.z/2**20).toFixed(2),'МБ · описание',(r.j/1024|0)+'к · сетки',(r.a/1024|0)+'к')});w.on('error',no);w.on('exit',c=>c?no(new Error(id+' '+c)):ok())})}};
- await Promise.all([run(),run(),run(),run()]);for(const k in n)if(k==='s'?Object.keys(ALL).every(q=>/^p_/.test(q)||done.has(q)):done.has(k))was[k]=n[k];for(const k in was)if(!(k in n))delete was[k];fs.writeFileSync(M,JSON.stringify(was)+'\n');console.log('исходники:',src(GOROD).join(' '))}
+ const L=(a.length?a.map(key):Object.keys(ALL)).slice(),was=fs.existsSync(M)?JSON.parse(fs.readFileSync(M)):{},done=new Set(L),n=sums();
+ // Можно продолжить прерванную проверку. Только результаты, которые воркер действительно
+ // собрал и прочитал обратно при тех же входных данных и которые с тех пор побайтно не менялись.
+ const memo=R+'/tmp/geo-verified',resume=process.env.GEO_RESUME==='1';
+ const signature=crypto.createHash('sha256').update(fs.readFileSync(fileURLToPath(import.meta.url))).update(process.version).digest('hex');
+ const token=id=>{
+  const file=T+'geo_'+id+'.bin';
+  if(!fs.existsSync(file))return '';
+  return [signature,id,n[id]??n.s,crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')].join(' ')
+ };
+ if(resume)fs.mkdirSync(memo,{recursive:true});
+ async function run(){
+  while(L.length){
+   const id=L.shift();
+   if(!Object.hasOwn(ALL,id))throw Error('Неизвестный пакет '+id);
+   const record=memo+'/'+id,prev=resume&&fs.existsSync(record)&&fs.readFileSync(record,'utf8');
+   if(prev&&prev===token(id)){console.log(id,'уже проверен');continue}
+   await new Promise((ok,no)=>{
+    const w=new Worker(new URL(import.meta.url),{workerData:id});let passed=false;
+    w.on('message',r=>{
+     passed=r.id===id;
+     console.log(id.padEnd(5),r.C,'кусков ·',(r.v/1e6).toFixed(2),'млн точек · сырое',(r.raw/2**20).toFixed(1),'→',(r.z/2**20).toFixed(2),'МБ · описание',(r.j/1024|0)+'к · сетки',(r.a/1024|0)+'к')
+    });
+    w.on('error',no);w.on('exit',c=>c||!passed?no(new Error(id+' '+c)):ok())
+   });
+   if(resume){
+    assert.deepEqual(sums(),n,'За время упаковки изменились исходники');
+    fs.writeFileSync(record,token(id))
+   }
+  }
+ }
+ // На общем сервере можно ограничить пиковую память, например GEO_JOBS=1.
+ const jobs=Math.min(4,Math.max(1,Number.parseInt(process.env.GEO_JOBS,10)||4));
+ await Promise.all(Array.from({length:jobs},run));
+ assert.deepEqual(sums(),n,'За время упаковки изменились исходники');
+ for(const k in n)if(k==='s'?Object.keys(ALL).every(q=>/^p_/.test(q)||done.has(q)):done.has(k))was[k]=n[k];for(const k in was)if(!(k in n))delete was[k];fs.writeFileSync(M,JSON.stringify(was)+'\n');console.log('исходники:',src(GOROD).join(' '))}

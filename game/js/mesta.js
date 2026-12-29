@@ -7,7 +7,7 @@ import {SK} from './folk.js';import {bitmap} from './bayty.js';
 const {PI,sin,cos,min,max,abs,hypot,atan2,random}=Math,clamp=(x,a,b)=>min(b,max(a,x)),ang=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,rad=d=>d*PI/180;
 const inP=(q,x,z)=>{let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const a=q[i],b=q[j];if(a[1]>z!==b[1]>z&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}return c},edge=(q,x,z)=>{let d=1e9;for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1),0,1);d=min(d,hypot(x-a[0]-dx*t,z-a[1]-dz*t))}return d};
 // ── картинка: дымка до горизонта, зеркало в полу, луже или воде, комнаты видны через проёмы ──
-const RP=Renderer.prototype,pre0=RP.pre,mir0=RP.mir,pick0=RP.pick,prog0=RP.prog,sun0=RP.sunMat,dp0=RP.drawProps,sh0=RP.shadow;
+const RP=Renderer.prototype,pre0=RP.pre,mir0=RP.mir,pick0=RP.pick,text0=RP.text,sun0=RP.sunMat,dp0=RP.drawProps,sh0=RP.shadow;
 RP.pre=function(s){pre0?.call(this,s);this.mst=s.zone.startsWith('p:')&&!!s.ms;if(!this.mst)return;this.sea=1;this.mp=0;const E=this.E={...s.env,fog:s.env.fog*.5+s.env.sf*.5},q=s.ms.day,d=q?min(1,E.sun[0]/3):0;
  // днём глаз привыкает к тени (place.json, "day"): ev — докуда поднимать выдержку на улице, sky — во сколько раз двор и небо светлее, когда смотришь на них из дома с лампами
  if(d<.01){this.dsk=0;return}E.ev=[E.ev[0],E.ev[1]+max(0,(q.ev??0)-E.ev[1])*d];const t=s.inside?q.sky??1:1;this.dsk=s.snap||!this.dsk?t:this.dsk+(t-this.dsk)*min(1,(s.dt??.016)*1.8);const k=1+(this.dsk-1)*d;if(k>1.001)for(const n of['a','h','z','g','grd','ss','sr'])if(E[n])E[n]=E[n].map(v=>v*k)};
@@ -15,7 +15,7 @@ RP.mir=function(s){mir0?.call(this,s);if(!this.mst)return;this.py=s.inside?s.flo
 RP.sunMat=function(H,Z,st,i){return this.mst&&H===620?sun0.call(this,170,420,18,i):sun0.call(this,H,Z,st,i)};
 RP.pick=function(vp,s,refl){if(!this.mst)return pick0.call(this,vp,s,refl);const q=s.ms,o=[];if(!refl&&!this.mp++)return o;/* первый проход — даль: у места её нет */const fr=this.frustum(vp),c=this.cp;
  for(const k of this.W.chunks){const b=k.b,d=hypot(max(b[0]-c[0],0,c[0]-b[3]),max(b[2]-c[2],0,c[2]-b[5]));if(k.room){if(q.room?!q.see.has(k.room):d>46||!q.vis.has(k.room))continue}else if(q.room&&!q.out)continue;if(refl&&(d>(s.inside?26:80)||/^(земля|вода)/.test(k.name)))continue;if(!this.vis(fr,b))continue;k.d=d;o.push(k)}return o};
-RP.prog=function(n,v,f){return prog0.call(this,n,v,f.replaceAll('vP.x<-600.','(vP.x<-600.||vP.x>5000.)'))};
+RP.text=function(f){return text0.call(this,f.replaceAll('vP.x<-600.','(vP.x<-600.||vP.x>5000.)'))};
 // свои предметы места лежат отдельно от общих
 const own=(r,f)=>{const q=r.own,P=r.P,pr=r.pr;r.P=q.P;r.pr=q.pr;try{f()}finally{r.P=P;r.pr=pr}};
 RP.drawProps=function(n,vp,s,rf,g){dp0.call(this,n,vp,s,rf,g);if(this.mst&&this.own)own(this,()=>dp0.call(this,n,vp,s,rf,g))};
@@ -24,18 +24,20 @@ RP.shadow=function(s){const all=s.people;if(this.mst)s.people=all.filter(p=>!p.g
 const ppl0=RP.drawPeople;RP.drawPeople=function(n,vp,s,rf,fr){const g=this.mst?s.people.filter(p=>p.gh):[];if(!g.length)return ppl0.call(this,n,vp,s,rf,fr);const all=s.people,gl=this.gl,m=this.fM;s.people=all.filter(p=>!p.gh);ppl0.call(this,n,vp,s,rf,fr);this.fM=null;s.people=g;gl.colorMask(false,false,false,false);ppl0.call(this,n,vp,s,rf,fr);gl.colorMask(true,true,true,true);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.LEQUAL);const U=this.use(n).uGh;for(const p of g){s.people=[p];gl.uniform1f(U,p.gh);ppl0.call(this,n,vp,s,rf,fr)}gl.uniform1f(U,0);gl.depthFunc(gl.LESS);gl.disable(gl.BLEND);this.fM=m;s.people=all};
 RP.ownProps=function(m){const P=this.upload(m),pr={};for(const c of m.chunks)pr[c.name]=c;return{P,pr}};RP.dropProps=function(o){const gl=this.gl;for(const b of o.P.B)gl.deleteBuffer(b);gl.deleteVertexArray(o.P.v)};
 
+import {keys as pianoKeys} from './klavishi.js';
 export function mesta(D){const {G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp}=D,LIST=[],GO={},W={};let cur=null,mob=D.mob,pics=null;
  const base=id=>'places/'+id+'/',mod=(id,f)=>import('../places/'+id+'/'+f+'.js'),err=(w,e)=>{console.error('место '+w.id+':',e)},safe=(w,f,...a)=>{try{return f(...a)}catch(e){err(w,e)}};
  const at=x=>x>5000,here=()=>cur&&G.zone===cur.zone?cur:null;
  // ── список мест ──
  const ready=load('places/index.json','json').then(L=>{for(const p of L){if(!p.go?.length)continue;const m=p.map??{};const q={...p,w:m.w??88,lw:m.lw??150,place:1};ART[p.id]='<img src="'+base(p.id)+'art.svg" alt="" draggable="false">';LIST.push(q);p.go.forEach((g,i)=>{GO[g[0]]={id:p.id,i}});if(!STAMPS.some(s=>s[0]===p.id))STAMPS.push([p.id,p.n]);ui.map2?.add(q)}
-  const w=new URLSearchParams(location.search).get('place'),q=LIST.find(p=>p.id===w);if(q)ui.map2?.when(()=>ui.map2.sel(q))}).catch(e=>console.warn('места',e.message));
+  const w=new URLSearchParams(location.search).get('place'),q=LIST.find(p=>p.id===w);if(q)ui.map2?.when(()=>ui.map2.sel(q,true))}).catch(e=>console.warn('места',e.message));
+ if(ui.map2)ui.map2.placesReady=ready;
  // ── собрать место: геометрия в отдельном потоке, свет рядом ──
  const make=id=>new Promise((ok,no)=>{const side=async()=>{const K=await import('./mesto_kit.js'),def=await load(base(id)+'place.json','json'),[topo,b,p]=await Promise.all([load(base(id)+'topo.json','json'),mod(id,'build'),def.pics?mod(id,'pics'):null]);return{def,...K.make(def,topo,b.default,p?.default)}};let w;const alt=()=>{w?.terminate();side().then(ok,no)};try{w=new Worker(new URL('./mesto_worker.js',import.meta.url),{type:'module'});w.onmessage=e=>e.data.error?no(new Error(e.data.error)):ok(e.data);w.onerror=e=>{e.preventDefault?.();alt()};w.postMessage(id)}catch{alt()}});
  // голоса места: все реплики подряд в vo.mp3, оглавление {реплика:[начало,байты,секунды]} в vo.json; кто каким голосом говорит — voices в place.json
  const voice=w=>Promise.all([load(base(w.id)+'vo.json','json'),load(base(w.id)+'vo.mp3','blob').then(b=>b.arrayBuffer())]).then(([j,b])=>{const T=snd.tp??={};w.vo={};for(const t in j)T[w.vo[t]='p:'+w.id+':'+t]=[...j[t],b]}).catch(e=>console.warn('голоса места '+w.id,e.message));
  async function start(id){const lj=load(base(id)+'light.json','json').catch(()=>null),li=lj.then(j=>j&&load(base(id)+(j.f??'light.webp'),'blob').then(bmp)).catch(()=>null),pl=mod(id,'play').catch(e=>{console.error(e);return null});const o=await(D.tel?.()?.load('p',id)??make(id)),R=D.R(),zone=ZN(id),w={id,zone,def:o.def,rooms:o.rooms,seats:o.seats,marks:o.marks,paths:o.paths??[],water:o.water??[],nav:new Nav(o.nav),spots:[],fr:[],pins:[],on:{},T:[],npc:[],snds:[],props:[]};
-  if(o.log?.length)console.info('место '+id+': '+o.log.join('; '));OD[zone]=1;await tick();R.world(o.m,zone);o.m=null;if(!await R.light(await li,await lj,zone))console.warn('место '+id+': свет не посчитан или не совпал с геометрией');
+  if(o.log?.length)console.info('место '+id+': '+o.log.join('; '));OD[zone]=1;await tick();await R.vnesti(o.m,zone);o.m=null;const a=await li,b=await lj;await R.tiho();if(!await R.light(a,b,zone))console.warn('место '+id+': свет не посчитан или не совпал с геометрией');
   R.rmOf??=(p,z)=>{if(!at(p[0]))return;const w=W[z.slice(2)];if(!w?.zone)return;return roomOf(w,p[0]-MX,p[2],p[1]-1.2)?.id};
   for(const r of w.rooms)r.seeS=new Set(r.see);w.vis=new Set(w.rooms.filter(r=>r.win).flatMap(r=>r.see));w.pics=o.def.pics?(await mod(id,'pics')).default:null;/* на телефоне картинки места уже запечены в лист */if(w.pics&&R.strip)w.strip=await R.strip(id,w.pics);for(const k in w.strip?{}:w.pics??{}){const q=w.pics[k];if(q.src&&!q.im)q.im=await load(base(id)+q.src,'blob').then(b=>bitmap(b)).catch(()=>null)}
   await tick();const p=(await pl)?.default;if(p)safe(w,p,api(w));flush(w);if(o.def.voices)voice(w);W[id]=w;return w}
@@ -51,16 +53,16 @@ export function mesta(D){const {G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp}=D,L
  // ── приехать ──
  function travel(id,now){const g=GO[id];ui.close();G.sit=null;const go=w=>{const s=w.def.start[g.i]??w.def.start[0],jump=()=>{D.leave();const old=here();if(old&&old!==w)leave(old);const p=G.p;cur=w;w.used=performance.now();G.zone=w.zone;G.inside=false;G.lf=null;G.cr=null;G.snap=2;G.ey=undefined;Object.assign(p,{x:MX+s.at[0],z:s.at[1],yaw:rad(s.yaw??0),pit:s.pit??0,vx:0,vz:0});p.y=w.nav.floor(s.at[0],s.at[1],s.y??0,1.5)??s.y??0;D.R().use2(w.zone);draw(w);D.R().own=w.own;D.unstick(p);p.y=w.nav.floor(p.x-MX,p.z,p.y,1.5)??p.y;G.mi=roomOf(w,p.x-MX,p.z,p.y);if(G.mi?.in===false)G.mi=null;D.after();shed();for(const f of w.on.enter??[])safe(w,f,s.id);const t=s.t??[w.def.n,w.def.s];setTimeout(()=>{if(here()!==w)return;ui.toast(t[0],t[1]??'',true);setTimeout(()=>here()===w&&stamp(w.id),5600)},now?640:260)};now?jump():ui.fade(jump)};
   const w=W[g.id];if(w?.zone){go(w);return}const p=LIST.find(q=>q.id===g.id);ui.wait(1,p?.n??'Едем','Собираем дома по карте');return get(g.id).then(w=>{ui.wait(0);go(w)}).catch(e=>{console.error(e);ui.wait(0);ui.toast('Не доехали','Место не собралось. Проверьте интернет и попробуйте ещё раз');if(now)D.travel('mayak',1);return false})}
- function leave(w){for(const f of w.on.leave??[])safe(w,f);for(const s of w.snds)s.stop();w.T.length=0;G.mi=null;ui.verse(null)}
+ function leave(w){w.vs?.stop();for(const f of w.on.leave??[])safe(w,f);for(const s of w.snds)s.stop();w.T.length=0;G.mi=null;ui.verse(null)}
  // уезжаем отсюда в другое место игры
- function out(){cur?.vs?.stop();leave(cur);cur=null;D.R().own=null}
+ function out(){leave(cur);cur=null;D.R().own=null}
  // поставить гостя в точку: для снимков и проверки
  const stand=(x,z,y=0)=>{const w=here(),p=G.p;p.x=MX+x;p.z=z;p.y=w.nav.floor(x,z,y,2)??y;D.unstick(p);p.vx=p.vz=0;G.mi=roomOf(w,p.x-MX,p.z,p.y);G.ey=undefined;G.snap=2;return[p.x-MX,p.z,p.y]};
 
  // ── разговоры: реплика, ответы на выбор, продолжение любой длины ──
  // узел: 'строка' | ['строка',[['ответ гостя',узел,что сделать],…]] | функция, которая возвращает узел
  const node=q=>{while(typeof q==='function')q=q();return q==null?null:Array.isArray(q)?{s:q[0],a:q[1]??[]}:typeof q==='string'?{s:q,a:[]}:q};
- function talk(w,n,q,auto,o={}){q=safe(w,node,q);D.endTalk();if(!q)return;const d=q.s?D.speak(n,q.clip??w.vo?.[q.s]??null,q.s):0;if(!n&&q.s)ui.line(o.title??'',q.s);const a=q.a??[];if(!a.length){if(n){n.fc=G.t+d+3;if(n.walk)n.stay=G.t+d+1.2}return}if(n?.walk)n.stay=1;
+ function talk(w,n,q,auto,o={}){q=safe(w,node,q);D.endTalk();if(!q)return;w.vs?.stop();const d=q.s?D.speak(n,q.clip??w.vo?.[q.s]??null,q.s):0;if(!n&&q.s)ui.line(o.title??'',q.s,d);const a=q.a??[];if(!a.length){if(n){n.fc=G.t+d+3;if(n.walk)n.stay=G.t+d+1.2}return}if(n?.walk)n.stay=1;
   G.tk={n,x:o.x,z:o.z,title:o.title,st:0,till:G.t+d+(auto?9:28),w,a:a.map(r=>[typeof r[0]==='function'?r[0]():r[0],()=>{const k=G.tk;r[2]&&safe(w,r[2],n);if(G.tk!==k)return;if(r[1]==null){D.endTalk();if(n)n.fc=G.t+2.5;return}k.st=1;k.at=1e9;k.nx=G.t+.7;k.next=r[1];k.o=o;ui.replies(null)}])};ui.replies(G.tk.a.map(r=>r[0]),n?.n0||undefined)}
  // разговор с человеком места; false — пусть говорит обычными фразами прохожих
  function chat(n,auto){const w=W[n.zone?.slice(2)];if(!w?.zone)return false;if(G.tk&&G.tk.n===n&&G.tk.st<2)return true;const L=n.mt;if(!L){if(!n.mr)return false;D.endTalk();n.fc=G.t+3;n.nod=G.t;return true}n.mk=(n.mk??-1)+1;if(n.once&&n.mk>=L.length){n.nod=G.t;n.fc=G.t+3;return true}talk(w,n,L[n.mk%L.length],auto);return true}
@@ -79,7 +81,17 @@ export function mesta(D){const {G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp}=D,L
    seat(x,z,y,dir){w.seats.push({x,z,y,dir})},pin(n,a,y=3,r=40,o={}){const q={n,c:o.c??'yard',z0:w.zone,x:MX+a[0],z:a[1],y,R:r};w.pins.push(q);PN.push(q);return q},
    talk:(n,q)=>talk(w,n,q),ask(title,q,a){const p=G.p;talk(w,null,q,0,{title,x:a?MX+a[0]:p.x,z:a?a[1]:p.z})},say:(n,t,d=5)=>w.vo?.[t]?D.speak(n,w.vo[t],t):D.say(n,t,d),line:(t,x)=>ui.line(t,x),toast:(a,b,big)=>ui.toast(a,b??'',big),
    // чтение вслух: q — {a:'Автор',t:'Название',y:1930,l:['строка\nстрока','…']}; куски звучат по очереди голосом человека и идут титрами. o.end — когда дочитал, o.stop — когда прервали
-   verse(n,q,o={}){w.vs?.stop();D.endTalk();const L={a:q.a,t:q.t,y:q.y,l:q.l.map(s=>[s])};let i=-1;const s=w.vs={n,on:1,stop(e){if(!s.on)return;s.on=0;n.rd=0;n.spT=0;if(!e)snd.hush?.();ui.verse(null);const f=e?o.end:o.stop;f&&safe(w,f)}},go=()=>{if(!s.on)return;if(++i>=L.l.length){s.stop(1);return}ui.verse(L,i);const t=L.l[i][0],d=snd.speak?.(w.vo?.[t],n)?.d??max(1.9,t.length*.075);n.spT=G.t+d;w.T.push([G.t+d+(o.gap??.35),go])};n.rd=1;ui.verse(L,null);w.T.push([G.t+(o.wait??1.4),go]);return s},
+   verse(n,q,o={}){
+    w.vs?.stop();D.endTalk();const L={a:q.a,t:q.t,y:q.y,l:q.l.map(s=>[s])};let i=-1;
+    const s=w.vs={n,on:1,stop(e){if(!s.on)return;s.on=0;n.rd=0;n.spT=0;if(!e&&snd.sp?.n===n)snd.hush();ui.verse(null);const f=e?o.end:o.stop;f&&safe(w,f)}};
+    const active=()=>{if(s.on&&(G.tk||!G.play||here()!==w))s.stop();return s.on};
+    const go=()=>{if(!active())return;if(++i>=L.l.length){s.stop(1);return}ui.verse(L,i);const t=L.l[i][0],d=snd.speak?.(w.vo?.[t],n)?.d??max(1.9,t.length*.075);n.spT=G.t+d;w.T.push([G.t+d+(o.gap??.35),go])};
+    const begin=()=>{if(!active())return;n.rd=1;ui.verse(L,null);w.T.push([G.t+(o.wait??1.4),go])};
+    if(o.delay)w.T.push([G.t+o.delay,begin]);else begin();
+    return s
+   },
+   piano(note,answer){D.endTalk();w.vs?.stop();pianoKeys(ui,i=>safe(w,note,i),()=>safe(w,answer))},
+   photo(){if(G.anim)return;G.take('cam',1);G.sip()},
    sheet:(t,x,b=[['Закрыть']],who)=>ui.talk(t,x,b.map(q=>[q[0],()=>{ui.close(true);q[1]&&safe(w,q[1])}]),who),
    stamp(k,n){const id=w.id+(k?'.'+k:'');if(!STAMPS.some(s=>s[0]===id))STAMPS.push([id,n??w.def.n]);stamp(id)},
    go:id=>D.travel(id),give:(k,n,a=0,left=4)=>{D.give({k,n,a});G.hand.left=left;G.hand.full=left;ui.hand()},drop:()=>D.drop(),take:k=>D.take(k,1),pay:p=>D.pay(p),purse:d=>D.purse(d),act:(k='hold',d=2)=>{G.anim={k,t:0,d}},look(a,y){const p=G.p;p.yaw=atan2(MX+a[0]-p.x,-(a[1]-p.z));if(y!==undefined)p.pit=atan2(y-p.y-1.64,hypot(MX+a[0]-p.x,a[1]-p.z))},
@@ -108,7 +120,7 @@ export function mesta(D){const {G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp}=D,L
   for(let i=0;i<w.T.length;i++)if(G.t>=w.T[i][0]){const f=w.T.splice(i--,1)[0][1];safe(w,f)}
   for(let i=0;i<w.fr.length;i++)try{w.fr[i](dt,G.t)}catch(e){err(w,e);w.fr.splice(i--,1)}
   for(const q of w.props){if(!q.on||mi&&!(q.mr?mi.seeS.has(q.mr):mi.out)||!mi&&q.mr&&!w.vis.has(q.mr)||hypot(q.x-X,q.z-p.z)>(q.far??60))continue;if(!q.amb||q.ax!==q.x||q.az!==q.z){q.amb=D.R().ambient([MX+q.x,q.y+.5,q.z],w.zone,q.amb??{});q.ax=q.x;q.az=q.z}const m=m4(MX+q.x,q.y,q.z,ry(q.dir),q.rx,q.rz);if(q.s!==1)for(let i=0;i<11;i++)m[i]*=q.s;G.props.push({k:q.k,m,amb:q.amb,zone:w.zone})}
-  if(w.vs?.on){G.hail=max(G.hail,2);G.alm=max(G.alm,2);if(G.tk||hypot(w.vs.n.x-p.x,w.vs.n.z-p.z)>12)w.vs.stop()}
+  if(w.vs?.on){G.hail=max(G.hail,2);G.alm=max(G.alm,2);if(!G.play||G.tk||hypot(w.vs.n.x-p.x,w.vs.n.z-p.z)>12)w.vs.stop()}
   for(const s of w.snds)if(s.g&&s.on){const d=s.x===null?0:hypot(s.x-p.x,s.z-p.z);s.g.gain.setTargetAtTime(s.v/(1+(d/s.r)**2),snd.ctx.currentTime,.15)}}
  // дым вокруг призрака идёт от его же костей: [x,y,z,размер,0,0,густота,зерно]
  const FUME=[[4,4,.09,22,1],[3,4,.05,5,1],[1,2,.13,14,1],[2,3,.13,14,1],[0,1,.13,10,1],[5,6,.055,8,1],[6,7,.045,8,1],[8,9,.055,8,1],[9,10,.045,8,1],[11,12,.08,8,.7],[12,13,.055,7,.5],[14,15,.08,8,.7],[15,16,.055,7,.5]],fr=x=>x-Math.floor(x);

@@ -14,12 +14,19 @@ G = R + '/game/'
 A, T = G + 'assets/', G + 'assets/t/'
 what = sys.argv[1:] or ['свет', 'люди', 'лица', 'стены', 'небо']
 LIST = T + 'svet.json'
+# Без свежей геометрии оставляем обычную сборку по исходникам.
+packed = ('свет' in what or 'проверка' in what) and subprocess.run(
+    ['node', R + '/tools/pack_geo.mjs', 'проверка'], stdout=subprocess.DEVNULL
+).returncode == 0
 
 
 def rows(w, p):  # строки снимка, нужные части города; места и Фонтанку берём целиком
     if not p:
         return None
-    return json.loads(subprocess.run(['node', R + '/tools/tel_rows.mjs', w, p], capture_output=True, text=True, check=True).stdout)
+    args = ['node', R + '/tools/tel_rows.mjs', w, p]
+    if packed and os.path.isfile(T + 'geo_' + w + p + '.bin'):
+        args.append('--packed')
+    return json.loads(subprocess.run(args, capture_output=True, text=True, check=True).stdout)
 
 
 def mark(src, r):
@@ -70,7 +77,7 @@ L = [('svet_' + w + p, A + f + '.webp', w, p) for w, p, f in (('m', 's', 'light'
 L += [('svet_' + d, f'{G}places/{d}/light.webp', d, '') for d in sorted(os.listdir(G + 'places')) if os.path.exists(f'{G}places/{d}/light.webp')]
 F = [('lyudi', A + 'folk.webp')]
 was = json.load(open(LIST)) if os.path.exists(LIST) else {}
-with ThreadPoolExecutor(4) as X:
+with ThreadPoolExecutor(max(1, min(4, int(os.environ.get('GEO_JOBS', '4'))))) as X:
     if 'проверка' in what:
         now = dict(X.map(lambda j: (j[0], mark(j[1], rows(j[2], j[3]))), L)) | {n: mark(s, None) for n, s in F}
         bad = [n for n in now if was.get(n) != now[n] or not os.path.exists(T + n + '.bin')]

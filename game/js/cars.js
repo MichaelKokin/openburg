@@ -243,7 +243,7 @@ function sedan(){const S=SED,{b:B}=cols(S),f=[3,7,4,6],g=[0,2,4,6],i=[0,2,1,2],w
  plate(k,2.206,.475,1,.05);plate(k,-2.158,.845,-1,-.05);mirror(k,.70,1.035,.925);cabin(b,{shelf:1.0});tail(k,-2.168,.405,.60,[-2.10,.215,-.45]);trim(b,{ant:[-.72,1.43,.30],hd:[[.05,.815],[-.86,.845]]});extras(b);mould(b,.50);taxiKit(b,[.80,.40,.0,-.42,-.74],-.10,1.468);return k}
 function hatch(){const S=HAT,{b:B}=cols(S),f=[3,7,4,6],g=[0,2,4,5],i=[0,3,1,3],r=[B-1,B+3,4,7];S.holes=[f,g,i,r];skew(S,[[.60,[0,-.02,-.02,-.02,-.05,-.03,.04,.03]],[.47,[0,.02,.04,0,0,0,0,0]]]);
  const b=body(S),k=b.k;lampF(b,f);lampR(b,r,4,(i,j)=>j===2);grille(b,g,{n:0,chr:1});grille(b,i,{n:3,t:.08});
- plate(k,2.106,.47,1,.05);plate(k,-2.042,.80,-1,-.12);mirror(k,.63,1.05,.915);cabin(b,{x:-.06,shelf:1.02,rx:-.90});tail(k,-2.05,.42,.62,[-1.98,.225,-.45]);trim(b,{ant:[-.95,1.47,.28],hd:[[.09,.835],[-.86,.87]],sp:[.15,.05]});rwip(b,15.7);extras(b);mould(b,.505);racks(b,[6,9]);return k}
+ plate(k,2.106,.47,1,.05);plate(k,-2.042,.80,-1,-.12);mirror(k,.63,1.05,.915);cabin(b,{x:-.06,shelf:1.02,rx:-.90});tail(k,-2.05,.42,.62,[-1.98,.225,-.45]);trim(b,{ant:[-.95,1.47,.28],hd:[[.09,.835],[-.86,.87]],sp:[.15,.05]});rwip(b,15.7);extras(b);mould(b,.505);racks(b,[6,9]);k.part('fog');fog(b,[4,6,1,2]);return k}
 function suv(){const S=SUV,{b:B}=cols(S),f=[3,7,4,6],g=[0,3,4,6],i=[0,3,1,2],w=[4,6,2,3],r=[B,B+3,4,7];S.holes=[f,g,i,r];skew(S,[[.60,[0,.02,.02,-.02,-.09,-.06,-.02,0]]]);
  const b=body(S),k=b.k;lampF(b,f);lampR(b,r,5,(i,j)=>j===2);grille(b,g,{n:3,t:.11,bm:M.CHROME,bc:0x8d9296});grille(b,i,{n:1,t:.12});fog(b,w);
  plate(k,2.142,.57,1,0);plate(k,-2.128,.88,-1,-.1);mirror(k,.60,1.165,.945,{w:.10,h:.072});cabin(b,{x:-.10,hy:.13,shelf:1.10,rx:-.95});tail(k,-2.12,.50,.66,[-2.04,.30,-.45]);trim(b,{ant:[-1.35,1.59,.22],hd:[[.07,.92],[-.90,.95]],hc:-1,sp:[.10,.03],rail:[5,11]});rwip(b,15.7);extras(b);return k}
@@ -274,8 +274,17 @@ function wheel(t){const k=new Kit(),z=[0,0,1];
   const n=[5,5,5,9][t],q=t===1?[[-1,-.012],[-.66,0],[0,-.022],[.66,0],[1,-.012]]:t===3?[[-1,-.012],[0,0],[1,-.012]]:[[-1,-.012],[-.7,0],[.7,0],[1,-.012]],W=[[.034,.030],[.036,.050],[.030,.046],[.014,.018]][t];
   for(let i=0;i<n;i++){const a=i/n*2*PI+PI/2,p=(r,e,h)=>[cos(a)*r-sin(a)*e,sin(a)*r+cos(a)*e,h],L=[[.045,w-.030,W[0]],[.128,w-.017,(W[0]+W[1])/2],[rr-.012,w-.012,W[1]]];k.grid(q.map(([e,d])=>L.map(([r,h,v])=>p(r,e*v,h+d))),{...mt,g:'s'+i,r:[0,0,-.3]})}
   k.turn([0,0,0],z,[[.055,w-.042],[.048,w-.025],[0,w-.019]],8,{...mt,g:'h',r:[0,0,-.3]})}
- else if(t===7){// колесо в движении: спицы смазаны в сплошной круг
-  const w=.0975,rr=.205,mt={m:M.METAL,one:1};tyre(k,R0,w,rr);k.turn([0,0,0],z,[[rr,w-.004],[rr-.017,w-.010]],20,{...mt,c:0xa7acb0});k.turn([0,0,0],z,[[rr-.017,w-.010],[.10,w-.030],[.055,w-.026]],14,{...mt,c:0x55585b});k.turn([0,0,0],z,[[.055,w-.026],[0,w-.016]],8,{...mt,c:0x9a9ea2})}
+ else if(t===7){
+  // Матовый литой диск на ходу. Пять широких спиц с ребром, в глубине тёмный тормозной диск.
+  // Профиль шины оставлен круглым, мелкие грани перенесены со ступицы на спицы.
+  const w=.0975,rr=.213,mt={m:M.METAL,one:1};tyre(k,R0,w,rr);
+  k.turn([0,0,0],z,[[rr,w-.004],[.194,w-.012]],20,{...mt,c:0xc3c6c8});
+  k.turn([0,0,0],z,[[.208,w-.016],[0,w-.06]],10,{...mt,c:0x393b40});
+  for(let i=0;i<5;i++){
+   const a=i*2*PI/5,p=(r,x,h)=>[cos(a)*r-sin(a)*x,sin(a)*r+cos(a)*x,w+h];
+   k.grid([-1,0,1].map(e=>[p(.037,e*.023,-.022-.012*abs(e)),p(.195,e*.036+.009,-.006-.010*abs(e))]),{...mt,c:0xa5a9ae,r:[0,0,-.3]})
+  }
+  k.turn([0,0,0],z,[[.053,w-.022],[0,w-.012]],8,{...mt,c:0xbfc2c3})}
  else{const R=R0,w=.0975,rr=.2,mt={m:M.METAL,one:1},hole=(n,r0,r1,a0,h,c)=>{for(let i=0;i<n;i++){const a=i/n*2*PI,p=(r,d)=>[cos(a+d)*r,sin(a+d)*r,h];k.grid([[p(r0,-a0*1.1),p(r0,a0*1.1)],[p(r1,-a0),p(r1,a0)]],{m:M.SMOOTH,c,one:1,r:[0,0,-1]})}};tyre(k,R,w,rr);
   if(t===4){k.turn([0,0,0],z,[[rr,w-.004],[rr-.022,w+.004],[.065,w-.004],[0,w+.006]],16,{...mt,c:0xa9aeb2});hole(9,.105,.165,.13,w+.0045,0x1a1b1d)}
   else if(t===5){k.turn([0,0,0],z,[[rr,w-.004],[rr-.022,w-.008],[rr-.034,w-.045],[.125,w-.034],[.06,w-.046],[.035,w-.028],[0,w-.026]],14,{...mt,c:0x7d8183});hole(8,.13,.158,.11,w-.032,0x0c0c0d)}
@@ -287,19 +296,44 @@ const AT={sedan:[1.35,-1.22,.31,.742],hatch:[1.27,-1.27,.31,.732],suv:[1.30,-1.3
 const OLD=[0xe6e4dc,0xc9bf9f,0x6b1f1f,0x2c4a63,0x7d8b78,0x9c4a2a,0xe6e4dc],WORK=[0xe9e9e6,0xe9e9e6,0x27506f,0xe4e3dd,0xe9e9e6,0x8d9296],SKIN=[0xc99b7d,0xb98668,0xd6ab8e],COAT=[0x23262b,0x3b4450,0x5a2b28,0x4c4a40],HAIR=[0x2a2019,0x14110f,0x6e675f],PIC=['shash','taxi','taxn','lampS','lampH','lampU','lampV','farA','farR','tuman'];
 // случайность от места: своя, чтобы число вызовов R() и расстановка на улице не менялись
 const hs=(x,z,i)=>{const v=sin(x*12.9898+z*78.233+i*37.719)*43758.5453;return v-Math.floor(v)},NP=8;
-// kind: 0 седан (каждый шестой — «шестёрка»), 1 хэтчбек, 2 кроссовер (вдоль улиц изредка фургон), 3 такси, 4 кроссовер, 5 «шестёрка», 6 фургон, 7 просто седан. o.run — едет: фары, водитель, смазанные диски
+// kind: 0 седан (каждый шестой — «шестёрка»), 1 хэтчбек, 2 кроссовер (вдоль улиц изредка фургон), 3 такси, 4 кроссовер, 5 «шестёрка», 6 фургон, 7 просто седан. o.run — едет: фары, водитель, литые диски
 export function car(m,R,x,z,dir,c,kind=0,o={}){const np=R()*NP|0;R();const h=i=>hs(x+(o.seed??0)*7.3,z,i),pick=(a,i)=>a[h(i)*a.length|0],taxi=kind===3||c===0xf2b705,par=abs(sin(dir))<1e-4;
  const t=kind===5?'vaz':kind===6?'van':kind===4?'suv':taxi||kind===7?'sedan':kind===1?'hatch':kind===2?(par&&h(1)<.12?'van':h(1)>.68?'sedan':'suv'):h(1)<.17?'vaz':'sedan',W=o.run?7:pick(DSK[t],2);
  car.q=[t,dir];const v3=c=>typeof c==='number'?hex(c):c,lv=taxi?(o.run||h(3)<.45?0:h(3)<.75?1:2):-1;let p1=v3(c),p2=p1,p3=p1,p4;if(t==='vaz')p1=p2=v3(pick(OLD,4));if(t==='van')p1=p2=v3(pick(WORK,4));if(lv>0){p1=v3(0xe9e9e4);p2=v3(lv===1?0x1f8a3c:0xb3201c);p3=v3(lv===1?0xf2c21a:0xb3201c);if(lv===2)p4=p1}else if(lv===0)p1=p2=v3(0xf2b705);
  const tint=h(5)<.35&&!taxi&&t!=='vaz',bz=h(6)<.55?0x2c2f32:0x70767a,cheap=!taxi&&(t==='hatch'||t==='sedan')&&h(16)<.3,rust=t==='vaz'?.35+.6*h(7):t==='van'?.2+.5*h(7):0,pl=A['plate'+np].r,w1=[1,1,1],ru=[.20,.085,.035];
  // краски: корпус, крыша, полоса, заднее стекло, нутро фары, номер, —, лицо, куртка, волосы, ручки с зеркалами, капот с багажником
  const pr=[p1,p2,p3,v3(tint?0x2a3033:0xc6d3cf),v3(bz),w1,w1,v3(pick(SKIN,8)),v3(pick(COAT,9)),v3(pick(HAIR,10)),cheap?v3(0x17181a):p1,p4??p2];
+ // Только движущийся хэтчбек. Чуть шире колея и плечо кузова, компактнее верх салона.
+ // Не меняем общую выкройку припаркованных машин с рассчитанным светом.
+ const sport=o.run&&t==='hatch';
  const put=(P,f)=>{const b=m.n;for(const v of P.v){let k,a=v.a,[s,w]=v.uv,r;if(v.c<=-20){r=A[v.c===-27&&bz<0x303030?'farB':PIC[-20-v.c]].r;k=v.c===-20||v.c===-22?p1:w1}else if(v.c<0){k=pr[-1-v.c];if(v.c===-6)r=pl;else if(v.c===-4)a=tint?.86:.45}else k=v3(v.c);if(o.run&&v.m===M.GLASS)a=max(a,v.p[0]>.9?.6:.76);
    if(r){s=lerp(r[0],r[2],s);w=lerp(r[1],r[3],w)}else if(rust&&v.m===M.CAR&&v.c<0&&v.p[1]<.62){const q=rust*cl((.60-v.p[1])/.42)*cl(hs(Math.round(v.p[0]*9),v.p[2]>0?1:2,x+z)*2.4-.9);if(q>.02)k=mid(k,ru,q)}
-   m.set(v.m,k,a);f?f(v,s,w):m.v(v.p[0],v.p[1],v.p[2],v.n[0],v.n[1],v.n[2],s,w)}
+   if(sport&&!f){
+    const [X,Y,Z]=v.p,[nx,ny,nz]=v.n,side=abs(Z),roof=cl((Y-.96)/.5);
+    let mat=v.m;
+    // В глубине салона свет слабее, чем на открытом воздухе.
+    if(P===B.drv)k=k.map(c=>c*.65);
+    // Сатиновая окантовка остекления, затемнённый задний ряд, прозрачные линзы и разные секции фар.
+    if(mat===M.LEATHER&&v.c===0x0a0b0c&&side>.5){mat=M.METAL;k=0xa5adb2}
+    if(mat===M.GLASS&&v.c!==0x101214){
+     if(X>1.5)a=.45;
+     else if(X<-.06){k=0x233440;a=.86}
+     else{k=0x647c83;a=.65}
+    }
+    if(mat===M.EMIT&&X>1){k=side>.70?0xffdca0:0xfff4de;a=side>.70?.41:.78}
+    if(mat===M.CAR&&v.c<0&&side>.54){
+     const edge=cl(1-abs(Y-(.845-.045*X))/.13),gain=.91+.26*edge;
+     k=k.map(c=>min(1,c*gain))
+    }
+    const wide=1.045-.055*roof;
+    m.set(mat,k,a);m.v(X,Y-.032*roof,Z*wide,nx,roof>0&&roof<1?(ny+.11*Z*nz/wide)/.936:ny,nz/wide,s,w)
+   }else{m.set(v.m,k,a);f?f(v,s,w):m.v(v.p[0],v.p[1],v.p[2],v.n[0],v.n[1],v.n[2],s,w)}}
   for(let i=0;i<P.i.length;i+=3)m.tri(b+P.i[i],b+P.i[i+1],b+P.i[i+2]);if(P.gi.length){m.glass=true;for(let i=0;i<P.gi.length;i+=3)m.tri(b+P.gi[i],b+P.gi[i+1],b+P.gi[i+2]);m.glass=false}};
  // необязательные мелочи — пока стоящая машина укладывается в 3500 вершин
- m.push().T(x,0,z).RY(dir);const B=make(t),wh=make(''+W).body;let N=4*wh.v.length;const on=n=>{put(B[n]);N+=B[n].v.length},opt=(n,p)=>{if(B[n]&&p&&N+B[n].v.length<=3500)on(n)};on('body');if(o.run){on('lit');on('drv')}if(taxi){on('sign');on(lv===1?'num':'chk');if(lv>0)on('band')}opt('rail',h(11)<.75);opt('mold',cheap||t==='hatch'&&h(17)<.3);opt('vis',h(12)<.4);opt('bars',h(18)<.14);opt('flap',!taxi&&h(13)<.45);
- const[xf,xr,wy,wz]=AT[t],sc=wy/R0,st=o.run?0:(h(14)<.4?(h(15)-.5)*.42:0);[[xf,1],[xf,-1],[xr,1],[xr,-1]].forEach(([X,e],i)=>{const a=h(20+i)*6.283,ca=cos(a),sa=sin(a),y=(e>0?0:PI)+(i<2?st:0),cy=cos(y),sy=sin(y),f=(q,d)=>{const X1=(q[0]*ca-q[1]*sa)*d,Y1=(q[0]*sa+q[1]*ca)*d,Z1=q[2]*d;return[X1*cy+Z1*sy,Y1,-X1*sy+Z1*cy]};put(wh,(v,s,w)=>{const p=f(v.p,sc),n=f(v.n,1);m.v(p[0]+X,p[1]+wy,p[2]+wz*e,n[0],n[1],n[2],s,w)})});m.pop()}
+ m.push().T(x,0,z).RY(dir);const B=make(t),wh=make(''+W).body;let N=4*wh.v.length;const on=n=>{put(B[n]);N+=B[n].v.length},opt=(n,p)=>{if(B[n]&&p&&N+B[n].v.length<=3500)on(n)};on('body');if(o.run){on('lit');on('drv');if(sport)on('fog')}if(taxi){on('sign');on(lv===1?'num':'chk');if(lv>0)on('band')}opt('rail',h(11)<.75);opt('mold',cheap||t==='hatch'&&h(17)<.3);opt('vis',h(12)<.4);opt('bars',h(18)<.14);opt('flap',!taxi&&h(13)<.45);
+ const[xf,xr,wy,wz]=AT[t],sc=wy/R0,st=o.run?0:(h(14)<.4?(h(15)-.5)*.42:0);[[xf,1],[xf,-1],[xr,1],[xr,-1]].forEach(([X,e],i)=>{const a=h(20+i)*6.283,ca=cos(a),sa=sin(a),y=(e>0?0:PI)+(i<2?st:0),cy=cos(y),sy=sin(y),f=(q,d)=>{const X1=(q[0]*ca-q[1]*sa)*d,Y1=(q[0]*sa+q[1]*ca)*d,Z1=q[2]*d;return[X1*cy+Z1*sy,Y1,-X1*sy+Z1*cy]};put(wh,(v,s,w)=>{const p=f(v.p,sc),n=f(v.n,1);
+  // У металла диска UV свободны. Передаём ось и радиус в миллиметрах для качения в WV.
+  if(o.run&&v.m===M.METAL){s=X;w=-Math.round(wy*1000)}
+  m.v(p[0]+X,p[1]+wy,p[2]+wz*e*(sport?1.045:1),n[0],n[1],n[2],s,w)})});m.pop()}
 // для просмотра формы вне игры
 export {make,AT};

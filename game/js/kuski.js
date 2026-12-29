@@ -7,7 +7,7 @@ const {min,max,hypot}=Math;
 export const VB=28;
 const CUT=new Uint8Array(128);for(const k of[22,39,40,41,90,92,97])CUT[k]=1;// вырезные материалы: их рисует программа 3 из shaders.js
 const gcd=(a,b)=>b?gcd(b,a%b):a;
-const all22=(m,a,b)=>{for(let i=a;i<b;i+=3){const k=m.nrm[m.idx[i]*4+3];if(CUT[k]&&k!==22)return false}return true};
+const all22=(m,a,b)=>{for(let i=a;i<b;i+=3){const k=m.nrm[m.idx[i]*4+3];if(CUT[k]&&(k!==22||m.uv[m.idx[i]*2+1]>6))return false}return true};// цветники (uv дальше 6) не прореживаем: это сплошной ковёр, а не карточки, и сквозь дыры видно, что под ним
 export function pack(m,k,B=0){const {v0,v1,i0,i1,g0,g1,...o}=k,n=v1-v0,vb=new ArrayBuffer(n*VB),D=new Uint32Array(vb),P=new Uint32Array(m.pos.buffer),N=new Uint32Array(m.nrm.buffer),U=new Uint32Array(m.uv.buffer),C=new Uint32Array(m.col.buffer);
  for(let i=0,j=0,s=v0;i<n;i++,s++){D[j++]=P[s*3];D[j++]=P[s*3+1];D[j++]=P[s*3+2];D[j++]=N[s];D[j++]=U[s*2];D[j++]=U[s*2+1];D[j++]=C[s]}
  let io=0;const a0=i1-i0,g=g1-g0,I=new(n<65535?Uint16Array:Uint32Array)(a0+g+6);let j=0;

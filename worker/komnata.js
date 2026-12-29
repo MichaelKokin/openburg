@@ -5,18 +5,21 @@ import {DurableObject} from 'cloudflare:workers';import {gost,hex,svoj} from './
 const KOMNAT=12,MEST=20,ODNOMU=5,DLINA=700;   // комнат, мест в комнате, вкладок с одного адреса, знаков в сообщении
 const V_SEKUNDU=12,ZAPAS=40,TISHINA=150e3;    // сообщений в секунду, запас на рывок, сколько ждать молчащего
 
-// первая комната, где есть место: так люди собираются вместе, а не по одному
+// первая комната, где есть место: так люди собираются вместе, а не по одному. Полную помним полминуты: при наплыве не спрашиваем заново все двенадцать
+const polna=[];
 export async function vojti(q,env){
  if(q.headers.get('upgrade')!=='websocket')return new Response('Сюда ходят через игру.',{status:426});
  if(!svoj(q))return new Response(null,{status:403});
- for(let i=1;i<=KOMNAT;i++){const r=await env.KOMNATA.get(env.KOMNATA.idFromName('k'+i)).fetch(q);if(r.status!==503)return r}
+ for(let i=1;i<=KOMNAT;i++){if(polna[i]>Date.now())continue;const r=await env.KOMNATA.get(env.KOMNATA.idFromName('k'+i)).fetch(q);
+  if(r.status===503)polna[i]=Date.now()+3e4;else if(r.status!==429)return r}
  return new Response(null,{status:503})}
 
 export class Komnata extends DurableObject{
  constructor(c,env){super(c,env);this.S=new Map();c.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping','pong'))}
  async fetch(q){
   const k=await gost(q,this.ctx.id),L=this.live();
-  if(L.length>=MEST||k&&L.filter(w=>w.deserializeAttachment().k===k).length>=ODNOMU)return new Response(null,{status:503});
+  if(L.length>=MEST)return new Response(null,{status:503});
+  if(k&&L.filter(w=>w.deserializeAttachment().k===k).length>=ODNOMU)return new Response(null,{status:429});
   const{0:a,1:b}=new WebSocketPair(),kto=hex(crypto.getRandomValues(new Uint8Array(6)));
   this.ctx.acceptWebSocket(b);b.serializeAttachment({kto,k,at:Date.now(),d:null});
   b.send(JSON.stringify({vse:L.map(w=>w.deserializeAttachment()).filter(x=>x.d).map(x=>[x.kto,x.d])}));

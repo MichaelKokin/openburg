@@ -123,14 +123,14 @@ export const props={};
 
 // ─────────────── люди и разговоры ───────────────
 const SHAPKI=['ny:kolp0','ny:ushanka','ny:kolp1','ny:kolp2','ny:snegshapka','ny:roga'];
-const TOST=['С наступающим!','С Новым годом!','Ну, за город!','Чтобы все доехали!','Осталось пять минут!','И вас туда же!'];
+const TOST=['Ну, за город!','Чтобы все доехали!','За тех, кто ещё в пути!','С Новым годом!'];
 const RAZ={
- ogon:[['Загадывайте скорее. Огонь догорит, и придётся исполнять самому.',[['Чтобы все вернулись','Это и ему каждый год загадывают. Молчит, но ни разу не отказал.'],['Чтобы снег не растаял','В Петербурге? Просите сразу двух солнц.'],['Я в это не верю','Я тоже. Но ведь горит.']]]],
- kot:[['Кота не видели? Ушёл за шампанским.',[['Кот?','Он. Я говорю: только брют не бери. Обиделся.'],['Сидит у ёлки','Значит, взял. Видите, какой довольный.']]],'Гости в полночь, а я в тапках. Зато дома.'],
+ ogon:[['Загадывайте скорее. Огонь догорит, и исполнять желание придётся вам.',[['Чтобы все вернулись','Маяковскому это каждый год загадывают. Молчит, но ни разу не отказал.'],['Чтобы снег не растаял','В Петербурге? Проще два солнца попросить.'],['Я в это не верю','Я тоже. Но ведь горит.']]]],
+ kot:[['Кота не видели? Ушёл за шампанским.',[['Кот?','Он. Я говорю: «Только брют не бери». Обиделся.'],['Сидит у ёлки','Значит, взял. Видите, какой довольный.']]],'Гости придут в полночь, а я во дворе в тапках. Зато почти дома.'],
  vynesli:[['Тридцать первое, а ёлку уже вынесли. Кто-то встретил раньше всех.',[['Может, поссорились?','Помирятся, понесут обратно. Я подожду, помогу.'],['Заберите себе','У меня прошлогодняя стоит. Познакомить их, что ли.']]]],
  knigi:[['Всем купила книги. Себе четыре, остальным по открытке.',[['Правильно','Вот и продавец так посмотрел. С уважением.'],['Когда же читать?','Первого. Всё равно никто не проснётся.']]]],
- dvornik:['Обходите. Мы к этой сосульке с ноября привыкли, а она к вам нет.',['Лом мой не видели? Поставил в снег, снег остался.',[['Поищите весной','Весной я грабли найду. С прошлой осени.']]]]};
-export function play(N){const Z=[];let gr=0;
+ dvornik:['Обходите. Мы к этой сосульке с ноября привыкли, а она к вам ещё нет.',['Лом мой не видели? Поставил в снег, снег остался.',[['Поищите весной','Весной я найду грабли. Они там с осени.']]]]};
+export function play(N){const Z=[];let gr=0;const toasts=[...TOST,'С наступающим!'];
  const u=(x,z,yaw,k,o={})=>{const n=N.add({x,z,yaw,k,zone:'street',...o});if(o.ogon)n.ogon=N.rnd()*30;Z.push(n);return n};
  return{on(){Z.length=0;const[ex,ez]=EL;
    u(ex+3.6,ez-1.9,2.5,'drink',{hold:'ny:t_beng4',ogon:1,hat:'ny:kolp0',say:RAZ.ogon});u(ex+4.3,ez-.7,-1.7,'drink',{hold:'ny:t_beng4',ogon:1,hat:'ny:snegshapka',f:1});u(ex+3.2,ez+2.6,-.6,'talk',{hat:'ny:ushanka'});u(ex+4.1,ez+3.3,-1.2,'drink',{hold:'ny:mand',f:1,hat:'ny:kolp2'});
@@ -139,8 +139,8 @@ export function play(N){const Z=[];let gr=0;
    u(LX+6.4,-9.6,-.5,'drink',{zone:'lit',hold:'ny:mand',f:1,hat:'ny:snegshapka',say:RAZ.knigi});u(LX-9.6,-9.3,.7,'drink',{zone:'lit',hold:'ny:t_beng4',ogon:1,hat:'ny:kolp0'});u(LX-10.4,-9.8,1.4,'talk',{zone:'lit',f:1,hat:'ny:kolp2'});
    let i=0;for(const n of N.G.npc)if(!n.ny&&n.out&&n.zone!=='br'&&!n.hat&&!n.vip&&!n.gh&&i++%2===0)N.hat(n,SHAPKI[(i*7>>1)%5])},
   off(){Z.length=0},
-  polnoch(){let k=0;for(const n of N.G.npc)if(n.out&&N.near(n.x,n.z,22)&&k<5){N.after(.3+k*.9,()=>N.say(n,k%2?'С Новым годом!':'Ура! С Новым годом!',3));k++}},
+  polnoch(){toasts.length=TOST.length;let k=0;for(const n of N.G.npc)if(n.out&&N.near(n.x,n.z,22)&&k<5){const i=k;N.after(.3+i*.9,()=>N.say(n,i%2?'С Новым годом!':'Ура! С Новым годом!',3));k++}},
   frame(dt){const t=N.t;for(const n of Z)if(n.ogon!==undefined&&n.zone===N.zone){const i=floor((t+n.ogon)/3.2)%14;n.hold=i<10?'ny:t_beng'+i:'ny:t_beng9';if(i<10&&n.bones&&N.near(n.x,n.z,45)){const h=N.hand(n);if(h&&isFinite(h[0])){const y=h[1]+.13,m=N.mob?5:11;N.svet(h[0],y,h[2],[1.9,1.35,.75],4);N.spr(h[0],y,h[2],.10,[3,2.4,1.5]);for(let j=0;j<m;j++){const a=Math.random()*TP,e=Math.random()*2-1,r=.03+Math.random()*.17,q=Math.sqrt(1-e*e);N.spr(h[0]+cos(a)*q*r,y+e*r-r*r*.6,h[2]+sin(a)*q*r,.008,[2.6,1.8,.8])}}}}
    // прохожие поздравляют
-   if(t>gr&&!N.G.tk){gr=t+7+Math.random()*9;const L=N.G.npc.filter(n=>n.out&&n.hat&&n.zone===N.zone&&N.near(n.x,n.z,4.2));if(L.length&&!N.inside)N.say(L[Math.random()*L.length|0],TOST[Math.random()*TOST.length|0],2.6)}},
+   if(t>gr&&!N.G.tk){gr=t+7+Math.random()*9;const L=N.G.npc.filter(n=>n.out&&n.hat&&n.zone===N.zone&&N.near(n.x,n.z,4.2));if(L.length&&!N.inside)N.say(L[Math.random()*L.length|0],toasts[Math.random()*toasts.length|0],2.6)}},
   targets(){}}}

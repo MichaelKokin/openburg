@@ -63,9 +63,9 @@ export function razvodProps(P,m){
 // голоса: f0 бойкая, f1 низкая ироничная, f2 спокойная; m0 лёгкий тенор, m1 усталый баритон, m2 театральный. Первая буква — пол
 export const RZ_TALK=[
 ['f2','Я живу на Петроградской. Вон окно, видно отсюда.',[['Свет горит','Горит. Там муж спрашивает, где я. А я вот, машу.'],['Как же вы теперь?','Как все. До пяти гуляю, потом сразу на работу.']]],
-['m0','Приехал из Перми. Думал, поднимется середина. А он с краю.',[['Обидно?','Нет, удобно. Я как раз с краю стою.'],['Серединой это Дворцовый','Вот. Значит, завтра опять не спать.']]],
+['m0','Приехал из Перми. Думал, поднимется середина. А поднимается край.',[['Обидно?','Нет, удобно. Я как раз с краю стою.'],['Середина у Дворцового','Вот. Значит, завтра опять не спать.']]],
 ['f1','Тише. Сейчас рельсы встанут.',[['И что будет?','Ничего. Рельсы в небо. Я каждый год реву.'],['Трамваю туда можно?','Можно. Но один раз.']],'warn bar up'],
-['m0','Двадцать минут снимал. Оказалось, на себя.',[['Покажете?','Тут ухо. А тут мост в очках отражается. Вот, неплохо же.'],['Переснимите','Завтра в час двадцать. У них всё по расписанию.']]],
+['m0','Двадцать минут снимал. Оказалось, себя.',[['Покажете?','Тут ухо. А тут мост в очках отражается. Вот, неплохо же.'],['Переснимите','Завтра в час двадцать. У них всё по расписанию.']]],
 ['m2','Таксист сказал: успеем.',[['И где он?','На той стороне. Звонит, говорит, красиво.'],['Можно через другой мост','Пока доедем, и его разведут. Они сговорились.']]],
 ['f0','Ради одного сухогруза весь город пополам.',[['Что он везёт?','Щебень. Наверное, на поребрики.'],['Зато красиво','Конечно. Щебень, ночь, розовое небо. Хоть замуж.']]],
 ['m2','Первый раз трезвым смотрю.',[['И как?','У него, оказывается, одно крыло. Я всегда видел два.'],['Поздравляю','Спасибо. За гранит держусь по привычке.']]],
@@ -73,7 +73,7 @@ export const RZ_TALK=[
 // дежурные: 0–4 на весь мост, 5–10 пока сведён, 11–12 предупреждение, 13–17 закрыто, 18–20 увести с крыла
 const DUTY=['Граждане, мост разводим. Проходим, на крыле не стоим.','Разводим! Кому на ту сторону — бегом.','Пошёл.','Сводим. Пять минут терпения.','Проходите. Доброе утро.',
  'Зимой не разводим, лёд. С десятого апреля приходите.','Ну стойте. Только не на крыле.','Ночью. В час двадцать. Сейчас он просто мост.','В час двадцать, как всегда. До конца ноября разводим.','В час двадцать. Сведём без десяти пять.','Тогда до пяти гуляете на той стороне. Там тоже люди живут.',
- 'Разводим. За шлагбаум отойдите, отсюда всё видно.','Перебежать успеете. Обратно — утром.',
+ 'Разводим. За шлагбаум отойдите, оттуда всё видно.','Перебежать успеете. Обратно — утром.',
  'На тот берег? Не успели. Сведём без десяти пять.','На Петроградскую? Не успели. Сведём без десяти пять.','Правильно. Полгорода так познакомилось.','Правильно. Набережная до утра ваша.','Быстрее — вплавь. Не советую.',
  'Вы на крыле стоите, а оно сейчас поедет. Вас на какую сторону вывести?','Вот тут стойте. Отсюда и встанет.','Стойте тут. Обратно теперь утром.'];
 // возгласы, когда крыло пошло
@@ -101,7 +101,7 @@ export function razvod(H){const{G,R:gR,ui,snd,add,say,speak,endTalk,answer,stamp
  const call=(n,id)=>{if(!n)return;if(G.tk||far(n,32))say(n,txt(id),6);else{speak(n,id,txt(id));n.fc=0}};
  const cry=(a,b=a)=>{const k=G.p.x>X(-241)?1:0;[a,b].forEach((id,i)=>{const n=Z.duty[i];if(i===k)call(n,id);else if(n)say(n,txt(id),6)})};
  const oh=(i,ms)=>setTimeout(()=>{const id='rz_u'+i,v=SAY[id][0],n=Z.st==='up'&&Z.crowd.filter(n=>n.rz&&n.g===v[0]&&(n.vo??v)===v&&!far(n,24)).sort((a,b)=>hypot(a.x-G.p.x,a.z-G.p.z)-hypot(b.x-G.p.x,b.z-G.p.z))[0];if(n){n.vo=v;call(n,id)}},ms);
- const tell=(n,id)=>{if(!far(n,4.4))return speak(n,id,txt(id));ui.line('Дежурный',txt(id));return speak(null,id,txt(id))};
+ const tell=(n,id)=>{if(!far(n,4.4))return speak(n,id,txt(id));const d=speak(null,id,txt(id));ui.line('Дежурный',txt(id),d);return d};
  // ── ход разводки ──
  function go(soft){if(Z.st!=='idle')return;Z.n++;Z.led=Z.s1=Z.lead=0;Z.sz=null;Z.go1=1;set('warn');gather();snd.tone(1180,.5,{v:.05,f2:1180,type:'triangle'});ui.toast('01:16',soft??(G.p.x>X(-200)?'Сейчас разведут Троицкий. Крыло у берега Летнего сада':'Сейчас разведут Троицкий'),true)}
  // разом к утру: корабль прошёл, крыло уже опускается
@@ -133,14 +133,17 @@ export function razvod(H){const{G,R:gR,ui,snd,add,say,speak,endTalk,answer,stamp
   // кто стоял на крыле до нас — перешёл на бык
   for(const n of G.npc)if(n.zone==='br'&&!n.walk&&!n.rzd&&!n.rz&&!n.trm&&inside(n.x)&&!n.name)n.x=X(n.z<0?-196:-281)+(n.x%1.3)}
  function gather(){leave(1);for(const[x,z]of ROW){const s=z<0?-1:1,n=add({x:X(-344-random()*3),z:s*(35.2+random()*1.9),y:.16,yaw:PI/2,k:'walk',zone:'br',c:randomPerson(random,true),role:'rail'});pose(n,x,z,atan2(-243-x,-z));n.rz.via=[...put_(s),n.rz.to];n.rz.to=n.rz.via.shift();n.rz.v+=.35;n.rz.dl=random()*7;n.rz.two=random()<.45;Z.crowd.push(n)}
-  let a=0,b=0;const W=G.npc.filter(n=>n.zone==='br'&&n.walk&&!n.rz).sort((p,q)=>abs(p.x-X(-243))-abs(q.x-X(-243)));for(const n of W){const nr=n.x>X(-243);if(nr?a>5:b>3)continue;const i=nr?a++:b++;n.rzw=n.walk;n.walk=0;const x=nr?-211.2+i%3*.95:RZ.s-2.7-i%3*.95,z=(nr===G.p.x>X(-243)?G.p.z<0?1:-1:n.z<0?-1:1)*(10.95-(i/3|0)*.8);pose(n,x,z,nr?-PI/2:PI/2);n.rz.v=2.1;Z.crowd.push(n)}}
+  let a=0,b=0;const W=G.npc.filter(n=>n.zone==='br'&&n.walk&&!n.rz&&!n.path).sort((p,q)=>abs(p.x-X(-243))-abs(q.x-X(-243)));for(const n of W){const nr=n.x>X(-243);if(nr?a>5:b>3)continue;const i=nr?a++:b++;n.rzw=n.walk;n.walk=0;const x=nr?-211.2+i%3*.95:RZ.s-2.7-i%3*.95,z=(nr===G.p.x>X(-243)?G.p.z<0?1:-1:n.z<0?-1:1)*(10.95-(i/3|0)*.8);pose(n,x,z,nr?-PI/2:PI/2);n.rz.v=2.1;Z.crowd.push(n)}}
  function leave(now){for(const n of Z.crowd){if(n.rzw){n.walk=n.rzw;n.rzw=0;n.rz=null;n.k='walk';continue}if(now){const i=G.npc.indexOf(n);if(i>=0)G.npc.splice(i,1)}else{const s=n.z<0?-1:1,via=[...put_(s).reverse(),[X(-345),s*(35.2+random()*1.9)]];n.rz={to:via.shift(),via,yaw:n.yaw0,v:1.15,dl:random()*14,out:1}}}if(now)Z.crowd=[];else Z.crowd=Z.crowd.filter(n=>n.rz)}
  function folk(dt){const p=G.p,act=Z.st!=='idle';const D=Z.duty,w=act&&Z.st!=='lift';pin.z0=act?'':'br';[w?[-272.6,-10.6,-1.75]:[-265.4,-9.15,-2.4],w?[-212.8,10.6,1.4]:[-214.9,9.15,1.6]].forEach(([x,z,y],i)=>{const n=D[i];if(n&&(!n.rz||n.rz.key!==w)){pose(n,x,z,y);n.rz.key=w;n.rz.v=1.5}});
   for(const n of[...D,...Z.crowd]){const q=n.rz;if(!q)continue;if(q.dl>0){q.dl-=dt;if(!q.out){n.k='stand';continue}}const talk=G.tk?.n===n&&G.tk.st<2,dx=q.to[0]-n.x,dz=q.to[1]-n.z,d=hypot(dx,dz);if(q.via?.length&&d<.6){q.to=q.via.shift();continue}if(d>.08&&!talk&&!(q.dl>0)){const v=min(q.v*dt,d);n.x+=dx/d*v;n.z+=dz/d*v;n.k='walk';n.yaw0=atan2(dx,dz);n.y=floor_(n.x,n.z)??n.y;if(n.role==='bar')n.yaw+=ang(n.yaw0-n.yaw)*min(1,dt*7);if(d-v<.08&&q.out){const i=G.npc.indexOf(n);if(i>=0)G.npc.splice(i,1);n.gone=1}}
    else{const fr=n.role==='bar'?(hypot(p.x-n.x,p.z-n.z)<4.2?atan2(p.x-n.x,p.z-n.z):q.yaw):q.yaw;n.yaw0=fr;if(n.role==='bar'){n.yaw+=ang(fr-n.yaw)*min(1,dt*4);n.k='stand'}else n.k=(Z.st==='up'||Z.st==='open'||Z.st==='bar'||Z.st==='down')&&(q.two!==undefined?n.ph%5<3.6:n.ph%5<2.5)?'film':'stand'}}
   if(Z.crowd.some(n=>n.gone))Z.crowd=Z.crowd.filter(n=>!n.gone);
   // пока закрыто, между шлагбаумами никого; перед закрытием прохожие прибавляют шагу
-  const shutOn=BOX.includes(shut);for(const n of G.npc){if(n.zone!=='br'||!n.walk)continue;if(shutOn&&inside(n.x,0,-.1))n.x=n.x<X(-243)?shut[0]-1-random()*30:shut[2]+1+random()*30;else if(Z.st==='warn'&&inside(n.x)){n.walk=n.x<X(-250)?-2.3:2.3;n.rzf=1}else if(n.rzf&&Z.st!=='warn'){n.rzf=0;n.walk=Math.sign(n.walk)*(1+random()*.35)}}}
+  const shutOn=BOX.includes(shut);for(const n of G.npc){if(n.zone!=='br'||!n.walk)continue;
+   // дорожки с площади начинаются на самом крыле, место на них считается от начала: уводим по дорожке, к шлагбауму не подпускаем
+   if(n.path){if(act&&inside(n.x,0,5.5)){n.rzv??=abs(n.walk);n.walk=Z.st==='warn'&&inside(n.x)?2.3:n.rzv;while(shutOn&&inside(n.x,0,.6)&&n.s<n.path.L){n.s+=.5;[n.x,n.z]=n.path.at(n.s)}}else if(n.rzv){n.walk=Math.sign(n.walk)*n.rzv;n.rzv=undefined}continue}
+   if(shutOn&&inside(n.x,0,-.1))n.x=n.x<X(-243)?shut[0]-1-random()*30:shut[2]+1+random()*30;else if(Z.st==='warn'&&inside(n.x)){n.walk=n.x<X(-250)?-2.3:2.3;n.rzf=1}else if(n.rzf&&Z.st!=='warn'){n.rzf=0;n.walk=Math.sign(n.walk)*(1+random()*.35)}}}
  const ang=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI;
  // ── разговор с дежурным ──
  const menu=(n,id,a)=>{endTalk();const nr=!far(n,4.4),d=tell(n,id);if(nr)n.fc=G.t+9;G.tk={n:nr?n:null,title:'Дежурный',x:G.p.x,z:G.p.z,st:0,till:G.t+d+20,a};ui.replies(a.map(q=>q[0]),'Дежурный')},bye=n=>()=>{n.nod=G.t;endTalk()},re=id=>()=>answer(id,txt(id));

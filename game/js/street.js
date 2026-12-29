@@ -114,14 +114,24 @@ function yard2(m,R){m.begin('площадка','street');const a=129.3,b=158.3,z
  fence(m,a+.2,z0+.4,141,z0+.4,1.5);fence(m,146,z0+.4,b-.2,z0+.4,1.5);m.set(M.METAL,0xc23b2e);m.tube([[146,SW,24],[146,2.2,24],[149,2.2,24],[149,SW,24]],.04,6);for(const x of[146.8,148.2]){m.set(M.METAL,0x9a9da0);m.tube([[x-.2,2.2,24],[x-.2,.6,24]],.008,3);m.tube([[x+.2,2.2,24],[x+.2,.6,24]],.008,3);m.set(M.WOOD,0x9a5f33);m.box(x-.24,.55,23.9,x+.24,.59,24.12)}
  lampPost(m,143.5,17);lampPost(m,151,28);m.push().T(139.6,SW,18).RY(-1.57);bench(m);m.pop();m.end()}
 export const CARS=[];
+// паркоматы и урны — у стены, как на панорамах улицы; по ним же обходят люди
+export const PARK=[[61.3,-10.62],[243.9,-10.62]],URNY=[[30,-10.72],[89,-10.75],[119.8,-10.75],[90.5,10.75],[142,-10.75],[205,10.72],[-13.4,11.6],[232,-10.72]];
+// тёмный столб с солнечной батареей: лицом к мостовой, на боках «Парковки Санкт-Петербурга»
+function parkomat(m){const r=A.pmat.r,u=k=>r[0]+(r[2]-r[0])*k/198,D=0x2c3541;m.set(M.GLOSS,0x1d2126);m.box(-.16,0,-.15,.16,.022,.15,'xXYzZ',9);m.set(M.GLOSS,D);m.rbox(-.145,.02,-.135,.145,1.5,.135,.012,9);
+ m.set(M.ATLAS,[1,1,1]);m.pic([-.134,.02,.1356],[.268,0,0],[0,1.48,0],[u(0),r[1],u(100),r[3]],9);m.pic([.1456,.02,.124],[0,0,-.248],[0,1.48,0],[u(102),r[1],u(198),r[3]],9);m.pic([-.1456,.02,-.124],[0,0,.248],[0,1.48,0],[u(102),r[1],u(198),r[3]],9);
+ m.set(M.GLOSS,0x15191f);for(const s of[-1,1])m.box(s<0?-.127:.115,.868,.1356,s<0?-.115:.127,1.482,.152,'xXZ',9);m.box(-.127,1.482,.1356,.127,1.492,.166,'xXyYZ',9);m.box(-.127,.856,.1356,.127,.868,.152,'xXyYZ',9);m.box(-.108,1.163,.1356,.108,1.172,.158,'xXyYZ',9);
+ m.set(M.GLOSS,0xb2cb22);m.box(-.149,1.51,-.139,.149,1.556,.139,'xXyYzZ',9);m.set(M.GLOSS,0x222930);m.box(-.14,1.556,-.13,.14,1.76,.13,'xXzZ',9);m.set(M.SMOOTH,0xd2cfc2);m.quad([-.118,1.576,.1312],[.236,0,0],[0,.082,0],9);m.set(M.SMOOTH,0x3c4046);for(const[y,w]of[[1.632,.19],[1.612,.16],[1.592,.12]])m.quad([-.1,y,.1318],[w,0,0],[0,.008,0],9);
+ m.push().T(0,1.8,.02).RX(.59);m.set(M.GLOSS,0x2b3036);m.box(-.24,-.018,-.215,.24,.012,.215,'xXyYzZ',9);m.set(M.GLOSS,0x0b0f1a);m.quad([-.226,.0132,.201],[.452,0,0],[0,0,-.402],9);m.set(M.GLOSS,0x7d858e);for(const x of[-.076,.074])m.quad([x,.0138,.2],[.003,0,0],[0,0,-.4],9);m.pop()}
+// бетонная урна: два шершавых куба один на другом, сверху железный вкладыш
+function urna(m){m.set(M.CONCRETE,0x9a9c98);m.rbox(-.25,0,-.25,.25,.36,.25,.018,1.2);m.rbox(-.25,.385,-.25,.25,.63,.25,.018,1.2);m.set(M.CONCRETE,0x55585a);m.box(-.235,.36,-.235,.235,.385,.235,'xXzZ',1.2);m.set(M.METAL,0x2b2e30);for(const[a,b,c,d]of[[-.2,-.2,.2,-.165],[-.2,.165,.2,.2],[-.2,-.165,-.165,.165],[.165,-.165,.2,.165]])m.box(a,.63,b,c,.665,d,'xXYzZ',9);m.set(M.SMOOTH,0x0c0d0e);m.quad([-.165,.634,.165],[.33,0,0],[0,0,-.33],9)}
 function furniture(m,R){m.begin('машины','street');const col=[0x1c1d20,0xd9dadb,0x8b1f1c,0x24364f,0x9da2a6,0xf2b705,0x5d6a5a,0xe8e6df,0x3a3d42,0x6b2f24];
  for(let x=20;x<276;x+=5.9){if(R()<.26||x>98&&x<108)continue;const k=R()*4|0;const c=col[R()*col.length|0];car(m,R,x,-6.35,R()<.8?0:Math.PI,c,c===0xf2b705?0:k===3?2:k);CARS.push([x,-6.35,...car.q])}
  for(let x=22;x<276;x+=6.1){if(R()<.3||x>90&&x<106||x>138&&x<150)continue;const c=col[R()*col.length|0];const k=R()*4|0;car(m,R,x,6.35,Math.PI,c,c===0xf2b705?0:k===3?2:k);CARS.push([x,6.35,...car.q])}
  for(const x of[-90,-82,-75,-50,-44,-34])if(R()<.8){car(m,R,x,-6.35,0,col[R()*col.length|0],R()*3|0);CARS.push([x,-6.35,...car.q])}m.end();
  m.begin('мелочи','street');const sign=(x,z,a,n,h=.6)=>{m.push().T(x,SW,z).RY(a);m.set(M.METAL,0x8c9094);m.tube([[0,0,0],[0,2.95,0]],.03,6);const r=A[n],w=h*r.w/r.h;m.set(M.ATLASLIT,[1,1,1],.16);m.pic([-w/2,2.95-h,.035],[w,0,0],[0,h,0],r.r);m.set(M.METAL,0x777b7e);m.quad([w/2,2.95-h,.03],[-w,0,0],[0,h,0],2);m.pop()};
  sign(48,-7.9,0,'gibdd',.9);sign(180,-7.9,0,'gibdd',.9);sign(56,7.9,Math.PI,'gibdd',.9);sign(-9.2,-8,.0,'zebraS',.62);sign(10.6,8,Math.PI,'zebraS',.62);sign(-26,8.1,Math.PI,'stopT',.86);sign(152,-8,0,'stopT',.86);
- for(const x of[47,179]){m.push().T(x,SW,-8.3);m.set(M.METAL,0x23508f);m.rbox(-.2,0,-.15,.2,1.6,.15,.03,.5);m.set(M.EMIT,0x9fe0b8,.5);m.box(-.12,1.15,.151,.12,1.36,.155,'Z');m.pop()}
- for(const[x,z]of[[30,-10.6],[89,-10.7],[119.8,-10.7],[90.5,10.6],[142,-10.7],[205,10.6],[-13.4,11.6],[232,-10.6]]){m.push().T(x,SW,z);m.set(M.METAL,0x2e3234);m.lathe([[.17,0],[.21,.05],[.23,.72],[.25,.76],[.2,.78]],12);m.set(M.SMOOTH,0x101010);m.lathe([[.2,.77],[.17,.6],[0,.6]],12);m.pop()}
+ for(const[x,z]of PARK){m.push().T(x,SW,z);parkomat(m);m.pop()}
+ for(const[x,z]of URNY){m.push().T(x,SW,z);urna(m);m.pop()}
  // светофоры
  for(const[x,z,a]of[[-8,-8,0],[9.6,8,Math.PI],[9.6,-8,Math.PI/2],[-8,8.2,-Math.PI/2],[VX0-.7,-8,0],[VX1+.7,8,Math.PI]]){m.push().T(x,SW,z).RY(a);m.set(M.METAL,0x3a3e41);m.tube([[0,0,0],[0,3.5,0]],.05,8);m.set(M.METAL,0x141516);m.rbox(-.16,2.6,-.1,.16,3.5,.1,.03,1);const on=a%Math.PI===0?0:2;for(let i=0;i<3;i++){m.set(M.EMIT,[0xff3a2a,0xffb020,0x2bd67b][i],i===on?1:.03);m.push().T(0,3.32-i*.28,.1).RX(Math.PI/2);m.lathe([[.1,0],[.07,.03],[0,.045]],10);m.pop()}m.pop();m.light(x+Math.sin(a)*.4,SW+3.3-on*.28,z+Math.cos(a)*.4,on?0x2bd67b:0xff3a2a,.9,.1)}
  // велосипеды у стены
@@ -130,7 +140,7 @@ function furniture(m,R){m.begin('машины','street');const col=[0x1c1d20,0xd
  for(const[x,z,n,ya]of[[101,-9.2,'mHr'],[107.4,-9.3,'p0'],[92,9.2,'p4'],[142.8,-9.2,'p3'],[50.8,-9.2,'p1'],[-20.6,-9.3,'p2'],[69.5,-9.3,'p5'],[281.0,38.6,'doim',1.2]]){const r=A[n];m.push().T(x,SW,z).RY(ya??(z>0?Math.PI:0)+.5);const h=.92,w=h*r.w/r.h;m.set(M.WOOD,0x4d3423);for(const s of[-1,1]){m.push().RY(s<0?Math.PI:0).T(0,0,.2).RX(-.2);m.box(-w/2-.04,.04,-.03,w/2+.04,h+.12,0,'xXyYzZ',.6);m.set(M.ATLAS,[1,1,1]);m.pic([-w/2,.1,.004],[w,0,0],[0,h-.02,0],r.r);m.set(M.WOOD,0x4d3423);m.pop()}m.pop()}
  // афиши на стенах
  const post=(x,side,n,y=1.25,h=.75)=>{const r=A[n],w=h*r.w/r.h,z=(FZ-.075);m.push();side<0?m.T(x,0,-z):m.T(x,0,z).RY(Math.PI);m.set(M.ATLAS,[.92,.9,.86]);m.pic([-w/2,y,0],[w,0,0],[0,h,0],r.r);m.pop()};
- for(const[x,s,n]of[[101,-1,'p1'],[105.3,-1,'p0'],[87.3,-1,'flyers'],[107,1,'p3'],[107.7,1,'p4'],[31.3,-1,'p5'],[134,-1,'flyers'],[138.6,-1,'p1'],[-26.4,-1,'p2'],[56,1,'flyers'],[57,1,'p0'],[187,1,'p5'],[208,-1,'p4'],[212.2,-1,'p3'],[61.6,-1,'p3'],[232,1,'p1'],[71,1,'p2']])post(x,s,n);
+ for(const[x,s,n]of[[101,-1,'p1'],[105.3,-1,'p0'],[87.3,-1,'flyers'],[107,1,'p3'],[107.7,1,'p4'],[31.3,-1,'p5'],[134,-1,'flyers'],[138.6,-1,'p1'],[-26.4,-1,'p2'],[56,1,'flyers'],[57,1,'p0'],[187,1,'p5'],[208,-1,'p4'],[212.2,-1,'p3'],[56.25,-1,'p3'],[232,1,'p1'],[71,1,'p2']])post(x,s,n);
  // арка во двор: плакат, объявления, стрелка мелом
  for(const[x,z,ry,n,y,h]of[[276.6,37.69,Math.PI,'flyers',1,1],[271.4,37.69,Math.PI,'doim',1.4,.5],[273.6,34.31,0,'graf0',.95,1.25],[268.6,34.31,0,'p4',1.1,.8]]){const r=A[n],w=h*r.w/r.h;m.push().T(x,0,z).RY(ry);m.set(M.ATLAS,[.94,.92,.88]);m.pic([-w/2,y,0],[w,0,0],[0,h,0],r.r);m.pop()}
  m.set(M.ATLAS,[1,1,1]);m.pic([-29.3,SW+.012,8.75],[1.7,0,0],[0,0,-.5],A.chalk.r,.3);
