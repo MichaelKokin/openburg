@@ -12,6 +12,8 @@ export class CityMap{
   // Ссылки на встроенные места открывают карточку, как места из каталога mesta.js.
   const id=new URLSearchParams(location.search).get('place'),place=PLACES.find(p=>p.id===id&&!p.soon&&p.go?.length);
   if(place)this.when(()=>this.sel(place,true));
+  // Пока едет лист, не перерисовываем блики под ним. Движение пальцем считает ruki.step.
+  if(!matchMedia('(pointer:coarse)').matches)this.S.addEventListener('scroll',()=>{this.scrollUntil=performance.now()+140},{passive:true});
   this.ruki=new Ruki(this,this.S,this.f,$('marks'),$('sloi'));$('zi').onclick=()=>this.zoomTo(1.5);$('zo').onclick=()=>this.zoomTo(1/1.5);
   const mk=$('marks');mk.addEventListener('focusin',e=>this.near(e.target));mk.addEventListener('scroll',()=>{mk.scrollLeft=mk.scrollTop=0});
   addEventListener('resize',()=>{if(this.on)this.fit(1)});document.fonts?.ready.then(()=>this.font());document.fonts?.addEventListener?.('loadingdone',()=>this.font());new ResizeObserver(()=>{if(!this.on||!this.home)return;if($('book').contains(document.activeElement)){this.rects();this.moved=1}else this.fit(1)}).observe($('book'));this.load()}
@@ -150,7 +152,10 @@ export class CityMap{
  // значки проявляются, когда карта их уже расставила, а подписи измерены своим шрифтом; дольше двух секунд не ждём
  show(now){this.t1??=now;if(now-this.t1<2e3){if(!(document.fonts?.check('20px Oranienbaum','Ж')??1))return;if(!this.fk){this.fk=1;this.font();return}if(this.nd||this.mv2)return}this.seen=1;$('marks').classList.add('on')}
  font(){this.fv++;this.hk='';this.fc=null;this.moved=1}
- tick(t){const now=performance.now();this.ruki.step(now);if(this.S.scrollTop>innerHeight)return;this.ease();this.an?.();if(this.dirty){this.dirty=0;this.sloi.ver++;this.moved=1}const hot=this.hot=this.ruki.busy(now)||!!this.an;if(this.nd&&!hot)this.moved=1;const mv=this.moved||this.mv2;if(this.moved){this.moved=0;this.lay()}else if(this.mv2)this.put();if(!this.seen)this.show(now);
+ tick(t){const now=performance.now();this.ruki.step(now);
+  const y=this.S.scrollTop;
+  if(y>innerHeight||y>0&&this.scrollUntil&&!this.busy()&&(now<this.scrollUntil||document.body.classList.contains('read')))return;
+  this.ease();this.an?.();if(this.dirty){this.dirty=0;this.sloi.ver++;this.moved=1}const hot=this.hot=this.ruki.busy(now)||!!this.an;if(this.nd&&!hot)this.moved=1;const mv=this.moved||this.mv2;if(this.moved){this.moved=0;this.lay()}else if(this.mv2)this.put();if(!this.seen)this.show(now);
   // Только новое движение двух пальцев. На длинном кадре 140 мс могли уже пройти.
   const R=this.ruki,pinch=R.P.length===2&&R.G?.zoomed&&R.last!==this.pinchAt;
   if(pinch)this.pinchAt=R.last;

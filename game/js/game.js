@@ -111,7 +111,7 @@ const load=async(u0,f,on)=>{let u=G.tel?.url(u0)??u0;let r=await(G.tel?G.tel.get
 // геометрия считается в отдельном потоке; если его нет — здесь же
 function build(){const put=d=>{for(const k in d.V)Object.assign(V[k],d.V[k]);CARS.length=0;CARS.push(...d.CARS);LBOX.length=LCIRC.length=0;LBOX.push(...d.LBOX);LCIRC.push(...d.LCIRC);carBoxes();return d.m};if(TEL)return TEL.load('m',TEL.first[1]).then(put);const here=()=>import('./world.js').then(w=>{const m=w.buildWorld();carBoxes();return m});return new Promise(ok=>{let w;const no=()=>{w?.terminate();ok(here())};try{w=new Worker(new URL('./world_worker.js',import.meta.url),{type:'module'});w.onmessage=e=>ok(put(e.data));w.onerror=no}catch{no()}})}
 const grab=()=>{const got={},prog=(k,g,w)=>{got[k]=min(1,g/w);ui.progress(.05+.3*(got.l??0)+.08*(got.p??0),'Включаем фонари')},files=Promise.all([TEL?.first[1]==='-'?null:load('assets/light.webp','blob',g=>prog('l',g,6.7e6)).then(bmp),load('assets/light.json','json'),load(Y.can?'assets/t/lyudi.bin':'assets/folk.webp','blob',g=>prog('p',g,3.8e6)).then(b=>Y.can?Y.whole(b):bmp(b)),load('assets/folk.json','json')]);files.catch(()=>{});return files};
-// компьютер: город качается и строится сразу, а видеокарту включаем, когда карта уже нарисована и не дёргается. В Сафари они мешали друг другу: вкладка замирала, и картинка пропадала ещё до входа
+// Компьютер: после выбора места даём карте дорисоваться перед включением видеокарты. В Сафари они мешали друг другу: вкладка замирала, и картинка пропадала ещё до входа
 const mapFirst=()=>new Promise(ok=>{
  let n=0,p=0,id;
  const finish=()=>{clearTimeout(timer);cancelAnimationFrame(id);ok()};
@@ -559,4 +559,18 @@ if(TEL)travel=G.travel=TEL.travel(travel);else{const v=travel;/* место ещ
 import {initNY} from './ny.js';import {nyKnopka} from './ny_ui.js';
 const NY=initNY({G,PN,ui,snd,add,say,speak,answer,endTalk,chat:(n,a)=>chat(n,a),take,pay,travel,m4,toWorld,onHead,floorY:(x,z,y)=>floorY(x,z,y),free:(x,z,r,y)=>free(x,z,r,y),unstick,give,stamp,purse,store,R:()=>R,mob:()=>mob,teplo:()=>{if(!TEL&&!window.MANUAL)teplo(G.play)},label:()=>ui.when()});
 {const p=people,t=targets,c=chat,k=G.sky,f=free;free=(x,z,r=.26,py=G.p.y)=>NY.free(x,z,r)&&f(x,z,r,py);people=dt=>{const v=p(dt);NY.frame(dt,v);return v};targets=()=>NY.targets(t());chat=(n,a)=>NY.chat(n,a)||c(n,a);G.sky=dt=>NY.sky(k(dt))}nyKnopka(G,ui);
-if(TEL){G.start=TEL.start(G.start);TEL.run(boot)}else{boot();/* вернулись сами, без нажатия: звук ждёт первого касания */for(const e of['pointerdown','keydown'])addEventListener(e,()=>{const c=snd.ctx;if(c?.state==='suspended')c.resume().catch(()=>{})},{passive:true})}
+if(TEL){G.start=TEL.start(G.start);TEL.run(boot)}else{
+ // На карте и в манифесте не строим мир, не качаем свет и не занимаем видеокарту.
+ // Ссылка и выбор на карте открывают одну и ту же карточку. Повторный выбор делит первую загрузку.
+ const again=store.get('eshe',null);
+ if(window.MANUAL||again?.[0]&&Date.now()-again[1]<9e4)boot();
+ else{
+  const open=ui.map2.pick;
+  ui.map2.pick=p=>{
+   open(p);
+   if(!p||p.soon)return;
+   ui.map2.pick=open;
+   boot()
+  }
+ }
+ /* вернулись сами, без нажатия: звук ждёт первого касания */for(const e of['pointerdown','keydown'])addEventListener(e,()=>{const c=snd.ctx;if(c?.state==='suspended')c.resume().catch(()=>{})},{passive:true})}
