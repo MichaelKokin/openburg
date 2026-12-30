@@ -29,7 +29,7 @@ export function mesta(D){const {G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp}=D,L
  const base=id=>'places/'+id+'/',mod=(id,f)=>import('../places/'+id+'/'+f+'.js'),err=(w,e)=>{console.error('место '+w.id+':',e)},safe=(w,f,...a)=>{try{return f(...a)}catch(e){err(w,e)}};
  const at=x=>x>5000,here=()=>cur&&G.zone===cur.zone?cur:null;
  // ── список мест ──
- const ready=load('places/index.json','json').then(L=>{for(const p of L){if(!p.go?.length)continue;const m=p.map??{};const q={...p,w:m.w??88,lw:m.lw??150,place:1};ART[p.id]='<img src="'+base(p.id)+'art.svg" alt="" draggable="false">';LIST.push(q);p.go.forEach((g,i)=>{GO[g[0]]={id:p.id,i}});if(!STAMPS.some(s=>s[0]===p.id))STAMPS.push([p.id,p.n]);ui.map2?.add(q)}
+ const ready=load('places/index.json','json').then(L=>{for(const p of L){if(!p.go?.length)continue;const m=p.map??{};const q={...p,w:m.w??88,lw:m.lw??150,place:1};ART[p.id]='<img src="'+base(p.id)+'art.svg" alt="" draggable="false">';LIST.push(q);p.go.forEach((g,i)=>{GO[g[0]]={id:p.id,i}});if(!m.ny&&!STAMPS.some(s=>s[0]===p.id))STAMPS.push([p.id,p.n]);if(!m.ny||G.ny)ui.map2?.add(q)}
   const w=new URLSearchParams(location.search).get('place'),q=LIST.find(p=>p.id===w);if(q)ui.map2?.when(()=>ui.map2.sel(q,true))}).catch(e=>console.warn('места',e.message));
  if(ui.map2)ui.map2.placesReady=ready;
  // ── собрать место: геометрия в отдельном потоке, свет рядом ──
@@ -51,9 +51,9 @@ export function mesta(D){const {G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp}=D,L
  const NR={see:new Set(),out:true};
  function view(){const w=here();if(!w)return null;const r=G.mi;let wy;if(!r&&w.water.length)wy=w.water[0];return{room:r?.id??null,see:r?.seeS??NR.see,vis:w.vis,out:r?r.out:true,wy,day:w.def.day}}
  // ── приехать ──
- function travel(id,now){const g=GO[id];ui.close();G.sit=null;const go=w=>{const s=w.def.start[g.i]??w.def.start[0],jump=()=>{D.leave();const old=here();if(old&&old!==w)leave(old);const p=G.p;cur=w;w.used=performance.now();G.zone=w.zone;G.inside=false;G.lf=null;G.cr=null;G.snap=2;G.ey=undefined;Object.assign(p,{x:MX+s.at[0],z:s.at[1],yaw:rad(s.yaw??0),pit:s.pit??0,vx:0,vz:0});p.y=w.nav.floor(s.at[0],s.at[1],s.y??0,1.5)??s.y??0;D.R().use2(w.zone);draw(w);D.R().own=w.own;D.unstick(p);p.y=w.nav.floor(p.x-MX,p.z,p.y,1.5)??p.y;G.mi=roomOf(w,p.x-MX,p.z,p.y);if(G.mi?.in===false)G.mi=null;D.after();shed();for(const f of w.on.enter??[])safe(w,f,s.id);const t=s.t??[w.def.n,w.def.s];setTimeout(()=>{if(here()!==w)return;ui.toast(t[0],t[1]??'',true);setTimeout(()=>here()===w&&stamp(w.id),5600)},now?640:260)};now?jump():ui.fade(jump)};
+ function travel(id,now){const g=GO[id];ui.close();G.sit=null;const go=w=>{const s=w.def.start.find(a=>a.id===id)??w.def.start[0],jump=()=>{D.leave();const old=here();if(old&&old!==w)leave(old);const p=G.p;cur=w;w.used=performance.now();G.zone=w.zone;G.inside=false;G.lf=null;G.cr=null;G.snap=2;G.ey=undefined;Object.assign(p,{x:MX+s.at[0],z:s.at[1],yaw:rad(s.yaw??0),pit:s.pit??0,vx:0,vz:0});p.y=w.nav.floor(s.at[0],s.at[1],s.y??0,1.5)??s.y??0;D.R().use2(w.zone);draw(w);D.R().own=w.own;D.unstick(p);p.y=w.nav.floor(p.x-MX,p.z,p.y,1.5)??p.y;G.mi=roomOf(w,p.x-MX,p.z,p.y);if(G.mi?.in===false)G.mi=null;D.after();shed();for(const f of w.on.enter??[])safe(w,f,s.id);const t=s.t??[w.def.n,w.def.s];setTimeout(()=>{if(here()!==w)return;ui.toast(t[0],t[1]??'',true);if(!w.def.map?.ny)setTimeout(()=>here()===w&&stamp(w.id),5600)},now?640:260)};now?jump():ui.fade(jump)};
   const w=W[g.id];if(w?.zone){go(w);return}const p=LIST.find(q=>q.id===g.id);ui.wait(1,p?.n??'Едем','Собираем дома по карте');return get(g.id).then(w=>{ui.wait(0);go(w)}).catch(e=>{console.error(e);ui.wait(0);ui.toast('Не доехали','Место не собралось. Проверьте интернет и попробуйте ещё раз');if(now)D.travel('mayak',1);return false})}
- function leave(w){w.vs?.stop();for(const f of w.on.leave??[])safe(w,f);for(const s of w.snds)s.stop();w.T.length=0;G.mi=null;ui.verse(null)}
+ function leave(w){w.returnItem?.();w.vs?.stop();for(const f of w.on.leave??[])safe(w,f);for(const s of w.snds)s.stop();w.T.length=0;G.mi=null;ui.verse(null)}
  // уезжаем отсюда в другое место игры
  function out(){leave(cur);cur=null;D.R().own=null}
  // поставить гостя в точку: для снимков и проверки
@@ -94,8 +94,20 @@ export function mesta(D){const {G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp}=D,L
    photo(){if(G.anim)return;G.take('cam',1);G.sip()},
    sheet:(t,x,b=[['Закрыть']],who)=>ui.talk(t,x,b.map(q=>[q[0],()=>{ui.close(true);q[1]&&safe(w,q[1])}]),who),
    stamp(k,n){const id=w.id+(k?'.'+k:'');if(!STAMPS.some(s=>s[0]===id))STAMPS.push([id,n??w.def.n]);stamp(id)},
+   // Временный реквизит. Не пишем его в карман и не теряем книгу или заказ, который был в руке.
+   borrow(k,n,button,back){
+    w.returnItem?.();
+    const prev=G.hand,prop={k:w.names?.has(k)?w.id+':'+k:k,n,button,use:()=>safe(w,back)};
+    G.hand=prop;ui.hand();
+    const release=()=>{
+     if(w.returnItem!==release)return;
+     w.returnItem=null;
+     if(G.hand===prop){G.hand=prev;ui.hand()}
+    };
+    return w.returnItem=release
+   },
    go:id=>D.travel(id),give:(k,n,a=0,left=4)=>{D.give({k,n,a});G.hand.left=left;G.hand.full=left;ui.hand()},drop:()=>D.drop(),take:k=>D.take(k,1),pay:p=>D.pay(p),purse:d=>D.purse(d),act:(k='hold',d=2)=>{G.anim={k,t:0,d}},look(a,y){const p=G.p;p.yaw=atan2(MX+a[0]-p.x,-(a[1]-p.z));if(y!==undefined)p.pit=atan2(y-p.y-1.64,hypot(MX+a[0]-p.x,a[1]-p.z))},
-   sit(x,z,y,dir){const p=G.p;G.sit={x:MX+x,z,y,ox:p.x,oz:p.z};if(dir!==undefined)p.yaw=rad(dir)},stand(){const s=G.sit;if(s){G.sit=null;G.p.x=s.ox;G.p.z=s.oz}},move(x,z,y=0,dir){ui.fade(()=>{stand(x,z,y);if(dir!==undefined)G.p.yaw=rad(dir);G.sit=null})},
+   sit(x,z,y,dir){const p=G.p;G.sit={x:MX+x,z,y,ox:p.x,oz:p.z};if(dir!==undefined)p.yaw=rad(dir)},stand(){const s=G.sit;if(s){G.sit=null;G.p.x=s.ox;G.p.z=s.oz}},move(x,z,y=0,dir){ui.fade(()=>{if(here()!==w)return;stand(x,z,y);if(dir!==undefined)G.p.yaw=rad(dir);G.sit=null})},
    // предмет из общего набора ('cat', 'cup', 'book3'…) или свой, сделанный через P.mesh: рисуется, пока вы здесь
    prop(k,x,y,z,o={}){const q={k:w.names?.has(k)?w.id+':'+k:k,x,y,z,dir:o.dir??180,rx:o.rx??0,rz:o.rz??0,s:o.s??1,mr:rid(x,z,o.floor??y,o.room),on:o.on??true};w.props.push(q);return q},
    // свой движущийся предмет: f(m,M) рисует его сеткой вокруг нуля, см. AGENTS.md

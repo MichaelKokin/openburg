@@ -107,7 +107,7 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
  // заново у настоящего контекста, когда человек нажал «Гулять».
  const preAstc=()=>T.can??(typeof DecompressionStream!=='undefined'&&store.get('astcHint',true));
  const early=n=>{const[w,p]=n??[],K=new Set(),L=[];if(n){K.add(w+p);if(!T.on){K.add('veshi');if(w!=='m')K.add('m-');L.push(Y.can?'assets/t/lyudi.bin':'assets/folk.webp','assets/folk.json','assets/light.json');if(preAstc())for(const u of['list','steny_a','steny_b','leaf'])L.push('assets/t/astc/'+u+'.bin')}
-   if(Y.can)L.push('assets/t/svet_'+(w==='p'?'':w)+p+'.bin');if(w==='cen')L.push('assets/light_c.json');if(w==='fon')L.push('assets/light_f.json');if(w==='p'&&preAstc())L.push('assets/t/astc/m_'+p+'.bin')}
+   if(Y.can)L.push('assets/t/svet_'+(w==='p'?'':w)+p+'.bin');if(w==='cen')L.push('assets/light_c.json');if(w==='fon')L.push('assets/light_f.json');if(w==='p'&&preAstc()&&!G.MS?.list.find(q=>q.id===p)?.map?.noAtlas)L.push('assets/t/astc/m_'+p+'.bin')}
   // передумали: дома прошлого места не нужны, а общее пусть доедет
   for(const[k,W]of held)if(!K.has(k)&&!(!T.on&&/^(veshi|m-)$/.test(k))){W.terminate();held.delete(k)}for(const[u,f]of box)if(!L.includes(u)&&/svet_|\/m_/.test(u)){f.stop();box.delete(u)}
   for(const k of K)k==='veshi'?hold(k,''):hold(k==='m-'?'m':w,k==='m-'?'-':p);for(const u of L)if(!box.has(u))box.set(u,feed(u));

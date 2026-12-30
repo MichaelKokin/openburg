@@ -1,0 +1,81 @@
+{
+ "id": "dvortsovaya",
+ "n": "Дворцовая площадь",
+ "s": "между колонной и аркой",
+ "d": "У ёлки собираются фотографироваться. Все уже в кадре, кроме того, кто снимает.",
+ "ll": [
+  30.3165,
+  59.93861
+ ],
+ "years": "Декабрь 2026",
+ "start": [
+  {
+   "id": "dvortsovaya",
+   "n": "Лицом к Зимнему",
+   "at": [
+    61.8,
+    72.4
+   ],
+   "yaw": -56.8,
+   "pit": 0.293,
+   "t": [
+    "Дворцовая площадь",
+    "У главной ёлки"
+   ]
+  },
+  {
+   "id": "dvortsovaya-arka",
+   "n": "К Главному штабу",
+   "at": [
+    7.6,
+    38.8
+   ],
+   "yaw": 123,
+   "pit": 0.255,
+   "t": [
+    "Дворцовая площадь",
+    "Со стороны колонны"
+   ]
+  }
+ ],
+ "map": {
+  "w": 78,
+  "lw": 146,
+  "ny": true,
+  "noAtlas": true
+ },
+ "walk": {
+  "at": [
+   34.4,
+   54.2
+  ],
+  "r": 47,
+  "see": 0
+ },
+ "auto": {
+  "ground": 0,
+  "houses": 0,
+  "trees": 0,
+  "lamps": 0,
+  "benches": 0,
+  "plates": 0
+ },
+ "sources": [
+  {
+   "t": "План, контуры, колонна и фонари. © участники OpenStreetMap, ODbL",
+   "u": "https://www.openstreetmap.org/#map=18/59.93875/30.31607"
+  },
+  {
+   "t": "Высота ели и оформление в декабре 2026 года",
+   "u": "https://tvspb.ru/news/2026/12/16/poyavilis-flazhki-i-girlyandy-kak-naryazhayut-glavnuyu-elku-peterburga"
+  },
+  {
+   "t": "Вид на арку и праздничные огни, декабрь 2025 года",
+   "u": "https://gorbilet.ru/blog/news/yolku-na-dvorczovoj-polnostyu-ukrasili-i-zazhgli-ogni-18-dekabrya-2025"
+  },
+  {
+   "t": "Архитектура и ансамбль",
+   "u": "https://www.open24spb.ru/dostoprimechatelnosti/dvortsovaya-ploschad/"
+  }
+ ]
+}

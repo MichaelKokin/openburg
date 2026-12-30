@@ -32,13 +32,13 @@
 // K (кроме ny_kit.js): K.G, K.V, K.toW(v,вдоль,вглубь) → [x,z], K.floor(x,z,y), K.free(x,z,r,y), K.mob, K.begin, K.solid(x,z,r) — сквозь это не ходят
 import './ny_gl.js';import {Mesh} from './mesh.js';import * as KIT from './ny_kit.js';import {V,toW,toL} from './venues.js';import {randomPerson} from './cast.js';import {rng} from './mesh.js';
 import {OD} from './render.js';import {handPt} from './folk.js';
-import * as ST from './ny_street.js';import * as CE from './ny_center.js';import * as IN from './ny_inside.js';
+import * as TREE from './ny_dvor.js';import * as ST from './ny_street.js';import * as CE from './ny_center.js';import * as IN from './ny_inside.js';
 const {min,max,abs,hypot,atan2,PI,sin,cos,random}=Math,ang=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI;
-const MOD=[ST,CE,IN],ZIMA=2;// январь, снег
+const MOD=[ST,CE,IN,TREE],ZIMA=2;// январь, снег
 
 export function initNY(D){const {G,ui,snd,say,m4,store}=D,mob=D.mob();KIT.setMob(mob);
  const N={on:false,W:{},dynL:[],dynS:[],props:null,mob,k:0,V,toW,KIT};let prev=null,own=false,hold=0,T=[],P=[],sk=null,R=null,job=0,sd=new Set();
- const parts=()=>MOD.flatMap(m=>m.parts??[]),safe=(w,f)=>{try{return f()}catch(e){console.error('праздник, '+w+':',e)}},each=(k,...a)=>{for(const[i,p]of P.entries())if(p[k])safe(['улицы','центр','внутри'][i]+'.'+k,()=>p[k](...a))};
+ const parts=()=>MOD.flatMap(m=>m.parts??[]),safe=(w,f)=>{try{return f()}catch(e){console.error('праздник, '+w+':',e)}},each=(k,...a)=>{for(const[i,p]of P.entries())if(p[k])safe(['улицы','центр','внутри','ёлки'][i]+'.'+k,()=>p[k](...a))};
  const tick=()=>new Promise(r=>setTimeout(r,0));
  // ── украшения ──
  const K={...KIT,G,V,toW,toL,mob,OD,floor:(x,z,y)=>D.floorY(x,z,y??.14),free:(x,z,r,y)=>D.free(x,z,r,y),solid(x,z,r){N.sol.push([x,z,r])},begin(m,name,o={}){const c=m.cur,z=o.zone??c?.zone??m.zone;m.begin(name,z);if(o.room)m.cur.room=o.room;if(o.snow)m.cur.snow=1;return m}};
@@ -52,12 +52,16 @@ export function initNY(D){const {G,ui,snd,say,m4,store}=D,mob=D.mob();KIT.setMob
  function things(){const m=new Mesh();for(const q of MOD)for(const k in q.props??{}){m.begin('ny:'+k,'prop');m.bulbs=[];m.nl=[];m.m=[1,0,0,0,0,1,0,0,0,0,1,0];m.st=[];safe('вещь '+k,()=>q.props[k](m,K))}m.end();if(m.n)N.props=R.ownProps(m)}
  // ── включить и выключить ──
  function start(){N.on=G.ny=true;R??=D.R();if(!R)return;run()}
- function run(){if(N.live)return;N.live=1;R=D.R();if(mob)KIT.setMob(true);R.nyInit(N);prev??=store.get('nym',null);if(G.mode!==ZIMA){prev=G.mode;store.set('nym',prev);G.setMode(ZIMA,1);G.mkd=2.5;if(G.snap)G.mk=1;own=true}else own=prev!==null&&prev!==ZIMA;things();sd=new Set();N.pt=0;N.pn=0;P=MOD.map(m=>m.play?safe('начало',()=>m.play(A))??{}:{});each('on')}
- function stop(){N.on=G.ny=false;if(N.wt){N.wt=0;ui.wait(0)}if(!N.live)return;N.live=0;if(G.tk?.ny||ui.tree?.ny)D.endTalk();each('off');for(const n of G.npc)if(n.ny0)Object.assign(n,n.ny0,{ny0:undefined});if(G.tk?.n?.ny)D.endTalk();G.npc=G.npc.filter(n=>!n.ny);for(const n of G.npc)n.hat=undefined;T=[];P=[];N.dynL=[];N.dynS=[];for(const k in N.W)free(k);if(N.props){R.dropProps(N.props);N.props=null}R.nyA=false;R.nyW=null;N.k=0;N.nb=null;if(own&&G.mode===ZIMA&&prev!==null&&prev!==ZIMA){G.setMode(prev,1);G.mkd=2.5}prev=null;own=false;store.set('nym',null)}
- G.setNy=(v,now)=>{v=!!v;if(v===!!G.ny)return;G.ny=v;store.set('ny',v?1:0);D.label?.();G.onNy?.(v);const f=()=>{hold=0;v===!!G.ny&&(v?start():stop())};if(!G.play){if(v)D.R()?.nyInit?.(N);else f()}else if(now)f();else{hold=1;const snyali=()=>{f();G.snap=2;ui.toast(G.modes[G.mode].n,'Гирлянды сняли до следующего года')};
+ function run(){if(N.live)return;N.live=1;R=D.R();if(mob)KIT.setMob(true);R.nyInit(N);prev??=store.get('nym',null);if(G.mode!==ZIMA){prev=G.mode;if(!visit)store.set('nym',prev);G.setMode(ZIMA,1,visit);G.mkd=2.5;if(G.snap)G.mk=1;own=true}else own=prev!==null&&prev!==ZIMA;things();sd=new Set();N.pt=0;N.pn=0;P=MOD.map(m=>m.play?safe('начало',()=>m.play(A))??{}:{});each('on')}
+ function stop(){N.on=G.ny=false;if(N.wt){N.wt=0;ui.wait(0)}if(!N.live)return;N.live=0;if(G.tk?.ny||ui.tree?.ny)D.endTalk();each('off');for(const n of G.npc)if(n.ny0)Object.assign(n,n.ny0,{ny0:undefined});if(G.tk?.n?.ny)D.endTalk();G.npc=G.npc.filter(n=>!n.ny);for(const n of G.npc)n.hat=undefined;T=[];P=[];N.dynL=[];N.dynS=[];for(const k in N.W)free(k);if(N.props){R.dropProps(N.props);N.props=null}R.nyA=false;R.nyW=null;N.k=0;N.nb=null;if(own&&G.mode===ZIMA&&prev!==null&&prev!==ZIMA){G.setMode(prev,1,visit);G.mkd=2.5}prev=null;own=false;if(!visit)store.set('nym',null);visit=false}
+ G.setNy=(v,now)=>{v=!!v;if(v===!!G.ny)return;G.ny=v;if(!v&&!N.live)visit=false;store.set('ny',v?1:0);D.label?.();G.onNy?.(v);const f=()=>{hold=0;v===!!G.ny&&(v?start():stop())};if(!G.play){if(v)D.R()?.nyInit?.(N);else f()}else if(now)f();else{hold=1;const snyali=()=>{f();G.snap=2;ui.toast(G.modes[G.mode].n,'Гирлянды сняли до следующего года')};
   // телефон: у обычного города рисунки свои. Собираем их под заставкой, а не в первом кадре: там картинка вставала на секунды
   if(mob&&!v){ui.wait(1,'Новый год','Снимаем гирлянды');setTimeout(()=>{snyali();ui.wait(0)},60)}else ui.fade(()=>{if(v){f();G.snap=2;N.hi=1}else{snyali();D.teplo?.()}})}};
+ // Новогодняя ссылка открывает праздник на эту прогулку. Настройки меняет только кнопка.
+ const params=new URLSearchParams(location.search),id=params.get('place');
  G.ny=!!store.get('ny',0);
+ let visit=!G.ny&&(id==='dvortsovaya'||(id==='vino'&&params.get('start')==='ogonek'));
+ if(visit)G.ny=true;
  // ── небо над праздничным городом: снег подсвечен снизу ──
  const F={a:[1.75,1.62,1.55],h:[2.1,1.65,1.55],z:[1.5,1.45,1.5],g:[2.4,1.9,1.7],grd:[1.8,1.65,1.5],fc:[1.75,1.5,1.45],ss:[1.9,1.62,1.62]};
  N.sky=e=>{const q=N.nb;if(!(N.k>0)&&!q)return e;const k=N.k,o={...e};if(k>0){for(const n in F)if(o[n])o[n]=o[n].map((v,i)=>v*(1+(F[n][i]-1)*k));if(o.sr)o.sr=o.sr.map((v,i)=>v*(1+(F.ss[i]-1)*k));o.fog=e.fog*(1-.28*k);o.sat=e.sat*(1+.05*k)}if(q)for(const n of['a','grd','fc'])o[n]=o[n].map((v,i)=>v+q[i]*(n==='a'?1:.6));return o};

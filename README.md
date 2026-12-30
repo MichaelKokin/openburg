@@ -2,7 +2,7 @@
 
 **Культурный Петербург, по которому мы скучаем.** Выпивайте в парадных, читайте в книжных, нюхайте корюшку (!), ходите в музеи и добавляйте любимые места с помощью ИИ-агентов. Код открыт на GitHub.
 
-**Гулять: [michaelkokin.com/openburg](https://michaelkokin.com/openburg/)**
+**Гулять: [openburg.city](https://openburg.city/)**
 
 ![На берегах не вы](game/assets/plakat.webp)
 
