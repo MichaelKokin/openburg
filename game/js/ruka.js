@@ -45,6 +45,21 @@ export function ruki(cam,{G,R,m4,toWorld}){const h=G.hand,A=G.anim;if(!h&&!A)ret
  let u=0,ch=0,sh=0,lo=0,fo=0;if(A){const t=A.t/A.d;if(A.k==='sip')u=ss(0,.4,t)*ss(1,.65,t);else if(A.k==='shake')sh=sin(t*PI)*sin(t*34);else if(A.k==='hold')lo=ss(0,.22,t)*ss(1,.8,t);else if(A.k==='foto')fo=ss(0,.32,t)*ss(1,.7,t);else ch=ss(0,.3,t)*ss(1,.7,t)}
  G.up=min(1,(G.up??0)+G.dt*3.2);const wk=G.walkA??0,st=G.stp??0,cp=cos(p.pit),sp=sin(p.pit),dy=sin(G.t*1.6)*.004+sin(st)*.017*wk-(1-ss(0,1,G.up))*.34,sw=sin(st*.5)*.022*wk,dz=sin(st)*.008*wk,cg=h?.id==='cig';
  const at=(r,up,f)=>{/* точка в осях камеры → см тела */const y=EY*.01+up*cp+f*sp,z=f*cp-up*sp;return[-r*100,y*100,z*100+5]};a.ao.gL=GR.free;
+ if(h?.k==='ring:glove'&&G.zone==='p:ring'){
+  // Вместо обычного хвата за вещь — две сжатые кисти в перчатках. Правая и левая работают по очереди.
+  const box=h.boxing,guard=box?.guard??0;
+  const pose={};
+  for(const side of [-1,1]){
+   const left=side<0,jab=left?(box?.left??0):(box?.right??ch);
+   const x=side*(min(.225,G.asp*.28)*(1-jab*.73)-guard*.055)+sw*.55;
+   const o=at(x,-.184+dy+.14*guard+.152*jab,.395+dz+.303*jab+.035*guard);
+   pose[left?'hL':'hR']=[o[0]-side*2,o[1]-4,o[2]-8];
+   pose[left?'pL':'pR']=[side*.24,.43-.36*jab,.89];
+   pose[left?'bL':'bR']=[-side,.3,.05];
+   if(ruka)G.props.push({k:left?'ring:left':'ring:glove',m:m4(...toWorld(a,o),a.yaw+side*.22,-.58+.46*jab,side*.17),amb:a.amb,zone:G.zone,nr:1})
+  }
+  a.ao.gL=a.ao.gR=GR.thin;armsPose(a.g,pose,a.bones,a.ao);G.tip=null;return a
+ }
  if(!h||cg){// сигарета между пальцев и пустая ладонь
   const T=at(min(.20,G.asp*.18)*(1-.85*u)-.10*ch-.07*lo+sw+sh*.02,-.205+.125*u+.10*ch+.045*lo+dy+abs(sh)*.012,.455-.20*u+.16*ch+.1*lo+dz);armsPose(a.g,cg?{hR:[T[0]-3,T[1]-6,T[2]-7],pR:[.35,.75,.5],bR:[-.85,.1,.45]}:{hR:[T[0]-6.2,T[1]-3.6,T[2]-6.6],pR:[.62,.18,.75],bR:[-.62,.62,.25]},a.bones,Object.assign(a.ao,{gR:cg?GR.cig:GR.glass}));G.tip=null;if(!cg)return a;
   const w=toWorld(a,fingerPt(a.bones,a.g,1)),q=[w[0],w[1]+.012,w[2]],y=a.yaw+.5-u*.4;if(ruka)G.props.push({k:'cig',m:m4(...q,y,-.25+u*.25),amb:a.amb,zone:G.zone,nr:1});if(!G.inside&&!G.mi)G.tip=[q[0]+sin(y)*.056,q[1]+.016,q[2]+cos(y)*.056];return a}

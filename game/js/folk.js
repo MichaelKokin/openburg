@@ -78,6 +78,22 @@ export function animate(kind,t,q,out,o={}){const C=SK[o.g==='f'?'f':'m'],S=L_[C.
   // стоит с книгой: у каждого своя поза (vr), время от времени поднимает глаза на того, кто читает вслух
   chtec=()=>{const v=o.vr??floor(hh(sd,9)*4),u=ss(.55,.85,sin(t*.29+q*5));if(v===0)book(118,27,.2);else if(v===2)book(107,24,-.02,-.5);else odna(v===3);E.hd[0]-=v===2?0:u*.26};
  switch(kind){
+ // Перчатки и стойка на ринге. Обе ступни на настиле, передняя нога выдвинута.
+ case'boxing':{
+  const {jab=0,cross=0,cover=0,slip=0}=o.box??{},hit=jab+cross;
+  const bob=sin(4.5*t+q),dip=1.5*bob-2.7*cover;
+  hp=[2.6*sin(t*2.7+q)+slip*4,-5+dip,hit*4];
+  fL=[17,C.J[13][1],18];fR=[-17,C.J[16][1],-15];
+  E.sp=[.073+hit*.05,-.16+cross*.23,slip*.09];
+  E.ch=[.027,-.13-.17*jab+.31*cross,slip*.066];
+  E.nk=[.05,.16-.24*cross,0];E.hd=[0,.09-.11*cross,0];
+  // Цели в сантиметрах относительно пола. Кулак идёт по прямой от щеки, свободная рука страхует.
+  AB=1;wL=wR=1;o.gL=o.gR=GR.thin;
+  hL=[15-jab*11-cover*4,137+dip+cover*14+jab*8,32+44*jab-cover*6];
+  hR=[-15+cross*10+cover*4,140+dip+cover*11+cross*6,22+55*cross+cover*4];
+  pL=[-.18,.58*(1-jab),.88];pR=[.17,.54*(1-cross),.9];
+  eL=[.41,-1,-.28];eR=[-.4,-1,-.3];bL=[.9,jab,.03];bR=[-.9,cross,.03];break
+ }
  case'walk':ls='walk';if(hold)carry();break;
  case'film':{const g=b*.4,s=sw*.6;wR=1;hR=[-9+s,146+g,37];pR=[.72,.62,.12];bR=[-.25,0,.95];eR=[-.7,-.75,-.1];o.gR=GR.book;if(q>10){wL=1;hL=[9+s,146+g,37];pL=[-.72,.62,.12];bL=[.25,0,.95];eL=[.7,-.75,-.1];o.gL=GR.book}E.hd=[-.05,0,0];break}// снимает на телефон
  case'phone':if(hold==='phone'||!hold){ls='phone';E.hd=[.06,0,0]}else carry();break;

@@ -40,7 +40,16 @@ export function mesta(D){const {G,ui,snd,PN,load,bmp,tick,m4,line,add,stamp}=D,L
   if(o.log?.length)console.info('место '+id+': '+o.log.join('; '));OD[zone]=1;await tick();await R.vnesti(o.m,zone);o.m=null;const a=await li,b=await lj;await R.tiho();if(!await R.light(a,b,zone))console.warn('место '+id+': свет не посчитан или не совпал с геометрией');
   R.rmOf??=(p,z)=>{if(!at(p[0]))return;const w=W[z.slice(2)];if(!w?.zone)return;return roomOf(w,p[0]-MX,p[2],p[1]-1.2)?.id};
   for(const r of w.rooms)r.seeS=new Set(r.see);w.vis=new Set(w.rooms.filter(r=>r.win).flatMap(r=>r.see));w.pics=o.def.pics?(await mod(id,'pics')).default:null;/* на телефоне картинки места уже запечены в лист */if(w.pics&&R.strip)w.strip=await R.strip(id,w.pics);for(const k in w.strip?{}:w.pics??{}){const q=w.pics[k];if(q.src&&!q.im)q.im=await load(base(id)+q.src,'blob').then(b=>bitmap(b)).catch(()=>null)}
-  await tick();const p=(await pl)?.default;if(p)safe(w,p,api(w));flush(w);if(o.def.voices)voice(w);W[id]=w;return w}
+  await tick();const p=(await pl)?.default;
+  if(p){
+   const P=api(w);
+   if(id==='ring'){
+    const {sparring}=await import('./trenirovka.js');
+    P.spar=sparring(G,ui,stand,here)
+   }
+   safe(w,p,P)
+  }
+  flush(w);if(o.def.voices)voice(w);W[id]=w;return w}
  const get=id=>{const w=W[id];if(w?.then)return w;if(w)return Promise.resolve(w);const p=W[id]=start(id).catch(e=>{delete W[id];throw e});p.catch(()=>{});return p};
  // память: на телефоне держим одно место, на компьютере три
  function shed(){const L=Object.values(W).filter(w=>w.zone&&w.zone!==D.R()?.wk).sort((a,b)=>(b.used??0)-(a.used??0)),R=D.R(),n=mob()||window.SHED?0:2;for(const w of L.slice(n)){if(R.wk===w.zone||!R.drop(w.zone))continue;G.npc=G.npc.filter(q=>q.zone!==w.zone);for(const q of w.pins){const i=PN.indexOf(q);if(i>=0)PN.splice(i,1)}if(w.own)R.dropProps(w.own);for(const t in w.vo)delete snd.tp[w.vo[t]];delete W[w.id]}}
