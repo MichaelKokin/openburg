@@ -78,21 +78,36 @@ export function animate(kind,t,q,out,o={}){const C=SK[o.g==='f'?'f':'m'],S=L_[C.
   // стоит с книгой: у каждого своя поза (vr), время от времени поднимает глаза на того, кто читает вслух
   chtec=()=>{const v=o.vr??floor(hh(sd,9)*4),u=ss(.55,.85,sin(t*.29+q*5));if(v===0)book(118,27,.2);else if(v===2)book(107,24,-.02,-.5);else odna(v===3);E.hd[0]-=v===2?0:u*.26};
  switch(kind){
- // Перчатки и стойка на ринге. Обе ступни на настиле, передняя нога выдвинута.
+ // У ринга поза задаётся работой ног и корпуса, а не клипом стоящего прохожего.
  case'boxing':{
-  const {jab=0,cross=0,cover=0,slip=0}=o.box??{},hit=jab+cross;
-  const bob=sin(4.5*t+q),dip=1.5*bob-2.7*cover;
-  hp=[2.6*sin(t*2.7+q)+slip*4,-5+dip,hit*4];
-  fL=[17,C.J[13][1],18];fR=[-17,C.J[16][1],-15];
-  E.sp=[.073+hit*.05,-.16+cross*.23,slip*.09];
-  E.ch=[.027,-.13-.17*jab+.31*cross,slip*.066];
-  E.nk=[.05,.16-.24*cross,0];E.hd=[0,.09-.11*cross,0];
-  // Цели в сантиметрах относительно пола. Кулак идёт по прямой от щеки, свободная рука страхует.
-  AB=1;wL=wR=1;o.gL=o.gR=GR.thin;
-  hL=[15-jab*11-cover*4,137+dip+cover*14+jab*8,32+44*jab-cover*6];
-  hR=[-15+cross*10+cover*4,140+dip+cover*11+cross*6,22+55*cross+cover*4];
-  pL=[-.18,.58*(1-jab),.88];pR=[.17,.54*(1-cross),.9];
-  eL=[.41,-1,-.28];eR=[-.4,-1,-.3];bL=[.9,jab,.03];bR=[-.9,cross,.03];break
+  const {jab=0,cross=0,cover=0,slip=0,duck=0,recoil=0,hook=0,nod=0,lf,rf,rest=0}=o.box??{};
+  const hit=max(0,jab,cross),beat=sin(t*6.4+q),dip=-9+1.6*beat-9*duck-3*cover-3*hit+4*rest;
+  const weight=sin(t*3.2+q)*2.5;
+  hp=[weight+slip*4,dip,2+hit*7+duck*2-recoil*6];
+  fL=lf??[16,0,20];fR=rf??[-16,0,-18];
+  kL=.055*fL[1];kR=.055*fR[1]+.17*cross;
+  fL=[fL[0],C.J[13][1]+fL[1]+kL*12,fL[2]];
+  fR=[fR[0],C.J[16][1]+fR[1]+kR*12,fR[2]];
+  yL=.045-.24*jab;yR=-.55+.53*cross;
+  const turn=-.32-.33*jab+.78*cross,lean=.125+.1*hit+.21*duck-.24*recoil;
+  E.sp=[lean,turn*.55,-.235*slip];E.ch=[.048,turn*.45,-.08*slip];
+  E.nk=[-.06,-turn*.55,.08*slip];E.hd=[.088-lean*.55+nod*.29,-turn*.42,.095*slip];
+  AB=1;wL=wR=1;o.gL=o.gR=GR.fist;
+  // Свободная рука остаётся возле щеки. На боковом локоть выходит наружу.
+  const x=hp[0]+slip*9,z=hp[2]+lean*35,y=144+dip-17*rest;
+  hL=[x*(1-jab)+14-jab*11-cover*6+hook*jab*14,y+jab*10+cover*13+cross*5,z+26+42*jab-6*cover-7*hook*jab];
+  hR=[x*(1-cross)-14+cross*11+cover*6-hook*cross*14,y+3+cross*9+cover*12+jab*4,z+18+49*cross-6*cover-7*hook*cross];
+  pL=[-.18-hook*jab*.53,.82*(1-jab),.55+jab*.48];pR=[.17+hook*cross*.53,.85*(1-cross),.49+cross*.54];
+  eL=[.29+hook*jab,-1+hook*jab*.94,-.22];eR=[-.32-hook*cross,-1+hook*cross*.94,-.24];
+  bL=[.97,jab,.03];bR=[-.97,cross,.03];break
+ }
+ // Поймать снежок обеими ладонями, подбросить обратно.
+ case'catchSnow':{
+  const {lift=0,throwing=0}=o.snow??{};
+  E.sp=[.08+.18*lift-.15*throwing,0,0];E.hd=[-.21*throwing+.09*lift,.1*sw,0];
+  hp=[2*sw,-4-10*lift,0];fL=[14,C.J[13][1],9];fR=[-15,C.J[16][1],-6];
+  const y=114+24*lift+50*throwing,z=38-12*lift+8*throwing;
+  wL=wR=1;hL=[12,y,z];hR=[-12,y,z];pL=[-.4,.3,1];pR=[.4,.3,1];bL=[.6,-1,.1];bR=[-.6,-1,.1];break
  }
  case'walk':ls='walk';if(hold)carry();break;
  case'film':{const g=b*.4,s=sw*.6;wR=1;hR=[-9+s,146+g,37];pR=[.72,.62,.12];bR=[-.25,0,.95];eR=[-.7,-.75,-.1];o.gR=GR.book;if(q>10){wL=1;hL=[9+s,146+g,37];pL=[-.72,.62,.12];bL=[.25,0,.95];eL=[.7,-.75,-.1];o.gL=GR.book}E.hd=[-.05,0,0];break}// снимает на телефон
@@ -152,17 +167,20 @@ export function animate(kind,t,q,out,o={}){const C=SK[o.g==='f'?'f':'m'],S=L_[C.
  if(o.look){E.nk=add(E.nk??[0,0,0],[0,o.look*.32,0]);E.hd=add(E.hd??[0,0,0],[0,o.look*.55,0])}
  if(o.tk){const n=sin(t*5.1+q*2);E.hd=add(E.hd??[0,0,0],[n*.02*o.tk,0,sin(t*2.7+q)*.03*o.tk])}
  let c=pickc(ls,ls==='talk'||ls==='lis'?o.seg??floor(t/9.3):ls==='idle'?floor(t/31+q):0);let ct=t+q*3.7;if(ls==='walk'){const sp=(o.v??1.1)*100/((o.sc??1)*c.sp);ct=t*sp+q}else if(c.f/c.fps<4)ct*=.7;
- pose0(C,c,ct,c2,t+q*2.3,E);const g0=ground(C,c);const y=C.J[0][1]*T[1]/(C.g==='f'?92.4:89.6)-g0;
+ const bout=kind==='boxing';
+ let y=C.J[0][1];
+ if(bout){for(let j=0;j<21;j++)R[j]=II;lean(E)}
+ else{pose0(C,c,ct,c2,t+q*2.3,E);y=y*T[1]/(C.g==='f'?92.4:89.6)-ground(C,c)}
  // сидим: таз на высоте сиденья, ноги достают до пола или подножки
- let root=[T[0]+hp[0],y+hp[1],T[2]+hp[2]];let D=0;if(H){D=H-48;root=[0,y+D,-3];}fk(C,E,root);
- if(H&&abs(D)>2||fL){const st=H>60?(o.fr??30):0,z=H>60?-6:0;const l=fL??[p[13][0],C.J[13][1]+st,max(16,p[13][2])+z],r=fR??[p[16][0],C.J[16][1]+st,max(14,p[16][2])+z-3];leg(C,0,l,[.2,1,.8],1,0,.15);leg(C,1,r,[-.2,1,.8],1,0,-.15)}
+ let root=bout?[hp[0],y+hp[1],hp[2]]:[T[0]+hp[0],y+hp[1],T[2]+hp[2]];let D=0;if(H){D=H-48;root=[0,y+D,-3];}fk(C,E,root);
+ if(H&&abs(D)>2||fL){const st=H>60?(o.fr??30):0,z=H>60?-6:0;const l=fL??[p[13][0],C.J[13][1]+st,max(16,p[13][2])+z],r=fR??[p[16][0],C.J[16][1]+st,max(14,p[16][2])+z-3];leg(C,0,l,[.2,1,.8],1,kL??0,yL??.15);leg(C,1,r,[-.2,1,.8],1,kR??0,yR??-.15)}
  // руки: цели заданы для стоящего тела, дальше их ведёт грудная клетка
  if(wL||wR){const M=AB?[1,0,0,0,1,0,0,0,1]:R[2],ch=C.J[2],w=(a,b)=>AB?a:add(p[2],mv(M,sub([a[0]*C.k,a[1]*C.k,a[2]+C.dz+b],ch)));const dz=0;if(wL)arm(C,0,w(hL,dz),mv(M,eL??[.55,-.6,-.7]),pL&&mv(M,pL),bL&&mv(M,bL),wL);if(wR)arm(C,1,w(hR,dz),mv(M,eR??[-.55,-.6,-.7]),pR&&mv(M,pR),bR&&mv(M,bR),wR)}
  flush(C,out,o);
  // лежим на спине: всё тело поворачиваем назад вокруг таза
  if(kind==='lie')for(let i=0;i<NB*12;i+=12)for(let k=0;k<4;k++){const y=out[i+4+k],z=out[i+8+k];out[i+4+k]=z+(k>2?14:0);out[i+8+k]=(k>2?92:0)-y}
  // смена движения — плавно
- const key=kind+c.n+(c2?.n??'');let P=PREV.get(out);if(!P){P={key,t:-9,a:null,last:new Float32Array(NB*12),lt:t};PREV.set(out,P)}else if(P.key!==key){P.key=key;if(t-P.lt<.6){P.a=P.last.slice();P.t=t}}
+ const key=bout?kind:kind+c.n+(c2?.n??'');let P=PREV.get(out);if(!P){P={key,t:-9,a:null,last:new Float32Array(NB*12),lt:t};PREV.set(out,P)}else if(P.key!==key){P.key=key;if(t-P.lt<.6){P.a=P.last.slice();P.t=t}}
  if(P.a){const k=ss(0,.38,t-P.t);if(k>=1)P.a=null;else for(let i=0;i<out.length;i++)out[i]=P.a[i]+(out[i]-P.a[i])*k}P.last.set(out);P.lt=t;return out}
 // руки игрока: цели прямо в сантиметрах тела
 export function armsPose(g,P,out,o={}){const C=SK[g==='f'?'f':'m'];for(let b=0;b<21;b++)R[b]=II;fk(C,null,C.J[0]);const dn=[[34,70,0],[-34,70,0]];/* не достаёт — плечо подаётся за рукой, кисть остаётся на вещи */for(const[a,t]of[[5,P.hL],[8,P.hR]])if(t){const d=sub(t,p[a]),l=hypot(...d),e=l-(C.L1+C.L2)*.975;if(e>0)p[a]=add(p[a],d,e/l)}arm(C,0,P.hL??dn[0],P.eL??[.9,-.8,-.1],P.pL,P.bL,1,1,3.2);arm(C,1,P.hR??dn[1],P.eR??[-.9,-.8,-.1],P.pR,P.bR,1,1,3.2);/* рукав поворачивается вместе с кистью, иначе запястье прорывает манжету */flush(C,out,o);return out}

@@ -171,13 +171,134 @@ function joy(n,t,pose){
  n.sq=.37*pulse;
  if(pulse&&n.mo){n.mo[0]=pulse*.82;n.mo[1]=pulse*.29}
 }
+// Впереди — пара со снежком, дальше за фотографом дети кружат вокруг отца.
+// d — расстояние от ствола вдоль оси входа, l — вправо в кадре. Места для
+// свободного прохода и группового снимка остаются между компаниями.
+function party(N,zone){
+ const guests=[],street=zone==='street',start=N.t;
+ function place(n,d,l){
+  n.x=street?d:X+.838*d+.546*l;n.z=street?l:B+.546*d-.838*l;
+ }
+ function add(d,l,h,b,top,hat,sc=1,extra={}){
+  const child=sc<.83;
+  const o={zone,k:'stand',h,b,sc,hat:hat?'ny:'+hat:null,quiet:2,sm:.87,yaw:1,
+   o:{top,bot:guests.length%2?0x233349:0x403843,...(child?{beard:0,stub:0}:extra)},
+   ao:{},hid:true};
+  if(child)o.bd=sc<.68?[1.01,1.26,1.2,1.23]:[.97,1.16,1.14,1.14];
+  if(!street)o.y=0;
+  place(o,d,l);
+  const n=N.add(o);guests.push(n);return n
+ }
+ function face(n,p){n.yaw0=atan2(p.x-n.x,p.z-n.z)}
+ function active(){
+  let count=0;
+  for(const n of guests){
+   const dx=n.x-N.me.x,dz=n.z-N.me.z,r=dx*dx+dz*dz;
+   const rear=dz*cos(N.me.yaw)-dx*sin(N.me.yaw);
+   n.hid=r>(N.mob?31:43)**2||rear>4||N.zone!==zone;
+   if(!n.hid)count++
+  }
+  return count
+ }
+ function leave(){N.G.npc=N.G.npc.filter(n=>!guests.includes(n))}
+ // Мальчик, мама и дедушка у сквера. Держатся вместе, потом машут чтецу.
+ if(street){
+  const mom=add(-18,10.96,'f09','f07',0x397d75,'ushanka',.97),
+   kid=add(-17.2,11.06,'m02','m07',0xe8a623,'dedshapka',.65),
+   grand=add(-18.9,10.84,'m13','m20',0x5c4443,'ushanka',1.01,{hair:0xbdb6a4,glasses:1});
+  return {leave,step(){
+   if(!N.near(-18,11,34)){for(const n of guests)n.hid=true;return}
+   const t=N.t-start,u=t*.32,a=sin(u),v=cos(u);
+   for(const [i,n] of guests.entries()){
+    const x=-18.4+3.48*a+[0,.93,-.9][i],z=10.76+[.12,.34,-.16][i]+sin(u*2+i)*.15;
+    if(N.free(x,z,.22,.14)){n.x=x;n.z=z;n.y=N.floor(x,z,.14)}
+    const walk=Math.abs(v)>.38;
+    n.k=walk?'walk':n===kid?'wave':n===mom?'point':'talk';
+    n.yaw0=walk?Math.sign(v)*PI/2:atan2(-15-n.x,19-n.z);
+    n.v=.96;joy(n,t%6-i*.3,false)
+   }
+   active()
+  }}
+ }
+ const child=add(24.4,1.97,'f05','f07',0xff9f22,'dedshapka',.625),
+  mom=add(21.3,1.48,'f09','f14',0x14948d,'snegshapka',.995);
+ const dad=add(17.3,.16,'m13','m20',0xb64128,'ushanka',1.04),
+  tag=add(16.1,1.1,'m02','m07',0x53a5d2,'roga',.71),
+  sister=add(18.48,-1.16,'f09','f07',0xe74653,'snegshapka',.64);
+ const old=add(18.3,-4.13,'m13','m07',0x534777,'ushanka',.996,{hair:0xa7a29c,glasses:1}),
+  lady=add(17.66,-3.04,'f05','f14',0xc7802b,'snegshapka',.945,{hair:0xd9cbbd});
+ const trio=[add(14.55,3.8,'f09','f07',0xd64931,'roga',.96),
+  add(14.07,5.17,'m02','m20',0x39517c,'kolp2',1.04),
+  add(13.13,4,'f05','f14',0x339369,'dedshapka',.99)];
+ const pair=[add(11.9,-4.7,'m02','m07',0x296477,'ushanka',1.025),
+  add(11.2,-4.7,'f09','f14',0xca4933,'roga',.965)];
+ const pals=[add(10.03,-5.7,'f05','f07',0xe2a447,'kolp1',1),
+  add(10.55,-6.8,'m13','m20',0x99374a,'dedshapka',1.01),
+  add(11.54,-6.37,'m02','m07',0x568963,'kolp2',1.07)];
+ for(const [a,b] of [[child,mom],[mom,child],[lady,old],[old,lady]]){
+  face(a,b);a.yaw=a.yaw0
+ }
+ const arc=(a,b,t)=>{
+  if(a.hid&&b.hid)return;
+  // Летит из ладоней в ладони. После ловли второй участник приседает для броска.
+  for(const [n,k] of [[a,0],[b,1]]){
+   n.k='catchSnow';
+   n.ao.snow={lift:k?max(0,1-Math.abs(t-1.6)*3):max(0,1-Math.abs(t-.45)*3),
+    throwing:k?0:max(0,1-Math.abs(t-.87)*4)};
+   joy(n,t-(k?1.54:.85),false)
+  }
+  if(!a.done||!b.done||!N.near(a.x,a.z,15))return;
+  const u=min(1,max(0,(t-.82)/.76));
+  const mid=n=>{const r=N.hand(n),l=N.hand(n,0);return r.map((v,i)=>(v+l[i])*.5)};
+  const x=mid(a),y=mid(b),p=x.map((v,i)=>v+(y[i]-v)*u);
+  N.put('ny:snez',p[0],p[1]+.04+4.4*u*(1-u),p[2],{s:1.74})
+ };
+ return {leave,step(){
+  const t=N.t-start;
+  // Две дуги по краям безопасного прохода. Дети догоняют друг друга.
+  for(const [i,n] of [tag,sister].entries()){
+   const u=t*1.08+i*PI+.17*sin(t*1.7+i);
+   place(n,17.3+1.26*cos(u),.16+1.52*sin(u));
+   n.yaw0=atan2(-1.06*sin(u)+.83*cos(u),-.69*sin(u)-1.27*cos(u))+.42;
+   n.k='walk';n.v=1.49;
+   n.y=.049*max(0,sin(t*6.4+i))**2;joy(n,t%6.2-i*.95,false)
+  }
+  for(const [i,n] of pair.entries()){
+   // Останавливаются у ограды и разглядывают верхушку. Вторая чуть запаздывает.
+   const walk=t+4-i*.44,halfWalk=walk%16;
+   const u=PI*(Math.floor(walk/16)+min(halfWalk/12,1))-.5*PI;
+   const dx=4.46*cos(u),dz=-.62*sin(u);
+   place(n,11.87-.78*i+.62*cos(u),4.46*sin(u)-.65);
+   if(halfWalk<12){
+    n.k='walk';n.v=.9;n.yaw0=atan2(.838*dz+.546*dx,.546*dz-.838*dx)
+   }else{
+    face(n,{x:X,z:B});n.k=i?'clap':'point';joy(n,halfWalk-13.1,false)
+   }
+  }
+  if(!active())return;
+  face(dad,t%8<4?tag:sister);dad.k=t%5<2.6?'clap':'wave';joy(dad,t%5-1.45,false);
+  const half=t%4.5;
+  if(half<2.25)arc(child,mom,half);else arc(mom,child,half-2.25);
+  old.k=t%9<3?'point':'talk';if(old.k==='point')face(old,{x:X,z:B});else face(old,lady);
+  lady.k=t%9<4?'wave':'clap';joy(lady,t%9-3.54,false);joy(old,t%9-4.2,false);
+  for(const [i,n] of trio.entries()){
+   face(n,trio[(i+1)%3]);n.k=(t+i*2.7)%7<4.2?'dance':'clap';joy(n,t%7-i*.59,true)
+  }
+  for(const [i,n] of pals.entries()){
+   face(n,pals[(i+2)%3]);n.k=(t+3*i)%9<3?'talk':(t+3*i)%9<6?'sway':'clap';
+   joy(n,t%9-2.95-.4*i,false)
+  }
+ }}
+}
+
 // Пара у общего стола. Работаем с существующими посетителями, без новых мест и реплик.
 function toast(N){
  const {G}=N,guests=G.npc.filter(n=>n.zone==='hroniki'&&n.role==='guest'&&!n.h2&&!n.vip&&!n.ny);
  const find=(x,d)=>{const [u,v]=N.toW(N.V.hroniki,x,d);return guests.find(n=>hypot(n.x-u,n.z-v)<.21)};
  const a=find(3.34,5.56),b=find(4.80,6.05);
  if(!a||!b)return;
- const t0=N.t;
+ const t0=N.t,c=find(3.1,2.2),d=find(5.2,3.3);
+ if(c&&d)for(const [n,p] of [[c,d],[d,c]])N.mod(n,{k:'stand',hold:n===c?'phone':null,yaw0:atan2(p.x-n.x,p.z-n.z),sm:.83,sq:0});
  for(const [n,p] of [[a,b],[b,a]])N.mod(n,{k:'talk',hold:'flute',yaw0:atan2(p.x-n.x,p.z-n.z),srv:0,sm:.84,sq:0});
  let ring=-1;
  return ()=>{
@@ -189,6 +310,10 @@ function toast(N){
    else n.k=t>8+k&&t<10.6+k?'sway':(t<5.4)===(!k)?'talk':'drink';
    joy(n,t-3.65-k*.38,false);
   }
+  if(c&&d&&!c.pause&&!d.pause){
+   c.k=t<2.8?'phone':t<9.5?'film':'talk';d.k=t<3.6?'sway':t<8.5?'dance':t<10.5?'wave':'clap';
+   joy(c,t-9.75,false);joy(d,t-9.42,t>4&&t<9.5)
+  }
   if(t>2.76&&t<3.12&&ring!==round&&N.near(a.x,a.z,5.8)){ring=round;N.snd.clink()}
  }
 }
@@ -197,14 +322,16 @@ const lights=Array.from({length:34},(_,i)=>{
  return [A+r*cos(a)-.06*t,1.007+.83*t,D+r*sin(a)]
 });
 export function play(N){
- let group=null,bar=null,on=false;
+ let group=null,crowd=null,family=null,bar=null,on=false;
  return {
-  enter(w){if(w===Z&&!group)group=photograph(N)},
-  leave(w){if(w===Z){N.G.npc=N.G.npc.filter(n=>!n.ny||n.zone!==Z);group=null}},
+  enter(w){if(w===Z&&!group){group=photograph(N);crowd=party(N,Z)}if(w==='m'&&!family)family=party(N,'street')},
+  leave(w){if(w===Z){N.G.npc=N.G.npc.filter(n=>!n.ny||n.zone!==Z);group=crowd=null}if(w==='m'){family?.leave();family=null}},
   frame(){
-   if(N.zone===Z){group?.step();return}
+   if(N.zone===Z){group?.step();crowd?.step();return}
    if(N.zone==='hroniki'){bar??=toast(N);bar?.();return}
-   if(N.zone!=='street'||!N.near(A,D,19))return;
+   if(N.zone!=='street')return;
+   family?.step();
+   if(!N.near(A,D,19))return;
    if(on){
     const t=N.t;
     for(let i=0;i<lights.length;i++){const [x,y,z]=lights[i];N.spr(x,y,z,.082,i%3===0?[1.65,.085,.015]:i%3===1?[1.44,.74,.18]:[.08,.94,.85])}

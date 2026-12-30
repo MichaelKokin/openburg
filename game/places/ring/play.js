@@ -5,21 +5,62 @@ export default function play(P){
  const glove='ring:glove',punches=5;
  function mitt(k,s,c,cuff,wax,npc=false){
   P.mesh(k,(m,M)=>{
-   // Система координат хвата различается для правой и левой кисти.
-   m.push();if(npc&&s===1)m.RY(-Math.PI/2);
-   m.set(M.LEATHER,c).push().S(.97,1.04,1.12).sphere(.003,.008,.021,.103,15);m.pop();
-   m.set(M.LEATHER,cuff).push().S(.85,1.07,1.35).sphere(s*.078,-.027,.007,.047,12);m.pop();
-   for(let i=0;i<18;i++){
-    const a=2.2*Math.sin(i*1.94),v=.24+.036*i;
-    m.push().T(.003,.008,.021).S(.97,1.04,1.12).RY(a).RX(v).RZ(i*.66);
-    m.set(M.LEATHER,i%4?cuff:wax).quad([-.009,0,.1031],[.018,0,0],[0,.0013+.0007*(i%3),0]);
-    m.pop()
+   const {PI,abs,sin,cos,hypot}=Math;
+   // z вдоль предплечья. Контур поперечного сечения меняется от ремешка
+   // через изгиб ладони к плоской ударной части. У большого пальца свой шов.
+   m.push();
+   if(npc){if(s===1)m.RY(-PI/2);m.RZ(s===1?PI/2:PI)}
+   const power=v=>Math.sign(v)*abs(v)**.76;
+   function leather(color,profile,n=20){
+    const first=m.n;
+    m.set(M.LEATHER,color);
+    function point(i,t){
+     const [z,w,h,x=0,y=0]=profile[i];
+     return [(x*s+w*power(cos(t)))*.001,(y+h*power(sin(t)))*.001,z*.001]
+    }
+    const diff=(a,b)=>a.map((v,i)=>v-b[i]);
+    for(let i=0;i<profile.length;i++)for(let j=0;j<=n;j++){
+     const a=j*PI*2/n,p=point(i,a);
+     const [x,y,z]=diff(point(i,a+.07),point(i,a-.07));
+     const [u,v,w]=diff(point(Math.min(i+1,profile.length-1),a),point(Math.max(0,i-1),a));
+     const X=y*w-z*v,Y=z*u-x*w,Z=x*v-y*u,l=hypot(X,Y,Z)||1;
+     m.v(...p,X/l,Y/l,Z/l,a*.069,p[2]);
+     if(i&&j){const q=first+i*(n+1)+j;m.tri(q-n-2,q-n-1,q);m.tri(q-n-2,q,q-1)}
+    }
+    return point
    }
-   m.RX(Math.PI/2).S(1,1,.91);
-   m.set(M.LEATHER,cuff).lathe([[0,-.146],[.07,-.146],[.078,-.141],[.081,-.076],[.076,-.065]],16);
-   m.set(M.LEATHER,0xc8bc9e).lathe([[.081,-.118],[.082,-.103]],16);
-   m.set(M.LEATHER,c).lathe([[.075,-.068],[.088,-.037],[.09,0]],16);
-   for(let i=0;i<19;i++)m.set(M.LEATHER,wax).lathe([[.0805,-.091],[.0805,-.088]],2,i*.33,i*.33+.17);
+   const shape=[[-76,48,42],[-54,60,54,0,6],[-27,67,61,-4,10],[2,74,65,-6,15],
+    [39,80,68,-7,16],[70,80,68,-7,13],[89,76,63,-7,9],[106,64,52,-7,6],[116,43,32,-7,6],[119,.1,.1,-7,4]];
+   const top=leather(c,shape,24);
+   const line=(col,p,r=.0015)=>m.set(M.LEATHER,col).tube(p,r,5);
+   for(const a of [-.24,PI+.24]){
+    line(cuff,shape.map((_,i)=>top(i,a)),.0025);
+    for(let i=1;i<7;i++){
+     const u=top(i,a),v=top(i+1,a);
+     for(const j of [0,.5])line(wax,[j,j+.25].map(t=>u.map((p,h)=>p+(v[h]-p)*t)),.00076)
+    }
+   }
+   // Согнутые пальцы под накладкой и пришитый к ней большой палец.
+   leather(cuff,[[-29,15,4,0,-41],[-12,54,20,-8,-43],[14,63,26,-12,-45],[44,64,29,-11,-42],[67,61,23,-9,-41],[91,35,10,-7,-37]],16);
+   leather(c,[[-62,6,6,48,-10],[-45,21,21,60,-18],[-13,26,30,67,-31],[17,28,31,65,-39],
+    [41,25,26,57,-42],[56,17,14,46,-46],[65,3,4,39,-47]],14);
+   line(cuff,[[s*.063,-.035,-.054],[s*.079,-.055,-.023],[s*.074,-.068,.022],[s*.047,-.063,.052]],.002);
+   for(let i=0;i<9;i++){
+    const a=1.2+.49*sin(i*8+s),f=3+i%4;
+    line(i%3?c:wax,[top(f,a),top(f,a+.051+.06*abs(sin(i)))],.0009)
+   }
+   leather(0x331d1b,[[-151,.1,.1],[-151,44,40]],20);
+   leather(cuff,[[-151,44,40],[-149,63,54],[-145,66,55],[-68,63,54],[-61,60,52]],20);
+   leather(c,[[-138,65,56],[-135,67,58],[-82,66,57],[-78,63,54]],20);
+   // Окантовка, швы, ремень и тканевая нашивка.
+   for(const z of [-143,-76])leather(0xddcfac,[[z-3,66,56],[z-1,67,57],[z+2,67,57],[z+3,66,56]]);
+   m.set(M.LEATHER,cuff).rbox(-.049,.05,-.136,.045,.062,-.082,.005);
+   m.set(M.SMOOTH,0xd7c9a9).rbox(-.036,.061,-.13,.032,.064,-.09,.002);
+   for(let i=-1;i<2;i++)m.set(M.LEATHER,i?cuff:c).box(-.025,.064,-.112+i*.008,.021,.065,-.108+i*.008);
+   for(let i=0;i<6;i++)for(const a of [-1,1]){
+    const z=-.139+i*.011;
+    line(0xe4cfaa,[[a*.019,-.057,z],[-a*.015,-.057,z+.01]],.0019)
+   }
    m.pop()
   })
  }
@@ -30,7 +71,7 @@ export default function play(P){
   for(const s of [-1,1])mitt((s>0?'glove':'left')+(i||''),s,leather,cuff,wax)
  }
  mitt('blueR',1,0x274778,0x253147,0x8594ad,true);mitt('blueL',-1,0x274778,0x253147,0x8594ad,true);
- mitt('redR',1,0x9e3024,0x611e19,0xba7555,true);
+ mitt('redR',1,0x9e3024,0x611e19,0xba7555,true);mitt('redL',-1,0x9e3024,0x611e19,0xba7555,true);
  // Полотно спирально ложится вокруг запястья, идёт через ладонь к костяшкам.
  // Ось z — от запястья к пальцам. Каждый завершённый виток остаётся на кисти.
  for(let i=0;i<5;i++){
@@ -86,8 +127,8 @@ export default function play(P){
  const pair=[-1,1].map(s=>P.prop(s<0?'left':'glove',X-1.333+s*.114,Y+.623,Z+3.138,{room:'club',dir:157+s*17,rx:-.45}));
  const coach=P.person({n:'Тренер',at:A(-1.52,2.14),y:Y,dir:149,room:'club',k:'stand',g:'m',quiet:2,look:{h:'m13',b:'m06',top:0x34423a,bot:0x393631}});
  const second=P.person({n:'Секундант',at:A(4.43,-1.31),y:Y,dir:260,sit:.472,room:'club',k:'sitread',g:'f',quiet:2,look:{h:'f09',b:'f08',top:0x976d35}});
- const rival=P.person({n:'Костя',at:A(0,-3.12),y:Y+.214,dir:180,room:'club',k:'boxing',g:'m',quiet:2,two:['blueR','blueL'],look:{h:'m07',b:'m01',top:0x51677b,bot:0x2d3539}});
- const grisha=P.person({n:'Гриша',at:A(-.71,-3.12),y:Y+.214,dir:90,room:'club',k:'boxing',g:'m',quiet:2,two:['redR','left'],look:{h:'m11',b:'m06',top:0x9a4531,bot:0x383937}});
+ const rival=P.person({n:'Костя',at:A(0,-3.12),y:Y+.214,dir:180,room:'club',k:'boxing',g:'m',quiet:2,two:['blueR','blueL'],look:{h:'m07',b:'m01',top:0x234f97,bot:0x162c54}});
+ const grisha=P.person({n:'Гриша',at:A(-.71,-3.12),y:Y+.214,dir:90,room:'club',k:'boxing',g:'m',quiet:2,two:['redR','redL'],look:{h:'m11',b:'m01',top:0xb53622,bot:0x6d1916}});
  const redPose={},redGloves=grisha.two;
  grisha.ao={box:redPose};
  const bench=(n,x,z,dir,h,b,top)=>P.person({n,at:A(x,z),g:'m',y:Y,sit:.45,room:'club',k:'sit',quiet:2,dir,look:{h,b,top}});
@@ -100,80 +141,154 @@ export default function play(P){
  const ramp=t=>{const x=Math.min(1,Math.max(0,t));return x*x*(3-2*x)};
  const pulse=(t,up,down)=>ramp(t/up)*ramp((up+down-t)/down);
  function face(n,x,z,yaw){n.x=home.x+x;n.z=home.z+z;n.yaw=n.yaw0=yaw}
+ // Опорная стопа остаётся на настиле в мировых координатах. Вторая
+ // обгоняет таз в сторону шага и приземляется до переноса веса.
+ const steps=new Map();
+ function footwork(n,dt){
+  const box=n.ao.box,co=Math.cos(n.yaw),si=Math.sin(n.yaw);
+  const aim=s=>({x:n.x+s*.157*co+s*.18*si,z:n.z+s*.18*co-s*.157*si});
+  let b=steps.get(n);
+  if(!b||Math.hypot(n.x-b.x,n.z-b.z)>1.11){
+   b={x:n.x,z:n.z,feet:[aim(1),aim(-1)],moving:-1};steps.set(n,b)
+  }
+  if(b.moving<0){
+   const gaps=b.feet.map((p,j)=>{const a=aim(j?-1:1);return Math.hypot(a.x-p.x,a.z-p.z)});
+   if(Math.max(...gaps)>.115){
+    const j=gaps[0]>gaps[1]?0:1,p=b.feet[j],q=aim(j?-1:1);
+    const k=Math.min(2.6,.073/Math.max(.001,dt));
+    b.moving=j;b.t=0;b.len=gaps[j]>.27?.128:.174;
+    b.from={...p};b.to={x:q.x+(n.x-b.x)*k,z:q.z+(n.z-b.z)*k}
+   }
+  }
+  b.x=n.x;b.z=n.z;
+  if(b.moving>=0){
+   b.t=Math.min(1,b.t+dt/b.len);
+   const p=b.feet[b.moving],u=ramp(b.t);
+   p.x=b.from.x+(b.to.x-b.from.x)*u;p.z=b.from.z+(b.to.z-b.from.z)*u;
+   if(b.t===1)b.moving=-1
+  }
+  for(const [j,p] of b.feet.entries()){
+   const x=(p.x-n.x)*100,z=(p.z-n.z)*100;
+   const lift=b.moving===j?5.8*Math.sin(b.t*Math.PI):0;
+   box[j?'rf':'lf']=[co*x-si*z,lift,si*x+co*z]
+  }
+ }
+ function clear(body){
+  Object.assign(body,{jab:0,cross:0,slip:0,cover:0,hook:0,duck:0,recoil:0,nod:0,rest:0,lf:null,rf:null})
+ }
  function corner(){
-  Object.assign(pose,{jab:0,cross:0,cover:0,slip:0});face(rival,0,0,0);
-  rival.sm=.32;grisha.two=null;grisha.k='watch';grisha.y=Y;face(grisha,-3.35,-.67,1.21);
+  clear(pose);steps.clear();face(rival,0,0,0);
+  rival.sm=.32;grisha.two=null;grisha.k='stand';grisha.y=Y;face(grisha,-3.35,-.67,1.21);
   for(const n of fans)n.k='sit'
  }
- // Два местных персонажа ведут один и тот же бой, в том числе пока гость идёт от двери.
- // Поддержка не влияет на исход. Фантик — одна памятная отметка, без счёта или обмена.
- // Исход разный и при новом заходе. Момент нажатия кнопки болельщика ни на что не влияет.
+ // До прихода зрителя пара может начать сама. У ринга разминка не ограничена
+ // по времени. С гонга выбор закрыт, опоздавший выбирает на следующий бой.
  const redAttacks=()=>((P.rnd()+P.t*.381966)%1)<.5;
- function match(){
-  bout={age:0,i:1,red:0,blue:0,pick:null,hit:false,left:redAttacks()};
+ const nameOf=side=>side==='red'?'Гриша':'Костя';
+ function match(pick=null){
+  bout={age:0,wait:0,held:!!watch||!!pick,i:0,red:0,blue:0,pick,next:null,late:false,hit:false,left:redAttacks(),phase:'warm',cheer:-9};
   grisha.k='boxing';grisha.two=redGloves;grisha.y=Y+.214;
+  clear(redPose);clear(pose);steps.clear()
+ }
+ function gong(b){
+  b.phase='live';b.age=0;b.i=1;b.hit=false;b.left=redAttacks();
+  if(watch)P.snd.bell();
   seats()
  }
  function seats(){
   if(!watch)return;
-  const b=bout,can=!b.pick&&b.i<=4&&!b.done;
-  let hint=can?'Кто победит?':b.pick?'':'В раунде семь обменов';
-  if(b.done)hint=(b.red>b.blue?'Гриша выиграл':'Костя выиграл')+(b.souvenir?' · Фантик на память':'');
-  watch.view(-.49,0,0,0,-.218);
-  watch.seats(b.done?0:b.i,b.red,b.blue,b.pick,hint,can,!!P.store.get('fan',false))
+  const b=bout,won=b.red>b.blue?'red':'blue';
+  let hint=b.pick?'Прогноз записан · '+nameOf(b.pick):'На кого поставить фантик?';
+  if(b.phase==='done')hint=nameOf(won)+' выиграл'+(b.pick?won===b.pick?' · Угадали!':' · Не угадали':'');
+  if(b.phase==='live')hint=b.pick?'Фантик на '+(b.pick==='blue'?'Костю':'Гришу'):'';
+  const next=b.phase==='live'&&b.late;
+  if(next)hint=b.next?'Следующий бой · записано за '+(b.next==='red'?'Гришу':'Костю'):'Прогноз на следующий бой';
+  watch.seats(b.i,b.red,b.blue,b.pick,hint,b.phase,!!P.store.get('fan',false),next,b.next)
  }
  function spectate(){
   if(watch||worn||duel||!P.spar)return;
   if(!bout)match();
   watch=P.spar({watch:true,at:A(0,-.35),y:Y+.214,dir:0,pit:-.218,input:command});
+  if(!watch)return;
+  bout.held=true;
+  if(bout.phase==='live')bout.late=true;
   const panel=watch;
   function command(cmd){
    if(!panel||watch!==panel)return;
+   const b=bout;
    if(cmd==='quit'||cmd==='wrap'){
     panel.close();watch=null;
     if(cmd==='wrap')putOn();
-   }else if(!bout.pick&&!bout.done&&bout.i<=4&&(cmd==='red'||cmd==='blue')){
-    bout.pick=cmd;bout.cheer=bout.age;
-    P.snd.clap();seats()
+    return
+   }
+   if(b.phase==='warm'){
+    if(cmd==='red'||cmd==='blue'){
+     b.pick=b.pick===cmd?null:cmd;
+     P.snd.noise(.068,{f:1930,v:.045});seats()
+    }else if(cmd==='gong'){
+     gong(b)
+    }
+   }else if(b.phase==='live'&&b.late&&(cmd==='red'||cmd==='blue')){
+    b.next=cmd===b.next?null:cmd;
+    P.snd.noise(.068,{f:1930,v:.045});seats()
+   }else if(b.phase==='done'&&cmd==='again'){match(b.next);seats()}
+   else if(b.phase==='live'&&cmd==='cheer'&&P.t-b.cheer>1.8){
+    b.cheer=P.t;P.snd.clap()
    }
   }
-  seats()
+  watch?.view(-.49,0,0,0,-.263);seats()
  }
+ // Меняются дистанция и линия боя. Уход под переднюю руку, шаг внутрь,
+ // короткий ответ в перчатку, отшаг. Очко ровно в момент контакта.
  function ringside(dt){
   if(!bout)match();
-  const b=bout,t=b.age+=Math.min(.1,dt);
-  if(b.done){
-   if(t>5){match();return}
-   const courtesy=pulse(t,.57,.91);
-   for(const n of [redPose,pose])Object.assign(n,{jab:.82*courtesy,cross:0,slip:0,cover:-.27});
-   for(const side of [-1,1])face(side<0?grisha:rival,-.49+side*(.77-.055*courtesy),0,-side*Math.PI/2);
+  const b=bout;
+  if(!watch&&!b.held&&b.phase==='warm'&&(b.wait+=Math.min(.1,dt))>=5)gong(b);
+  const t=b.age+=Math.min(.1,dt),warm=b.phase==='warm',end=b.phase==='done';
+  const d=warm?2.54:[0,2.51,2.12,2.68,2.3,2.16,2.55,2.39][b.i],u=t/d;
+  if(watch)watch.view(-.49+.32*Math.sin(P.t*.9),.29+.09*Math.sin(P.t*1.1),0,-.068*Math.sin(P.t*.9),-.263);
+  if(end){
+   const salute=pulse(t-.18,.49,.93),nod=pulse(t-1.24,.34,.54);
+   for(const side of [-1,1]){
+    const n=side<0?grisha:rival,o=n.ao.box;
+    Object.assign(o,{jab:.66*salute,cross:0,duck:0,slip:0,recoil:0,hook:0,nod,rest:ramp(t-1),cover:0});
+    face(n,-.49+side*(.8-.103*salute+.22*ramp((t-1.2)/.71)),-.15,-side*Math.PI/2);
+    footwork(n,dt)
+   }
+   if(t>2.65)for(const n of fans)n.k='sit';
+   if(!watch&&t>4)match(b.next);
    return
   }
-  // Небольшой шаг в сторону, обманное движение, короткий ответ, отскок.
-  const strike=pulse(t-1.11,.26,.36),feint=pulse(t-.29,.38,.32),back=pulse(t-1.37,.15,.41);
-  const a=.18*Math.sin((P.t+1)*1.32),bounce=.035*Math.cos(8*t);
+  const flurry=(b.i%3===0),jab=pulse(u-.11,.082,.122),hit=pulse(u-.466,.12,.17);
+  const reply=flurry?pulse(u-.72,.068,.094):0,roll=pulse(u-.113,.114,.19);
+  const back=pulse(u-.586,.069,.17),load=pulse(u-.27,.166,.14);
+  const arc=Math.sin(2.9*P.t*.64),a=.57*arc,center=-.49+.235*Math.sin(2.4*P.t);
   for(const side of [-1,1]){
-   const n=side<0?grisha:rival,p=side<0?redPose:pose,attacks=(side<0)===b.left;
-   const reach=attacks?strike+.26*feint:0;
-   const l=.82+bounce-(attacks?.34*strike+.085*feint:-.08*back);
-   face(n,-.49+side*l*Math.cos(a),-side*l*Math.sin(a),a-side*Math.PI/2);
-   p.jab=b.i%2?reach:0;p.cross=b.i%2?0:reach;
-   p.cover=attacks?.06:feint*.66-back*.4;p.slip=side*(feint*.57-.41*strike+back*.9);
-   n.sm=.22
+   const n=side<0?grisha:rival,p=n.ao.box,attacks=(side<0)===b.left;
+   const reach=attacks?hit:jab,step=attacks?.34*hit+.12*reply-.115*load:.225*jab-.01*back;
+   const l=.824+.058*Math.sin(4.2*P.t)-step;
+   face(n,center+side*l*Math.cos(a),-.25+.30*Math.sin(P.t*1.66)-side*l*Math.sin(a),a-side*Math.PI/2);
+   p.jab=attacks?(b.i%2?reach:0):reach;
+   p.cross=attacks?(b.i%2?reply:reach):0;p.hook=attacks&&b.i%3===2?hit:reply;
+   p.cover=attacks?.08+load*.44:.82*hit+.68*reply;
+   p.duck=attacks?roll*.97:load*.26+.39*reply;
+   p.slip=attacks?side*(1.17*roll-.68*hit+.49*load):side*(.82*back-.52*jab);
+   p.recoil=attacks?0:back;n.sm=.14;footwork(n,dt)
   }
-  if(!b.hit&&t>=1.37){
-   b.hit=true;b[b.left?'red':'blue']++;if(watch)sound(false);else P.snd.noise(.085,{f:315,v:.025});seats()
+  if(!b.hit&&u>=.586){
+   b.hit=true;
+   if(!warm){b[b.left?'red':'blue']++;seats()}
+   if(watch)sound(false);else P.snd.noise(.085,{f:315,v:.025})
   }
-  for(const [i,n] of fans.entries())n.k=t-b.cheer<1.12||b.hit&&i===(b.left?1:2)?'sitclap':'sit';
-  if(t>2.36){
-   b.age=0;b.cheer=-9;
+  for(const [i,n] of fans.entries())n.k=P.t-b.cheer<1.12||b.hit&&i===(b.left?1:2)?'sitclap':'sit';
+  if(u>=1){
+   b.age=0;b.hit=false;
    if(b.i===7){
-    b.done=true;grisha.sm=rival.sm=.88;
+    b.phase='done';grisha.sm=rival.sm=.88;
     for(const n of fans)n.k='sitclap';
     if(watch){P.snd.bell();P.snd.clap()}
-    b.souvenir=b.pick===(b.red>b.blue?'red':'blue');
-    if(b.souvenir&&!P.store.get('fan',false))P.store.set('fan',true)
-   }else{b.i++;b.hit=false;b.left=redAttacks()}
+    if(b.pick===(b.red>b.blue?'red':'blue')&&!P.store.get('fan',false))P.store.set('fan',true)
+   }else{if(!warm)b.i++;b.left=redAttacks()}
    seats()
   }
  }
@@ -232,8 +347,8 @@ export default function play(P){
   d.panel.prep('wrap','У тренера','Бинтуем руки','Спарринг — только по желанию.')
  }
  function bell(d){
-  d.arms.touch=d.arms.low=0;d.panel.view(0,0,0,0,-.125);
-  stage(d,'ready',1.45,'Блок, затем ответный удар');P.snd.bell()
+  pose.nod=0;d.clock=0;d.arms.touch=d.arms.low=d.arms.stride=0;d.panel.view(0,0,0,0,-.125);
+  stage(d,'ready',1.65,'Блок или уклон. Затем удар');P.snd.bell()
  }
  function choose(d){
   d.age=0;d.phase='pick';delete d.arms.wrap;d.arms.inspect=1;
@@ -285,7 +400,7 @@ export default function play(P){
    case 'touch':case 'respect':{
     const end=d.phase==='respect',u=t-(end?.32:0);
     const tap=ramp(u/.5)*ramp((1.42-u)/.48),dip=pulse(u-1.11,.34,.47);
-    b.touch=tap;b.low=.26*(1-tap)+(end?.82*dip:0);
+    b.touch=tap;pose.nod=dip;b.low=.26*(1-tap)+(end?.82*dip:0);
     pose.cross=(end?0:.46)*(1-ramp(u/.5))+.57*tap;
     pose.jab=pose.slip=0;pose.cover=-.29*dip;
     rival.sm=.84;face(rival,0,.019*tap,0);
@@ -304,12 +419,12 @@ export default function play(P){
  }
  function input(d,cmd){
   if(duel!==d||!worn||P.hand!==glove)return;
-  if(cmd==='quit'){stop();P.toast('Сошли с ринга','Перчатки у тренера. Выход за спиной');return}
+  if(cmd==='quit'){stop();P.toast('Тренировка окончена','Выход за спиной');return}
   if(!['wind','answer'].includes(d.phase)){route(d,cmd);return}
   if(d.clock-d.last<.42||d.pending||d.scored)return;
-  if(cmd==='guard'){
+  if(cmd==='guard'||cmd==='slip'){
    if(d.blocked||d.phase!=='wind')return;
-   d.blocked=true;d.last=d.clock;show(d,'Блок поставлен');return
+   d.blocked=true;d.evade=cmd==='slip';d.last=d.clock;show(d,d.evade?'Уклон':'Блок поставлен');return
   }
   if(cmd!=='strike'||d.blocked&&d.phase==='wind')return;
   d.last=d.threw=d.clock;
@@ -334,18 +449,18 @@ export default function play(P){
   const step=Math.min(dt,.1);d.age+=step;d.clock+=step;
   if(!d.length){ceremony(d);return}
   const u=d.age/d.length;
-  if(d.pending&&d.clock-d.threw>=.175){
+  if(d.pending&&d.clock-d.threw>=.215){
    d.pending=false;d.scored=true;d.recoil=d.clock;d.you++;sound(false);show(d,'Попадание! +1')
   }
   if(u>=1&&!d.pending){
    switch(d.phase){
     case 'ready':case 'reset':
-     d.blocked=d.scored=false;d.right=P.rnd()<.48;
+     d.blocked=d.scored=d.evade=false;d.right=P.rnd()<.48;
      stage(d,'wind',1.08+P.rnd()*.41,d.right?'Костя бьёт правой. Блок!':'Костя бьёт левой. Блок!','guard');break;
     case 'wind':
-     d.impact=d.clock;sound(d.blocked);
+     d.impact=d.clock;if(d.evade)P.snd.noise(.17,{v:.047,f:1084});else sound(d.blocked);
      if(!d.blocked)d.other++;
-     stage(d,'contact',.41,d.blocked?'Удар в блок':'Очко Косте');break;
+     stage(d,'contact',.41,d.evade?'Мимо!':d.blocked?'Удар в блок':'Очко Косте');break;
     case 'contact':
      stage(d,'answer',d.blocked?1.39:1.04,'Открылся! Ваш удар','strike');break;
     case 'answer':
@@ -357,21 +472,33 @@ export default function play(P){
    }
   }
   const clock=d.clock,a=d.age,v=a/d.length,wind=d.phase==='wind',impact=clock-(d.impact??-2);
-  const reach=wind?ramp((a-d.length+.245)/.245):ramp(1-impact/.34);
-  const load=wind?ramp(v*3.1)*(1-reach):0;
-  const open=d.phase==='answer'?ramp(a/.18)*ramp((d.length-a)/.2):0;
-  const back=pulse(clock-(d.recoil??-2),.12,.33),parry=pulse(clock-(d.parry??-2),.16,.19);
+  const reach=wind?ramp((a-d.length+.342)/.342):ramp(1-impact/.42);
+  const load=wind?ramp(v*2.7)*(1-reach):0;
+  const open=d.phase==='answer'?ramp(a/.28)*ramp((d.length-a)/.32):0;
+  const back=pulse(clock-(d.recoil??-2),.194,.47),parry=pulse(clock-(d.parry??-2),.14,.37);
+  const direction=d.right?1:-1,defend=d.blocked?(wind?ramp((clock-d.last)/.16):ramp(1-impact/.46)):0;
+  const thrust=pulse(clock-d.threw,.22,.33),weave=wind?pulse(v,.34,.34):0;
   pose.jab=d.right?0:reach-.145*load;pose.cross=d.right?reach-.128*load:0;
-  pose.cover=Math.max(parry,wind?.26:0)-open*.45;
-  pose.slip=(d.right?1:-1)*(.51*load-.44*reach+back*.85);
-  rival.x=home.x+.13*Math.sin(clock*2.35)*(1-reach)*(1-open);
-  rival.z=home.z+.4*reach+.32*open-.093*load-.12*back;
-  d.arms.guard=d.blocked?(wind?ramp((clock-d.last)/.123):ramp(1-impact/.33)):0;
-  const thrust=pulse(clock-d.threw,.178,.26);
+  pose.hook=d.i%3===0?reach:0;pose.duck=weave*.93+parry*.47;
+  pose.cover=Math.max(parry,wind?.26:0)-open*.59;
+  pose.slip=direction*(.88*load-.74*reach+.94*back-.47*weave)-.35*Math.sin(3.84*clock);
+  pose.recoil=back;
+  // Отступление после гонга открывает полный рост. К моменту атаки оба
+  // снова на дистанции удара. Камера слегка следует за переносом веса.
+  const space=ramp(clock/.93)*(d.phase==='end'?1-ramp(v):1);
+  const reset=d.phase==='reset'?pulse(v,.48,.52):0;
+  const near=Math.max(reach,open,thrust,parry);
+  const x=space*((.49*Math.sin(clock*2.33)+direction*.18*weave)*(1-near)+direction*(.123*reach+.26*back));
+  const z=space*(-.78+.115*Math.sin(clock*4.2)-.18*reset+.995*near-.42*back);
+  face(rival,x,z,Math.atan2(-x,1.34-z));footwork(rival,step);
+  const dodge=d.evade?-direction*defend:0;
+  const stride=space*Math.sin(clock*5.31),bump=pulse(impact,.083,.32)*(d.blocked?.38:1);
+  d.panel.view(.046*stride+.315*dodge,.13*space-.18*thrust+.115*bump,-.025*Math.abs(stride)-.092*Math.abs(dodge),.105*x-.076*dodge,-.125-.148*space*(1-near)+.029*bump);
+  d.arms.stride=stride;d.arms.guard=d.evade?0:defend;
   d.arms.left=d.side==='left'?thrust:0;d.arms.right=d.side==='right'?thrust:0
  }
  const free=()=>!duel&&!running;
- P.spot(A(-1.16,2.81),2.57,P.spar?'К рингу':'Взять перчатки',P.spar?spectate:putOn,{when:()=>!worn&&!watch,pr:2.6,y:Y});
+ P.spot(A(-1.16,2.81),2.57,P.spar?'К рингу · бой и прогноз':'Взять перчатки',P.spar?spectate:putOn,{when:()=>!worn&&!watch,pr:2.6,y:Y});
  if(P.spar)P.spot(A(.16,.18),3.7,'Смотреть бой',spectate,{when:()=>!worn&&!watch,pr:1.9,y:Y});
  P.spot(bag,2.95,()=>!running?'Начать раунд':ready?'Удар по груше · '+(hits+1)+'/5':'Ждите гонга',()=>{
   if(duel||!worn)return;

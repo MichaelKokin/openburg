@@ -41,7 +41,8 @@ export function mesto(h,v,s){const {u,ch,lo,sh,fo}=s,bk=v==='book',um=v==='umb',
  if(v==='cam'){ry=-.2*(1-fo);rx=.24*(1-fo)-s.pit*.85;rz=.05*(1-fo);X-=.035+.05*fo;Y+=.045+.05*fo}
  return{X:X+q[0],Y:Y+q[1]*(1-u),F:F+q[2],R:[ry,rx,rz]}}
 // руки в кадре: предмет поднимается снизу, а при ходьбе качается вместе с шагом
-export function ruki(cam,{G,R,m4,toWorld}){const h=G.hand,A=G.anim;if(!h&&!A)return null;const a=G.me??={bones:new Float32Array(NB*12),arms:1,sc:1,ph:0,amb:{},ao:{}};a.h=G.h??'m01';a.b=G.body??'m07';a.g=HEADS[a.h]?.f?'f':'m';a.q=G.q;a.zone=G.zone;G.asp=innerWidth/innerHeight;const p=G.p,EY=eyeH(a.g),ruka=R.ft?.[a.b]?.s>0;/* рука ещё едет — вещь без руки не показываем */a.yaw=PI-p.yaw;a.x=cam.p[0]-sin(p.yaw)*.05;a.z=cam.p[2]+cos(p.yaw)*.05;a.y=cam.p[1]-EY*.01;a.amb=R.ambient([p.x,p.y+1.2,p.z],G.zone,a.amb);
+export function ruki(cam,{G,R,m4,toWorld}){const h=G.hand,A=G.anim;if(!h&&!A||G.ringside&&G.zone==='p:ring')return null;const a=G.me??={bones:new Float32Array(NB*12),arms:1,sc:1,ph:0,amb:{},ao:{}};a.h=G.h??'m01';a.b=G.body??'m07';a.g=HEADS[a.h]?.f?'f':'m';a.kit=h?.k==='ring:glove'&&G.zone==='p:ring';
+ if(a.kit)a.b=a.g==='m'?'m01':'f12';a.q=G.q;a.zone=G.zone;G.asp=innerWidth/innerHeight;const p=G.p,EY=eyeH(a.g),ruka=R.ft?.[a.b]?.s>0;/* рука ещё едет — вещь без руки не показываем */a.yaw=PI-p.yaw;a.x=cam.p[0]-sin(p.yaw)*.05;a.z=cam.p[2]+cos(p.yaw)*.05;a.y=cam.p[1]-EY*.01;a.amb=R.ambient([p.x,p.y+1.2,p.z],G.zone,a.amb);
  let u=0,ch=0,sh=0,lo=0,fo=0;if(A){const t=A.t/A.d;if(A.k==='sip')u=ss(0,.4,t)*ss(1,.65,t);else if(A.k==='shake')sh=sin(t*PI)*sin(t*34);else if(A.k==='hold')lo=ss(0,.22,t)*ss(1,.8,t);else if(A.k==='foto')fo=ss(0,.32,t)*ss(1,.7,t);else ch=ss(0,.3,t)*ss(1,.7,t)}
  G.up=min(1,(G.up??0)+G.dt*3.2);const wk=G.walkA??0,st=G.stp??0,cp=cos(p.pit),sp=sin(p.pit),dy=sin(G.t*1.6)*.004+sin(st)*.017*wk-(1-ss(0,1,G.up))*.34,sw=sin(st*.5)*.022*wk,dz=sin(st)*.008*wk,cg=h?.id==='cig';
  const at=(r,up,f)=>{/* точка в осях камеры → см тела */const y=EY*.01+up*cp+f*sp,z=f*cp-up*sp;return[-r*100,y*100,z*100+5]};a.ao.gL=GR.free;
@@ -77,19 +78,22 @@ export function ruki(cam,{G,R,m4,toWorld}){const h=G.hand,A=G.anim;if(!h&&!A)ret
    return a
   }
   const guard=box?.guard??0,inspect=box?.inspect||0,low=box?.low||0;
-  const age=box?.inspectTime??0,swivel=inspect*(.44*sin(2.8*age)+.17);
+  const age=box?.inspectTime??0,swivel=inspect*(.42*sin(2.8*age)+.08),stride=box?.stride||0;
   for(const side of [-1,1]){
    const left=side<0,jab=left?(box?.left??0):(box?.right??ch);
    const touch=left?(box?.touch||0):0;
-   const x=side*(min(.225,G.asp*.28)*(1-jab*.73)-guard*.055)+sw*.55;
+   const x=side*(min(.225,G.asp*.28)*(1-jab*.73)-guard*.055)+sw*.55+stride*.024;
    const r=x*(1-touch-inspect)-.122*touch+inspect*side*min(.146,G.asp*.23);
-   const up=-.184+dy+.14*guard+.152*jab+.049*touch-.112*low+inspect*(.174+.012*side*sin(3*age));
-   const o=at(r,up,.395+dz+.303*jab+.035*guard+.123*touch+.1*inspect);
-   pose[left?'hL':'hR']=[o[0]-side*2,o[1]-4,o[2]-8];
-   pose[left?'pL':'pR']=[side*.24,.43-.36*jab,.89];
+   const up=-.184+dy+.14*guard+.152*jab+.073*touch+stride*side*.021-.112*low+inspect*(.20+.026*side*sin(3*age));
+   const o=at(r,up,.395+dz+.362*jab+.035*guard+.156*touch+.064*inspect);
+   // Кисть остаётся внутри краги при повороте руки на примерке.
+   const turn=side*(.22+swivel),pitch=-.87+.76*jab+.68*touch-.28*inspect;
+   const axis=[sin(turn)*cos(pitch),-sin(pitch),cos(turn)*cos(pitch)];
+   pose[left?'hL':'hR']=o.map((v,i)=>v-7*axis[i]);
+   pose[left?'pL':'pR']=axis;
    pose[left?'bL':'bR']=[-side,.3,.05];
    const k=(left?'ring:left':'ring:glove')+(box?.pair||h.leather||'');
-   if(ruka)G.props.push({k,m:m4(...toWorld(a,o),a.yaw+side*(.22+swivel),-.58+.46*jab+.42*touch-.32*inspect,side*(.17+.54*swivel)),amb:a.amb,zone:G.zone,nr:1})
+   if(ruka)G.props.push({k,m:m4(...toWorld(a,o),a.yaw+turn,pitch,side*(.49+.59*swivel+.12*jab)),amb:a.amb,zone:G.zone,nr:1})
   }
   a.ao.gL=a.ao.gR=GR.thin;armsPose(a.g,pose,a.bones,a.ao);G.tip=null;return a
  }

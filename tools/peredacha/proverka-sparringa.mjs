@@ -23,7 +23,7 @@ function gym(){
    assert(Math.abs(y+2.986)<.01);assert(!keys);keys=input;panels++;
    P.arms=arms;past=P.me;P.me={x:at[0],z:at[1]};
    return {ringside(){},view(...q){assert(q.every(Number.isFinite))},
-    seats(i,red,blue,chosen,hint,can){latest={stage:'watch',i,red,blue,chosen,hint,can}},
+    seats(i,red,blue,chosen,hint,phase,fan,next,queued){latest={stage:phase==='warm'?'watch':phase,next,queued,i,red,blue,chosen,hint,phase,can:phase==='warm'}},
     prep(stage,top,name,hint,selected){latest={stage,hint,selected}},
     show(i,n,you,other,hint,light){
     assert.equal(n,5);scores.push(latest={i,you,other,hint,light})
@@ -124,15 +124,61 @@ for(const stage of ['watch','wrap','pick','walk','salute','touch','respect']){
 for(const prediction of [null,'red','blue']){
  const q=gym();q.spectate();const observer=q.key;
  assert(q.round.can);
- if(prediction){q.key(prediction);q.key(prediction==='red'?'blue':'red');assert.equal(q.round.chosen,prediction)}
- q.until(()=>q.round.i===5);
+ const players=q.actors.filter(n=>n.ao?.box);assert.equal(players.length,2);
+ const start=players.map(n=>[n.x,n.z]);
+ for(let i=0;i<420;i++)q.frame(.05);
+ assert.equal(q.round.phase,'warm');assert(!q.sounds.includes('bell'));
+ for(const [i,n] of players.entries())assert(Math.hypot(n.x-start[i][0],n.z-start[i][1])>.05);
+ q.key('red');assert.match(q.round.hint,/записан.*Гриша/);
+ q.key('blue');assert.match(q.round.hint,/записан.*Костя/);
+ q.key('blue');assert.equal(q.round.chosen,null);
+ if(prediction)q.key(prediction);
+ q.key('gong');assert.equal(q.round.i,1);assert.equal(q.round.phase,'live');
+ q.key('cheer');q.key('cheer');assert.equal(q.sounds.filter(s=>s==='applause').length,1);
+ const motion=players.map(()=>({feet:0,turn:0,travel:0,reach:0}));
+ while(q.round.i<5&&q.P.t<41){
+  q.frame();
+  for(const [i,n] of players.entries()){
+   const m=motion[i],b=n.ao.box;
+   m.turn=Math.max(m.turn,Math.abs(b.slip));m.feet=Math.max(m.feet,b.lf[1],b.rf[1]);
+   m.travel=Math.max(m.travel,Math.hypot(n.x-start[i][0],n.z-start[i][1]));
+   m.reach=Math.max(m.reach,b.jab,b.cross)
+  }
+ }
+ for(const m of motion)assert(m.turn>.5&&m.feet>1&&m.travel>.6&&m.reach>.6,JSON.stringify(m));
  assert.equal(q.round.can,false);q.key('red');assert.equal(q.round.chosen,prediction);
  q.key('quit');q.frame();q.spectate();observer('wrap');assert.equal(q.round.i,5);
- q.until(()=>q.round.i===0);const {red,blue}=q.round;
+ q.until(()=>q.round.phase==='done');const {red,blue}=q.round;
  assert.equal(red+blue,7);assert.equal(q.fan,prediction===(red>blue?'red':'blue'));
- q.until(()=>q.round.i===1);assert.equal(q.round.chosen,null);
+ assert.match(q.round.hint,/выиграл/);
+ if(prediction)assert.match(q.round.hint,q.fan?/Угадали/:/Не угадали/);
+ for(let i=0;i<600;i++)q.frame();
+ assert.equal(q.round.phase,'done');
+ q.key('again');assert.equal(q.round.chosen,null);assert(q.round.can);
  const souvenir=q.fan;
- q.key('red');q.until(()=>q.round.i===0);assert.equal(q.fan,souvenir||q.round.red>q.round.blue);
+ q.key('red');q.key('gong');q.until(()=>q.round.phase==='done');assert.equal(q.fan,souvenir||q.round.red>q.round.blue);
  q.events.leave();q.clean()
 }
-console.log('Спарринг. 4 шага времени, два касания, результат, повтор, возврат вещи, 7 отмен, груша, зрители, прогноз и отсутствие повторной награды — проверено');
+{
+ const q=gym();q.start();q.until(()=>q.round.light==='guard');
+ q.key('slip');q.until(()=>q.round.hint==='Мимо!');assert.equal(q.round.other,0);
+ q.until(()=>q.round.light==='strike');q.key('strike');q.until(()=>q.round.you===1);
+ q.key('quit');q.clean()
+}
+// Медленный путь от двери. На табло уже появился счёт. Даже последняя
+// секунда матча не даёт записать прогноз на играющую пару задним числом.
+for(const delay of [6,12,19]){
+ const q=gym();
+ for(let i=0;i<delay*20;i++)q.frame(.05);
+ q.spectate();assert(q.round.next);assert.match(q.round.hint,/следующий бой/i);
+ q.key('red');q.key('blue');q.key('gong');
+ assert.equal(q.round.chosen,null);assert.equal(q.round.queued,'blue');
+ q.until(()=>q.round.phase==='done');
+ assert(!q.fan);assert(!q.round.hint.includes('Угадали'));
+ q.key('again');assert.equal(q.round.phase,'warm');assert.match(q.round.hint,/записан.*Костя/);
+ assert.equal(q.round.red+q.round.blue,0);
+ q.key('gong');q.key('red');assert.equal(q.round.chosen,'blue');
+ q.until(()=>q.round.phase==='done');
+ assert.equal(q.fan,q.round.blue>q.round.red);q.events.leave();q.clean()
+}
+console.log('Проверены раунд с разным шагом времени, касания, блок, уклон, ответ, реванш, возврат вещи, отмены, груша, движения обоих боксёров, прогноз до гонга и один фантик.');

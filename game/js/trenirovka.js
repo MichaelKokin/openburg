@@ -56,6 +56,22 @@ export function sparring(G,ui,stand,here){
  #spar .buttons button{flex:0 0 24%;min-height:52px;font-size:18px}
  #spar .coach{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);margin:0;max-width:44%;font-size:17px}
 }
+#spar .buttons .slip{background:#2b574c}
+#spar[data-stage=fight] .buttons button{font-size:clamp(16px,4.6vw,19px);padding:0 6px}
+#spar:is([data-stage=watch],[data-stage=live],[data-stage=done]) .buttons button{font-size:clamp(14px,4.05vw,17px);padding:2px 6px;min-height:54px}
+#spar .options .blue{background:#1b4672}
+#spar .options .red{background:#86281d}
+#spar .options :is(.blue,.red):before{display:none}
+#spar .options :is(.blue,.red)[aria-pressed=true]:after{content:" ✓";font-weight:700;color:#ffdf94}
+#spar .tab small{font-size:clamp(11px,3.2vw,13px)}
+#spar .buttons :is(.gong,.again,.cheer){background:#2a3935}
+@media (max-height:490px) and (orientation:landscape){
+ #spar:is([data-stage=watch],[data-stage=live],[data-stage=done]) .coach{bottom:9px;left:50%;max-width:38%;font-size:14px}
+ #spar:is([data-stage=watch],[data-stage=live],[data-stage=done]) .buttons button{flex-basis:29%;font-size:14px}
+ #spar[data-stage=fight] .buttons{gap:7px;justify-content:center}
+ #spar[data-stage=fight] .buttons button{flex-basis:21%;min-height:44px}
+ #spar[data-stage=fight] .coach{bottom:61px;max-width:70%;font-size:14px}
+}
 `);
   const row=make('div',root,'row-s'),tab=make('div',row,'tab');
   const count=make('small',tab,''),score=make('strong',tab,'');
@@ -79,18 +95,19 @@ export function sparring(G,ui,stand,here){
   const quit=button(row,'quit','В зал','Esc');
   const teams=[button(options,'red','За Гришу','1'),button(options,'blue','За Костю','2')];
   const pairs=['Вишня','Табак','Графит'].map((name,i)=>button(options,'pair'+i,name,String(i+1)));
-  button(buttons,'wrap','Намотать бинты','E');
+  button(buttons,'gong','Начать бой','G');button(buttons,'again','Новый бой','G');
+  button(buttons,'cheer','Поддержать','G');button(buttons,'wrap','Намотать бинты','E');
   button(buttons,'ring','На ринг','E');button(buttons,'bag','К груше','F');
   button(buttons,'bump','Коснуться перчаток','E');
-  const guard=button(buttons,'guard','Блок','F'),strike=button(buttons,'strike','Удар','E');
+  const guard=button(buttons,'guard','Блок','F'),slip=button(buttons,'slip','Уклон','A'),strike=button(buttons,'strike','Удар','E');
   function layout(s){
    if(root.dataset.stage===s)return;
    root.dataset.stage=s;
-   const commands={watch:['red','blue','wrap'],pick:['pair0','pair1','pair2','ring','bag'],salute:['bump'],fight:['guard','strike']}[s]||[];
+   const commands={watch:['red','blue','gong','wrap'],live:['cheer','wrap'],done:['again','wrap'],pick:['pair0','pair1','pair2','ring','bag'],salute:['bump'],fight:['guard','slip','strike']}[s]||[];
    for(const [id,b] of actions)b.hidden=id!=='quit'&&!commands.includes(id);
    quit.firstChild.nodeValue=s==='fight'?'Сойти с ринга':'В зал';
    if(!root.contains(document.activeElement)||document.activeElement?.hidden){
-    const focus={watch:'wrap',pick:'ring',salute:'bump',fight:'guard'}[s];
+    const focus={watch:'wrap',live:'wrap',done:'wrap',pick:'ring',salute:'bump',fight:'guard'}[s];
     (actions.get(focus)||quit).focus({preventScroll:true})
    }
   }
@@ -107,8 +124,8 @@ export function sparring(G,ui,stand,here){
    if(e.code==='Enter'||e.code==='Space'){if(e.repeat)e.preventDefault();return}
    e.preventDefault();
    const s=root.dataset.stage;
-   const a=({KeyE:({watch:'wrap',pick:'ring',salute:'bump',fight:'strike'})[s],KeyF:s==='pick'?'bag':'guard',
-    Digit1:s==='pick'?'pair0':'red',Digit2:s==='pick'?'pair1':'blue',Digit3:'pair2',Escape:'quit',KeyM:'quit'})[e.code];
+   const a=({KeyE:({watch:'wrap',live:'wrap',done:'wrap',pick:'ring',salute:'bump',fight:'strike'})[s],KeyF:s==='pick'?'bag':'guard',
+    KeyG:({watch:'gong',live:'cheer',done:'again'})[s],KeyA:'slip',KeyD:'slip',Digit1:s==='pick'?'pair0':'red',Digit2:s==='pick'?'pair1':'blue',Digit3:'pair2',Escape:'quit',KeyM:'quit'})[e.code];
    if(e.type==='keydown'&&!e.repeat&&a)press(a)
   }
   function unlock(){if(document.pointerLockElement)document.exitPointerLock?.()}
@@ -118,7 +135,7 @@ export function sparring(G,ui,stand,here){
   // При уходе в другую вкладку цикл игры засыпает. Не копим нажатия и не догоняем таймер.
   addEventListener('wheel',e=>e.stopImmediatePropagation(),opt);
   document.body.append(root);hud.hidden=true;ui.resetInput();G.go=G.near=G.sit=G.anim=null;
-  unlock();stand(at[0],at[1],y);G.p.yaw=dir;G.p.pit=pit;if(!watch)item.boxing=arms;
+  unlock();stand(at[0],at[1],y);G.p.yaw=dir;G.p.pit=pit;if(watch)G.ringside=true;else item.boxing=arms;
   const center=G.p.x;
   const match=w.round={
    // Координаты камеры относительно центра ринга и уровня настила.
@@ -136,15 +153,18 @@ export function sparring(G,ui,stand,here){
      if(depth< -1.35||Math.abs(n.x-G.p.x)>1.05+(depth+1.4)*spread)n.hid=true
     }
    },
-   seats(i,red,blue,chosen,hint,canPick,fan){
+   seats(i,red,blue,chosen,hint,phase,fan,next=false,queued=null){
     if(done)return;
-    layout('watch');candy.hidden=!fan;
-    title('Бой персонажей · '+(i?'обмен '+i+'/7':'итог'),'Гриша  '+red+' : '+blue+'  Костя',hint);
-    for(const b of teams){b.hidden=!canPick&&chosen!==b.className;b.disabled=!canPick;
-     b.firstChild.nodeValue=(canPick?'За ':'Болею за ')+(b===teams[0]?'Гришу':'Костю');
-     b.setAttribute('aria-pressed',String(chosen===b.className));
-     const key=b.querySelector('kbd');if(key)key.hidden=!canPick
+    const warm=phase==='warm',end=phase==='done';
+    layout(warm?'watch':phase);candy.hidden=!fan;
+    title(warm?'Персонажи игры · разминка':end&&chosen?'Ваш прогноз · '+(chosen==='red'?'Гриша':'Костя'):end?'Итог · персонажи игры':'Персонажи игры · '+i+'/7',
+     'Гриша  '+red+' : '+blue+'  Костя',hint);
+    for(const b of teams){
+     b.hidden=!warm&&!next;
+     b.setAttribute('aria-pressed',String((next?queued:chosen)===b.className))
     }
+    actions.get('gong').firstChild.nodeValue=chosen?'Начать бой':'Без прогноза';
+    actions.get('again').firstChild.nodeValue=queued?'Следующий бой':chosen?'Ещё прогноз':'Новый бой'
    },
    prep(step,top,name,hint,selected){
     if(done)return;
@@ -154,12 +174,12 @@ export function sparring(G,ui,stand,here){
    show(i,n,a,b,hint,light){
     if(done)return;
     layout('fight');title('Обмен '+i+' из '+n,'Вы  '+a+' : '+b+'  Костя',hint);
-    guard.classList.toggle('lit',light==='guard');strike.classList.toggle('lit',light==='strike')
+    guard.classList.toggle('lit',light==='guard');slip.classList.toggle('lit',light==='guard');strike.classList.toggle('lit',light==='strike')
    },
    close(){
     if(done)return;
     done=true;events.abort();root.remove();hud.hidden=false;ui.resetInput();
-    if(!watch){item.leather=arms.pair;delete item.boxing}
+    if(watch)G.ringside=false;else{item.leather=arms.pair;delete item.boxing}
     w.round=null;
     if(here()===w&&G.play){
      Object.assign(G.p,prev,{vx:0,vz:0});G.snap=2;G.ey=undefined;G.near=null
