@@ -126,8 +126,25 @@ export function tel(D){const {G,ui,snd,store}=D,R=()=>D.R(),T={busy:false,on:0,f
   const own=held.get(w+p);held.delete(w+p);try{W=own??new Worker(new URL('./part_worker.js',import.meta.url),{type:'module'});W.onmessage=e=>{const d=e.data;if(d.got){own?.got?.();return}wait();if(d.k){n++;const z=d.k.vb.byteLength+d.k.ib.byteLength;add(d.k);pace(z).then(()=>W?.postMessage({ok:z}))}else if(d.error){console.warn(d.error);here()}else end(ok,d,1)/* отдал всё и закрылся сам */};W.onerror=e=>{e.preventDefault?.();here()};wait();W.postMessage(own?{go:1}:{w,p,u:T.geo(w,p)})}catch{here()}});
  // свет везём байтами (bayty.js), нужную часть; не нашлось файла — load() возьмёт обычную картинку
  T.url=u=>{if(!Y.can)return u;const w={'assets/light.webp':'m','assets/light_c.webp':'cen','assets/light_f.webp':'fon'}[u]??/^places\/(\w+)\/light\.webp$/.exec(u)?.[1];return w?'assets/t/svet_'+w+(w==='m'?T.want?.[0]==='m'?T.want[1]:T.first[1]:w==='cen'?T.want?.[1]??'a':'')+'.bin':u};
- T.load=async(w,p)=>{p??=T.want?.[1]??'';const W={v:null,ni:0,chunks:[],B:[],vs:[],part:p},o=await build(w,p,k=>{put(W,k);ui.progress(.05+.75*(k.p??min(1,W.chunks.length/90)))});
-  o.m.W=W;o.m.chunks=[{v0:o.m.n0}];return o};
+ T.load=async(w,p)=>{
+  p??=T.want?.[1]??'';
+  for(let attempt=0;;attempt++){
+   const W={v:null,ni:0,chunks:[],B:[],vs:[],part:p};
+   try{
+    const o=await build(w,p,k=>{put(W,k);ui.progress(.05+.75*(k.p??min(1,W.chunks.length/90)))});
+    o.m.W=W;o.m.chunks=[{v0:o.m.n0}];return o
+   }catch(e){
+    // До первого куска build умеет достроить место сам. После обрыва посередине
+    // убираем только незавершённую геометрию и один раз запрашиваем это же место.
+    if(w!=='p'||!W.chunks.length)throw e;
+    const gl=R()?.gl;if(!gl||gl.isContextLost())throw e;
+    for(const v of W.vs)gl.deleteVertexArray(v);
+    for(const b of W.B)gl.deleteBuffer(b);
+    if(attempt)throw e;
+    sled('загружаем место повторно '+p)
+   }
+  }
+ };
 
  // машины, трамваи, посуда: тоже готовыми, одним куском
  let pv=null;T.props=async mk=>{sled('вещи');const r=R();let W={chunks:[],B:[],vs:[]},o=null;try{o=await(pv??=T.veshi())}catch(e){console.warn('вещи',e)}pv=null;if(!o){r.props(mk());return}put(W,o.k);const c=W.chunks[0];r.P={v:c.v,ni:c.i1,chunks:o.ch,B:W.B};r.pr={};for(const q of o.ch)r.pr[q.name]=q};
