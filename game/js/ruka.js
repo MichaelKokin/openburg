@@ -1,5 +1,5 @@
 // Рука игрока. Вещь стоит на своём месте в кадре, кисть берёт её снаружи: пальцы с одной стороны, большой с другой.
-import {armsPose,fingerPt,eyeH,GR,NB} from './folk.js';import {HEADS} from './cast.js';
+import {armsPose,gripM,handPt,fingerPt,eyeH,GR,NB} from './folk.js';import {HEADS} from './cast.js';
 const {sin,cos,min,max,abs,PI}=Math;const ss=(a,b,x)=>{x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 // Хваты посчитаны по сетке кисти и форме вещи. Сантиметры, оси вещи: x влево, y вверх, z вперёд. Первый ряд мужская кисть, второй женская:
 // запястье 3, куда пальцы 3, куда ладонь 3, большой поперёк ладони 1, дальше по три числа на палец: две фаланги и отвод вбок
@@ -46,17 +46,50 @@ export function ruki(cam,{G,R,m4,toWorld}){const h=G.hand,A=G.anim;if(!h&&!A)ret
  G.up=min(1,(G.up??0)+G.dt*3.2);const wk=G.walkA??0,st=G.stp??0,cp=cos(p.pit),sp=sin(p.pit),dy=sin(G.t*1.6)*.004+sin(st)*.017*wk-(1-ss(0,1,G.up))*.34,sw=sin(st*.5)*.022*wk,dz=sin(st)*.008*wk,cg=h?.id==='cig';
  const at=(r,up,f)=>{/* точка в осях камеры → см тела */const y=EY*.01+up*cp+f*sp,z=f*cp-up*sp;return[-r*100,y*100,z*100+5]};a.ao.gL=GR.free;
  if(h?.k==='ring:glove'&&G.zone==='p:ring'){
-  // Вместо обычного хвата за вещь — две сжатые кисти в перчатках. Правая и левая работают по очереди.
-  const box=h.boxing,guard=box?.guard??0;
-  const pose={};
+  // Бинт в координатах самой кисти, включая её поворот и рост аватара.
+  const box=h.boxing,pose={};
+  if(box?.wrap!=null){
+   const t=box.wrap,turns=[];
+   for(const side of [-1,1]){
+    const hand=side<0?'L':'R',u=t-(side<0?0:2.31);
+    const lift=ss(.01,.37,u)*ss(2.61,2.13,u),twist=side*(.35+.41*sin(3.2*u));
+    pose['h'+hand]=at(side*(.127-.098*lift),-.224+.184*lift+.014*sin(4*u),.336+.045*lift);
+    pose['p'+hand]=[side*.14,.91,.37];
+    pose['b'+hand]=[twist,-.23,-.88];
+    turns.push(max(0,min(5,(u-.32)*2.65)))
+   }
+   a.ao.gL=a.ao.gR=GR.free;armsPose(a.g,pose,a.bones,a.ao);G.tip=null;
+   if(!ruka)return a;
+   const c=cos(a.yaw),s=sin(a.yaw),axis=v=>[v[0]*c+v[2]*s,v[1],v[2]*c-v[0]*s,0];
+   for(const [i,t] of turns.entries()){
+    if(!t)continue;
+    const {x,y,z}=gripM(a.bones,a.g,i,1),p=handPt(a.bones,a.g,i,0,0);
+    const draw=(name,X=x,Y=y,pos=p)=>G.props.push({k:'ring:'+name,m:new Float32Array([...axis(X),...axis(Y),...axis(z),...toWorld(a,pos),1]),amb:a.amb,zone:G.zone,nr:1});
+    for(let n=0;n<5&&n<t;n++){
+     const pieces=min(4,Math.floor((t-n)*4+.5));
+     if(pieces)draw('turn'+n+(pieces<4?'s'+pieces:''))
+    }
+    if(t===5)continue;
+    const angle=t*PI*2,cs=cos(angle),sn=sin(angle);
+    const X=x.map((v,j)=>v*cs+y[j]*sn),Y=y.map((v,j)=>y[j]*cs-x[j]*sn);
+    draw('spool',X,Y,p.map((v,j)=>v+X[j]*11+Y[j]*.93+z[j]*(1.5*t+.68)))
+   }
+   return a
+  }
+  const guard=box?.guard??0,inspect=box?.inspect||0,low=box?.low||0;
+  const age=box?.inspectTime??0,swivel=inspect*(.44*sin(2.8*age)+.17);
   for(const side of [-1,1]){
    const left=side<0,jab=left?(box?.left??0):(box?.right??ch);
+   const touch=left?(box?.touch||0):0;
    const x=side*(min(.225,G.asp*.28)*(1-jab*.73)-guard*.055)+sw*.55;
-   const o=at(x,-.184+dy+.14*guard+.152*jab,.395+dz+.303*jab+.035*guard);
+   const r=x*(1-touch-inspect)-.122*touch+inspect*side*min(.146,G.asp*.23);
+   const up=-.184+dy+.14*guard+.152*jab+.049*touch-.112*low+inspect*(.174+.012*side*sin(3*age));
+   const o=at(r,up,.395+dz+.303*jab+.035*guard+.123*touch+.1*inspect);
    pose[left?'hL':'hR']=[o[0]-side*2,o[1]-4,o[2]-8];
    pose[left?'pL':'pR']=[side*.24,.43-.36*jab,.89];
    pose[left?'bL':'bR']=[-side,.3,.05];
-   if(ruka)G.props.push({k:left?'ring:left':'ring:glove',m:m4(...toWorld(a,o),a.yaw+side*.22,-.58+.46*jab,side*.17),amb:a.amb,zone:G.zone,nr:1})
+   const k=(left?'ring:left':'ring:glove')+(box?.pair||h.leather||'');
+   if(ruka)G.props.push({k,m:m4(...toWorld(a,o),a.yaw+side*(.22+swivel),-.58+.46*jab+.42*touch-.32*inspect,side*(.17+.54*swivel)),amb:a.amb,zone:G.zone,nr:1})
   }
   a.ao.gL=a.ao.gR=GR.thin;armsPose(a.g,pose,a.bones,a.ao);G.tip=null;return a
  }

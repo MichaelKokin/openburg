@@ -1,29 +1,36 @@
 // Быстрый прогон автомата раунда без браузера. Все события вызываются через P.
 import assert from 'node:assert/strict';
+import {HEADS,BODIES} from '../../game/js/cast.js';
 import play from '../../game/places/ring/play.js';
 
 function gym(){
  const events={},spots=[],actors=[],sounds=[],props=[],scores=[];
- let tick,menu=null,keys=null,panels=0,past,latest,closeCount=0,seed=5;
+ let tick,menu=null,keys=null,panels=0,past,latest,closeCount=0,seed=5,fan=false;
  const P={
+  store:{set(k,v){assert.equal(k,'fan');assert.equal(v,true);assert(!fan);fan=true},get:()=>fan},
   t:2,hand:'book3',me:{x:86.99,z:-56.37},mesh(){},
   rnd:()=>((seed=seed*16807%2147483647)/2147483647),
-  person(o){const n={...o,x:7000+o.at[0],z:o.at[1]};actors.push(n);return n},
+  person(o){
+   assert(HEADS[o.look.h]&&BODIES[o.look.b],o.n+' — проверить каталог');
+   const n={...o,x:7000+o.at[0],z:o.at[1]};actors.push(n);return n},
   prop(k,x,y,z,o){const p={k,x,y,z,on:true,...o};props.push(p);return p},
   borrow(k,n,b,f){const prev=P.hand;P.hand='ring:'+k;return()=>{if(P.hand==='ring:'+k)P.hand=prev}},
   spot(a,r,t,f,o){spots.push({t,f,o})},on(k,f){events[k]=f},
   go(id){assert.equal(id,'repin');events.leave()},
   sheet(title,text,buttons){menu={title,buttons}},
-  spar({at,y,dir,arms,input}){
-   assert.equal(P.hand,'ring:glove');assert.deepEqual(at,[87.5,-62.78]);assert.equal(dir,0);
+  spar({at,y,dir,arms,input,watch}){
+   assert.equal(P.hand,watch?pastHand:'ring:glove');assert.deepEqual(at,[87.5,watch?-61.35:-62.78]);assert.equal(dir,0);
    assert(Math.abs(y+2.986)<.01);assert(!keys);keys=input;panels++;
    P.arms=arms;past=P.me;P.me={x:at[0],z:at[1]};
-   return {show(i,n,you,other,hint,light){
+   return {ringside(){},view(...q){assert(q.every(Number.isFinite))},
+    seats(i,red,blue,chosen,hint,can){latest={stage:'watch',i,red,blue,chosen,hint,can}},
+    prep(stage,top,name,hint,selected){latest={stage,hint,selected}},
+    show(i,n,you,other,hint,light){
     assert.equal(n,5);scores.push(latest={i,you,other,hint,light})
    },close(){assert(keys);keys=null;closeCount++;P.me=past}}
   },
   frame(f){tick=f},toast(){},look(){},move(x,z){P.me={x,z}},after(){},
-  snd:{clap(){sounds.push('applause')},bell(){sounds.push('bell')},noise(){sounds.push('thump')},tone(){}}
+  snd:{clap(){sounds.push('applause')},bell(){sounds.push('bell')},noise(d,o){sounds.push(o.f===478?'touch':(o.f===670||o.f===320)?'thump':'amb')},tone(){}}
  };
  play(P);
  const frame=(dt=1/60)=>{P.t+=dt;tick(dt,P.t)};
@@ -32,10 +39,18 @@ function gym(){
  function choose(t){
   const pair=menu.buttons.find(b=>b[0].startsWith(t));assert(pair,t);menu=null;pair[1]?.()
  }
- function wear(){assert(is('Взять'));is('Взять').f();assert.equal(P.hand,'ring:glove');assert(!keys);assert(menu)}
- function start(){wear();choose('Спарринг');assert(keys);assert(!is('Удар'));assert(!is('Выйти'))}
+ let pastHand;
+ function spectate(){pastHand=P.hand;assert(is('К рингу'));is('К рингу').f();frame();assert.equal(P.hand,pastHand);assert(keys)}
+ function prepare(){spectate();keys('wrap');assert.equal(latest.stage,'wrap');assert.equal(P.hand,'ring:glove')}
+ function wear(){prepare();until(()=>latest.stage==='pick');assert(!is('Удар'));assert(!is('Выйти'))}
+ function start(){
+  wear();keys('ring');until(()=>latest.stage==='salute');
+  const g=sounds.length;keys('strike');keys('guard');for(let i=0;i<34;i++)frame();
+  assert.equal(latest.stage,'salute');assert.equal(sounds.length,g);keys('bump');
+  until(()=>P.arms.touch===1);assert.equal(latest.stage,'touch');until(()=>!latest.stage)
+ }
  events.enter();
- return {P,is,sounds,scores,actors,props,until,frame,choose,events,start,wear,
+ return {P,is,sounds,scores,actors,props,until,frame,choose,events,start,wear,spectate,prepare,get fan(){return fan},
   get round(){return latest},get menu(){return menu},get key(){return keys},
   clean(){assert.equal(closeCount,panels);assert(!keys);assert(!is('Удар'));assert(!props.find(p=>p.k==='go').on)}
  }
@@ -53,9 +68,10 @@ for(const dt of [1/120,1/30,.05,.083]){
   q.until(()=>q.P.arms.left>.7||q.P.arms.right>.7,dt);
   q.until(()=>q.round.you===i,dt);assert.equal(q.round.other,0)
  }
- q.until(()=>q.menu,dt);
+ q.until(()=>q.round.stage==='respect',dt);q.until(()=>q.P.arms.touch===1,dt);q.until(()=>q.menu,dt);
  assert.match(q.menu.title,/Вы выиграли · 5 : 0/);
  assert.equal(q.sounds.filter(s=>s==='bell').length,2);assert.equal(q.sounds.filter(s=>s==='thump').length,10);
+ assert.equal(q.sounds.filter(s=>s==='touch').length,2);
  assert.equal(q.P.hand,'book3');q.clean();
  q.choose('Ещё');q.until(()=>q.menu,dt);assert.match(q.menu.title,/Костя выиграл · 0 : 5/);q.clean();
  q.choose('Выйти');assert.equal(q.P.hand,'book3');q.clean()
@@ -72,7 +88,7 @@ for(const way of ['quit','leave','change','same']){
  q.start();stale('quit');assert(q.key);q.key('quit');q.clean()
 }
 {
- const q=gym();q.wear();q.choose('Груша');assert(!q.key);q.until(()=>q.is('Удар по груше'));
+ const q=gym();q.wear();q.key('bag');assert(!q.key);q.until(()=>q.is('Удар по груше'));
  q.events.leave();q.clean();
  q.start();q.until(()=>q.round.light==='guard');q.key('strike');q.key('guard');
  assert.match(q.round.hint,/закрылся/);q.until(()=>q.round.light==='strike');
@@ -80,4 +96,43 @@ for(const way of ['quit','leave','change','same']){
  q.key('strike');q.until(()=>q.round.you===1);q.until(()=>q.menu);
  assert.match(q.menu.title,/Костя выиграл · 1 : 5/);q.clean()
 }
-console.log('Спарринг. 4 шага времени, обе стороны счёта, повтор, выход, смена вещи, уход посреди удара, старые кнопки, груша — проверено')
+for(const stage of ['watch','wrap','pick','walk','salute','touch','respect']){
+ const q=gym();
+ if(stage==='watch')q.spectate();
+ else if(stage==='wrap')q.prepare();
+ else if(stage==='respect'){q.start();q.until(()=>q.round.stage==='respect')}
+ else{
+  q.wear();
+  if(stage!=='pick')q.key('ring');
+  if(stage==='touch'){q.until(()=>q.round.stage==='salute');q.key('bump')}
+ }
+ q.until(()=>q.round.stage===stage);
+ if(['wrap','pick','walk','salute','touch'].includes(stage)){
+  q.key('guard');q.key('strike');assert(!q.sounds.includes('bell'));assert(!q.scores.length)
+ }
+ const old=q.key;
+ q.key('quit');q.clean();assert.equal(q.P.hand,'book3');
+ old('ring');old('bump');old('wrap');q.clean()
+}
+{
+ const q=gym();q.wear();
+ for(const n of [2,0,1]){q.key('pair'+n);assert.equal(q.P.arms.pair,n)}
+ q.key('ring');q.until(()=>q.round.stage==='salute');q.key('bump');
+ q.until(()=>q.menu);q.choose('Ещё');assert.equal(q.P.arms.pair,1);
+ assert(!q.round.stage);q.key('quit');q.clean()
+}
+for(const prediction of [null,'red','blue']){
+ const q=gym();q.spectate();const observer=q.key;
+ assert(q.round.can);
+ if(prediction){q.key(prediction);q.key(prediction==='red'?'blue':'red');assert.equal(q.round.chosen,prediction)}
+ q.until(()=>q.round.i===5);
+ assert.equal(q.round.can,false);q.key('red');assert.equal(q.round.chosen,prediction);
+ q.key('quit');q.frame();q.spectate();observer('wrap');assert.equal(q.round.i,5);
+ q.until(()=>q.round.i===0);const {red,blue}=q.round;
+ assert.equal(red+blue,7);assert.equal(q.fan,prediction===(red>blue?'red':'blue'));
+ q.until(()=>q.round.i===1);assert.equal(q.round.chosen,null);
+ const souvenir=q.fan;
+ q.key('red');q.until(()=>q.round.i===0);assert.equal(q.fan,souvenir||q.round.red>q.round.blue);
+ q.events.leave();q.clean()
+}
+console.log('Спарринг. 4 шага времени, два касания, результат, повтор, возврат вещи, 7 отмен, груша, зрители, прогноз и отсутствие повторной награды — проверено');

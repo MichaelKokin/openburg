@@ -1,18 +1,18 @@
 // Управление занимает экран только на время добровольного раунда в подвале.
 // Подключается вместе с клубом. Само место работает только с P, как и для рояля.
 export function sparring(G,ui,stand,here){
- return ({at,y,dir,pit,arms,input})=>{
+ return ({at,y,dir,pit,arms,input,watch=false})=>{
   const w=here();
-  if(!w||w.id!=='ring'||G.hand?.k!=='ring:glove'||w.round)return null;
+  if(!w||w.id!=='ring'||(!watch&&G.hand?.k!=='ring:glove')||w.round)return null;
   const prev={...G.p},hud=document.getElementById('hud'),item=G.hand;
   const root=document.createElement('section');
   root.id='spar';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
-  root.setAttribute('aria-label','Дружеский спарринг с Костей');
+  root.setAttribute('aria-label',watch?'У ринга':'Дружеский спарринг с Костей');
   const make=(tag,container,cls,label='')=>{
    const el=document.createElement(tag);el.className=cls;el.textContent=label;container.append(el);return el
   };
   make('style',root,'',`
-#spar{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;justify-content:space-between;align-items:center;color:var(--pap);background:linear-gradient(180deg,#100d0b77,transparent 23%,transparent 66%,#0a0c12b8);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));touch-action:none}
+#spar{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;justify-content:space-between;align-items:center;color:var(--pap);background:radial-gradient(ellipse 75% 65% at 50% 46%,transparent 35%,#110f0d26 72%,#0b09076b),linear-gradient(180deg,#100d0b77,transparent 23%,transparent 66%,#0a0c12b8);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));touch-action:none}
 #spar .row-s,#spar .buttons{display:flex;align-items:center;justify-content:space-between;width:min(100%,520px);gap:10px}
 #spar .tab{line-height:1.28;padding:8px 13px;background:#141916dc;border-radius:6px;min-width:140px;text-align:center}
 #spar .tab small{display:block;font-size:13px;color:#dfc39b}
@@ -26,42 +26,89 @@ export function sparring(G,ui,stand,here){
 #spar .buttons .lit{box-shadow:inset 0 0 0 3px #ffd67d,0 0 12px #ffcc6638}
 #spar button:active{transform:translateY(2px);filter:brightness(1.3)}
 #spar kbd{font:500 14px/1 "Golos Text",sans-serif;border:1px solid #fff9;border-radius:4px;padding:3px 7px;margin-left:12px}
+#spar .tab{position:relative}
+#spar .fan{position:absolute;left:1px;top:calc(100% + 6px);color:#fff3ce;background:linear-gradient(90deg,#9d3424 15%,#d1a761 15% 19%,#922d1f 19% 81%,#d1a761 81% 85%,#a03521 85%);transform:rotate(-6deg);font:700 14px/26px Georgia,serif;text-transform:uppercase;letter-spacing:1px;width:86px;clip-path:polygon(0 6%,14% 30%,21% 0,79% 0,86% 30%,100% 6%,100% 94%,86% 70%,79% 100%,21% 100%,14% 70%,0 94%)}
+#spar [hidden]{display:none!important}
+#spar .options{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+#spar .options button{flex:1;padding:5px 8px;font-size:clamp(14px,3.8vw,17px);margin-bottom:10px;background:#1a1b19ef;color:#fff4db}
+#spar .options button:before{content:"";display:inline-block;width:12px;height:12px;background:var(--dye,#ab372b);border:1px solid #fff5;border-radius:50%;margin-right:5px}
+#spar .options .blue{--dye:#416ca4}
+#spar .options .pair1{--dye:#c78d4d}
+#spar .options .pair2{--dye:#535653}
+#spar .options button:disabled{opacity:1;pointer-events:none}
+#spar .options [aria-pressed=true]{border-color:#f8cc88;box-shadow:inset 0 0 0 1px #f8cc88}
+#spar .buttons :is(.wrap,.ring,.bump){background:#e2c28e;color:#221c13}
+#spar .buttons .bump{font-size:clamp(16px,4.6vw,20px)}
+#spar :focus-visible{outline:2px solid #ffe2aa;outline-offset:3px}
+#spar[data-stage=watch] .coach{font-size:16px}
+#spar .tab strong{font-size:clamp(15px,4.4vw,19px)}
 @media (max-width:350px){#spar .tab{padding:7px;min-width:126px}#spar .quit{padding:0 8px;font-size:14px}}
 @media (max-height:490px) and (orientation:landscape){
  #spar{padding-block:7px max(7px,env(safe-area-inset-bottom))}
  #spar .row-s,#spar .low,#spar .buttons{width:100%}
  #spar .tab{padding:5px 9px}
+ #spar .options{justify-content:flex-end;align-items:flex-end;flex-direction:column;position:absolute;right:max(12px,env(safe-area-inset-right));bottom:66px}
+ #spar .options button{margin:0;font-size:14px;min-height:44px}
+ #spar .buttons :is(.bump,.wrap){flex-basis:34%;font-size:16px;padding:0 6px}
+ #spar .buttons :is(.bump,.wrap) kbd{display:none}
+ #spar:not([data-stage=fight]) .coach{font-size:15px;left:46%;max-width:45%}
+ #spar:is([data-stage=watch],[data-stage=salute]) .coach{left:69%;max-width:54%}
  #spar .buttons button{flex:0 0 24%;min-height:52px;font-size:18px}
  #spar .coach{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);margin:0;max-width:44%;font-size:17px}
 }
 `);
   const row=make('div',root,'row-s'),tab=make('div',row,'tab');
   const count=make('small',tab,''),score=make('strong',tab,'');
-  const low=make('div',root,'low'),msg=make('div',low,'coach'),buttons=make('div',low,'buttons');
+  const low=make('div',root,'low'),msg=make('div',low,'coach'),options=make('div',low,'options'),buttons=make('div',low,'buttons');
   msg.setAttribute('role','status');
   let done=false;
+  const actions=new Map();
   function press(id){
-   if(done||here()!==w||item!==G.hand||!G.play||ui.open)return;
+   const b=actions.get(id);
+   if(done||here()!==w||!G.play||ui.open||!b||b.hidden||b.disabled)return;
+   if(id!=='quit'&&item!==G.hand)return;
    input(id)
   }
   function button(parent,cls,label,key){
    const el=make('button',parent,cls,label);el.type='button';
    if(!ui.touch&&key)make('kbd',el,'',key);
-   el.onclick=()=>press(cls);return el
+   el.onclick=()=>press(cls);actions.set(cls,el);return el
   }
-  const quit=button(row,'quit','Сойти с ринга','Esc');
+  const candy=make('span',tab,'fan','Бокс');
+  candy.setAttribute('aria-label','Памятный фантик клуба');candy.hidden=true;
+  const quit=button(row,'quit','В зал','Esc');
+  const teams=[button(options,'red','За Гришу','1'),button(options,'blue','За Костю','2')];
+  const pairs=['Вишня','Табак','Графит'].map((name,i)=>button(options,'pair'+i,name,String(i+1)));
+  button(buttons,'wrap','Намотать бинты','E');
+  button(buttons,'ring','На ринг','E');button(buttons,'bag','К груше','F');
+  button(buttons,'bump','Коснуться перчаток','E');
   const guard=button(buttons,'guard','Блок','F'),strike=button(buttons,'strike','Удар','E');
+  function layout(s){
+   if(root.dataset.stage===s)return;
+   root.dataset.stage=s;
+   const commands={watch:['red','blue','wrap'],pick:['pair0','pair1','pair2','ring','bag'],salute:['bump'],fight:['guard','strike']}[s]||[];
+   for(const [id,b] of actions)b.hidden=id!=='quit'&&!commands.includes(id);
+   quit.firstChild.nodeValue=s==='fight'?'Сойти с ринга':'В зал';
+   if(!root.contains(document.activeElement)||document.activeElement?.hidden){
+    const focus={watch:'wrap',pick:'ring',salute:'bump',fight:'guard'}[s];
+    (actions.get(focus)||quit).focus({preventScroll:true})
+   }
+  }
+  function title(a,b,c){count.textContent=a;score.textContent=b;msg.textContent=c;msg.hidden=!c}
   function keys(e){
-   if(done||e.ctrlKey||e.altKey||e.metaKey||!['keydown','keyup'].includes(e.type))return;
+   if(done||e.ctrlKey||e.altKey||e.metaKey)return;
    e.stopImmediatePropagation();
    if(e.code==='Tab'){
-    if(e.target===strike&&!e.shiftKey){quit.focus();e.preventDefault()}
-    else if(e.target===quit&&e.shiftKey){strike.focus();e.preventDefault()}
+    const all=[...actions.values()].filter(b=>!b.hidden&&!b.disabled);
+    if(e.target===all.at(-1)&&!e.shiftKey){quit.focus();e.preventDefault()}
+    else if(e.target===quit&&e.shiftKey){all.at(-1).focus();e.preventDefault()}
     return
    }
    if(e.code==='Enter'||e.code==='Space'){if(e.repeat)e.preventDefault();return}
    e.preventDefault();
-   const a=({KeyE:'strike',KeyF:'guard',Escape:'quit',KeyM:'quit'})[e.code];
+   const s=root.dataset.stage;
+   const a=({KeyE:({watch:'wrap',pick:'ring',salute:'bump',fight:'strike'})[s],KeyF:s==='pick'?'bag':'guard',
+    Digit1:s==='pick'?'pair0':'red',Digit2:s==='pick'?'pair1':'blue',Digit3:'pair2',Escape:'quit',KeyM:'quit'})[e.code];
    if(e.type==='keydown'&&!e.repeat&&a)press(a)
   }
   function unlock(){if(document.pointerLockElement)document.exitPointerLock?.()}
@@ -71,20 +118,49 @@ export function sparring(G,ui,stand,here){
   // При уходе в другую вкладку цикл игры засыпает. Не копим нажатия и не догоняем таймер.
   addEventListener('wheel',e=>e.stopImmediatePropagation(),opt);
   document.body.append(root);hud.hidden=true;ui.resetInput();G.go=G.near=G.sit=G.anim=null;
-  unlock();stand(at[0],at[1],y);G.p.yaw=dir;G.p.pit=pit;item.boxing=arms;
-  guard.focus({preventScroll:true});
+  unlock();stand(at[0],at[1],y);G.p.yaw=dir;G.p.pit=pit;if(!watch)item.boxing=arms;
+  const center=G.p.x;
   const match=w.round={
+   // Координаты камеры относительно центра ринга и уровня настила.
+   view(dx,dz,dy,yaw,pitch){
+    if(done||here()!==w)return;
+    Object.assign(G.p,{x:center+dx,z:at[1]+dz,y:y+dy,yaw,pit:pitch,vx:0,vz:0})
+   },
+   // В начале кадра места hid сброшен. На прямом ракурсе ринга пропускаем
+   // расчёт костей только у тех, кто заведомо за кадром. Запас на вытянутую руку.
+   ringside(){
+    if(done||G.fov||G.p.yaw!==0||Math.abs(G.p.pit)>.25)return;
+    const spread=.8*innerWidth/innerHeight;
+    for(const n of w.npc){
+     const depth=G.p.z-n.z;
+     if(depth< -1.35||Math.abs(n.x-G.p.x)>1.05+(depth+1.4)*spread)n.hid=true
+    }
+   },
+   seats(i,red,blue,chosen,hint,canPick,fan){
+    if(done)return;
+    layout('watch');candy.hidden=!fan;
+    title('Бой персонажей · '+(i?'обмен '+i+'/7':'итог'),'Гриша  '+red+' : '+blue+'  Костя',hint);
+    for(const b of teams){b.hidden=!canPick&&chosen!==b.className;b.disabled=!canPick;
+     b.firstChild.nodeValue=(canPick?'За ':'Болею за ')+(b===teams[0]?'Гришу':'Костю');
+     b.setAttribute('aria-pressed',String(chosen===b.className));
+     const key=b.querySelector('kbd');if(key)key.hidden=!canPick
+    }
+   },
+   prep(step,top,name,hint,selected){
+    if(done)return;
+    layout(step);title(top,name,hint);
+    pairs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)))
+   },
    show(i,n,a,b,hint,light){
     if(done)return;
-    count.textContent='Обмен '+i+' из '+n;
-    score.textContent='Вы  '+a+' : '+b+'  Костя';
-    msg.textContent=hint;
+    layout('fight');title('Обмен '+i+' из '+n,'Вы  '+a+' : '+b+'  Костя',hint);
     guard.classList.toggle('lit',light==='guard');strike.classList.toggle('lit',light==='strike')
    },
    close(){
     if(done)return;
     done=true;events.abort();root.remove();hud.hidden=false;ui.resetInput();
-    delete item.boxing;w.round=null;
+    if(!watch){item.leather=arms.pair;delete item.boxing}
+    w.round=null;
     if(here()===w&&G.play){
      Object.assign(G.p,prev,{vx:0,vz:0});G.snap=2;G.ey=undefined;G.near=null
     }
